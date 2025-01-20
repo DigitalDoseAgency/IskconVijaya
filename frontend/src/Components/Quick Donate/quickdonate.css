@@ -1,0 +1,13 @@
+.quickdonatebanner{
+    background-image: url(./assests/banner.png);
+    background-position: center;
+    background-size: cover;
+    height: 75vh;
+}
+
+@media (max-width: 768px) {
+    .quickdonatebanner{
+        background-image: url(./assests/bannermobile.png);
+        height: 40vh;
+    }
+}

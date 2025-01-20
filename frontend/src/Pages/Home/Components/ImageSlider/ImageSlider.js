@@ -1,0 +1,137 @@
+import React from "react";
+import Slider from "react-slick";
+import "./ImageSlider.css";
+import image1 from "./assets/images/image1.jpg";
+import image2 from "./assets/images/image2.jpg";
+import { NavLink } from "react-router-dom";
+import KrishnaImg from "./assets/images/banner.png";
+import MahaKumbhMela from "./assets/images/image3.png";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+
+const ImageSlider = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  const slides = [
+    {
+      img: MahaKumbhMela,
+      link: "/MahaKumbhMela",
+    },
+    {
+      img: image1,
+      link: "https://www.iskconvjagita4you.org/",
+    },
+  ];
+
+  useEffect(() => {
+
+    let interval;
+    if (isAutoPlaying) {
+      interval = setInterval(() => {
+        setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
+      }, 3000);
+    }
+    return () => clearInterval(interval);
+  }, []);
+
+  const nextSlide = () => {
+    setIsAutoPlaying(false);
+    setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setIsAutoPlaying(false);
+    setCurrentSlide((prevSlide) =>
+      prevSlide === 0 ? slides.length - 1 : prevSlide - 1
+    );
+  };
+
+  return (
+    <div className="relative w-full mx-auto overflow-hidden">
+      {slides.map((slide, index) => (
+        <div
+          key={index}
+          className={`transition-opacity duration-500 ${
+            index === currentSlide
+              ? "opacity-100"
+              : "opacity-0 absolute inset-0 -z-10"
+          }`}
+        >
+          <Link to={slide.link} className="block w-full">
+            <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/8] xl:aspect-[16/7]">
+              <img
+                src={slide.img}
+                alt={`Slide ${index + 1}`}
+                className="w-full h-full object-fill"
+              />
+            </div>
+          </Link>
+        </div>
+      ))}
+
+      {/* Navigation Buttons - Modified for visibility */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
+                 hover:bg-black/70 transition-colors duration-300 z-20"
+        aria-label="Previous slide"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </button>
+
+      <button
+        onClick={nextSlide}
+        className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
+                 hover:bg-black/70 transition-colors duration-300 z-20"
+        aria-label="Next slide"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </button>
+
+      {/* Slide Indicators */}
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => {
+              setIsAutoPlaying(false);
+              setCurrentSlide(index);
+            }}
+            className={`w-2 h-2 rounded-full transition-all duration-300 
+              ${index === currentSlide ? "bg-white w-4" : "bg-white/50"}`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default ImageSlider;

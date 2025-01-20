@@ -1,0 +1,118 @@
+.fontTwo {
+  font-family: "Neuton", serif;
+}
+
+.text-shadow {
+  text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.bannerData {
+  background: rgb(198, 29, 33);
+  background: linear-gradient(
+    0deg,
+    rgba(198, 29, 33, 0.6) 0%,
+    rgba(198, 29, 33, 1) 7%,
+    rgba(198, 29, 33, 1) 94%,
+    rgba(198, 29, 33, 0.6) 100%
+  );
+}
+
+@media (min-width: 1280px) {
+  .bannerData {
+    background: transparent;
+  }
+}
+
+.bannerData p {
+  margin: 0;
+
+  @apply xl:mt-2;
+}
+
+.subBanner .box {
+  @apply col-span-1 xl:flex-1 flex flex-col items-center bg-[linear-gradient(to_bottom,_#EEDACF,_#FB9260)] mt-0 py-4 xl:py-4 gap-3 xl:first:rounded-bl-[40px] xl:last:rounded-br-[40px];
+}
+
+.subBanner .box img {
+  @apply h-[50px] xl:h-[70px];
+}
+
+.subBanner .box p {
+  @apply text-white text-xs xl:text-xl;
+}
+
+.innerForm {
+  @apply mt-8;
+}
+
+.sevaContainer {
+  @apply flex flex-col gap-4;
+}
+
+.sevaContainer label {
+  @apply bg-[#F9E7D0] p-3 rounded-xl flex items-center gap-3 font-bold;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+}
+
+.sevaContainer input {
+  @apply rounded-xl text-[#909192];
+}
+
+.sevaContainer input:checked {
+  @apply accent-blue-700;
+}
+
+.sevaContainer .customAmount input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.sevaContainer .customAmount input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.innerForm input {
+  @apply rounded-xl;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+}
+
+.tandd label {
+  @apply text-white text-[12px] flex items-center gap-2;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+}
+
+.dates .innerDate {
+  @apply flex items-center gap-3 col-span-1 bg-[#EF6063] px-2 py-2 rounded-2xl;
+}
+
+.dates .innerDate .month {
+  @apply bg-white px-3 py-2 xl:px-4 xl:py-3 rounded-xl text-lg;
+}
+
+.dates .innerDate .dateInfo p {
+  @apply text-white text-[10px] xl:text-sm m-0;
+}
+
+.infoBox .innerInfoBox h3 {
+  @apply text-2xl font-bold;
+}
+
+.infoBox .innerInfoBox p {
+  @apply text-base text-left text-black;
+}
+
+.readMoreContent .infoBox .innerInfoBox h3 {
+  @apply text-black;
+}
+
+.readMoreContent .infoBox .innerInfoBox p {
+  @apply font-normal pt-2;
+}
