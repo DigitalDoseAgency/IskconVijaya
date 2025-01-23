@@ -20,12 +20,11 @@ const ImageSlider = () => {
     },
     {
       img: image1,
-      link: "https://www.iskconvjagita4you.org/",
+      link: "/gita4You",
     },
   ];
 
   useEffect(() => {
-
     let interval;
     if (isAutoPlaying) {
       interval = setInterval(() => {
