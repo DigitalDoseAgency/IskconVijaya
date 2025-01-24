@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import "./styles.css";
 import Header from "../../Components/Header/Header";
@@ -16,6 +16,10 @@ import mobileImage from "./assests/bgmobielescree2.jpg";
 import DesktopImage from "./assests/threemerged.jpg";
 
 const LifeMembershipPage = () => {
+  useEffect(() => {
+    // Scroll to top on component mount
+    window.scrollTo(0, 0);
+  }, []);
   const [copiedText, setCopiedText] = useState(null);
 
   const copyToClipboard = async (text, id) => {
@@ -36,7 +40,7 @@ const LifeMembershipPage = () => {
     <>
       <Header />
       {/* <img className='w-full' src={upperPage} alt="" /> */}
-      <div className="bg-[#FEEEDC] z-1">
+      <div className="bg-[#FEEEDC] z-1 md:mt-8">
         {/* first part */}
         <div
           className="w-full bg-contain md:bg-cover"
@@ -381,7 +385,7 @@ const LifeMembershipPage = () => {
                   <span className="md:text-2xl text-base text-[#C61D21]">
                     Account Name:
                   </span>{" "}
-                  Isckon
+                  ISKCON
                   <button
                     class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
                     onClick={() => copyToClipboard("ISKCON", "accountName")}
@@ -444,6 +448,7 @@ const LifeMembershipPage = () => {
                 </p>
               </div>
               <img src={barcode1} alt="" width="200px" height="200px" />
+              <spna className="font-bold">OR</spna>
               <img src={barcode2} alt="" width="200px" height="200px" />
             </div>
           </div>

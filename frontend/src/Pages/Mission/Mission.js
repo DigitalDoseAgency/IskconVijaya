@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./Mission.css";
 import "@fontsource/source-sans-pro";
 import Header from "../../Components/Header/Header";
@@ -7,10 +7,14 @@ import MainBanner from "./components/MainBanner/MainBanner";
 import List from "./components/List/List";
 
 const Mission = () => {
+  useEffect(() => {
+    // Scroll to top on component mount
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <>
       <Header />
-      <div className="mission-page">
+      <div className="mission-page md:mt-8">
         <MainBanner />
         <List />
       </div>

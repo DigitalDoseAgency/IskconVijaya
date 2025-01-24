@@ -25,7 +25,6 @@ const ImageSlider = () => {
   ];
 
   useEffect(() => {
-
     let interval;
     if (isAutoPlaying) {
       interval = setInterval(() => {

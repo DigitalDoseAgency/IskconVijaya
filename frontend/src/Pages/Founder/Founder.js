@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./Founder.css";
 import "@fontsource/source-sans-pro";
 import Header from "../../Components/Header/Header";
@@ -7,10 +7,14 @@ import MainBanner from "./components/MainBanner/MainBanner";
 import img from "./assets/images/img.png";
 import Banner from "./components/Banner/Banner";
 const Founder = () => {
+  useEffect(() => {
+    // Scroll to top on component mount
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <>
       <Header />
-      <div className="founder-page">
+      <div className="founder-page md:mt-8">
         <MainBanner />
         <div className="d-flex justify-content-center founder-img">
           <div className="text-center">

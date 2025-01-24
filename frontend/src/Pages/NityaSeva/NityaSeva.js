@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import NityaContent from "./components/NityaContent/NityaContent";
@@ -11,6 +11,10 @@ import becomeNityaSevakCard from "./assets/images/becomeNityaSevakCard.jpg";
 import "./NityaSeva.css";
 
 const NityaSeva = () => {
+  useEffect(() => {
+    // Scroll to top on component mount
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <>
       <Header />

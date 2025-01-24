@@ -8,7 +8,7 @@ import cow from "./assets/cow.png";
 import krishna from "./assets/krishna.png";
 import flower1 from "./assets/flower1.png";
 import flower2 from "./assets/flower2.png";
-import gaumobbg from './assets/mobile/gaumobbg.png'
+import gaumobbg from "./assets/mobile/gaumobbg.png";
 
 const GauSeva = () => {
   const [copiedText, setCopiedText] = useState(null);
@@ -86,36 +86,38 @@ const GauSeva = () => {
         </div>
 
         {/* krishna Description Mobile */}
-        <div className="w-[90%] mx-auto border-2 border-[#c61d21] rounded-2xl mt-[30px] py-2 px-3 md:hidden"
-        style={
-          {
-            boxShadow:"0 0 20px #df744d"
-          }
-        }
+        <div
+          className="w-[90%] mx-auto border-2 border-[#c61d21] rounded-2xl mt-[30px] py-2 px-3 md:hidden"
+          style={{
+            boxShadow: "0 0 20px #df744d",
+          }}
         >
           <div>
-          <h3 className="text-[#c61d21] text-lg font-bold font-['Open Sans'] text-center m-0">Lord Krishna is described as </h3>
-          <p className="text-[#c61d21] text-[10px] font-normal font-['Open Sans'] text-center my-1">"namo brahmanya devaya go-brahmana hitaya ca"</p>
+            <h3 className="text-[#c61d21] text-lg font-bold font-['Open Sans'] text-center m-0">
+              Lord Krishna is described as{" "}
+            </h3>
+            <p className="text-[#c61d21] text-[10px] font-normal font-['Open Sans'] text-center my-1">
+              "namo brahmanya devaya go-brahmana hitaya ca"
+            </p>
           </div>
           <div className="flex gap-1 items-center">
-            <img src={krishna} alt="" 
-            className="w-[30%]"
-            />
-            <p className="text-black text-[9px] font-normal font-['Open Sans'] text-start m-0">(Vishnu Purana 1.19.65), the well-wisher of cows. This was
+            <img src={krishna} alt="" className="w-[30%]" />
+            <p className="text-black text-[9px] font-normal font-['Open Sans'] text-start m-0">
+              (Vishnu Purana 1.19.65), the well-wisher of cows. This was
               well-reflected in His care for cows as a cowherd boy in
               Vrindavana. In fact, Lord Krishna's other names, Govinda and
-              Gopala mean, “friend and protector of cows”</p>
+              Gopala mean, “friend and protector of cows”
+            </p>
           </div>
-
         </div>
 
         {/* Gaushala */}
-        <h3 className=" text-[#c61d21] text-2xl md:text-[64px] font-bold font-['Open Sans'] text-center my-[3%]" 
-        style={
-          {
-            textShadow:"0 0 20px rgb(255, 255, 0, 0.9)"
-          }
-        }>
+        <h3
+          className=" text-[#c61d21] text-2xl md:text-[64px] font-bold font-['Open Sans'] text-center my-[3%]"
+          style={{
+            textShadow: "0 0 20px rgb(255, 255, 0, 0.9)",
+          }}
+        >
           Our Gaushala at a glance
         </h3>
         <div className="md:flex  justify-between w-full gau p-5 hidden  ">
@@ -145,9 +147,8 @@ const GauSeva = () => {
           className="w-full py-3 mb-5 md:hidden"
           style={{
             boxShadow: "0 0 20px #f9c0ab",
-            backgroundImage:`url(${gaumobbg})`,
-            backgroundSize:"cover",
-            
+            backgroundImage: `url(${gaumobbg})`,
+            backgroundSize: "cover",
           }}
         >
           <div className="w-[80%]  mx-auto mb-[15px]">
@@ -170,9 +171,7 @@ const GauSeva = () => {
                 field, lush green trees for cool breeze
               </p>
             </div>
-            <img src={cow} alt="" 
-            className="w-[30%]"
-            />
+            <img src={cow} alt="" className="w-[30%]" />
           </div>
         </div>
 
@@ -214,7 +213,7 @@ const GauSeva = () => {
                 <p className="text-[#c61d21] text-[10px] md:text-[27.14px] font-bold font-['Open Sans'] flex justify-start items-center gap-3 m-0">
                   Account Name:
                   <span className="text-black  font-semibold font-['Open Sans']">
-                    isckon
+                    ISKCON
                   </span>
                   <div className="w-[50px] md:w-[57.54px] h-[23.33px] bg-[#d9d9d9] rounded-3xl border border-[#bc3521] inline-flex justify-center items-center">
                     <button
@@ -304,7 +303,7 @@ const GauSeva = () => {
                 <p className="text-[#c61d21] text-[10px] md:text-[27.14px] font-bold font-['Open Sans'] flex justify-start items-center gap-3 m-0">
                   Account Name:
                   <span className="text-black font-semibold font-['Open Sans']">
-                    isckon
+                    ISKCON
                   </span>
                   <div className="w-[50px] md:w-[57.54px] h-[23.33px] bg-[#d9d9d9] rounded-3xl border border-[#bc3521] inline-flex justify-center items-center">
                     <button

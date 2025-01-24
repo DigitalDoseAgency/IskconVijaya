@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Slider1 from "./Slider1";
 import "../SundayFeast/sundayfeast.css";
 import img5 from "./assets/img5.png";
@@ -11,16 +11,20 @@ import img4 from "./assets/img4.png";
 import { CgMail } from "react-icons/cg";
 import Slider2 from "./Slider2";
 function SaturdaySatsang() {
+  useEffect(() => {
+    // Scroll to top on component mount
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <div className=" w-full">
       <Header />
 
-      <div className="flex flex-col justify-center items-center card1 bg-cover bg-center ">
+      <div className="flex flex-col justify-center items-center card1 bg-cover bg-center md:mt-8">
         <p className=" w-[226px]  lg:w-[463px] h-[42px] lg:h-[82px] p-[9/16px] lg:p-[18px] bg-[#c61d21] rounded-tl-[5.09px] lg:rounded-tl-[10px] rounded-tr-[5.09px] lg:rounded-tr-[10px] rounded-bl-[10.18px]lg:rounded-bl-[20px] rounded-br-[10.18px] lg:rounded-br-[20px] shadow border-2 border-white justify-center items-center gap-[5.09px] lg:gap-2.5 text-white text-xl lg:text-4xl font-bold font-['Open Sans'] capitalize leading-snug ">
-        Saturday Satsung
+          Saturday Satsung
         </p>
         <h1 className="text-center text-[#c61d21] text-2xl lg:text-6xl font-bold font-['Open Sans'] sunday lg:my-7">
-        Saturday Satsang - ISKCON Sri Jagannath Mandir
+          Saturday Satsang - ISKCON Sri Jagannath Mandir
         </h1>
         <div className="flex items-center  flex-col lg:flex-row mt-1 lg:mt-7 ">
           <img
@@ -30,13 +34,18 @@ function SaturdaySatsang() {
           />
           <div className="flex flex-col  justify-start items-start lg:h-[500px] ">
             <p className="w-[350px] h-[29.16px] lg:w-[653px] lg:h-[85px]  text-[#c61d21] text-2xl lg:text-5xl font-semibold font-['Source Serif Pro'] capitalize text-center">
-            Join Us for Saturday Satsang!
+              Join Us for Saturday Satsang!
             </p>
-           
-           
+
             <p className="w-[350px] lg:w-[591px] lg:h-[313px] text-black lg:text-4xl font-light font-['Inter'] capitalize text-base text-justify">
-              At <strong className="font-semibold">ISKCON Sri Jagannath Mandir,</strong>{" "}
-              we invite you to our Saturday Satsang, a spiritual gathering designed to uplift your soul and deepen your connection with Krishna. This is a wonderful opportunity to engage in devotional practices and connect with fellow devotees.
+              At{" "}
+              <strong className="font-semibold">
+                ISKCON Sri Jagannath Mandir,
+              </strong>{" "}
+              we invite you to our Saturday Satsang, a spiritual gathering
+              designed to uplift your soul and deepen your connection with
+              Krishna. This is a wonderful opportunity to engage in devotional
+              practices and connect with fellow devotees.
             </p>
           </div>
         </div>
@@ -93,10 +102,11 @@ function SaturdaySatsang() {
               />
               <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">
                 <p className="self-stretch text-justify text-[#f3b01b] text-2xl lg:text-4xl font-bold font-['Source Serif Pro'] capitalize">
-                Spiritual Upliftment 
+                  Spiritual Upliftment
                 </p>
                 <p className="self-stretch text-justify text-white text-base lg:text-xl font-semibold font-['Open Sans'] capitalize">
-                Engage in practices that enhance your spiritual growth and bring peace to your mind and heart.
+                  Engage in practices that enhance your spiritual growth and
+                  bring peace to your mind and heart.
                 </p>
               </div>
             </div>
@@ -109,10 +119,11 @@ function SaturdaySatsang() {
               />
               <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">
                 <p className="self-stretch text-justify text-[#f3b01b] text-2xl lg:text-4xl font-bold font-['Source Serif Pro'] capitalize">
-                Community Connection
+                  Community Connection
                 </p>
                 <p className="self-stretch text-justify text-white text-base lg:text-xl font-semibold font-['Open Sans'] capitalize">
-                Connect with fellow devotees and build lasting friendships in a warm and welcoming environment.
+                  Connect with fellow devotees and build lasting friendships in
+                  a warm and welcoming environment.
                 </p>
               </div>
             </div>
@@ -124,11 +135,11 @@ function SaturdaySatsang() {
               />
               <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">
                 <p className="self-stretch text-justify text-[#f3b01b] text-2xl lg:text-4xl font-bold font-['Source Serif Pro'] capitalize">
-                Service Opportunity 
+                  Service Opportunity
                 </p>
                 <p className="self-stretch text-justify text-white text-base lg:text-xl font-semibold font-['Open Sans'] capitalize">
-                Participate in Annadaan and experience the joy of serving others.
-
+                  Participate in Annadaan and experience the joy of serving
+                  others.
                 </p>
               </div>
             </div>
@@ -142,7 +153,6 @@ function SaturdaySatsang() {
               Join Us
             </p>
           </div>
-          
 
           <p className="text-black text-justify lg:text-start text-base lg:text-4xl font-normal font-['Open Sans'] capitalize leading-7 lg:leading-[3.18rem] w-[319px] lg:w-[79.30rem] lg:h-[6.5rem] mx-auto my-9 lg:my-20">
             Be A Part Of{" "}
