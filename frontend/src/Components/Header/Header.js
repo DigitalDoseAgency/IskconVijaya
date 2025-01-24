@@ -196,6 +196,33 @@ const Header = () => {
               data-bs-toggle="dropdown"
               aria-expanded="false"
             >
+              <li>
+                <span className="dropdown-item">Vaikunt Ekadashi</span>
+              </li>
+            </NavLink>
+            <NavLink
+              to="/MahaKumbhMela"
+              className="nav-link"
+              activeClassName="active"
+            >
+              <li>
+                <span className="dropdown-item">MAHA KUMBH MELA</span>
+              </li>
+            </NavLink>
+            <NavLink
+              to="/gita4You"
+              className="nav-link"
+              activeClassName="active"
+            >
+              <li>
+                <span className="dropdown-item">Gita 4 You</span>
+              </li>
+            </NavLink>
+          </ul>
+
+          <NavLink to="#" className="nav-link" activeClassName="active">
+            SHOP
+          </NavLink>
               DONATE
             </div>
             <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -513,6 +540,53 @@ const Header = () => {
               data-bs-toggle="dropdown"
               aria-expanded="false"
             >
+
+              <li>
+                <span className="dropdown-item">GAU SEVA</span>
+              </li>
+            </NavLink>
+            <NavLink
+              to="/food-for-life"
+              className="nav-Link"
+              activeClassName="active"
+            >
+              <li>
+                <span className="dropdown-item">FOOD FOR LIFE ANNADAAN</span>
+              </li>
+            </NavLink>
+            <NavLink to="/" className="nav-Link" activeClassName="active">
+              <li>
+                <span className="dropdown-item">VIGRAH SEVA</span>
+              </li>
+            </NavLink>
+            <NavLink
+              to="/VaikuntaEkadashi"
+              className="nav-Link"
+              activeClassName="active"
+            >
+              <li>
+                <span className="dropdown-item">VAIKUNTA EKADASHI</span>
+              </li>
+            </NavLink>
+            <NavLink
+              to="/MahaKumbhMela"
+              className="nav-link"
+              activeClassName="active"
+            >
+              <li>
+                <span className="dropdown-item">MAHA KUMBH MELA</span>
+              </li>
+            </NavLink>
+            <NavLink
+              to="/gita4You"
+              className="nav-link"
+              activeClassName="active"
+            >
+              <li>
+                <span className="dropdown-item">Gita 4 You</span>
+              </li>
+            </NavLink>
+          </ul>
               DONATE
             </div>
             <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
