@@ -42,6 +42,7 @@ import WhatsAppScroll from "./Components/whatsAppScroll/WhatsappScroll";
 import MahaKumbhMela from "./Pages/MahaKumbhMela/MahaKumbhMela";
 import DonationTemp from "./Pages/Donation-temp/DonationTemp";
 import Gita4You from "./Pages/Gita4You/Gita4You";
+import AnvIskcon from "./Pages/23ANV/ANVIscon";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -87,6 +88,7 @@ root.render(
           {/*Temp Route */}
           <Route path="/donation-temp" element={<DonationTemp />} />
           <Route path="/gita4You" element={<Gita4You />} />
+          <Route path="/23AnvIskcon" element={<AnvIskcon />} />
 
           <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
           {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}
