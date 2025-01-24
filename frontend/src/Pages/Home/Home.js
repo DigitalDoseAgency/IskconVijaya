@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Home.css";
 import "@fontsource/dm-serif-display";
 import Header from "../../Components/Header/Header";
@@ -33,6 +33,11 @@ function Home() {
 
   const closePopup = () => setIsOpen({ status: false, data: null });
 
+  useEffect(() => {
+    // Scroll to top on component mount
+    window.scrollTo(0, 0);
+  }, []);
+
   // Function to dynamically render form components
   const renderForm = () => {
     switch (isOpen.data) {
@@ -55,6 +60,25 @@ function Home() {
   const handleCircleClick = (index) => {
     setRotatedIndex(index);
   };
+
+  const stats = [
+    {
+      number: "112043+",
+      description: "Vedic Books Given",
+    },
+    {
+      number: "56,000+",
+      description: "KMS Travelled",
+    },
+    {
+      number: "6,687,907+",
+      description: "Covid-19 Free Food Distributed",
+    },
+    {
+      number: "855+",
+      description: "Places Travelled",
+    },
+  ];
 
   return (
     <>
@@ -290,7 +314,31 @@ function Home() {
           </h1>
           <NewsSlider />
         </div>
+        <div className="w-full pb-10">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {stats.map((stat, index) => (
+                <div
+                  key={index}
+                  className={`flex flex-col items-center justify-center text-center ${
+                    index !== stats.length - 1
+                      ? "lg:border-r-2 border-gray-500"
+                      : ""
+                  }`}
+                >
+                  <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
+                    {stat.number}
+                  </span>
+                  <span className="text-gray-600 text-sm md:text-base">
+                    {stat.description}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
+
       <Footer />
     </>
   );

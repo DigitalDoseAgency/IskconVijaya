@@ -1,5 +1,5 @@
 import React from "react";
-import BV1 from "./assets/BV1.jpg";
+import BV1 from "./assets/bg1BV.jpg";
 import "./BhaktiShastri.css";
 
 function BhaktiShastri() {

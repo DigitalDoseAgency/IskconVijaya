@@ -35,6 +35,12 @@ const ytIdeas = [
     title: "BHAKTI SHASTRI Upadeshamrtam Sloka 4",
     thumbnail: "https://img.youtube.com/vi/8v2HBz-amRA/maxresdefault.jpg",
   },
+  {
+    id: "OIa47XmcmsU",
+    title:
+      '"Monks on Mission" -- A heart-touching documentary on Vijayawada flood relief activities by ISKCON',
+    thumbnail: "https://img.youtube.com/vi/OIa47XmcmsU/maxresdefault.jpg",
+  },
 ];
 
 const NextArrow = (props) => {

@@ -54,7 +54,7 @@ const DonationForm = () => {
 
     try {
       const response = await fetch(
-        "https://script.google.com/macros/s/AKfycbymQxdK6BXvU_m-5o-YObG9hnmTryVxsB7asYOaliuKLfo-9cA85qZrz_wnarEcYGAuPg/exec",
+        "https://script.google.com/macros/s/AKfycbzxYif8qOVlVduU4e4dPx18NaFI7SxLzOyIHpd1btJERywNXgC3dS2e19pLOmIQC-yvZQ/exec",
         {
           method: "POST",
           body: formBody,
@@ -97,8 +97,8 @@ const DonationForm = () => {
               key={index}
               className={`option cursor-pointer duration-200 ${
                 selectedOption === option.amount
-                  ? "bg-red border-orange-500"
-                  : "bg-green-50"
+                  ? "bg-orange"
+                  : "bg-red !border-orange-500"
               }`}
               onClick={() => handleOptionClick(option.amount)}
             >

@@ -35,6 +35,11 @@ import news33 from "./assets/images/news33.png";
 import news34 from "./assets/images/news34.png";
 import news35 from "./assets/images/news35.png";
 import news36 from "./assets/images/news36.png";
+import news37 from "./assets/images/newArticle1.jpg";
+import news38 from "./assets/images/newsArticle2.jpg";
+import news39 from "./assets/images/newsArticle3.jpg";
+import news40 from "./assets/images/newsArticle4.jpg";
+import news41 from "./assets/images/newsArticle5.jpg";
 
 const videos = [
   { image: news3 },
@@ -67,6 +72,11 @@ const videos = [
   { image: news34 },
   { image: news35 },
   { image: news36 },
+  { image: news37 },
+  { image: news38 },
+  { image: news39 },
+  { image: news40 },
+  { image: news41 },
 ];
 
 const NextArrow = (props) => {
@@ -158,9 +168,9 @@ const NewsSlider = () => {
             <img src={largeImage} alt="Large News" className="large-image" />
             <button className="close-button" onClick={closeModal}>
               <FontAwesomeIcon
-              className="bg-[#fff] rounded-full hover:bg-[#000]  hover:text-[#fff] transition m-0"
+                className="bg-[#fff] rounded-full hover:bg-[#000]  hover:text-[#fff] transition m-0"
                 icon={faXmark}
-                style={{ 
+                style={{
                   border: "4px solid #f0f0f0",
                   padding: "5px",
                 }}

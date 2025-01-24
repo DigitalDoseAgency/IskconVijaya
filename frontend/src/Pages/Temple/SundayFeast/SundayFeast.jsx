@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Slider1 from "./Slider1";
 import "./sundayfeast.css";
 import img5 from "./assets/img5.png";
@@ -12,11 +12,15 @@ import { CgMail } from "react-icons/cg";
 import Slider2 from "./Slider2";
 
 function SundayFeast() {
+  useEffect(() => {
+    // Scroll to top on component mount
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <div className=" w-full">
       <Header />
 
-      <div className="flex flex-col justify-center items-center card1 bg-cover bg-center ">
+      <div className="flex flex-col justify-center items-center card1 bg-cover bg-center md:mt-8">
         <p className=" w-[226px]  lg:w-[463px] h-[42px] lg:h-[82px] p-[9/16px] lg:p-[18px] bg-[#c61d21] rounded-tl-[5.09px] lg:rounded-tl-[10px] rounded-tr-[5.09px] lg:rounded-tr-[10px] rounded-bl-[10.18px]lg:rounded-bl-[20px] rounded-br-[10.18px] lg:rounded-br-[20px] shadow border-2 border-white justify-center items-center gap-[5.09px] lg:gap-2.5 text-white text-xl lg:text-4xl font-bold font-['Open Sans'] capitalize leading-snug ">
           Sunday Feast
         </p>
@@ -33,7 +37,6 @@ function SundayFeast() {
             <p className="w-[350px] h-[29.16px] lg:w-[653px] lg:h-[85px]  text-[#c61d21] text-2xl lg:text-5xl font-semibold font-['Source Serif Pro'] capitalize text-start">
               Join Us for the Sunday Feast!
             </p>
-
 
             <p className="w-[350px] lg:w-[591px] lg:h-[313px] text-black lg:text-5xl font-light font-['Inter'] capitalize text-base text-start">
               At <strong className="font-semibold">ISKCON Vijayawada,</strong>{" "}

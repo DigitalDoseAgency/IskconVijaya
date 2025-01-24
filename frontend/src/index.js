@@ -43,6 +43,10 @@ import MahaKumbhMela from "./Pages/MahaKumbhMela/MahaKumbhMela";
 import DonationTemp from "./Pages/Donation-temp/DonationTemp";
 import Gita4You from "./Pages/Gita4You/Gita4You";
 import AnvIskcon from "./Pages/23ANV/ANVIscon";
+import BhaktiShastri from "./Pages/BhaktiShastri/BhaktiShastri";
+import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
+import BhaktiVriksh from "./Pages/BhaktiVriksh/BhaktiVriksh";
+
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -65,8 +69,8 @@ root.render(
           <Route path="/srilanka-ramayana-yatra" element={<SriLanka />} />
           <Route path="/LifeMembership" element={<LifeMembership />} />
           <Route path="/food-for-life" element={<FoodForLife />} />
-          <Route path="/BhaktiSastri" element={<BhaktiSastri />} />
-          <Route path="/BhaktiVriksha" element={<BhaktiVriksha />} />
+          <Route path="/BhaktiSastri" element={<BhaktiShashtri />} />
+          <Route path="/BhaktiVriksha" element={<BhaktiVriksh />} />
           <Route path="/YouthSeminar" element={<YouthSeminar />} />
           <Route path="/GitaForYou" element={<GitaForYou />} />
           <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />

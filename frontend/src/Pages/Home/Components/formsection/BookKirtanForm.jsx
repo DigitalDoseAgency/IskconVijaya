@@ -1,8 +1,38 @@
 import img1 from "./assets/img2.png";
 import { useEffect, useState } from "react";
 
+const SubmitButton = ({ loading }) => {
+  return (
+    <button
+      type="submit"
+      disabled={loading}
+      className="w-full bg-[#c61d21] text-white py-2 rounded-md font-bold hover:bg-red-700 transition duration-300 relative disabled:opacity-70 disabled:cursor-not-allowed"
+    >
+      <span className={`${loading ? "opacity-0" : "opacity-100"}`}>Submit</span>
+
+      {loading && (
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      )}
+    </button>
+  );
+};
+
 const BookKirtanForm = ({ defaultDate }) => {
-  const [selectedDate, setSelectedDate] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  // State for form inputs
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    location: "",
+    address: "",
+    gathering: "",
+    time: "",
+    date: "",
+    note: "",
+  });
 
   // Function to convert DD-MM-YYYY to YYYY-MM-DD
   const convertToHTMLDate = (dateString) => {
@@ -14,18 +44,81 @@ const BookKirtanForm = ({ defaultDate }) => {
   useEffect(() => {
     if (defaultDate) {
       const htmlFormattedDate = convertToHTMLDate(defaultDate);
-      setSelectedDate(htmlFormattedDate);
+      setFormData((prevData) => ({ ...prevData, date: htmlFormattedDate }));
     }
   }, [defaultDate]);
 
-  const handleDateChange = (e) => {
-    setSelectedDate(e.target.value);
+  // Handle input changes
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (
+      formData.name.trim() == "" ||
+      formData.email.trim() == "" ||
+      formData.phone.trim() == "" ||
+      formData.location.trim() == "" ||
+      formData.address.trim() == "" ||
+      formData.gathering.trim() == "" ||
+      formData.time.trim() == "" ||
+      formData.date.trim() == "" ||
+      formData.note.trim() == ""
+    ) {
+      alert("Plaese enter all fields!");
+      return;
+    }
+
+    const formBody = new URLSearchParams(formData).toString();
+
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(
+        "https://script.google.com/macros/s/AKfycbyll2nwFP7cvwLIivplc3rKj_jhPhqYEjKWp_fWl3wVfAja-HlNPnmKJYIpVDAKwfvj/exec",
+        {
+          method: "POST",
+          body: formBody,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+        }
+      );
+
+      if (response.ok) {
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          location: "",
+          address: "",
+          gathering: "",
+          time: "",
+          date: "",
+          note: "",
+        });
+      } else {
+        throw new Error("Failed to submit the form.");
+      }
+    } catch (error) {
+      // setMessage("An error occurred while submitting the form.");
+      console.error(error);
+    } finally {
+      alert("Kirtan Booked successfully");
+      setIsLoading(false);
+    }
   };
 
   return (
     <div className="flex flex-col md:flex-row bg-white shadow-lg rounded-lg overflow-y-auto overflow-x-hidden md:overflow-y-hidden h-[500px] md:h-auto">
       {/* Left Side - Image */}
-      <div className="w-full md:w-[40%] h-[400px] md:h-[560px]">
+      <div className="w-full md:w-[40%] h-[400px] md:h-[580px]">
         <img
           src={img1}
           alt="Speak with a Senior Priest"
@@ -52,7 +145,7 @@ const BookKirtanForm = ({ defaultDate }) => {
           the Lord.
         </p>
 
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleSubmit}>
           <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-1">
             <div>
               <label
@@ -63,7 +156,10 @@ const BookKirtanForm = ({ defaultDate }) => {
               </label>
               <input
                 type="text"
+                name="name"
                 placeholder="Name"
+                value={formData.name}
+                onChange={handleInputChange}
                 id="name"
                 className="p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 m-0 h-8"
               />
@@ -77,7 +173,10 @@ const BookKirtanForm = ({ defaultDate }) => {
               </label>
               <input
                 type="email"
+                name="email"
                 placeholder="Email"
+                value={formData.email}
+                onChange={handleInputChange}
                 id="email"
                 className="p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 m-0 h-8"
               />
@@ -92,7 +191,10 @@ const BookKirtanForm = ({ defaultDate }) => {
               </label>
               <input
                 type="tel"
+                name="phone"
                 placeholder="Phone"
+                value={formData.phone}
+                onChange={handleInputChange}
                 id="phone"
                 className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 h-8"
               />
@@ -106,8 +208,11 @@ const BookKirtanForm = ({ defaultDate }) => {
                 Location :
               </label>
               <input
-                type="tel"
+                type="text"
+                name="location"
                 placeholder="Location"
+                value={formData.location}
+                onChange={handleInputChange}
                 id="location"
                 className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 h-8"
               />
@@ -115,60 +220,70 @@ const BookKirtanForm = ({ defaultDate }) => {
 
             <div>
               <label
-                htmlFor="Address"
+                htmlFor="address"
                 className="text-black text-sm font-bold font-['Inter'] m-0"
               >
                 Address :
               </label>
               <input
                 type="text"
+                name="address"
                 placeholder="Address"
-                id="Address"
+                value={formData.address}
+                onChange={handleInputChange}
+                id="address"
                 className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 m-0 h-8"
               />
             </div>
 
             <div>
               <label
-                htmlFor="Gathering"
+                htmlFor="gathering"
                 className="text-black text-sm font-bold font-['Inter'] m-0"
               >
                 Size of Gathering :
               </label>
               <input
                 type="text"
+                name="gathering"
                 placeholder="Size of Gathering"
-                id="Gathering"
+                value={formData.gathering}
+                onChange={handleInputChange}
+                id="gathering"
                 className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 m-0 h-8"
               />
             </div>
             <div>
               <label
-                htmlFor="Time"
+                htmlFor="time"
                 className="text-black text-sm font-bold font-['Inter'] m-0"
               >
                 Preferred Time :
               </label>
               <input
                 type="time"
+                name="time"
                 placeholder="Time"
-                id="Time"
+                value={formData.time}
+                onChange={handleInputChange}
+                id="time"
                 className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 m-0 h-8"
               />
             </div>
             <div>
               <label
-                htmlFor="Date"
+                htmlFor="date"
                 className="text-black text-sm font-bold font-['Inter'] m-0"
               >
                 Preferred Date :
               </label>
               <input
                 type="date"
+                name="date"
                 placeholder="Date"
-                id="Date"
-                value={selectedDate}
-                onChange={handleDateChange}
+                value={formData.date}
+                onChange={handleInputChange}
+                id="date"
                 className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 m-0 h-8"
               />
             </div>
@@ -182,17 +297,15 @@ const BookKirtanForm = ({ defaultDate }) => {
             </label>
             <textarea
               rows="4"
-              id="note"
+              name="note"
               placeholder="Special Note"
+              value={formData.note}
+              onChange={handleInputChange}
+              id="note"
               className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800 m-0 h-20"
             ></textarea>
           </div>
-          <button
-            type="submit"
-            className="w-full bg-[#c61d21] text-white py-2 rounded-md font-bold hover:bg-red-700 transition duration-300"
-          >
-            Submit
-          </button>
+          <SubmitButton loading={isLoading} />
         </form>
       </div>
     </div>

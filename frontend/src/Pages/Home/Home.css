@@ -252,21 +252,18 @@
   }
 }
 
-
-.lordkrishna{
+.lordkrishna {
   text-align: start;
 }
-.joinkrishna{
+.joinkrishna {
   text-align: start;
 }
 
 @media (max-width: 768px) {
-  .lordkrishna{
+  .lordkrishna {
     text-align: center;
   }
-  .joinkrishna{
+  .joinkrishna {
     text-align: center;
   }
 }
-
-  

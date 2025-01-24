@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./About.css";
 import "@fontsource/source-sans-pro";
 import Header from "../../Components/Header/Header";
@@ -9,10 +9,14 @@ import Banner from "./components/Banner/Banner";
 import List from "./components/List/List";
 
 const About = () => {
+  useEffect(() => {
+    // Scroll to top on component mount
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <>
       <Header />
-      <div className="about-page">
+      <div className="about-page md:mt-8">
         <MainBanner />
         <div className="d-flex justify-content-center p-4 ">
           <img src={img} alt="About" className="about" />

@@ -38,7 +38,7 @@ const VaikuntaEkadashi = () => {
         style={{ backgroundImage: `url(${thirdbg})` }}
       >
         {/* Header Section */}
-        <header className="vaikunta-header relative w-full md:pt-[2rem]">
+        <header className="vaikunta-header relative w-full ">
           {/* Image container */}
           <div className="w-full h-[70vh] sm:h-[45rem] md:h-[60rem] lg:h-[62rem] 2xl:h-[80rem] relative">
             <img
@@ -137,7 +137,7 @@ const VaikuntaEkadashi = () => {
                 </li>
                 <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
                   <span className="md:text-2xl text-base text-[#C61D21]">
-                    Account Name:<span className="text-black"> ISCKON</span>
+                    Account Name:<span className="text-black"> ISKCON</span>
                   </span>{" "}
                   <button
                     class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
@@ -207,6 +207,7 @@ const VaikuntaEkadashi = () => {
                   </p>
                 </div>
                 <img src={barcode1} alt="" width="200px" height="200px" />
+                <span className="font-bold">OR</span>
                 <img src={barcode2} alt="" width="200px" height="200px" />
               </div>
             </div>
