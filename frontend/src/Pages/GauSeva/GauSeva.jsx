@@ -245,7 +245,7 @@ const GauSeva = () => {
                 <p className="text-[#c61d21] text-[10px] md:text-[27.14px] font-bold font-['Open Sans'] flex justify-start items-center gap-3 m-0">
                   IFSC Code:
                   <span className="text-black font-semibold font-['Open Sans']">
-                    hdfc0000568
+                    HDFC00568
                   </span>
                   <div className="w-[50px] md:w-[57.54px] h-[23.33px] bg-[#d9d9d9] rounded-3xl border border-[#bc3521] inline-flex justify-center items-center">
                     <button

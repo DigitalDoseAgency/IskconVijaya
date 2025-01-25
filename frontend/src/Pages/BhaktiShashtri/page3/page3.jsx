@@ -6,7 +6,7 @@ const Page3 = () => {
     <>
       <div className="page3">
         <div className="benefits-section">
-          <div className="container">
+          <div className="max-w-[100%] md:max-w-[90%] mx-auto">
             <h2 className="benefits-title font-bold">Benefits:</h2>
 
             <div className="benefits-card">

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./DonationForm.css";
 import axios from "axios";
 
@@ -19,7 +19,7 @@ const DonationForm = () => {
     { amount: 2500, description: "Feed a cow for 2 weeks" },
     { amount: 5500, description: "Feed a cow for 3 weeks" },
     { amount: 7500, description: "Feed a cow for a month" },
-    { amount: 7500, description: "Feed a cow for a month" },
+    // { amount: 7500, description: "Feed a cow for a month" },
   ];
 
   const handleOptionClick = (amount) => {
@@ -40,12 +40,139 @@ const DonationForm = () => {
     });
   };
 
+  const handleCheckboxChange = (e) => {
+    const { name, type, checked, value } = e.target;
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+
+    if (name === "amount") {
+      setSelectedOption(null);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (
+      formData.amount === "" ||
+      formData.name === "" ||
+      formData.email === "" ||
+      formData.mobile === "" ||
+      formData.dob === ""
+    ) {
+      alert("Please enter all required fields");
+      return;
+    }
+
+    const totalAmount = getTotalAmount();
+    let isFormDataStored = false; // Flag to prevent duplicate storage
+
+    const formData2 = {
+      amount: formData.amount,
+      name: formData.name,
+      email: formData.email,
+      mobile: formData.mobile,
+      dob: formData.dob,
+      want80G: formData.want80G ? "Yes" : "No",
+      receivePrasad: formData.receivePrasad ? "Yes" : "No",
+      submissionDate: new Date().toISOString(),
+    };
+
+    try {
+      // Create order on backend
+      const response = await axios.post(
+        "http://localhost:5000/api/payment/create-order",
+        {
+          amount: totalAmount,
+          currency: "INR",
+        }
+      );
+
+      const order = response.data;
+      let sevaDescription = "Gau Poshana Seva";
+
+      const options = {
+        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
+        amount: totalAmount,
+        currency: "INR",
+        name: "Gau Poshana Seva",
+        description: sevaDescription,
+        order_id: order.id,
+        notes: {
+          donorName: formData2.name,
+          donorPhoneNumber: formData2.mobile,
+          donorEmail: formData2.email,
+          donorDob: formData2.dob,
+          // sevaDate: formData.sevaDate,
+          // honoureeName: formData.honoureeName,
+          // relationship: formData.relationship,
+        },
+        handler: async function (response) {
+          try {
+            // Verify payment
+            const verificationResponse = await axios.post(
+              "http://localhost:5000/api/payment/verify-payment",
+              {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                donationDetails: { ...formData2, amount: totalAmount },
+              }
+            );
+
+            if (verificationResponse.data.success) {
+              // if (!isFormDataStored) {
+              await storeFormData("Payment Successful");
+              isFormDataStored = true; // Mark data as stored
+              alert("Payment Successful!");
+              // }
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Payment verification failed");
+            if (!isFormDataStored) {
+              await storeFormData("Payment Failed");
+              isFormDataStored = true; // Mark data as stored
+            }
+          }
+        },
+        prefill: {
+          name: formData.name,
+          email: formData.email,
+          contact: formData.mobile,
+        },
+        theme: { color: "#C61D21" },
+      };
+
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.open();
+
+      paymentObject.on("payment.failed", async function (response) {
+        alert("Payment Failed: " + response.error.description);
+        if (!isFormDataStored) {
+          await storeFormData("Payment Failed");
+          isFormDataStored = true; // Mark data as stored
+        }
+      });
+    } catch (error) {
+      console.error("Error initiating payment:", error);
+      alert("Failed to initiate payment. Please try again.");
+      if (!isFormDataStored) {
+        await storeFormData("Payment Failed");
+        isFormDataStored = true; // Mark data as stored
+      }
+    }
+  };
+
+  const storeFormData = async (paymentStatus) => {
     const modifiedFormData = {
       ...formData,
       want80G: formData.want80G ? "Yes" : "No",
       receivePrasad: formData.receivePrasad ? "Yes" : "No",
+      paymentStatus: paymentStatus,
     };
 
     const formBody = new URLSearchParams(modifiedFormData).toString();
@@ -64,27 +191,37 @@ const DonationForm = () => {
         }
       );
 
-      if (response.ok) {
-        setFormData({
-          amount: "",
-          name: "",
-          email: "",
-          mobile: "",
-          dob: "",
-          want80G: false,
-          receivePrasad: false,
-        });
-      } else {
-        throw new Error("Failed to submit the form.");
-      }
+      setFormData({
+        amount: "",
+        name: "",
+        email: "",
+        mobile: "",
+        dob: "",
+        want80G: false,
+        receivePrasad: false,
+      });
     } catch (error) {
       // setMessage("An error occurred while submitting the form.");
-      console.error(error);
+      console.error("Form submission error:", error);
     } finally {
       // setIsSubmitting(false);
       // setTimeout(() => setMessage(""), 2600);
     }
   };
+
+  const getTotalAmount = () => {
+    return formData.amount;
+  };
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   return (
     <div className="donation-container">
@@ -97,7 +234,7 @@ const DonationForm = () => {
               key={index}
               className={`option cursor-pointer duration-200 ${
                 selectedOption === option.amount
-                  ? "bg-orange"
+                  ? "bg-[#fac785] text-black"
                   : "bg-red !border-orange-500"
               }`}
               onClick={() => handleOptionClick(option.amount)}
@@ -191,7 +328,7 @@ const DonationForm = () => {
                 type="checkbox"
                 name="want80G"
                 checked={formData.want80G}
-                onChange={handleChange}
+                onChange={handleCheckboxChange}
               />
               <span className="checkbox-label">
                 I would like to receive 80G Certificate
@@ -202,7 +339,7 @@ const DonationForm = () => {
                 type="checkbox"
                 name="receivePrasad"
                 checked={formData.receivePrasad}
-                onChange={handleChange}
+                onChange={handleCheckboxChange}
               />
               <span className="checkbox-label">
                 Please enter your address for receiving Prasadam (Only within

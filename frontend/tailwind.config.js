@@ -5,6 +5,7 @@ module.exports = {
     extend: {
       fontFamily: {
         Black_Hans_Snas: '"Black Han Sans", serif',
+        Open_Sans: '"Open Sans-Bold", Helvetica',
       },
       fontSize: {
         64: "64px",

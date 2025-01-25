@@ -10,7 +10,7 @@
 
 .benefits-section {
   background-color: #ffe5cc;
-  padding: 20px;
+  padding: 10px;
   box-sizing: border-box;
 }
 
@@ -18,11 +18,6 @@
   .benefits-section {
     background-color: transparent;
   }
-}
-
-.container {
-  max-width: 90%;
-  margin: 0 auto;
 }
 
 .benefits-title {

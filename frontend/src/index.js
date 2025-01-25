@@ -66,7 +66,7 @@ root.render(
           <Route path="/LifeMembership" element={<LifeMembership />} />
           <Route path="/food-for-life" element={<FoodForLife />} />
           <Route path="/BhaktiSastri" element={<BhaktiShashtri />} />
-          <Route path="/BhaktiVriksha" element={<BhaktiVriksh />} />
+          <Route path="/BhaktiVriksha" element={<BhaktiVriksha />} />
           <Route path="/YouthSeminar" element={<YouthSeminar />} />
           <Route path="/GitaForYou" element={<GitaForYou />} />
           <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />

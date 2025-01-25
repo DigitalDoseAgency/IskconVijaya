@@ -7,6 +7,7 @@ import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
 import Krishna from "./assets/krishna.png";
 import background from "./assets/background.png";
+import headingImg from "./assets/firstThreeCombinedDesktopBg.png";
 
 function YouthSeminar() {
   useEffect(() => {
@@ -20,11 +21,8 @@ function YouthSeminar() {
       <div className="w-full relative md:mt-12">
         {/* Background Pattern Container */}
         <div
-          className="absolute inset-0 bg-[#fff5ee] opacity-90"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 50l-25-25L0 50l25 25zm0 0l25 25l25-25l-25-25z' fill='%23808080' fill-opacity='0.1'/%3E%3C/path%3E%3C/svg%3E")`,
-            backgroundSize: "100px 100px",
-          }}
+          className="absolute inset-0 bg-cover bg-no-repeat bg-center -z-30"
+          style={{ backgroundImage: `url(${headingImg})` }}
         />
 
         {/* Content Container */}

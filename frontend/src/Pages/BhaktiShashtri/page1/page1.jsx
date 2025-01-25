@@ -9,7 +9,7 @@ import topRight from "../img/image 21456.png";
 const Page1 = () => {
   return (
     <>
-      <div className="page-1">
+      <div className="page-1 md:mt-10">
         <div className="background-image">
           <img
             className="top1-left-image"
