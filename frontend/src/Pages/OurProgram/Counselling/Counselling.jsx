@@ -185,8 +185,8 @@ function Counselling() {
         <Footer />
       </div>
 
-      <div className="mobile w-full">{/* <img src={mobPage}  /> */}</div>
-      <Footer />
+      {/* <div className="mobile w-full"><img src={mobPage}  /></div> */}
+      {/* <Footer /> */}
     </div>
   );
 }

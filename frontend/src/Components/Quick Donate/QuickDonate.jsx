@@ -177,11 +177,11 @@ const DonationForm = () => {
             );
 
             if (verificationResponse.data.success) {
+              // if (!isFormDataStored) {
+              await storeFormData("Payment Successful");
               alert("Payment Successful!");
-              if (!isFormDataStored) {
-                await storeFormData("Payment Successful");
-                isFormDataStored = true; // Mark data as stored
-              }
+              isFormDataStored = true; // Mark data as stored
+              // }
             }
           } catch (err) {
             console.error(err);

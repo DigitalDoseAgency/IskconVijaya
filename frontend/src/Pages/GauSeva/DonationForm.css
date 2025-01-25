@@ -1,11 +1,10 @@
 .donation-container {
   background: transparent;
   background-size: cover;
-
+  padding: 5rem 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 5rem 0;
   .donation-box {
     background-color: #f9e4c9;
     padding: 15px;
@@ -35,7 +34,7 @@
   }
 
   .option {
-    background-color: rgba(188, 53, 33, 1);
+    /* background-color: rgba(188, 53, 33, 1); */
 
     color: white;
     padding: 15px;
@@ -47,10 +46,10 @@
     height: 70px;
   }
 
-  .option:last-child {
+  /* .option:last-child {
     grid-column: span 2;
     width: 100%;
-  }
+  } */
 
   label {
     display: block;
@@ -124,7 +123,7 @@
 
   @media (max-width: 768px) {
     .donation-container {
-      padding: 0.5rem 0;
+      padding: 5rem 0;
       background: url(./assets/mobile/mobilebg.png);
       background-size: cover;
       background-position: center;
@@ -209,5 +208,13 @@
       font-size: 12px;
       width: 40%;
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .donation-container {
+    padding: 0;
+    background-size: cover;
+    background-position: center;
   }
 }
