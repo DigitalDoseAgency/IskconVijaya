@@ -47,7 +47,6 @@ import BhaktiShastri from "./Pages/BhaktiShastri/BhaktiShastri";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import BhaktiVriksh from "./Pages/BhaktiVriksh/BhaktiVriksh";
 
-
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
@@ -92,7 +91,7 @@ root.render(
           {/*Temp Route */}
           <Route path="/donation-temp" element={<DonationTemp />} />
           <Route path="/gita4You" element={<Gita4You />} />
-          <Route path="/23AnvIskcon" element={<AnvIskcon />} />
+          <Route path="/anniversary" element={<AnvIskcon />} />
 
           <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
           {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}

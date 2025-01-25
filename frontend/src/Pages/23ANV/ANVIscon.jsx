@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import mainImg from "./assets/main-Img.png";
+import mainImg from "./assets/main-img.jpg";
 import annadan from "./assets/annadan.png";
 import gita from "./assets/gita.png";
 import kirtan from "./assets/kirtan.png";
@@ -14,39 +14,9 @@ import jasmineImg from "./assets/jasmine.png";
 import marigoldImg from "./assets/marigold.png";
 import whiteFlowerImg from "./assets/whiteFlower.png";
 import lilyImg from "./assets/lily.png";
+import axios from "axios";
 
 const AnvIskcon = () => {
-  // Scroll to top
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  // Form Handling
-  const [formData, setFormData] = useState({
-    honoreeName: "",
-    relationship: "",
-    donorName: "",
-    email: "",
-    mobileNumber: "",
-    dateOfBirth: "",
-    receivePrasadam: false,
-    receiveCertificate: false,
-  });
-
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData({
-      ...formData,
-      [name]: type === "checkbox" ? checked : value,
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Form Data Submitted:", formData);
-    alert("Form submitted!");
-  };
-
   // Flower Section
   const [quantities, setQuantities] = useState({});
   // Flower data
@@ -160,18 +130,286 @@ const AnvIskcon = () => {
       image: kirtan,
     },
   ];
+
+  const [show80GDetails, setShow80GDetails] = useState(false);
+  const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
+  const handle80GCheckboxChange = (e) => {
+    setShow80GDetails(e.target.checked);
+    handleChange(e);
+  };
+
+  const handleMahaPrasadamCheckboxChange = (e) => {
+    setShowMahaPrasadamDetails(e.target.checked);
+    handleChange(e);
+  };
+
+  // Form Handling
+  const [formData, setFormData] = useState({
+    honoreeName: "",
+    relationship: "",
+    donorName: "",
+    email: "",
+    totalAmount: 0,
+    mobileNumber: "",
+    dateOfBirth: "",
+    receivePrasadam: false,
+    receiveCertificate: false,
+    doorNumber: "",
+    houseName: "",
+    streetName: "",
+    area: "",
+    city: "",
+    state: "",
+    country: "",
+    pincode: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData({
+      ...formData,
+      [name]: type === "checkbox" ? checked : value,
+    });
+  };
+
+  const handleMahaPrasadamDetailsChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      mahaPrasadamDetails: {
+        ...prevData.mahaPrasadamDetails,
+        [name]: value,
+      },
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    // Validation
+    if (
+      formData.totalAmount === 0 ||
+      formData.mobileNumber === "" ||
+      formData.email === "" ||
+      formData.honoreeName === ""
+    ) {
+      alert("Please enter all required fields");
+      return;
+    }
+
+    let isFormDataStored = false; // Prevent duplicate storage
+
+    let description = "Annadaan Seva";
+    // Default description for monetary donation
+    if (quantities && Object.keys(quantities).length > 0) {
+      // If flower quantities exist, add them to the description
+      const flowerDescriptions = flowers
+        .filter((flower) => quantities[flower.id] > 0) // Check if any flower quantity is selected
+        .map(
+          (flower) => `${flower.name} (${quantities[flower.id]} ${flower.unit})`
+        );
+      description = `Annadaan Seva and Flower Seva: ${flowerDescriptions.join(
+        ", "
+      )}`;
+    }
+    try {
+      // Create order on backend
+      const response = await axios.post(
+        "http://localhost:5000/api/payment/create-order",
+        {
+          amount: formData.totalAmount,
+          currency: "INR",
+        }
+      );
+
+      const order = response.data;
+      const options = {
+        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
+        amount: formData.totalAmount * 100,
+        currency: "INR",
+        name: "ISKCON 23rd ANV. Donation",
+        description: description,
+        order_id: order.id,
+        notes: {
+          honoreeName: formData.honoreeName,
+          donorName: formData.donorName,
+          donorEmail: formData.email,
+          mobileNumber: formData.mobileNumber,
+          SevaDate: new Date().toISOString(),
+        },
+        handler: async function (response) {
+          try {
+            // Verify payment
+            const verificationResponse = await axios.post(
+              "http://localhost:5000/api/payment/verify-payment",
+              {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                donationDetails: { ...formData },
+              }
+            );
+
+            if (verificationResponse.data.success) {
+              alert("Payment Successful!");
+              await storeFormData("Payment Successful");
+              isFormDataStored = true;
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Payment verification failed");
+            if (!isFormDataStored) {
+              await storeFormData("Payment Failed");
+              isFormDataStored = true;
+            }
+          }
+        },
+        prefill: {
+          name: formData.donorName,
+          email: formData.email,
+          contact: formData.mobileNumber,
+        },
+        theme: { color: "#C61D21" },
+      };
+
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.open();
+
+      paymentObject.on("payment.failed", async function (response) {
+        alert("Payment Failed: " + response.error.description);
+        if (!isFormDataStored) {
+          await storeFormData("Payment Failed");
+          isFormDataStored = true;
+        }
+      });
+    } catch (error) {
+      console.error("Error initiating payment:", error);
+      alert("Failed to initiate payment. Please try again.");
+      if (!isFormDataStored) {
+        await storeFormData("Payment Failed");
+        isFormDataStored = true;
+      }
+    }
+  };
+
+  const storeFormData = async (paymentStatus) => {
+    // Construct form data object
+    const storingFormData = {
+      // Basic donation info
+      paymentStatus,
+      amount: formData.totalAmount,
+
+      // Donor and Honoree info
+      honoreeName: formData.honoreeName,
+      relationship: formData.relationship,
+      donorName: formData.donorName,
+      email: formData.email,
+      mobileNumber: formData.mobileNumber,
+      dateOfBirth: formData.dateOfBirth,
+
+      // Additional preferences
+      receivePrasadam: formData.receivePrasadam ? "Yes" : "No",
+      receiveCertificate: formData.receiveCertificate ? "Yes" : "No",
+      doorNumber: formData.doorNumber,
+      houseName: formData.houseName,
+      streetName: formData.streetName,
+      area: formData.area,
+      city: formData.city,
+      state: formData.state,
+      country: formData.country,
+      pincode: formData.pincode,
+
+      // Timestamp
+      SevaDate: new Date().toISOString(),
+    };
+
+    const formBody = new URLSearchParams(storingFormData).toString();
+
+    try {
+      const response = await fetch(
+        "https://script.google.com/macros/s/AKfycbxAU3Ns1uc4DBwaD0x1Q20t9Bo4LwU8J4W4LHE9JWZPuoFYIk4QVO45rEO1lA3qEqMl/exec",
+        {
+          method: "POST",
+          body: formBody,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+        }
+      );
+
+      // Reset form data after successful submission
+      setFormData({
+        honoreeName: "",
+        relationship: "",
+        donorName: "",
+        email: "",
+        totalAmount: 0,
+        mobileNumber: "",
+        dateOfBirth: "",
+        receivePrasadam: false,
+        receiveCertificate: false,
+        doorNumber: "",
+        houseName: "",
+        streetName: "",
+        area: "",
+        city: "",
+        state: "",
+        country: "",
+        pincode: "",
+      });
+
+      setQuantities({});
+      setAmount("");
+    } catch (error) {
+      console.error("Form submission error:", error);
+      alert("Some error occured");
+    }
+  };
+
+  const getTotalAmount = () => {
+    const validAmount = Number(amount) || 0;
+    const validQuantities = quantities || {};
+
+    return (
+      validAmount +
+      Object.keys(validQuantities).reduce((acc, id) => {
+        const flower = flowers.find((f) => f.id === Number(id));
+        return acc + (validQuantities[id] || 0) * (flower?.price || 0);
+      }, 0)
+    );
+  };
+
+  // useEffect to update totalAmount in formData
+  useEffect(() => {
+    const totalAmount = getTotalAmount();
+    setFormData((prev) => ({
+      ...prev,
+      totalAmount,
+    }));
+  }, [amount, quantities, flowers]);
+  // console.log("Total Amount:", getTotalAmount());
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
   return (
     <>
       <Header />
       <div className="w-full gita-container flex flex-col justify-center items-center space-y-5 md:space-y-10">
         {/* First Section */}
-        <div className="">
-          <img src={mainImg} alt="main Img" />
+        <div className="w-full">
+          <img src={mainImg} alt="main Img" className="w-[100vw]" />
         </div>
 
         {/* Second Section */}
         <div className="p-2">
-          <p className="text-black text-base lg:text-4xl font-semibold lg:font-bold">
+          <p className="text-black text-base text-center lg:text-4xl font-semibold lg:font-bold">
             ISKCON Vijayawada Celebrates 23rd Anniversary  on Vasantha Panchami!
           </p>
           <p className="text-black lg:text-lg">
@@ -232,7 +470,7 @@ const AnvIskcon = () => {
               <button
                 key={index}
                 onClick={() => setAmount(option.amount)}
-                className="bg-[#F9E7D0] text-red-800 text-center py-1 rounded-xl hover:bg-red-300 focus:outline-none transition"
+                className="bg-[#F9E7D0] text-red-800 text-center py-1 rounded-xl focus:bg-[#FAC785] focus:outline-none transition"
               >
                 <p className="text-black text-lg lg:text-xl font-bold">
                   ₹{option.amount.toLocaleString()}
@@ -245,7 +483,7 @@ const AnvIskcon = () => {
           </div>
 
           {/* Input Box */}
-          <div className="mt-6 w-full lg:w-[95%] rounded-xl">
+          <div className="my-6 w-full lg:w-[95%] rounded-xl">
             <input
               type="text"
               value={amount}
@@ -302,10 +540,7 @@ const AnvIskcon = () => {
 
         {/* Sixth Section */}
         <div className="w-full flex flex-col items-center justify-center p-6">
-          <form
-            onSubmit={handleSubmit}
-            className="lg:w-[70%] border-3 border-solid border-[#C61D21] bg-[#F9E7D0] rounded-lg p-2 shadow-lg"
-          >
+          <form className="lg:w-[70%] border-3 border-solid border-[#C61D21] bg-[#F9E7D0] rounded-lg p-2 shadow-lg">
             <h2 className="text-2xl font-bold mb-2 text-center">
               In memory of
             </h2>
@@ -359,6 +594,7 @@ const AnvIskcon = () => {
                 onChange={handleChange}
                 placeholder="Email ID"
                 className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400"
+                required
               />
             </div>
 
@@ -388,31 +624,108 @@ const AnvIskcon = () => {
               </p>
             </div>
 
-            <div className="mb-4 flex items-center">
+            <div className="mb-2 flex items-center">
               <input
                 type="checkbox"
-                name="receivePrasadam"
+                name="receiveCertificate"
                 checked={formData.receiveCertificate}
-                onChange={handleChange}
+                onChange={handle80GCheckboxChange}
                 className="mr-2"
               />
               <label className="text-sm lg:text-lg">
                 I would like to receive 80(G) Certificate
               </label>
             </div>
+            {show80GDetails && (
+              <div>
+                <p className="text-black text-sm lg:text-base text-left">
+                  Finance Act 2021 mandates uploading donation details for 80(G)
+                  deductions. Ensure PAN and address details are provided.
+                </p>
+              </div>
+            )}
 
-            <div className="mb-4 flex items-center">
+            <div className="mb-3 flex items-center">
               <input
                 type="checkbox"
                 name="receivePrasadam"
                 checked={formData.receivePrasadam}
-                onChange={handleChange}
+                onChange={handleMahaPrasadamCheckboxChange}
                 className="mr-2"
               />
               <label className="text-sm lg:text-lg">
                 I would like to receive Maha prasadam (Only within India)
               </label>
             </div>
+            {showMahaPrasadamDetails && (
+              <div className="my-3 flex flex-col space-y-2">
+                <input
+                  type="text"
+                  name="doorNumber"
+                  placeholder="Door Number"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none"
+                  value={formData.doorNumber}
+                  onChange={handleChange}
+                />
+                <input
+                  type="text"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none"
+                  name="houseName"
+                  placeholder="House / Apartment / Building Name"
+                  value={formData.houseName}
+                  onChange={handleChange}
+                />
+                <input
+                  type="text"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none"
+                  name="streetName"
+                  placeholder="Street Name"
+                  value={formData.streetName}
+                  onChange={handleChange}
+                />
+                <input
+                  type="text"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none"
+                  name="area"
+                  placeholder="Location / Area"
+                  value={formData.area}
+                  onChange={handleChange}
+                />
+                <input
+                  type="text"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none"
+                  name="city"
+                  placeholder="City"
+                  value={formData.city}
+                  onChange={handleChange}
+                />
+                <input
+                  type="text"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none"
+                  name="state"
+                  placeholder="State"
+                  value={formData.state}
+                  onChange={handleChange}
+                />
+
+                <input
+                  type="text"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none"
+                  name="country"
+                  placeholder="Country"
+                  value={formData.country}
+                  onChange={handleChange}
+                />
+                <input
+                  type="text"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none"
+                  name="pincode"
+                  placeholder="Pincode"
+                  value={formData.pincode}
+                  onChange={handleChange}
+                />
+              </div>
+            )}
 
             <p className="text-xs lg:text-lg text-gray-400 mb-2">
               By continuing, you are agreeing to our{" "}
@@ -427,10 +740,10 @@ const AnvIskcon = () => {
             </p>
           </form>
           <button
-            type="submit"
+            onClick={handleSubmit}
             className="w-[100%] lg:w-[30%] lg:text-xl bg-yellow-500 text-black font-bold py-2 mt-3 rounded-lg hover:bg-yellow-600"
           >
-            Donate
+            Donate {formData.totalAmount ? `₹${formData.totalAmount}` : ""}
           </button>
         </div>
 
