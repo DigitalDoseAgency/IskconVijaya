@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./styles.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
@@ -9,6 +9,9 @@ import poojaImg from "./assets/pooja.png";
 import { useNavigate } from "react-router-dom";
 
 function DonationTemp() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const navigate = useNavigate();
 
   const donateCardData = [

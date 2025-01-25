@@ -6,6 +6,7 @@ import image2 from "./assets/images/image2.jpg";
 import { NavLink } from "react-router-dom";
 import KrishnaImg from "./assets/images/banner.png";
 import MahaKumbhMela from "./assets/images/image3.png";
+import anniversaryImg from "./assets/images/main-img.jpg";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -14,6 +15,10 @@ const ImageSlider = () => {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   const slides = [
+    {
+      img: anniversaryImg,
+      link: "/anniversary",
+    },
     {
       img: MahaKumbhMela,
       link: "/MahaKumbhMela",

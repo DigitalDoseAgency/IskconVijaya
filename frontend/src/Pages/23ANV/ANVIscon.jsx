@@ -408,8 +408,8 @@ const AnvIskcon = () => {
         </div>
 
         {/* Second Section */}
-        <div className="p-2">
-          <p className="text-black text-base text-center lg:text-4xl font-semibold lg:font-bold">
+        <div className="p-2 text-center">
+          <p className="text-black text-base lg:text-4xl font-semibold lg:font-bold">
             ISKCON Vijayawada Celebrates 23rd Anniversary  on Vasantha Panchami!
           </p>
           <p className="text-black lg:text-lg">
@@ -428,7 +428,7 @@ const AnvIskcon = () => {
 
         {/* Third Section */}
         <div>
-          <p className="text-3xl lg:text-4xl text-black font-semibold lg:font-bold mb-5">
+          <p className="text-3xl text-center lg:text-4xl text-black font-semibold lg:font-bold mb-5">
             Event Highlights
           </p>
           <div className="w-[100%] space-y-6 lg:space-y-0 lg:gap-6 flex lg:grid lg:grid-cols-2 flex-col items-center justify-center">
