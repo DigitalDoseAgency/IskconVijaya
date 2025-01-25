@@ -19,6 +19,8 @@ function GitaForYou() {
         <img src={gita2} alt="" />
       </div>
 
+      <div className="mobile w-full">
+
       {/* <div className="mobile w-full">
         <img src={mobPage} alt="" />
       </div> */}

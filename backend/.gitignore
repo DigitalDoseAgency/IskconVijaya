@@ -4,9 +4,13 @@
 /node_modules
 /.pnp
 .pnp.js
+.build.zip
 
 # testing
 /coverage
+
+#dotenv
+.env 
 
 # production
 /build

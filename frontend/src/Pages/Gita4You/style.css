@@ -1,0 +1,7 @@
+.gita-container {
+  background-image: url("./assets/gitaPageBg.png");
+}
+
+.text-shadow-downward {
+  text-shadow: 0 1.2px 2px rgba(0, 0, 0, 0.4);
+}
