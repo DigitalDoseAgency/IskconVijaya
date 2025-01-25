@@ -47,7 +47,6 @@ import BhaktiShastri from "./Pages/BhaktiShastri/BhaktiShastri";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import BhaktiVriksh from "./Pages/BhaktiVriksh/BhaktiVriksh";
 
-
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>

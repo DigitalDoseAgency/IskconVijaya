@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import "./styles.css";
+import "./style.css";
 import gita1 from "./assets/gita1.png";
 import gita2 from "./assets/gita2.png";
 import mobPage from "./assets/mob-page.jpg";
@@ -20,11 +20,11 @@ function GitaForYou() {
       </div>
 
       <div className="mobile w-full">
-
-      {/* <div className="mobile w-full">
+        {/* <div className="mobile w-full">
         <img src={mobPage} alt="" />
       </div> */}
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 }
