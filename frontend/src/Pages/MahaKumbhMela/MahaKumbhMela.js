@@ -220,7 +220,7 @@ function MahaKumbhMela() {
     try {
       // Create order on backend
       const response = await axios.post(
-        "https://www.iskconvijayawada.org/api/payment/create-order",
+        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
         {
           amount: totalAmount,
           currency: "INR",
@@ -258,7 +258,7 @@ function MahaKumbhMela() {
           try {
             // Verify payment
             const verificationResponse = await axios.post(
-              "https://www.iskconvijayawada.org/api/payment/verify-payment",
+              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
               {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,

@@ -2,14 +2,24 @@ require("dotenv").config();
 const Razorpay = require("razorpay");
 const crypto = require("crypto");
 
+// Initialize Razorpay instance
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
   key_secret: process.env.RAZORPAY_KEY_SECRET,
 });
 
+// Create Order
 exports.createOrder = async (req, res) => {
   try {
     const { amount, currency = "INR" } = req.body;
+
+    amount = Number(amount);
+    // Validate amount
+    if (!amount || isNaN(amount)) {
+      return res
+        .status(400)
+        .json({ error: "Amount is required and must be a number" });
+    }
 
     const options = {
       amount: amount * 100, // Convert to paise
@@ -30,6 +40,7 @@ exports.createOrder = async (req, res) => {
   }
 };
 
+// Verify Payment
 exports.verifyPayment = async (req, res) => {
   try {
     const {
@@ -39,6 +50,12 @@ exports.verifyPayment = async (req, res) => {
       donationDetails,
     } = req.body;
 
+    // Validate payment fields
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res.status(400).json({ error: "Missing required payment fields" });
+    }
+
+    // Create expected signature
     const sign = razorpay_order_id + "|" + razorpay_payment_id;
     const expectedSign = crypto
       .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
@@ -46,16 +63,11 @@ exports.verifyPayment = async (req, res) => {
       .digest("hex");
 
     if (razorpay_signature === expectedSign) {
-      // Here you could store payment details in a file or another storage solution
-      // For example, you could use a simple JSON file or a cloud storage service
-
-      // Log successful payment for record-keeping
       console.log("Successful payment:", {
         orderId: razorpay_order_id,
         paymentId: razorpay_payment_id,
-        signature: razorpay_signature,
-        amount: donationDetails.amount,
-        donorDetails: donationDetails,
+        amount: donationDetails?.amount || "N/A",
+        donorDetails: donationDetails || {},
       });
 
       res.json({
