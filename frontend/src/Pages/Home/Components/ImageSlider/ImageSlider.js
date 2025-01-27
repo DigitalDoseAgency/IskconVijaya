@@ -6,6 +6,7 @@ import image2 from "./assets/images/image2.jpg";
 import { NavLink } from "react-router-dom";
 import KrishnaImg from "./assets/images/banner.png";
 import MahaKumbhMela from "./assets/images/image3.png";
+import anniversaryImg from "./assets/images/main-img.jpg";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -15,12 +16,16 @@ const ImageSlider = () => {
 
   const slides = [
     {
+      img: anniversaryImg,
+      link: "/anniversary",
+    },
+    {
       img: MahaKumbhMela,
       link: "/MahaKumbhMela",
     },
     {
       img: image1,
-      link: "https://www.iskconvjagita4you.org/",
+      link: "/gita4You",
     },
   ];
 
