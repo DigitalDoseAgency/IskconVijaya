@@ -150,7 +150,7 @@ const DonationForm = () => {
 
       const options = {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
-        amount: totalAmount,
+        amount: totalAmount * 100,
         currency: "INR",
         name: "ISKCON Quick Donate",
         description: sevaDescription,

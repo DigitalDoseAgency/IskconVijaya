@@ -11,7 +11,7 @@ const razorpay = new Razorpay({
 // Create Order
 exports.createOrder = async (req, res) => {
   try {
-    const { amount, currency = "INR" } = req.body;
+    let { amount, currency = "INR" } = req.body;
 
     amount = Number(amount);
     // Validate amount

@@ -215,7 +215,7 @@ const AnvIskcon = () => {
     try {
       // Create order on backend
       const response = await axios.post(
-        "http://localhost:5000/api/payment/create-order",
+        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
         {
           amount: formData.totalAmount,
           currency: "INR",
@@ -241,7 +241,7 @@ const AnvIskcon = () => {
           try {
             // Verify payment
             const verificationResponse = await axios.post(
-              "http://localhost:5000/api/payment/verify-payment",
+              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
               {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
