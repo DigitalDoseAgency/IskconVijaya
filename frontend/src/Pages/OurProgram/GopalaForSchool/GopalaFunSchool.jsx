@@ -42,7 +42,7 @@ import Diya from "./assets/Vector (10).png";
 import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.png";
 import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.png";
 
-function YouthSeminar() {
+function GopalaFunSchool() {
   useEffect(() => {
     // Scroll to top on component mount
     window.scrollTo(0, 0);
@@ -264,4 +264,4 @@ function YouthSeminar() {
   );
 }
 
-export default YouthSeminar;
+export default GopalaFunSchool;

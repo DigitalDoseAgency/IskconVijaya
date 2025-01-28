@@ -2,10 +2,11 @@ import React, { useEffect } from "react";
 import "./styles.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import langerImg from "./assets/langer.png";
+import langerImg from "./assets/food.png";
 import krishnaImg from "./assets/krishna.png";
 import riverImg from "./assets/river.png";
 import poojaImg from "./assets/pooja.png";
+import anniversaryImg from "./assets/Web Site 02 (1).jpg";
 import { useNavigate } from "react-router-dom";
 
 function DonationTemp() {
@@ -39,11 +40,19 @@ function DonationTemp() {
       link: "/nitya-seva",
       image: poojaImg,
     },
+    {
+      id: 4,
+      title: "23rd Anniversary",
+      description: "23rd Anniversary ISKCON Vijayawada.",
+      link: "/anniversary",
+      image: anniversaryImg,
+    },
   ];
+
   return (
     <>
       <Header />
-      <div className="donate-container w-full mb-4 ">
+      <div className="donate-container w-full !pb-4">
         <div>
           <img className="relative" src={krishnaImg} alt="Krishna Img" />
         </div>
@@ -58,27 +67,35 @@ function DonationTemp() {
             that donation is processed on a secure site.
           </p>
         </div>
-        <div className="w-full space-y-4 lg:space-y-0 lg:gap-6 flex flex-col lg:flex-row items-center justify-center">
+        <div className="w-full px-4 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {donateCardData.map((donate) => (
             <div
-              className="w-[98%] lg:w-[30%] bg-[#C61D21] flex flex-col justify-center items-center p-2 rounded-xl space-y-4"
+              className="w-full bg-[#C61D21] flex flex-col items-center p-[0.7rem] rounded-xl"
               key={donate.id}
             >
-              <img src={donate.image} alt={donate.title} />
-              <p className="text-[#FFBA21] text-xl lg:text-2xl font-bold">
-                {donate.title}
-              </p>
-              <p className="text-white text-sm lg:text-base lg:w-[90%]">
-                {donate.description}
-              </p>
-              <button
-                onClick={() => {
-                  navigate(donate.link);
-                }}
-                className="text-white bg-[#F3B01B] mt-3 mb-3 p-2 text-xl font-bold border-solid border-2 border-white rounded-xl"
-              >
-                Donate Now
-              </button>
+              <div className="w-full border-4 border-white rounded-lg">
+                <img
+                  src={donate.image}
+                  alt={donate.title}
+                  className="w-full h-80 object-cover object-top rounded-lg"
+                />
+              </div>
+              <div className="w-full space-y-4 py-4 grid">
+                <p className="text-[#FFBA21] text-xl lg:text-3xl font-bold text-center">
+                  {donate.title}
+                </p>
+                <p className="text-white text-sm lg:text-xl lg:w-[90%] mx-auto text-center">
+                  {donate.description}
+                </p>
+                <button
+                  onClick={() => {
+                    navigate(donate.link);
+                  }}
+                  className="w-[50%] text-white bg-[#F3B01B] mx-auto p-2 text-xl font-bold border-solid border-2 border-white rounded-xl"
+                >
+                  Donate Now
+                </button>
+              </div>
             </div>
           ))}
         </div>

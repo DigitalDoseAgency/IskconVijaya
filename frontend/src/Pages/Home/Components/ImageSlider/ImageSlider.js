@@ -6,7 +6,7 @@ import image2 from "./assets/images/image2.jpg";
 import { NavLink } from "react-router-dom";
 import KrishnaImg from "./assets/images/banner.png";
 import MahaKumbhMela from "./assets/images/image3.png";
-import anniversaryImg from "./assets/images/main-img.jpg";
+import anniversaryImg from "./assets/images/Untitled design (3).png";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -120,7 +120,7 @@ const ImageSlider = () => {
       </button>
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+      {/* <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
         {slides.map((_, index) => (
           <button
             key={index}
@@ -133,7 +133,7 @@ const ImageSlider = () => {
             aria-label={`Go to slide ${index + 1}`}
           />
         ))}
-      </div>
+      </div> */}
     </div>
   );
 };

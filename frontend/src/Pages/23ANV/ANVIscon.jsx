@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import mainImg from "./assets/main-img.jpg";
+import mainImg from "./assets/Web Site 01.jpg";
 import annadan from "./assets/annadan.png";
 import gita from "./assets/gita.png";
 import kirtan from "./assets/kirtan.png";
@@ -17,6 +17,9 @@ import lilyImg from "./assets/lily.png";
 import axios from "axios";
 
 const AnvIskcon = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   // Flower Section
   const [quantities, setQuantities] = useState({});
   // Flower data
