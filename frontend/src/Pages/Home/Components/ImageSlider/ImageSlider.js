@@ -34,7 +34,7 @@ const ImageSlider = () => {
     if (isAutoPlaying) {
       interval = setInterval(() => {
         setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
-      }, 3000);
+      }, 6000);
     }
     return () => clearInterval(interval);
   }, []);
@@ -52,18 +52,18 @@ const ImageSlider = () => {
   };
 
   return (
-    <div className="relative w-full mx-auto overflow-hidden">
+    <div className="relative w-full mx-auto overflow-hidden max-h-screen">
       {slides.map((slide, index) => (
         <div
           key={index}
-          className={`transition-opacity duration-500 ${
+          className={`transition-opacity duration-100 ${
             index === currentSlide
               ? "opacity-100"
               : "opacity-0 absolute inset-0 -z-10"
           }`}
         >
           <Link to={slide.link} className="block w-full">
-            <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/8] xl:aspect-[16/7]">
+            <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/8]">
               <img
                 src={slide.img}
                 alt={`Slide ${index + 1}`}

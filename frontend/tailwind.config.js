@@ -6,6 +6,7 @@ module.exports = {
       fontFamily: {
         Black_Hans_Snas: '"Black Han Sans", serif',
         Open_Sans: '"Open Sans-Bold", Helvetica',
+        Neuton: '"Neuton", serif',
       },
       fontSize: {
         64: "64px",

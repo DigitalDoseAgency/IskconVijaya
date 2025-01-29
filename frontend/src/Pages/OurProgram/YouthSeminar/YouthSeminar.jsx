@@ -36,10 +36,10 @@ function YouthSeminar() {
 
           {/* Main Title */}
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-6xl font-semibold text-red mb-1">
+            <h2 className="text-3xl md:text-6xl font-semibold text-red mb-1">
               ISKCON Vijayawada Youth Forum:
             </h2>
-            <h1 className="text-4xl md:text-6xl font-bold text-red">
+            <h1 className="text-3xl md:text-6xl font-bold text-red">
               Nurturing Leaders Of Tomorrow
             </h1>
           </div>

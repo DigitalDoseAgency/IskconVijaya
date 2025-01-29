@@ -23,12 +23,6 @@
   }
 }
 
-.bannerData p {
-  margin: 0;
-
-  @apply xl:mt-2;
-}
-
 .subBanner .box {
   @apply col-span-1 xl:flex-1 flex flex-col items-center bg-[linear-gradient(to_bottom,_#EEDACF,_#FB9260)] mt-0 py-4 xl:py-4 gap-3 xl:first:rounded-bl-[40px] xl:last:rounded-br-[40px];
 }
@@ -221,7 +215,7 @@ input::-webkit-inner-spin-button {
   p {
     margin-top: 10px;
     color: #777;
-    font-size: 12px;
+    /* font-size: 12px; */
     text-align: center;
   }
 

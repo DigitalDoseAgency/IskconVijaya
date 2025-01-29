@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import BannerImgMob from "./assets/banner-img-mob.png";
-import BannerImgDesk from "./assets/banner-img-desk.png";
+import BannerImgDesk from "./assets/banner-img-mob2.png";
 import plateIcon from "./assets/plates.png";
 import clockIcon from "./assets/clock.png";
 import costIcon from "./assets/cost.png";
@@ -389,28 +389,31 @@ function MahaKumbhMela() {
       <Header />
       <div className="mahaKumbhMela">
         <div className="relative">
-          <div className="bannerImg">
-            <img src={BannerImgMob} className="xl:hidden" />
-            <img src={BannerImgDesk} className="hidden xl:block object-cover" />
+          <div className="w-full">
+            <img src={BannerImgDesk} alt="main Img" className="w-[100vw]" />
           </div>
-          <div className="bannerData py-3 xl:absolute xl:top-1/2 xl:-translate-y-1/2 xl:px-8 ">
-            <p className="text-sm xl:text-lg text-white text-shadow">
-              Offer{" "}
-              <span className="text-2xl xl:text-4xl fontTwo tracking-wide">
+          {/* <div className="bannerImg">
+            <img src={BannerImgMob} className="object-cover" />
+            <img src={BannerImgDesk} className="hidden xl:block object-cover" />
+          </div> */}
+          <div className="bannerData py-3 xl:absolute xl:top-1/2 xl:-translate-y-1/2 xl:px-8 font-Neuton">
+            <p className="text-sm xl:text-3xl text-white text-shadow">
+              Offer&nbsp;&nbsp;&nbsp;
+              <span className="text-2xl xl:text-5xl fontTwo tracking-wide">
                 Anna Daan seva
-              </span>{" "}
-              at
+              </span>
+              &nbsp;&nbsp; at
             </p>
-            <p className="font-bold text-2xl xl:text-4xl text-white fontTwo text-shadow tracking-wide">
+            <p className="font-bold text-2xl xl:text-6xl text-white fontTwo text-shadow tracking-wide">
               MAHA
             </p>
-            <p className="font-bold text-2xl xl:text-4xl text-white fontTwo text-shadow tracking-wide">
+            <p className="font-bold text-2xl xl:text-6xl text-white fontTwo text-shadow tracking-wide !md:mb-6">
               KUMBH-MELA
             </p>
-            <p className="font-bold text-sm xl:text-lg text-white fontTwo">
+            <p className="font-bold text-sm xl:text-3xl text-white fontTwo">
               14th JAN - 26th FEB
             </p>
-            <p className="font-bold text-sm xl:text-lg text-white fontTwo">
+            <p className="font-bold text-sm xl:text-2xl text-white fontTwo">
               Support us feeding{" "}
               <span className="text-2xl xl:text-4xl tracking-wide">
                 1 lakh + piligrims
