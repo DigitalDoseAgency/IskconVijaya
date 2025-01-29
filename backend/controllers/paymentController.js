@@ -25,7 +25,6 @@ exports.createOrder = async (req, res) => {
       amount: amount * 100, // Convert to paise
       currency,
       receipt: "order_" + Date.now(),
-      payment_capture: 1,
     };
 
     const order = await razorpay.orders.create(options);
