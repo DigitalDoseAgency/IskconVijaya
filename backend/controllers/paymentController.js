@@ -25,9 +25,15 @@ exports.createOrder = async (req, res) => {
       amount: amount * 100, // Convert to paise
       currency,
       receipt: "order_" + Date.now(),
+      payment_capture:1
     };
 
     const order = await razorpay.orders.create(options);
+    console.log("Order created:", order);
+    if (!order.id) {
+      console.error("⚠️ Order ID is missing from Razorpay response:", order);
+      return res.status(500).json({ error: "Failed to generate Order ID" });
+    }
     res.json(order);
   } catch (error) {
     console.error(
