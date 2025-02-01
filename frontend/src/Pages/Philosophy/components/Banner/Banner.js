@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Banner.css";
-import leftBg from "../../assets/images/leftBg.png";
-import rightBg from "../../assets/images/rightBg.png";
+import leftBg from "../../assets/images/leftBg.webp";
+import rightBg from "../../assets/images/rightBg.webp";
 
 const Banner = () => {
   const [showMore1, setShowMore1] = useState(false);
@@ -13,7 +13,7 @@ const Banner = () => {
   return (
     <>
       <div className="banner bannerNor d-flex pb-4">
-        <img src={leftBg} alt="Left bg" className="left-bg1" />
+        <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg1" />
         <div className="text-center content">
           <div className="text">
             <div className={`text-box ban ${showMore1 ? "expanded" : ""}`}>
@@ -39,7 +39,12 @@ const Banner = () => {
             </div>
           </div>
         </div>
-        <img src={rightBg} alt="Right bg" className="right-bg1" />
+        <img
+          loading="lazy"
+          src={rightBg}
+          alt="Right bg"
+          className="right-bg1"
+        />
       </div>
     </>
   );

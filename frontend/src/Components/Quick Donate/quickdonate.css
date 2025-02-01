@@ -1,5 +1,5 @@
 .quickdonatebanner {
-  background-image: url(./assests/banner.png);
+  background-image: url(./assests/banner.webp);
   background-position: center;
   background-size: cover;
   height: 75vh;
@@ -7,7 +7,7 @@
 
 @media (max-width: 768px) {
   .quickdonatebanner {
-    background-image: url(./assests/bannermobile.png);
+    background-image: url(./assests/bannermobile.webp);
     height: 35vh;
   }
 }

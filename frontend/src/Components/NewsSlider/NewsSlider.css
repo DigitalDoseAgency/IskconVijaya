@@ -62,7 +62,7 @@
   align-items: center;
 }
 
-.modal-content {
+/* .modal-content {
   position: relative;
   background: white;
   padding: 20px;
@@ -70,7 +70,7 @@
   max-width: 90%;
   max-height: 90%;
   overflow: hidden;
-}
+} */
 
 .large-image {
   width: 100%;

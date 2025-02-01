@@ -1,61 +1,14 @@
-// import React, { useEffect } from "react";
-// import bg from "./assets/bg.jpg";
 import ProgramSlider from "./ProgramSlider";
-// import mobFirst from "./assets/mob-first.jpg";
-// import mobSecond from "./assets/mob-second.jpg";
-// import afterSlider from "./assets/mob-afterSlider.jpg";
-// import Header from "../../../Components/Header/Header";
-// import Footer from "../../../Components/Footer/Footer";
-
-// function Program() {
-//   useEffect(() => {
-//     // Scroll to top on component mount
-//     window.scrollTo(0, 0);
-//   }, []);
-//   return (
-//     <div>
-//       <Header />
-//       <div className="desktop relative w-full md:mt-8">
-//         <img src={bg} alt="Saturday Satsang" className="w-full h-auto" />
-
-//         <div
-//           className="absolute top-0 mt-[110%] mx-[50%]"
-//           style={{
-//             transform: "translateX(-50%)",
-//             width: "80%",
-//           }}
-//         >
-//           <ProgramSlider />
-//         </div>
-//       </div>
-
-//       {/* <div className="mobile w-full">
-//         <img src={mobFirst} className="w-full" alt="" />
-//         <img src={mobSecond} className="w-full" alt="" />
-//         <div className="slider-section">
-//           <ProgramSlider />
-//         </div>
-//         <img src={afterSlider} className="w-full" alt="" />
-//       </div> */}
-//       <Footer />
-//     </div>
-//   );
-// }
-
-// export default Program;
-
 import React, { useEffect } from "react";
-
 import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
-import grpImg from "./assets/grp_img.jpeg";
-import background from "./assets/background.png";
-import headingImg from "./assets/firstThreeCombinedDesktopBg.png";
-import Diya from "./assets/Vector (10).png";
+import grpImg from "./assets/grp_img.webp";
+import background from "./assets/background.webp";
+import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
 import { Mail, Phone, MapPin } from "lucide-react";
 
-import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.png";
-import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.png";
+import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
+import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 
 function Program() {
   useEffect(() => {
@@ -94,6 +47,7 @@ function Program() {
           {/* First Paragraph */}
           <div className="mb-8 leading-relaxed text-gray-800 flex justify-center">
             <img
+              loading="lazy"
               src={grpImg}
               className="h-56 md:h-[90%] rounded-xl shadow-[18px_20px_10px_#e09c89,_0_6px_6px_rgba(0,0,0,0.1),_0_0_0_1px_rgba(255,228,214,0.7)]"
             />
@@ -158,12 +112,14 @@ function Program() {
           </div>
           <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
             <img
+              loading="lazy"
               className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
               src={top}
               alt="Top Left Design"
               loading="lazy"
             />
             <img
+              loading="lazy"
               className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
               src={bottom}
               alt="Bottom Right Design"
@@ -212,12 +168,14 @@ function Program() {
           </div>
           <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
             <img
+              loading="lazy"
               className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
               src={top}
               alt="Top Left Design"
               loading="lazy"
             />
             <img
+              loading="lazy"
               className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
               src={bottom}
               alt="Bottom Right Design"

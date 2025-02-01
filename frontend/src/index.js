@@ -16,7 +16,6 @@ import SundayFeast from "./Pages/Temple/SundayFeast/SundayFeast";
 import SriLanka from "./Pages/SriLanka/SriLanka";
 import LifeMembership from "./Pages/LifeTimeMembership/lifeMembershipPage";
 import GauSeva from "./Pages/GauSeva/GauSeva";
-import BhaktiSastri from "./Pages/OurProgram/BhaktiSastri/bhaktiSastri";
 import FoodForLife from "./Pages/FoodForLife/FoodForLife";
 import BhaktiVriksha from "./Pages/OurProgram/BhaktiVriskha/BhaktiVriksha";
 import YouthSeminar from "./Pages/OurProgram/YouthSeminar/YouthSeminar";
@@ -37,15 +36,13 @@ import Courses from "./Components/Courses/Courses";
 import HowToReach from "./Pages/How to Reach/HowToReach";
 import QuickDonate from "./Components/Quick Donate/QuickDonate";
 import VaikuntaEkadashi from "./Pages/Vaikunta Ekadashi/VaikuntaEkadashi";
-import DonationForm from "./Pages/Vaikunta Ekadashi/DonateForm";
+// import DonationForm from "./Pages/Vaikunta Ekadashi/DonateForm";
 import WhatsAppScroll from "./Components/whatsAppScroll/WhatsappScroll";
 import MahaKumbhMela from "./Pages/MahaKumbhMela/MahaKumbhMela";
 import DonationTemp from "./Pages/Donation-temp/DonationTemp";
 import Gita4You from "./Pages/Gita4You/Gita4You";
 import AnvIskcon from "./Pages/23ANV/ANVIscon";
-import BhaktiShastri from "./Pages/BhaktiShastri/BhaktiShastri";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
-import BhaktiVriksh from "./Pages/BhaktiVriksh/BhaktiVriksh";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

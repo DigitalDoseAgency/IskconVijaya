@@ -1,6 +1,5 @@
 import React from "react";
 import "./NityaContent.css";
-import bg from "./assets/images/bg.png";
 
 const NityaContent = () => {
   return (

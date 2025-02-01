@@ -1,8 +1,8 @@
 import React from "react";
-import AnnaDaan from "./assets/anna daan.png";
-import Flower from "./assets/flower.png";
-import Vaikunta from "./assets/Vaikunta.png";
-import GauSeva from "./assets/gauseva.png";
+import AnnaDaan from "./assets/anna daan.webp";
+import Flower from "./assets/flower.webp";
+import Vaikunta from "./assets/Vaikunta.webp";
+import GauSeva from "./assets/gauseva.webp";
 
 import { useNavigate } from "react-router-dom";
 
@@ -68,6 +68,7 @@ const SevasPage = () => {
               <div className="w-full sm:w-1/4 lg:w-1/4 2xl:w-[39%] flex justify-center sm:block">
                 <div className="rounded-[2rem] overflow-hidden p-2 bg-gradient-to-b from-[#C61D21] to-[#DE7D0D] w-full">
                   <img
+                    loading="lazy"
                     src={seva.image}
                     alt={seva.alt}
                     className="w-full h-48 sm:h-40 lg:h-48 2xl:h-80 object-cover rounded-[1.5rem]"

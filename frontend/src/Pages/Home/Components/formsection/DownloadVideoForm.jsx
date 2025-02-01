@@ -1,5 +1,5 @@
 import { useState } from "react";
-import img1 from "./assets/img5.png";
+import img1 from "./assets/img5.webp";
 
 const SubmitButton = ({ loading }) => {
   return (
@@ -96,6 +96,7 @@ const DownloadVideoForm = () => {
       {/* Left Side - Image */}
       <div className="w-[full] md:w-[40%] h-[300px] md:h-full">
         <img
+          loading="lazy"
           src={img1}
           alt="Download HD Quality Videos"
           className="object-cover w-full h-full"

@@ -9,12 +9,12 @@ body {
 }
 
 .page {
-  background: url(./assets/back.jpg);
+  background: url(./assets/back.webp);
   background-size: cover;
 }
 
 .gau {
-  background: url(./assets/gaushala.png);
+  background: url(./assets/gaushala.webp);
   background-size: cover;
   background-position: center;
   box-shadow: 10px 0 40px #f9c0ab;
@@ -22,7 +22,7 @@ body {
 }
 
 .donate {
-  background: url(./assets/donatebg.png);
+  background: url(./assets/donatebg.webp);
   background-size: cover;
   box-shadow: 10px 0 40px #f9c0ab;
 }
@@ -35,6 +35,6 @@ body {
     border-radius: 20px 10px;
   }
   .page {
-    background-image: url(./assets/back.jpg);
+    background-image: url(./assets/back.webp);
   }
 }

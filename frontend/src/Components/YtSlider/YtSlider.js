@@ -56,7 +56,12 @@ const NextArrow = (props) => {
       }}
       onClick={onClick}
     >
-      <img src={ArrowRight} alt="Next" style={{ width: "25px" }} />
+      <img
+        loading="lazy"
+        src={ArrowRight}
+        alt="Next"
+        style={{ width: "25px" }}
+      />
     </button>
   );
 };
@@ -75,7 +80,12 @@ const PrevArrow = (props) => {
       }}
       onClick={onClick}
     >
-      <img src={ArrowLeft} alt="Previous" style={{ width: "25px" }} />
+      <img
+        loading="lazy"
+        src={ArrowLeft}
+        alt="Previous"
+        style={{ width: "25px" }}
+      />
     </button>
   );
 };
@@ -112,6 +122,7 @@ const YouTubeSlider = () => {
                 style={{ textDecoration: "none" }}
               >
                 <img
+                  loading="lazy"
                   src={video.thumbnail}
                   alt={video.title}
                   className="video-thumbnail"

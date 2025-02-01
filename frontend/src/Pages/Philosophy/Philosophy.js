@@ -4,8 +4,8 @@ import "@fontsource/source-sans-pro";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import MainBanner from "./components/MainBanner/MainBanner";
-import img from "./assets/images/img.png";
-import img1 from "./assets/images/img1.png";
+import img from "./assets/images/img.webp";
+import img1 from "./assets/images/img1.webp";
 import Banner from "./components/Banner/Banner";
 
 const Philosophy = () => {
@@ -39,6 +39,7 @@ const Philosophy = () => {
           <div className="text-center">
             <div className="d-flex justify-content-center">
               <img
+                loading="lazy"
                 src={img}
                 alt="philosophy-1"
                 className="philosophy"
@@ -68,6 +69,7 @@ const Philosophy = () => {
             </div>
             <div className="d-flex justify-content-center">
               <img
+                loading="lazy"
                 src={img1}
                 alt="philosophy-2"
                 className="philosophy"

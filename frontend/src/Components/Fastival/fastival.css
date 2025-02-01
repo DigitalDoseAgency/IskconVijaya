@@ -1,10 +1,10 @@
-.design{
-    background-image: radial-gradient(#C61D21 ,#B41A1E, #600E10  );
-    background-clip: text;
-    color: transparent;
+.design {
+  background-image: radial-gradient(#c61d21, #b41a1e, #600e10);
+  background-clip: text;
+  color: transparent;
 }
 
-.festival{
-    background-image: url(./assets/bg1.png);
-    background-size: cover;
+.festival {
+  background-image: url(./assets/bg1.webp);
+  background-size: cover;
 }

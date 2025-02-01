@@ -16,8 +16,6 @@ const FormPage = () => {
     setShowMemorySection(e.target.checked);
   };
 
-  
-
   return (
     <div className="w-full bg-[#fff0de]">
       <Header />
@@ -28,9 +26,10 @@ const FormPage = () => {
           QUICK DONATE
         </h2>
         <p className="text-sm text-center mb-6 text-black font-semibold font-['Open Sans']">
-          If you would like to make a donation towards a particular area of activity, please select
-          an option from below. ISKCON relies entirely on voluntary donations, so every donation
-          counts - Please note that donation is processed on a secure site.
+          If you would like to make a donation towards a particular area of
+          activity, please select an option from below. ISKCON relies entirely
+          on voluntary donations, so every donation counts - Please note that
+          donation is processed on a secure site.
         </p>
 
         {/* Form Container */}
@@ -38,6 +37,7 @@ const FormPage = () => {
           {/* Left Side - Image */}
           <div className=" flex items-start justify-center p-2">
             <img
+              loading="lazy"
               src={selectedEvent?.img || ""}
               alt={selectedEvent?.heading || "Event"}
               className="w-full h-auto max-w-sm rounded-2xl border-[6px] border-[#c61d21] justify-self-center"
@@ -45,11 +45,13 @@ const FormPage = () => {
           </div>
 
           {/* Right Side - Form */}
-            <form className="col-span-2 grid grid-cols-1 md:gap-1 text-sm px-2 pb-2 md:pb-0">
+          <form className="col-span-2 grid grid-cols-1 md:gap-1 text-sm px-2 pb-2 md:pb-0">
             {/* Donation For & Amount */}
             <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4">
               <div>
-                <label className="text-gray-700 font-semibold">Donation For</label>
+                <label className="text-gray-700 font-semibold">
+                  Donation For
+                </label>
                 <input
                   type="text"
                   placeholder={selectedEvent?.heading || "Enter Event"}
@@ -70,7 +72,9 @@ const FormPage = () => {
             {/* Mobile & Email */}
             <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4">
               <div>
-                <label className="text-gray-700 font-semibold">Mobile Number</label>
+                <label className="text-gray-700 font-semibold">
+                  Mobile Number
+                </label>
                 <input
                   type="tel"
                   placeholder="Phone Number"
@@ -98,7 +102,9 @@ const FormPage = () => {
                 />
               </div>
               <div>
-                <label className="text-gray-700 font-semibold">PAN (Optional)</label>
+                <label className="text-gray-700 font-semibold">
+                  PAN (Optional)
+                </label>
                 <input
                   type="text"
                   placeholder="PAN"
@@ -110,7 +116,9 @@ const FormPage = () => {
             {/* Address & PIN */}
             <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4">
               <div>
-                <label className="text-gray-700 font-semibold">Address (Optional)</label>
+                <label className="text-gray-700 font-semibold">
+                  Address (Optional)
+                </label>
                 <input
                   type="text"
                   placeholder="Address"
@@ -118,7 +126,9 @@ const FormPage = () => {
                 />
               </div>
               <div>
-                <label className="text-gray-700 font-semibold">PIN Code (Optional)</label>
+                <label className="text-gray-700 font-semibold">
+                  PIN Code (Optional)
+                </label>
                 <input
                   type="text"
                   placeholder="PIN Code"
@@ -136,7 +146,8 @@ const FormPage = () => {
                 onChange={handleCheckboxChange}
               />
               <label htmlFor="reference" className="text-gray-700 text-sm">
-                This donation is in the memory/honor of someone or performed on a specific occasion
+                This donation is in the memory/honor of someone or performed on
+                a specific occasion
               </label>
             </div>
 
@@ -161,7 +172,9 @@ const FormPage = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-gray-700 font-semibold">Relation</label>
+                  <label className="text-gray-700 font-semibold">
+                    Relation
+                  </label>
                   <input
                     type="text"
                     placeholder="Relation"
@@ -169,7 +182,9 @@ const FormPage = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-gray-700 font-semibold text-[9px] m-0">Relative Mobile Number</label>
+                  <label className="text-gray-700 font-semibold text-[9px] m-0">
+                    Relative Mobile Number
+                  </label>
                   <input
                     type="tel"
                     placeholder="Phone Number"
@@ -177,7 +192,9 @@ const FormPage = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-gray-700 font-semibold">Occasion</label>
+                  <label className="text-gray-700 font-semibold">
+                    Occasion
+                  </label>
                   <select className="w-full p-2 border rounded focus:outline-none focus:ring focus:ring-blue-200">
                     <option>Select Occasion</option>
                     <option>Birthday</option>
@@ -187,7 +204,9 @@ const FormPage = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="text-gray-700 font-semibold">Occasion Date</label>
+                  <label className="text-gray-700 font-semibold">
+                    Occasion Date
+                  </label>
                   <input
                     type="date"
                     className="w-full p-2 border rounded focus:outline-none focus:ring focus:ring-blue-200"
@@ -197,14 +216,16 @@ const FormPage = () => {
             )}
 
             {/* Message */}
-          <div>
-            <label className="text-gray-700 font-semibold">Message/Project/Remarks</label>
-            <textarea
-              rows="3"
-              placeholder="Message"
-              className="w-full p-2 border rounded focus:outline-none focus:ring focus:ring-blue-200"
-            />
-          </div>
+            <div>
+              <label className="text-gray-700 font-semibold">
+                Message/Project/Remarks
+              </label>
+              <textarea
+                rows="3"
+                placeholder="Message"
+                className="w-full p-2 border rounded focus:outline-none focus:ring focus:ring-blue-200"
+              />
+            </div>
 
             {/* Submit Button */}
             <button

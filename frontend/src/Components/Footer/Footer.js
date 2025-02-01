@@ -1,19 +1,19 @@
 import React, { useState } from "react";
 
-import footerImg from "./assets/image/footer_img.png";
-import itemImg1 from "./assets/image/daily.png";
-import itemImg2 from "./assets/image/temple.png";
-import itemImg3 from "./assets/image/Vaishanava.png";
-import itemImg4 from "./assets/image/reach.png";
+import footerImg from "./assets/image/footer_img.webp";
+import itemImg1 from "./assets/image/daily.webp";
+import itemImg2 from "./assets/image/temple.webp";
+import itemImg3 from "./assets/image/Vaishanava.webp";
+import itemImg4 from "./assets/image/reach.webp";
 import phone from "./assets/image/phone.svg";
 import whatsapp from "./assets/image/whatsapp.svg";
 import mail from "./assets/image/mail.svg";
 import pin from "./assets/image/pin.svg";
-import footerLogo from "./assets/image/footerLogo.png";
-import insta from "./assets/image/Instagram.png";
-import facebook from "./assets/image/Facebook Circled.png";
-import youtube from "./assets/image/YouTube.png";
-import linkedin from "./assets/image/LinkedIn.png";
+import footerLogo from "./assets/image/footerLogo.webp";
+import insta from "./assets/image/Instagram.webp";
+import facebook from "./assets/image/Facebook Circled.webp";
+import youtube from "./assets/image/YouTube.webp";
+import linkedin from "./assets/image/LinkedIn.webp";
 import { Link, useNavigate } from "react-router-dom";
 import "./Footer.css";
 
@@ -105,7 +105,12 @@ function Footer() {
       <div className="row pt-4 align-items-center justify-content-between gap-3 w-[90%] mx-auto">
         <div className="col-12 col-lg-4 pt-3 d-flex justify-content-center align-items-center">
           <div className="imgContainer">
-            <img className="footerImg" src={footerImg} alt="Footer" />
+            <img
+              loading="lazy"
+              className="footerImg"
+              src={footerImg}
+              alt="Footer"
+            />
             <div className="textBox">
               <h3 className="imgSub">His Divine Grace</h3>
               <h4 className="imgHead">A.C. BHAKTIVEDANTA SWAMI PRABHUPADA</h4>
@@ -116,20 +121,20 @@ function Footer() {
         <div className="col-12 mob-contact">
           <h1 className="textHead">CONTACT US</h1>
           <div className="d-flex mb-2 gap-3 pl-8">
-            <img src={phone} alt="phone icon" />
+            <img loading="lazy" src={phone} alt="phone icon" />
             <h3 style={{ color: "white", fontWeight: "400" }}>
               Call: 8006880038
             </h3>
           </div>
           <div className="d-flex mb-2 gap-3 pl-8">
-            <img src={whatsapp} alt="whatsapp icon" />
+            <img loading="lazy" src={whatsapp} alt="whatsapp icon" />
             <h3 style={{ color: "white", fontWeight: "400" }}>
               Whatsapp: 9955685568
             </h3>
           </div>
 
           <div className="d-flex mb-2 gap-3 pl-8">
-            <img src={mail} alt="e-mail icon" />
+            <img loading="lazy" src={mail} alt="e-mail icon" />
             <h3 style={{ color: "white", fontWeight: "400" }}>
               Email: seva@iskconvijayawada.org
             </h3>
@@ -182,6 +187,7 @@ function Footer() {
               style={{ padding: "10px 15px" }}
             >
               <img
+                loading="lazy"
                 className="item-img"
                 src={itemImg1}
                 alt="Item1"
@@ -197,7 +203,12 @@ function Footer() {
               </a>
             </div>
             <div className="item-text cursor-pointer">
-              <img className="item-img" src={itemImg2} alt="Item2" />
+              <img
+                loading="lazy"
+                className="item-img"
+                src={itemImg2}
+                alt="Item2"
+              />
               <h3
                 onClick={() => {
                   navigate("/Arti");
@@ -209,7 +220,12 @@ function Footer() {
               </h3>
             </div>
             <div className="item-text cursor-pointer">
-              <img className="item-img" src={itemImg4} alt="Item4" />
+              <img
+                loading="lazy"
+                className="item-img"
+                src={itemImg4}
+                alt="Item4"
+              />
               <h3
                 onClick={() => {
                   navigate("/HowToReach");
@@ -228,7 +244,7 @@ function Footer() {
           <h2 className="textHead">OUR TEMPLES</h2>
           <div>
             <div className="d-flex justify-content-center align-items-center">
-              <img src={pin} alt="Location pin icon" />
+              <img loading="lazy" src={pin} alt="Location pin icon" />
               <h5 className="footer-text">
                 ISKCON SRI RADHA SHYAM SUNDAR MANDIR
               </h5>
@@ -238,7 +254,7 @@ function Footer() {
               522 501
             </h6>
             <div className="d-flex justify-content-center">
-              <img src={pin} alt="Location pin icon" />
+              <img loading="lazy" src={pin} alt="Location pin icon" />
               <h5 className="footer-text">ISKCON SRI JAGANNATH MANDIR</h5>
             </div>
             <h6 className="footer-sub-text">
@@ -254,19 +270,19 @@ function Footer() {
             CONTACT US
           </h3>
           <div className="d-flex justify-content-center align-items-center mb-2 gap-2">
-            <img src={phone} alt="phone icon" />
+            <img loading="lazy" src={phone} alt="phone icon" />
             <h3 style={{ color: "white", fontWeight: "400" }}>
               Call: 8006880038
             </h3>
           </div>
           <div className="d-flex justify-content-center align-items-center mb-2 gap-3">
-            <img src={whatsapp} alt="whatsapp icon" />
+            <img loading="lazy" src={whatsapp} alt="whatsapp icon" />
             <h3 style={{ color: "white", fontWeight: "400" }}>
               Whatsapp: 9955685568
             </h3>
           </div>
           <div className="d-flex justify-content-center align-items-center mb-2 gap-3">
-            <img src={mail} alt="e-mail icon" />
+            <img loading="lazy" src={mail} alt="e-mail icon" />
             <h3 style={{ color: "white", fontWeight: "400" }}>
               Email: seva@iskconvijayawada.org
             </h3>
@@ -284,7 +300,12 @@ function Footer() {
           }}
         >
           <div className="flex items-center footer-copyright mb-2">
-            <img src={footerLogo} alt="Footer Logo" className="footer-logo" />
+            <img
+              loading="lazy"
+              src={footerLogo}
+              alt="Footer Logo"
+              className="footer-logo"
+            />
             <h5
               className="m-0"
               style={{
@@ -317,7 +338,7 @@ function Footer() {
               }
               style={{ background: "none", border: "none", padding: 0 }}
             >
-              <img src={insta} alt="Instagram" />
+              <img loading="lazy" src={insta} alt="Instagram" />
             </button>
             <button
               onClick={() =>
@@ -328,7 +349,7 @@ function Footer() {
               }
               style={{ background: "none", border: "none", padding: 0 }}
             >
-              <img src={facebook} alt="Facebook" />
+              <img loading="lazy" src={facebook} alt="Facebook" />
             </button>
             <button
               onClick={() =>
@@ -336,7 +357,7 @@ function Footer() {
               }
               style={{ background: "none", border: "none", padding: 0 }}
             >
-              <img src={youtube} alt="YouTube" />
+              <img loading="lazy" src={youtube} alt="YouTube" />
             </button>
             <button
               onClick={() =>
@@ -347,7 +368,7 @@ function Footer() {
               }
               style={{ background: "none", border: "none", padding: 0 }}
             >
-              <img src={linkedin} alt="LinkedIn" />
+              <img loading="lazy" src={linkedin} alt="LinkedIn" />
             </button>
           </div>
         </div>

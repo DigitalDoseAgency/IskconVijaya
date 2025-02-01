@@ -1,10 +1,10 @@
 import React from "react";
-import banner from "./assets/banner.png";
+import banner from "./assets/banner.webp";
 import "./fastival.css";
 import Header from "../Header/Header.js";
 import Footer from "../Footer/Footer.js";
 import boxes from "./boxes.js";
-import line from "./assets/line.png";
+import line from "./assets/line.webp";
 import { Link } from "react-router-dom";
 import { slugify } from "../utils/slugify.js";
 
@@ -15,6 +15,7 @@ function Fastival() {
       <Header />
       <div className="relative w-full">
         <img
+          loading="lazy"
           src={banner}
           alt="Festival Banner"
           className="w-full h-[50vh] md:h-[70vh] object-cover"
@@ -48,7 +49,12 @@ function Fastival() {
             className="bg-[#fff0de] rounded-t-3xl rounded-b-2xl relative"
             style={{ boxShadow: "0 0 15px #000" }}
           >
-            <img src={box.img} alt={box.heading} className="w-full" />
+            <img
+              loading="lazy"
+              src={box.img}
+              alt={box.heading}
+              className="w-full"
+            />
             <div className="w-[60%] md:w-[50%] md:px-8 py-2 md:py-3 bg-[#fff0de] rounded-lg border-2 border-[#c20000] justify-center items-center gap-2.5 flex absolute top-[25%] md:top-[33%] left-[20%] md:left-[25%]">
               <Link
                 to={`/donation-form/${slugify(box.heading)}`}
@@ -62,7 +68,12 @@ function Fastival() {
               <h2 className="design text-base md:text-3xl font-bold font-['Source Serif Pro'] capitalize">
                 {box.heading}
               </h2>
-              <img src={line} alt="Divider" className="w-[80%]" />
+              <img
+                loading="lazy"
+                src={line}
+                alt="Divider"
+                className="w-[80%]"
+              />
               <p className="md:text-center text-black text-xs md:text-2xl font-semibold font-['Open Sans'] capitalize md:leading-10 m-0">
                 {box.content}
               </p>

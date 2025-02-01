@@ -1,46 +1,15 @@
-// import React, { useEffect } from "react";
-// import "./styles.css";
-// import gopala from "./assets/gopala1.png";
-// import gopala2 from "./assets/gopala2.jpg";
-// import mobPage from "./assets/mob-page.jpg";
-// import Header from "../../../Components/Header/Header";
-// import Footer from "../../../Components/Footer/Footer";
-// function GopalaForSchool() {
-//   useEffect(() => {
-//     // Scroll to top on component mount
-//     window.scrollTo(0, 0);
-//   }, []);
-
-//   return (
-//     <div className="w-full bg-[#EDD9CB]">
-//       <Header />
-//       <div className="desktop w-full md:mt-8">
-//         <img src={gopala} alt="" />
-//         <img src={gopala2} alt="" />
-//       </div>
-
-//       {/* <div className='mobile w-full'>
-//         <img src={mobPage} alt="" />
-//       </div> */}
-//       <Footer />
-//     </div>
-//   );
-// }
-
-// export default GopalaForSchool;
-
 import React, { useEffect } from "react";
 import "./styles.css";
 
 import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
-import grpImg from "./assets/Group 1707480031 (1).png";
-import background from "./assets/background.png";
-import headingImg from "./assets/firstThreeCombinedDesktopBg.png";
-import Diya from "./assets/Vector (10).png";
+import grpImg from "./assets/Group 1707480031 (1).webp";
+import background from "./assets/background.webp";
+import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
+import Diya from "./assets/Vector (10).webp";
 
-import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.png";
-import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.png";
+import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
+import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 
 function GopalaFunSchool() {
   useEffect(() => {
@@ -89,6 +58,7 @@ function GopalaFunSchool() {
           </div>
           <div className="mb-8 leading-relaxed text-gray-800">
             <img
+              loading="lazy"
               src={grpImg}
               className="h-56 md:h-[100%] shadow-[18px_20px_10px_#e09c89,_0_6px_6px_rgba(0,0,0,0.1),_0_0_0_1px_rgba(255,228,214,0.7)]"
             />
@@ -214,12 +184,14 @@ function GopalaFunSchool() {
           </div>
           <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
             <img
+              loading="lazy"
               className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
               src={top}
               alt="Top Left Design"
               loading="lazy"
             />
             <img
+              loading="lazy"
               className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
               src={bottom}
               alt="Bottom Right Design"
@@ -247,6 +219,7 @@ function GopalaFunSchool() {
 
               <p className="text-[#c41e3a] text-lg md:text-2xl text-center font-semibold max-w-2xl">
                 <img
+                  loading="lazy"
                   src={Diya}
                   alt="Lotus"
                   className="inline-block mr-2 w-8 h-6 md:w-10 md:h-8"

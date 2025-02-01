@@ -5,41 +5,41 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import "./NewsSlider.css";
 import ArrowRight from "./ArrowRight.svg";
 import ArrowLeft from "./ArrowLeft.svg";
-import news3 from "./assets/images/news3.png";
-import news5 from "./assets/images/news5.png";
-import news6 from "./assets/images/news6.png";
-import news8 from "./assets/images/news8.png";
-import news9 from "./assets/images/news9.png";
-import news10 from "./assets/images/news10.png";
-import news11 from "./assets/images/news11.png";
-import news13 from "./assets/images/news13.png";
-import news15 from "./assets/images/news15.png";
-import news16 from "./assets/images/news16.png";
-import news17 from "./assets/images/news17.png";
-import news18 from "./assets/images/news18.png";
-import news19 from "./assets/images/news19.png";
-import news20 from "./assets/images/news20.png";
-import news21 from "./assets/images/news21.png";
-import news22 from "./assets/images/news22.png";
-import news23 from "./assets/images/news23.png";
-import news24 from "./assets/images/news24.png";
-import news25 from "./assets/images/news25.png";
-import news26 from "./assets/images/news26.png";
-import news27 from "./assets/images/news27.png";
-import news28 from "./assets/images/news28.png";
-import news29 from "./assets/images/news29.png";
-import news30 from "./assets/images/news30.png";
-import news31 from "./assets/images/news31.png";
-import news32 from "./assets/images/news32.png";
-import news33 from "./assets/images/news33.png";
-import news34 from "./assets/images/news34.png";
-import news35 from "./assets/images/news35.png";
-import news36 from "./assets/images/news36.png";
-import news37 from "./assets/images/newArticle1.jpg";
-import news38 from "./assets/images/newsArticle2.jpg";
-import news39 from "./assets/images/newsArticle3.jpg";
-import news40 from "./assets/images/newsArticle4.jpg";
-import news41 from "./assets/images/newsArticle5.jpg";
+import news3 from "./assets/images/news3.webp";
+import news5 from "./assets/images/news5.webp";
+import news6 from "./assets/images/news6.webp";
+import news8 from "./assets/images/news8.webp";
+import news9 from "./assets/images/news9.webp";
+import news10 from "./assets/images/news10.webp";
+import news11 from "./assets/images/news11.webp";
+import news13 from "./assets/images/news13.webp";
+import news15 from "./assets/images/news15.webp";
+import news16 from "./assets/images/news16.webp";
+import news17 from "./assets/images/news17.webp";
+import news18 from "./assets/images/news18.webp";
+import news19 from "./assets/images/news19.webp";
+import news20 from "./assets/images/news20.webp";
+import news21 from "./assets/images/news21.webp";
+import news22 from "./assets/images/news22.webp";
+import news23 from "./assets/images/news23.webp";
+import news24 from "./assets/images/news24.webp";
+import news25 from "./assets/images/news25.webp";
+import news26 from "./assets/images/news26.webp";
+import news27 from "./assets/images/news27.webp";
+import news28 from "./assets/images/news28.webp";
+import news29 from "./assets/images/news29.webp";
+import news30 from "./assets/images/news30.webp";
+import news31 from "./assets/images/news31.webp";
+import news32 from "./assets/images/news32.webp";
+import news33 from "./assets/images/news33.webp";
+import news34 from "./assets/images/news34.webp";
+import news35 from "./assets/images/news35.webp";
+import news36 from "./assets/images/news36.webp";
+import news37 from "./assets/images/newArticle1.webp";
+import news38 from "./assets/images/newsArticle2.webp";
+import news39 from "./assets/images/newsArticle3.webp";
+import news40 from "./assets/images/newsArticle4.webp";
+import news41 from "./assets/images/newsArticle5.webp";
 
 const videos = [
   { image: news3 },
@@ -93,7 +93,12 @@ const NextArrow = (props) => {
       }}
       onClick={onClick}
     >
-      <img src={ArrowRight} alt="Next" style={{ width: "25px" }} />
+      <img
+        loading="lazy"
+        src={ArrowRight}
+        alt="Next"
+        style={{ width: "25px" }}
+      />
     </button>
   );
 };
@@ -113,7 +118,12 @@ const PrevArrow = (props) => {
       }}
       onClick={onClick}
     >
-      <img src={ArrowLeft} alt="Previous" style={{ width: "25px" }} />
+      <img
+        loading="lazy"
+        src={ArrowLeft}
+        alt="Previous"
+        style={{ width: "25px" }}
+      />
     </button>
   );
 };
@@ -157,7 +167,12 @@ const NewsSlider = () => {
         {videos.map((video, index) => (
           <div key={index} className="news-slide">
             <div className="newsCard" onClick={() => handleCardClick(index)}>
-              <img src={video.image} alt="News Image" className="news-img" />
+              <img
+                loading="lazy"
+                src={video.image}
+                alt="News Image"
+                className="news-img"
+              />
             </div>
           </div>
         ))}
@@ -165,7 +180,12 @@ const NewsSlider = () => {
       {isModalOpen && (
         <div className="modal-overlay" onClick={closeModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <img src={largeImage} alt="Large News" className="large-image" />
+            <img
+              loading="lazy"
+              src={largeImage}
+              alt="Large News"
+              className="large-image"
+            />
             <button className="close-button" onClick={closeModal}>
               <FontAwesomeIcon
                 className="bg-[#fff] rounded-full hover:bg-[#000]  hover:text-[#fff] transition m-0"

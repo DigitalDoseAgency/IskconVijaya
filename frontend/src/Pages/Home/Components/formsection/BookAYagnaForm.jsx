@@ -1,4 +1,4 @@
-import img1 from "./assets/img4.png";
+import img1 from "./assets/img4.webp";
 import { useEffect, useState } from "react";
 
 const SubmitButton = ({ loading }) => {
@@ -121,6 +121,7 @@ const BookAYagnaForm = ({ defaultDate }) => {
       {/* Left Side - Image */}
       <div className="w-[full] md:w-[40%] h-[300px] md:h-full ">
         <img
+          loading="lazy"
           src={img1}
           alt="Speak with a Senior Priest"
           className="object-cover w-full h-full"

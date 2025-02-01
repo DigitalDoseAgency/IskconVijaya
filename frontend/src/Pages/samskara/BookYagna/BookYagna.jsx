@@ -1,21 +1,17 @@
 import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
-import banner from "./assets/banner.png";
-import img1 from "./assets/img1.png";
-import img2 from "./assets/img2.png";
-import img2a from "./assets/img2a.png";
-import img2b from "./assets/img2b.png";
-import img3 from "./assets/img3.png";
-import img3a from "./assets/img3a.png";
-import img4 from "./assets/img4.png";
-import img5 from "./assets/img5.png";
-import img6 from "./assets/img6.png";
-import bg1 from "./assets/bg1.png";
-import bg4 from "./assets/bg4.png";
-import marker from "./assets/marker.png";
-import yagna from "./assets/yagna.png";
-import des1 from "./assets/des1.png";
-import des2 from "./assets/des2.png";
+import banner from "./assets/banner.webp";
+import img2 from "./assets/img2.webp";
+import img2a from "./assets/img2a.webp";
+import img2b from "./assets/img2b.webp";
+import img3 from "./assets/img3.webp";
+import img3a from "./assets/img3a.webp";
+import img4 from "./assets/img4.webp";
+import img5 from "./assets/img5.webp";
+import img6 from "./assets/img6.webp";
+import bg4 from "./assets/bg4.webp";
+import marker from "./assets/marker.webp";
+import yagna from "./assets/yagna.webp";
 import "./bookyagna.css";
 import { useEffect, useState } from "react";
 import { RiArrowLeftWideLine, RiArrowRightWideLine } from "react-icons/ri";
@@ -121,6 +117,7 @@ const BookYagna = () => {
       {/* Header Section */}
       <header className="relative">
         <img
+          loading="lazy"
           src={banner}
           alt="ISKCON Banner"
           className="w-full h-[50%] object-cover"
@@ -139,14 +136,18 @@ const BookYagna = () => {
 
       {/* Yagnas */}
       <section className="h-auto flex  md:justify-between items-start md:items-center">
-        <img src={img2a} className="w-[20%] h-[90%] object-cover" />
+        <img
+          loading="lazy"
+          src={img2a}
+          className="w-[20%] h-[90%] object-cover"
+        />
         <div className="w-[110%] flex flex-col gap-3 items-center justify-center">
           <div className="w-[50%] md:w-[30%] md:h-[60px]   bg-[#c61d21] rounded-2xl md:rounded-[50px]  border-2 md:border-8 border-white flex justify-center items-center">
             <h1 className="text-white text-lg md:text-3xl font-bold font-['Open Sans'] capitalize m-0">
               Yagnas
             </h1>
           </div>
-          <img src={img6} alt="" className="w-[100%] " />
+          <img loading="lazy" src={img6} alt="" className="w-[100%] " />
           <p className="text-white text-[8px] md:text-3xl font-semibold font-['Open Sans'] md:leading-9 text-justify">
             Our Vedic scriptures directs us to perform samskaras, to sanctify
             the person throughout different stages like physical, mental,
@@ -161,7 +162,7 @@ const BookYagna = () => {
             with servitude.
           </p>
         </div>
-        <img src={img2b} className="w-[20%] object-cover" />
+        <img loading="lazy" src={img2b} className="w-[20%] object-cover" />
       </section>
 
       {/* Samskaras */}
@@ -174,11 +175,17 @@ const BookYagna = () => {
             </h3>
           </div>
           <div className="w-[100%] flex flex-col md:flex-row  justify-between gap-2">
-            <img src={img2} alt="" className="w-full md:w-[45%] object-fill" />
+            <img
+              loading="lazy"
+              src={img2}
+              alt=""
+              className="w-full md:w-[45%] object-fill"
+            />
             <ul className="w-full md:w-[55%] flex flex-col gap-2 md:gap-0 justify-around p-2 md:p-0">
               <li className="">
                 <div className="flex gap-2 md:gap-3 items-center">
                   <img
+                    loading="lazy"
                     src={marker}
                     alt=""
                     className="w-[30px] h-[20px] md:h-[30px] object-fill align-text-top"
@@ -191,6 +198,7 @@ const BookYagna = () => {
               <li>
                 <div className="flex gap-2 md:gap-3 items-center">
                   <img
+                    loading="lazy"
                     src={marker}
                     alt=""
                     className="w-[30px] h-[20px] md:h-[30px] object-fill align-text-top"
@@ -203,6 +211,7 @@ const BookYagna = () => {
               <li>
                 <div className="flex gap-2 md:gap-3 items-center">
                   <img
+                    loading="lazy"
                     src={marker}
                     alt=""
                     className="w-[30px] h-[20px] md:h-[30px] object-fill align-text-top"
@@ -215,6 +224,7 @@ const BookYagna = () => {
               <li>
                 <div className="flex gap-2 md:gap-3 items-center">
                   <img
+                    loading="lazy"
                     src={marker}
                     alt=""
                     className="w-[30px] h-[20px] md:h-[30px] object-fill align-text-top"
@@ -227,6 +237,7 @@ const BookYagna = () => {
               <li>
                 <div className="flex gap-2 md:gap-3 items-center">
                   <img
+                    loading="lazy"
                     src={marker}
                     alt=""
                     className="w-[30px] h-[20px] md:h-[30px] object-fill align-text-top"
@@ -240,6 +251,7 @@ const BookYagna = () => {
               <li>
                 <div className="flex gap-2 md:gap-3 items-center">
                   <img
+                    loading="lazy"
                     src={marker}
                     alt=""
                     className="w-[30px] h-[20px] md:h-[30px] object-fill align-text-top"
@@ -253,6 +265,7 @@ const BookYagna = () => {
               <li>
                 <div className="flex gap-2 md:gap-3 items-center">
                   <img
+                    loading="lazy"
                     src={marker}
                     alt=""
                     className="w-[30px] h-[20px] md:h-[30px] object-fill align-text-top"
@@ -265,6 +278,7 @@ const BookYagna = () => {
               <li>
                 <div className="flex gap-2 md:gap-3 items-center">
                   <img
+                    loading="lazy"
                     src={marker}
                     alt=""
                     className="w-[30px] h-[20px] md:h-[30px] object-fill align-text-top"
@@ -307,6 +321,7 @@ const BookYagna = () => {
             </div>
             <div className="w-[100%] flex flex-col md:flex-row justify-between gap-1 ">
               <img
+                loading="lazy"
                 src={img3}
                 alt=""
                 className="w-full md:w-[30%]  md:h-[400px]"
@@ -319,6 +334,7 @@ const BookYagna = () => {
                 upliftment.
               </p>
               <img
+                loading="lazy"
                 src={img3a}
                 alt=""
                 className="w-[30%] h-[400px] hidden md:block"
@@ -341,6 +357,7 @@ const BookYagna = () => {
             </div>
             <div className="w-[100%] flex flex-col md:flex-row  justify-between gap-1 ">
               <img
+                loading="lazy"
                 src={img4}
                 alt=""
                 className="w-full md:w-[30%] md:h-[400px]"
@@ -352,6 +369,7 @@ const BookYagna = () => {
                 life.
               </p>
               <img
+                loading="lazy"
                 src={img3a}
                 alt=""
                 className="w-[30%] h-[400px] hidden md:block"
@@ -374,6 +392,7 @@ const BookYagna = () => {
             </div>
             <div className="w-[100%] flex flex-col md:flex-row justify-between gap-1 ">
               <img
+                loading="lazy"
                 src={img5}
                 alt=""
                 className="w-full md:w-[30%] md:h-[400px]"
@@ -386,6 +405,7 @@ const BookYagna = () => {
                 </p>
               </div>
               <img
+                loading="lazy"
                 src={img3a}
                 alt=""
                 className="w-[30%] h-[400px] hidden md:block"
@@ -436,11 +456,11 @@ const BookYagna = () => {
       >
         <div className=" flex flex-col w-[90%] md:w-[40%] mx-auto ">
           <div className="flex justify-between">
-            <img src={yagna} className="w-10 h-10" />
+            <img loading="lazy" src={yagna} className="w-10 h-10" />
             <h1 className="text-[#C61D21] text-2xl md:text-4xl font-bold mb-6 text-center">
               Book Yagna
             </h1>
-            <img src={yagna} alt="" className="w-10 h-10" />
+            <img loading="lazy" src={yagna} alt="" className="w-10 h-10" />
           </div>
           <div className="bg-[#fff1df] border-4 border-[#C61D21]  rounded-lg shadow-md max-w-[100%]">
             <div className="bg-[#C61D21] h-[50px] pb-2  flex items-center justify-around mb-4">

@@ -1,23 +1,23 @@
 import "./quickdonate.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import UpperImageBG from "./assests/lpm1bg.jpg";
+import UpperImageBG from "./assests/lpm1bg.webp";
 import axios from "axios";
-import GeneralDonation from "./assests/ram.png";
-import DeityWorship from "./assests/krishna.jpeg";
-import FoorForLife from "./assests/foodForLife.jpeg";
-import KrishnaCow from "./assests/KrishnaCow.jpeg";
-import OfferPooja from "./assests/offerPooja.png";
-import sponsorBook from "./assests/bookDistribution.jpeg";
-import TulsiWorship from "./assests/TulshipWorship.png";
-import SponsorSankritan from "./assests/sponserSankritan.jpeg";
+import GeneralDonation from "./assests/ram.webp";
+import DeityWorship from "./assests/krishna.webp";
+import FoorForLife from "./assests/foodForLife.webp";
+import KrishnaCow from "./assests/KrishnaCow.webp";
+import OfferPooja from "./assests/offerPooja.webp";
+import sponsorBook from "./assests/bookDistribution.webp";
+import TulsiWorship from "./assests/TulshipWorship.webp";
+import SponsorSankritan from "./assests/sponserSankritan.webp";
 
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Calendar } from "lucide-react";
 import FoodForLife from "../../Pages/FoodForLife/FoodForLife";
-import cow from "./assests/cow.jpeg";
-import bhojan from "./assests/bhojan.png";
+import cow from "./assests/cow.webp";
+import bhojan from "./assests/bhojan.webp";
 
 const SpinnerButton = ({ isLoading, onClick, children }) => {
   return (
@@ -353,6 +353,7 @@ const DonationForm = () => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <img
+                    loading="lazy"
                     src={cow}
                     alt="Cow"
                     width={50}
@@ -402,6 +403,7 @@ const DonationForm = () => {
             <div className="border border-black rounded-sm p-1 bg-white">
               <div className="flex items-center gap-3 justify-center">
                 <img
+                  loading="lazy"
                   src={bhojan}
                   alt="Sadhu Bhojan"
                   width={50}
@@ -444,6 +446,7 @@ const DonationForm = () => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <img
+                  loading="lazy"
                   src={cow}
                   alt="Cow"
                   width={50}
@@ -542,6 +545,7 @@ const DonationForm = () => {
             <div>
               <div className="rounded-lg overflow-hidden border-4 border-red h-[350px] w-full">
                 <img
+                  loading="lazy"
                   src={donationTypes[selectedDonation].image}
                   alt={selectedDonation}
                   className="w-full h-full object-cover"

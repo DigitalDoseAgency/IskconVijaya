@@ -1,5 +1,5 @@
 .ramayanPage {
-  background-image: url("./assets/image/bg.jpg");
+  background-image: url("./assets/image/bg.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -32,7 +32,7 @@
 }
 
 .whyJoinSection {
-  background-image: url("./assets/image/sectionBg.png");
+  background-image: url("./assets/image/sectionBg.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -74,7 +74,7 @@
 }
 
 .exploreLocationSection {
-  background-image: url("./assets/image/exploreBg.png");
+  background-image: url("./assets/image/exploreBg.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -116,7 +116,7 @@
 }
 
 .comfortCareSection {
-  background-image: url("./assets/image/comfort_care_bg.png");
+  background-image: url("./assets/image/comfort_care_bg.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -269,7 +269,7 @@
   }
 
   .whyJoinSection {
-    background-image: url("./assets/image/sectionBg.png");
+    background-image: url("./assets/image/sectionBg.webp");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;

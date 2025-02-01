@@ -11,7 +11,12 @@ const Header = () => {
     <>
       <div className="d-flex pb-2 justify-content-between header sticky top-0 z-50">
         <NavLink to="/">
-          <img src={logo} alt="Iskcon Logo" className="iskcon-logo" />
+          <img
+            loading="lazy"
+            src={logo}
+            alt="Iskcon Logo"
+            className="iskcon-logo"
+          />
         </NavLink>
         <div className="d-flex gap-2 align-items-center">
           <button
@@ -317,7 +322,7 @@ const Header = () => {
       </div>
 
       {/* <div className="desktop"> */}
-      <div className="hide fixed w-full z-50 desktop">
+      <div className="fixed w-full z-50 desktop hidden md:block">
         <div className="pt-2 pb-2 nav-bar">
           <NavLink exact to="/" className="nav-link" activeClassName="active">
             HOME

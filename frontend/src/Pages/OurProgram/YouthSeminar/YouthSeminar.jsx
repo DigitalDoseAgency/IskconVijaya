@@ -1,13 +1,10 @@
 import React, { useEffect } from "react";
 import "./styles.css";
-import forum from "./assets/forum1.jpg";
-import forum2 from "./assets/forum2.jpg";
-import mobPage from "./assets/mob-page.jpg";
 import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
-import Krishna from "./assets/krishna.png";
-import background from "./assets/background.png";
-import headingImg from "./assets/firstThreeCombinedDesktopBg.png";
+import Krishna from "./assets/krishna.webp";
+import background from "./assets/background.webp";
+import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
 
 function YouthSeminar() {
   useEffect(() => {
@@ -86,6 +83,7 @@ function YouthSeminar() {
               {/* Image Section */}
               <div className="relative h-[400px] md:h-[26rem] md:col-span-1">
                 <img
+                  loading="lazy"
                   src={Krishna}
                   alt="Lord Krishna illustration"
                   className="w-full h-full object-cover"

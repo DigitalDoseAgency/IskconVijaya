@@ -1,19 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
-import "./styles.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-// import upperPage from "./assests/lpm1.jpg"
-// import lowerPage from "./assests/lpm2.jpg"
-// import middlePage from "./assests/lpm3.png"
-import bellicon from "./assests/bellicon.png";
-import UpperImageBG from "./assests/lpm1bg.jpg";
-// import secondbg from "./assests/secongbgpng.png"
-import thirdbg from "./assests/bg3.jpg";
-import barcode1 from "./assests/barcode1.jpg";
-import barcode2 from "./assests/barcode2.jpg";
-import mobileImage from "./assests/bgmobielescree2.jpg";
-import DesktopImage from "./assests/threemerged.jpg";
+import bellicon from "./assests/bellicon.webp";
+import UpperImageBG from "./assests/lpm1bg.webp";
+import thirdbg from "./assests/bg3.webp";
+import barcode1 from "./assests/barcode1.webp";
+import barcode2 from "./assests/barcode2.webp";
+import mobileImage from "./assests/bgmobielescree2.webp";
+import DesktopImage from "./assests/threemerged.webp";
 
 const LifeMembershipPage = () => {
   useEffect(() => {
@@ -39,7 +34,7 @@ const LifeMembershipPage = () => {
   return (
     <>
       <Header />
-      {/* <img className='w-full' src={upperPage} alt="" /> */}
+      {/* <img loading="lazy" className='w-full' src={upperPage} alt="" /> */}
       <div className="bg-[#FEEEDC] z-1 md:mt-8">
         {/* first part */}
         <div
@@ -111,6 +106,7 @@ const LifeMembershipPage = () => {
             <div className="gridForsix grid md:grid-cols-2 grid-cols-1 gap-4 md:max-w-[80%] max-w-[95%] items-center mx-auto">
               <div className="flex items-start">
                 <img
+                  loading="lazy"
                   src={bellicon}
                   alt="belliconImage"
                   className="md:mr-4 mr-2 flex items-center md:w-[25px] w-[17px]  md:pt-0 pt-2"
@@ -130,6 +126,7 @@ const LifeMembershipPage = () => {
 
               <div className="flex items-start">
                 <img
+                  loading="lazy"
                   src={bellicon}
                   alt="bellicon"
                   className="md:mr-4 mr-2 flex items-center md:w-[25px] w-[17px]  md:pt-0 pt-2"
@@ -148,6 +145,7 @@ const LifeMembershipPage = () => {
 
               <div className="flex items-start">
                 <img
+                  loading="lazy"
                   src={bellicon}
                   alt="bellicon"
                   className="md:mr-4 mr-2 flex items-center md:w-[25px] w-[17px]  md:pt-0 pt-2"
@@ -169,6 +167,7 @@ const LifeMembershipPage = () => {
 
               <div className="flex items-start">
                 <img
+                  loading="lazy"
                   src={bellicon}
                   alt="bellicon"
                   className="md:mr-4 mr-2 flex items-center md:w-[25px] w-[17px]  md:pt-0 pt-2"
@@ -189,6 +188,7 @@ const LifeMembershipPage = () => {
 
               <div className="flex items-start">
                 <img
+                  loading="lazy"
                   src={bellicon}
                   alt="bellicon"
                   className="md:mr-4 mr-2 flex items-center md:w-[25px] w-[17px]  md:pt-0 pt-2"
@@ -207,6 +207,7 @@ const LifeMembershipPage = () => {
 
               <div className="flex items-start">
                 <img
+                  loading="lazy"
                   src={bellicon}
                   alt="bellicon"
                   className="md:mr-4 mr-2 flex items-center md:w-[25px] w-[17px]  md:pt-0 pt-2"
@@ -295,6 +296,7 @@ const LifeMembershipPage = () => {
           <div className="gridFortwo grid md:grid-cols-2 grid-cols-1 gap-2  md:max-w-[80%] max-w-[90%] items-center mx-auto pt-10">
             <div className="flex items-start md:gap-3 gap-1">
               <img
+                loading="lazy"
                 src={bellicon}
                 alt="belliconImage"
                 className="md:mr-4 mr-1 flex items-center pt-2 md:w-[12px] w-[17px]"
@@ -313,6 +315,7 @@ const LifeMembershipPage = () => {
 
             <div className="flex items-start md:gap-3 gap-1">
               <img
+                loading="lazy"
                 src={bellicon}
                 alt="bellicon"
                 className="md:mr-4 mr-1 flex items-center pt-2 md:w-[12px] w-[17px]"
@@ -334,7 +337,7 @@ const LifeMembershipPage = () => {
             to="https://rzp.io/rzp/0oDifSu"
             style={{ textDecoration: "none" }}
           >
-            {/* <img className='w-full' src={middlePage} alt="" /> */}
+            {/* <img loading="lazy" className='w-full' src={middlePage} alt="" /> */}
             <div
               class=" md:px-60 px-20 flex md:flex-row flex-col items-center justify-between md:py-2 py-1.5 md:gap-10 no-underline md:pt-4 py mt-5"
               style={{
@@ -362,7 +365,7 @@ const LifeMembershipPage = () => {
             </div>
           </NavLink>
 
-          {/* <img className='w-full' src={lowerPage} alt="" /> */}
+          {/* <img loading="lazy" className='w-full' src={lowerPage} alt="" /> */}
           <div className="mx-4">
             <div className="md:mx-44 md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
               <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
@@ -447,9 +450,21 @@ const LifeMembershipPage = () => {
                   ISCKONVIJAYAWADA@IDFCBANK
                 </p>
               </div>
-              <img src={barcode1} alt="" width="200px" height="200px" />
+              <img
+                loading="lazy"
+                src={barcode1}
+                alt=""
+                width="200px"
+                height="200px"
+              />
               <spna className="font-bold">OR</spna>
-              <img src={barcode2} alt="" width="200px" height="200px" />
+              <img
+                loading="lazy"
+                src={barcode2}
+                alt=""
+                width="200px"
+                height="200px"
+              />
             </div>
           </div>
 

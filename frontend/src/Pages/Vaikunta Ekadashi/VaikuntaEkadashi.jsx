@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import "./VaikuntaEkadashi.css";
-import banner from "./assets/banner.png";
+import banner from "./assets/banner.webp";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import thirdbg from "./assets/bg3.jpg";
-import barcode1 from "./assets/barcode1.jpg";
-import barcode2 from "./assets/barcode2.jpg";
+import thirdbg from "./assets/bg3.webp";
+import barcode1 from "./assets/barcode1.webp";
+import barcode2 from "./assets/barcode2.webp";
 
 import SevasPage from "./fix";
 
@@ -42,6 +42,7 @@ const VaikuntaEkadashi = () => {
           {/* Image container */}
           <div className="w-full h-[70vh] sm:h-[45rem] md:h-[60rem] lg:h-[62rem] 2xl:h-[80rem] relative">
             <img
+              loading="lazy"
               src={banner}
               alt="Vaikunta Ekadashi Banner"
               className="w-full h-full object-cover object-top"
@@ -206,9 +207,21 @@ const VaikuntaEkadashi = () => {
                     ISCKONVIJAYAWADA@IDFCBANK
                   </p>
                 </div>
-                <img src={barcode1} alt="" width="200px" height="200px" />
+                <img
+                  loading="lazy"
+                  src={barcode1}
+                  alt=""
+                  width="200px"
+                  height="200px"
+                />
                 <span className="font-bold">OR</span>
-                <img src={barcode2} alt="" width="200px" height="200px" />
+                <img
+                  loading="lazy"
+                  src={barcode2}
+                  alt=""
+                  width="200px"
+                  height="200px"
+                />
               </div>
             </div>
 

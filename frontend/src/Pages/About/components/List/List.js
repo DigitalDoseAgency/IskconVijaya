@@ -1,14 +1,14 @@
-import Building2 from "../../assets/images/🦆 emoji _school_.png";
-import BookOpen from "../../assets/images/Vector (3).png";
-import Users from "../../assets/images/🦆 icon _people_.png";
-import Coffee from "../../assets/images/Frame 1707480774.png";
-import Globe2 from "../../assets/images/Vector (4).png";
-import Hospital from "../../assets/images/🦆 icon _Hospital_.png";
-import Mic2 from "../../assets/images/Vector (5).png";
-import Leaf from "../../assets/images/Vector (7).png";
-import UtensilsCrossed from "../../assets/images/Vector (8).png";
-import Building from "../../assets/images/Vector (9).png";
-import Background from "../../assets/images/background.png";
+import Building2 from "../../assets/images/🦆 emoji _school_.webp";
+import BookOpen from "../../assets/images/Vector (3).webp";
+import Users from "../../assets/images/🦆 icon _people_.webp";
+import Coffee from "../../assets/images/Frame 1707480774.webp";
+import Globe2 from "../../assets/images/Vector (4).webp";
+import Hospital from "../../assets/images/🦆 icon _Hospital_.webp";
+import Mic2 from "../../assets/images/Vector (5).webp";
+import Leaf from "../../assets/images/Vector (7).webp";
+import UtensilsCrossed from "../../assets/images/Vector (8).webp";
+import Building from "../../assets/images/Vector (9).webp";
+import Background from "../../assets/images/background.webp";
 
 export default function List() {
   return (
@@ -30,7 +30,11 @@ export default function List() {
             <p className="text-lg">
               750-The Number Of ISKCON Centers, Temples And Schools Worldwide.
             </p>
-            <img src={Building2} className="w-16 h-16 flex-shrink-0" />
+            <img
+              loading="lazy"
+              src={Building2}
+              className="w-16 h-16 flex-shrink-0"
+            />
           </div>
 
           {/* Books Published */}
@@ -40,6 +44,7 @@ export default function List() {
               ISKCON Worldwide.
             </p>
             <img
+              loading="lazy"
               src={BookOpen}
               className="w-16 h-16 flex-shrink-0 md:-order-1"
             />
@@ -51,7 +56,11 @@ export default function List() {
               15 Million The Number Of People Who Worship In ISKCON Temples
               Around The World, Every Year.
             </p>
-            <img src={Users} className="w-16 h-16 flex-shrink-0" />
+            <img
+              loading="lazy"
+              src={Users}
+              className="w-16 h-16 flex-shrink-0"
+            />
           </div>
 
           {/* Worshippers Right */}
@@ -60,7 +69,11 @@ export default function List() {
               15 Million The Number Of People Who Worship In ISKCON Temples
               Around The World, Every Year.
             </p>
-            <img src={Users} className="w-16 h-16 flex-shrink-0 md:-order-1" />
+            <img
+              loading="lazy"
+              src={Users}
+              className="w-16 h-16 flex-shrink-0 md:-order-1"
+            />
           </div>
 
           {/* Meals Distributed */}
@@ -71,7 +84,11 @@ export default function List() {
               Known As &apos;Annamrita&apos; As Part Of The Governement&apos;s
               Mid-Day Meal Programme.
             </p>
-            <img src={Coffee} className="w-16 h-16 flex-shrink-0" />
+            <img
+              loading="lazy"
+              src={Coffee}
+              className="w-16 h-16 flex-shrink-0"
+            />
           </div>
 
           {/* Devotees Walked */}
@@ -81,7 +98,11 @@ export default function List() {
               Villages In 170 Countries As Part Of The Worldwide Padayatra To
               Bring The Holy Name To Every Town And Village Around The World.
             </p>
-            <img src={Globe2} className="w-16 h-16 flex-shrink-0 md:-order-1" />
+            <img
+              loading="lazy"
+              src={Globe2}
+              className="w-16 h-16 flex-shrink-0 md:-order-1"
+            />
           </div>
 
           {/* Patients Treated */}
@@ -90,7 +111,11 @@ export default function List() {
               3,40,000-The Number Of Patients Treated By ISKCON Hospitals,
               Mobile Clinics And Eye Camps.
             </p>
-            <img src={Hospital} className="w-16 h-16 flex-shrink-0" />
+            <img
+              loading="lazy"
+              src={Hospital}
+              className="w-16 h-16 flex-shrink-0"
+            />
           </div>
 
           {/* Initiated Disciples */}
@@ -98,7 +123,11 @@ export default function List() {
             <p className="text-lg">
               100,000-Initiated Disciples. In Bengal Alone &gt;1 Cr Chanting
             </p>
-            <img src={Mic2} className="w-16 h-16 flex-shrink-0 md:-order-1" />
+            <img
+              loading="lazy"
+              src={Mic2}
+              className="w-16 h-16 flex-shrink-0 md:-order-1"
+            />
           </div>
 
           {/* Krishna Festivals */}
@@ -107,7 +136,11 @@ export default function List() {
               6000-There Are More Than 6000 Hare Krishna Festivals Held Every
               Year Around The World.
             </p>
-            <img src={Users} className="w-16 h-16 flex-shrink-0" />
+            <img
+              loading="lazy"
+              src={Users}
+              className="w-16 h-16 flex-shrink-0"
+            />
           </div>
 
           {/* Eco-Friendly Farms */}
@@ -116,7 +149,11 @@ export default function List() {
               65 The Number Of Eco-Friendly Farms Run By ISKCON To Practice
               &apos;simple Living And High Thinking&apos;.
             </p>
-            <img src={Leaf} className="w-16 h-16 flex-shrink-0 md:-order-1" />
+            <img
+              loading="lazy"
+              src={Leaf}
+              className="w-16 h-16 flex-shrink-0 md:-order-1"
+            />
           </div>
 
           {/* Restaurants */}
@@ -124,7 +161,11 @@ export default function List() {
             <p className="text-lg !mb-0">
               110-The Number Of Hare Krishna Restaurants Around The World.
             </p>
-            <img src={UtensilsCrossed} className="w-16 h-16 flex-shrink-0" />
+            <img
+              loading="lazy"
+              src={UtensilsCrossed}
+              className="w-16 h-16 flex-shrink-0"
+            />
           </div>
 
           {/* Rath Yatra */}
@@ -133,6 +174,7 @@ export default function List() {
               350-Rath Yatra Across The Globe Per Year
             </p>
             <img
+              loading="lazy"
               src={Building}
               className="w-16 h-16 flex-shrink-0 md:-order-1"
             />

@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import mainImg from "./assets/Web Site 01.jpg";
-import annadan from "./assets/annadan.png";
-import gita from "./assets/gita.png";
-import kirtan from "./assets/kirtan.png";
-import pushpaMaha from "./assets/pushpaMaha.png";
-import barcode1 from "./assets/barcode1.jpg";
-import barcode2 from "./assets/barcode2.jpg";
-import gulabiImg from "./assets/gulabi.png";
-import lotusImg from "./assets/lotus.png";
-import jasmineImg from "./assets/jasmine.png";
-import marigoldImg from "./assets/marigold.png";
-import whiteFlowerImg from "./assets/whiteFlower.png";
-import lilyImg from "./assets/lily.png";
+import mainImg from "./assets/Web Site 01.webp";
+import annadan from "./assets/annadan.webp";
+import gita from "./assets/gita.webp";
+import kirtan from "./assets/kirtan.webp";
+import pushpaMaha from "./assets/pushpaMaha.webp";
+import barcode1 from "./assets/barcode1.webp";
+import barcode2 from "./assets/barcode2.webp";
+import gulabiImg from "./assets/gulabi.webp";
+import lotusImg from "./assets/lotus.webp";
+import jasmineImg from "./assets/jasmine.webp";
+import marigoldImg from "./assets/marigold.webp";
+import whiteFlowerImg from "./assets/whiteFlower.webp";
+import lilyImg from "./assets/lily.webp";
 import axios from "axios";
 
 const AnvIskcon = () => {
@@ -157,6 +157,7 @@ const AnvIskcon = () => {
     dateOfBirth: "",
     receivePrasadam: false,
     receiveCertificate: false,
+    panNumber: "",
     doorNumber: "",
     houseName: "",
     streetName: "",
@@ -194,7 +195,8 @@ const AnvIskcon = () => {
       formData.totalAmount === 0 ||
       formData.mobileNumber === "" ||
       formData.email === "" ||
-      formData.honoreeName === ""
+      formData.honoreeName === "" ||
+      (formData.receiveCertificate && formData.panNumber === "")
     ) {
       alert("Please enter all required fields");
       return;
@@ -239,6 +241,7 @@ const AnvIskcon = () => {
           donorEmail: formData.email,
           mobileNumber: formData.mobileNumber,
           SevaDate: new Date().toISOString(),
+          ...(formData.receiveCertificate && { panNumber: formData.panNumber }),
         },
         handler: async function (response) {
           try {
@@ -313,6 +316,7 @@ const AnvIskcon = () => {
       // Additional preferences
       receivePrasadam: formData.receivePrasadam ? "Yes" : "No",
       receiveCertificate: formData.receiveCertificate ? "Yes" : "No",
+      panNumber: formData.panNumber,
       doorNumber: formData.doorNumber,
       houseName: formData.houseName,
       streetName: formData.streetName,
@@ -351,6 +355,7 @@ const AnvIskcon = () => {
         dateOfBirth: "",
         receivePrasadam: false,
         receiveCertificate: false,
+        panNumber: "",
         doorNumber: "",
         houseName: "",
         streetName: "",
@@ -407,7 +412,12 @@ const AnvIskcon = () => {
       <div className="w-full gita-container flex flex-col justify-center items-center space-y-5 md:space-y-10">
         {/* First Section */}
         <div className="w-full">
-          <img src={mainImg} alt="main Img" className="w-[100vw]" />
+          <img
+            loading="lazy"
+            src={mainImg}
+            alt="main Img"
+            className="w-[100vw]"
+          />
         </div>
 
         {/* Second Section */}
@@ -440,7 +450,7 @@ const AnvIskcon = () => {
                 className="w-[95%] lg:w-[100%] bg-[#C61D21] flex flex-col justify-center items-center p-3 rounded-xl lg:rounded-2xl space-y-4 border-4 border-solid border-[#FFB700]"
                 key={event.id}
               >
-                <img src={event.image} alt={event.title} />
+                <img loading="lazy" src={event.image} alt={event.title} />
                 <p className="text-white text-xl lg:text-2xl font-semibold mb-3">
                   {event.title}
                 </p>
@@ -512,6 +522,7 @@ const AnvIskcon = () => {
                   {flower.name}
                 </h2>
                 <img
+                  loading="lazy"
                   src={flower.image}
                   alt={flower.name}
                   className="object-contain rounded-lg mb-4 p-1"
@@ -640,11 +651,20 @@ const AnvIskcon = () => {
               </label>
             </div>
             {show80GDetails && (
-              <div>
+              <div className="mb-2">
                 <p className="text-black text-sm lg:text-base text-left">
                   Finance Act 2021 mandates uploading donation details for 80(G)
                   deductions. Ensure PAN and address details are provided.
                 </p>
+                <input
+                  type="text"
+                  name="panNumber"
+                  value={formData.panNumber}
+                  onChange={handleChange}
+                  placeholder="Pan Number *"
+                  className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400"
+                  required
+                />
               </div>
             )}
 
@@ -831,11 +851,23 @@ const AnvIskcon = () => {
                 ISCKONVIJAYAWADA@IDFCBANK
               </p>
             </div>
-            <img src={barcode1} alt="" width="200px" height="200px" />
+            <img
+              loading="lazy"
+              src={barcode1}
+              alt=""
+              width="200px"
+              height="200px"
+            />
             <p className="lg:text-3xl text-lg font-semibold text-[#C61D21]">
               OR
             </p>
-            <img src={barcode2} alt="" width="200px" height="200px" />
+            <img
+              loading="lazy"
+              src={barcode2}
+              alt=""
+              width="200px"
+              height="200px"
+            />
           </div>
         </div>
 

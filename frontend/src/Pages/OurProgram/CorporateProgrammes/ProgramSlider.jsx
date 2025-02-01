@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import "./Program.css";
-import programImage1 from "./assets/pro.png";
-import programImage2 from "./assets/image2.png";
-import programImage3 from "./assets/image3.png";
-import programImage4 from "./assets/image4.png";
-import programImage5 from "./assets/image5.png";
+import programImage1 from "./assets/pro.webp";
+import programImage2 from "./assets/image2.webp";
+import programImage3 from "./assets/image3.webp";
+import programImage4 from "./assets/image4.webp";
+import programImage5 from "./assets/image5.webp";
 
 const ProgramSlider = () => {
   const screens = [
@@ -62,6 +62,7 @@ const ProgramSlider = () => {
       <h2 className="program-title">{screens[currentScreen].title}</h2>
       <div className="program-content">
         <img
+          loading="lazy"
           src={screens[currentScreen].image}
           alt="Program"
           className="program-image"

@@ -1,6 +1,6 @@
 import React from "react";
-import top from "../img/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.png";
-import bottom from "../img/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.png";
+import top from "../img/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
+import bottom from "../img/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 import "./page2.css";
 
 const Page2 = () => {
@@ -8,12 +8,14 @@ const Page2 = () => {
     <div className="features-section">
       <div className="background-image">
         <img
+          loading="lazy"
           className="top-left-image"
           src={top}
           alt="Top Left Design"
           loading="lazy"
         />
         <img
+          loading="lazy"
           className="bottom-right-image"
           src={bottom}
           alt="Bottom Right Design"

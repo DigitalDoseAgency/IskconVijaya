@@ -1,13 +1,13 @@
 import React, { useEffect } from "react";
 import Slider1 from "./Slider1";
 import "../SundayFeast/sundayfeast.css";
-import img5 from "./assets/img5.png";
+import img5 from "./assets/img5.webp";
 import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
-import img1 from "./assets/img1.png";
-import img2 from "./assets/img2.png";
-import img3 from "./assets/img3.png";
-import img4 from "./assets/img4.png";
+import img1 from "./assets/img1.webp";
+import img2 from "./assets/img2.webp";
+import img3 from "./assets/img3.webp";
+import img4 from "./assets/img4.webp";
 import { CgMail } from "react-icons/cg";
 import Slider2 from "./Slider2";
 function SaturdaySatsang() {
@@ -28,6 +28,7 @@ function SaturdaySatsang() {
         </h1>
         <div className="flex items-center  flex-col lg:flex-row mt-1 lg:mt-7 ">
           <img
+            loading="lazy"
             src={img5}
             className="w-[304px] h-[193px] lg:w-[850px] lg:h-[540px] "
             alt=""
@@ -67,6 +68,7 @@ function SaturdaySatsang() {
           </h2>
           <div className="flex items-center justify-center gap-1 lg:gap-8  flex-col lg:flex-row ">
             <img
+              loading="lazy"
               src={img1}
               className="w-[250px] lg:w-[27.93rem] h-[140px] lg:h-[16.31rem] "
               alt=""
@@ -96,6 +98,7 @@ function SaturdaySatsang() {
           <div className="flex flex-col lg:flex-row gap-6 items-center justify-center mt-7 lg:mt-[68px]">
             <div className="w-full lg:w-[41.68rem] flex-col flex justify-center items-center gap-6 lg:gap-14 ">
               <img
+                loading="lazy"
                 src={img2}
                 alt=""
                 className=" lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
@@ -113,6 +116,7 @@ function SaturdaySatsang() {
 
             <div className="w-full lg:w-[41.68rem] flex-col flex justify-center items-center gap-6 lg:gap-14 ">
               <img
+                loading="lazy"
                 src={img3}
                 alt=""
                 className="w-[305px] lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
@@ -129,6 +133,7 @@ function SaturdaySatsang() {
             </div>
             <div className="w-full lg:w-[41.68rem] flex-col flex justify-center items-center gap-6 lg:gap-14 ">
               <img
+                loading="lazy"
                 src={img4}
                 alt=""
                 className="w-[305px] lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"

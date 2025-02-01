@@ -1,5 +1,5 @@
 .mainPage {
-  background: url("./assets/images/pageBg.png");
+  background: url("./assets/images/pageBg.webp");
   background-repeat: no-repeat !important;
   background-size: cover;
 }
@@ -60,7 +60,7 @@
 
 .newsSection {
   padding: 120px 80px;
-  background: url("./assets/images/newsBg.png");
+  background: url("./assets/images/newsBg.webp");
   background-repeat: no-repeat !important;
   background-size: cover;
 }
@@ -230,7 +230,7 @@
 
   .newsSection {
     padding: 50px 20px;
-    background: url("./assets/images/newsBg.png");
+    background: url("./assets/images/newsBg.webp");
     background-repeat: no-repeat !important;
     background-size: cover;
     background-position: center;

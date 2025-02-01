@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
-import banner from "./assets/ban.png";
-import img1 from "./assets/img1.png";
-import img2 from "./assets/img2.png";
-import img3 from "./assets/img3.png";
-import img4 from "./assets/img4.png";
-import img5 from "./assets/img5.png";
-import bg1 from "./assets/bg1.png";
-import bg2 from "./assets/bg2.png";
-import bg3 from "./assets/bg3.png";
-import bg3a from "./assets/bg3a.png";
-import bg3am from "./assets/bg3am.png";
-import bg3b from "./assets/bg3b.png";
-import bg4 from "./assets/bg4.png";
-import dhol from "./assets/dhol.png";
+import banner from "./assets/ban.webp";
+import img1 from "./assets/img1.webp";
+import img2 from "./assets/img2.webp";
+import img3 from "./assets/img3.webp";
+import img4 from "./assets/img4.webp";
+import img5 from "./assets/img5.webp";
+import bg1 from "./assets/bg1.webp";
+import bg2 from "./assets/bg2.webp";
+import bg3 from "./assets/bg3.webp";
+import bg3a from "./assets/bg3a.webp";
+import bg3am from "./assets/bg3am.webp";
+import bg3b from "./assets/bg3b.webp";
+import bg4 from "./assets/bg4.webp";
+import dhol from "./assets/dhol.webp";
 import { RiArrowLeftWideLine, RiArrowRightWideLine } from "react-icons/ri";
 import BookKirtanForm from "../../Home/Components/formsection/BookKirtanForm";
 
@@ -121,6 +121,7 @@ const KirtanBookingPage = () => {
       {/* Header Section */}
       <header className="relative">
         <img
+          loading="lazy"
           src={banner}
           alt="ISKCON Banner"
           className="w-full h-[50%] object-cover"
@@ -181,6 +182,7 @@ const KirtanBookingPage = () => {
 
           <div className="flex flex-wrap gap-3 md:gap-4 ">
             <img
+              loading="lazy"
               src={img1}
               className="w-[56%] md:w-[58%] drop-shadow-lg  shadow-red-600 object-fill rounded-lg"
               alt=""
@@ -191,6 +193,7 @@ const KirtanBookingPage = () => {
               }}
             />
             <img
+              loading="lazy"
               src={img2}
               alt=""
               className="w-[36%] md:w-[38%] object-cover rounded-lg"
@@ -201,6 +204,7 @@ const KirtanBookingPage = () => {
               }}
             />
             <img
+              loading="lazy"
               src={img3}
               alt="Kirtan 3"
               className="rounded-lg w-[36%] md:w-[38%] object-cover"
@@ -211,6 +215,7 @@ const KirtanBookingPage = () => {
               }}
             />
             <img
+              loading="lazy"
               src={img4}
               alt="Kirtan 4"
               className="rounded-lg w-[56%] md:w-[58%] "
@@ -226,16 +231,26 @@ const KirtanBookingPage = () => {
         {/* About Kirtan Mobile Section */}
         <div className="w-[90%] h-[293px] mx-auto bg-white rounded-lg border-2 border-[#F9C0AB] mt-[20%] block md:hidden">
           <div className="flex w-[100%] justify-between relative">
-            <img src={bg3b} alt="" className="w-[20%] h-[20%]" />
+            <img loading="lazy" src={bg3b} alt="" className="w-[20%] h-[20%]" />
             <div className="w-[60%] absolute left-[20%] -top-[45%]">
               <div className="w-[100%]  bg-[#c61d21] rounded-t-sm  flex items-center justify-center p-0.5">
                 <span className=" text-white text-base font-bold font-['Open Sans']">
                   About Kirtans
                 </span>
               </div>
-              <img src={img5} alt="" className="w-[100%] h-[150px]" />
+              <img
+                loading="lazy"
+                src={img5}
+                alt=""
+                className="w-[100%] h-[150px]"
+              />
             </div>
-            <img src={bg3am} alt="" className="w-[20%] h-[20%]" />
+            <img
+              loading="lazy"
+              src={bg3am}
+              alt=""
+              className="w-[20%] h-[20%]"
+            />
           </div>
           <p className="text-[#c61d21] text-base font-semibold font-['Open Sans'] text-center m-1 mt-2">
             Of all the yogis, those who have immense faith in Him and worship
@@ -267,6 +282,7 @@ const KirtanBookingPage = () => {
             }}
           >
             <img
+              loading="lazy"
               src={img5}
               alt="About Kirtan"
               className="w-[30%] object-cover h-[100%]"
@@ -278,7 +294,7 @@ const KirtanBookingPage = () => {
               <br />
               -Lord Krishna
             </p>
-            <img src={bg3a} alt="" className="h-[100%]" />
+            <img loading="lazy" src={bg3a} alt="" className="h-[100%]" />
           </div>
         </div>
       </section>
@@ -312,11 +328,11 @@ const KirtanBookingPage = () => {
       >
         <div className=" flex flex-col w-[90%] md:w-[40%] mx-auto ">
           <div className="flex justify-between">
-            <img src={dhol} className="w-10 h-10" />
+            <img loading="lazy" src={dhol} className="w-10 h-10" />
             <h1 className="text-[#C61D21] text-2xl md:text-4xl font-bold mb-6 text-center">
               Book A Kirtan
             </h1>
-            <img src={dhol} alt="" className="w-10 h-10" />
+            <img loading="lazy" src={dhol} alt="" className="w-10 h-10" />
           </div>
           <div className="bg-[#fff1df] border-4 border-[#C61D21]  rounded-lg shadow-md max-w-[100%]">
             <div className="bg-[#C61D21] h-[50px] pb-2  flex items-center justify-around mb-4">

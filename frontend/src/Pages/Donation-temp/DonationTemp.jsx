@@ -2,11 +2,11 @@ import React, { useEffect } from "react";
 import "./styles.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import langerImg from "./assets/food.png";
-import krishnaImg from "./assets/krishna.png";
-import riverImg from "./assets/river.png";
-import poojaImg from "./assets/pooja.png";
-import anniversaryImg from "./assets/Web Site 02 (1).jpg";
+import langerImg from "./assets/food.webp";
+import krishnaImg from "./assets/krishna.webp";
+import riverImg from "./assets/river.webp";
+import poojaImg from "./assets/pooja.webp";
+import anniversaryImg from "./assets/Web Site 02 (1).webp";
 import { useNavigate } from "react-router-dom";
 
 function DonationTemp() {
@@ -54,7 +54,12 @@ function DonationTemp() {
       <Header />
       <div className="donate-container w-full !pb-4">
         <div>
-          <img className="relative" src={krishnaImg} alt="Krishna Img" />
+          <img
+            loading="lazy"
+            className="relative"
+            src={krishnaImg}
+            alt="Krishna Img"
+          />
         </div>
         <div className="text-center p-4">
           <p className="text-xl text-black lg:text-5xl font-serif font-bold">
@@ -75,6 +80,7 @@ function DonationTemp() {
             >
               <div className="w-full border-4 border-white rounded-lg">
                 <img
+                  loading="lazy"
                   src={donate.image}
                   alt={donate.title}
                   className="w-full h-80 object-cover object-top rounded-lg"

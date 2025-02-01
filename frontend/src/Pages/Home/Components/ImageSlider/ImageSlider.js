@@ -1,12 +1,10 @@
 import React from "react";
 import Slider from "react-slick";
 import "./ImageSlider.css";
-import image1 from "./assets/images/image1.jpg";
-import image2 from "./assets/images/image2.jpg";
+import image1 from "./assets/images/image1.webp";
 import { NavLink } from "react-router-dom";
-import KrishnaImg from "./assets/images/banner.png";
-import MahaKumbhMela from "./assets/images/image3.png";
-import anniversaryImg from "./assets/images/Untitled design (3).png";
+import MahaKumbhMela from "./assets/images/image3.webp";
+import anniversaryImg from "./assets/images/Untitled design (3).webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -65,6 +63,7 @@ const ImageSlider = () => {
           <Link to={slide.link} className="block w-full">
             <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/8]">
               <img
+                loading="lazy"
                 src={slide.img}
                 alt={`Slide ${index + 1}`}
                 className="w-full h-full object-fill"

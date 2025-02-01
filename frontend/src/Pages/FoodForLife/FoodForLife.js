@@ -1,7 +1,7 @@
 import React from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import Banner from "./assets/images/MainBanner.jpg";
+import Banner from "./assets/images/MainBanner.webp";
 import FoodSlider from "./Components/FoodSlider/FoodSlider";
 import "./FoodForLife.css";
 
@@ -10,6 +10,7 @@ const FoodForLife = () => {
     <>
       <Header />
       <img
+        loading="lazy"
         src={Banner}
         alt="Banner for Food for Life"
         className="food-life-banner"

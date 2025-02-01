@@ -12,6 +12,7 @@ const DonationForm = () => {
     dob: "",
     want80G: false,
     receivePrasad: false,
+    panNumber: "",
   });
 
   const donationOptions = [
@@ -61,7 +62,8 @@ const DonationForm = () => {
       formData.name === "" ||
       formData.email === "" ||
       formData.mobile === "" ||
-      formData.dob === ""
+      formData.dob === "" ||
+      (formData.want80G && formData.panNumber === "")
     ) {
       alert("Please enter all required fields");
       return;
@@ -106,6 +108,7 @@ const DonationForm = () => {
           donorPhoneNumber: formData2.mobile,
           donorEmail: formData2.email,
           donorDob: formData2.dob,
+          ...(formData.receive80G && { panNumber: formData.panNumber }),
           // sevaDate: formData.sevaDate,
           // honoureeName: formData.honoureeName,
           // relationship: formData.relationship,
@@ -334,6 +337,24 @@ const DonationForm = () => {
                 I would like to receive 80G Certificate
               </span>
             </label>
+            {formData.want80G && (
+              <div className="">
+                <p className="text-black text-sm lg:text-base text-left">
+                  Finance Act 2021 mandates uploading donation details for 80(G)
+                  deductions. Ensure PAN and address details are provided.
+                </p>
+                <input
+                  type="text"
+                  name="panNumber"
+                  value={formData.panNumber}
+                  onChange={handleChange}
+                  placeholder="Pan Number *"
+                  className="w-full bg-white text-black px-4 py-2 rounded-sm outline-none focus:ring-2 focus:ring-black"
+                  required
+                />
+              </div>
+            )}
+
             <label>
               <input
                 type="checkbox"

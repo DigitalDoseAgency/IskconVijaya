@@ -6,19 +6,19 @@ import HomeSlider from "../../Components/HomeSlider/HomeSlider";
 import NewsSlider from "../../Components/NewsSlider/NewsSlider";
 import YouTubeSlider from "../../Components/YtSlider/YtSlider";
 import Footer from "../../Components/Footer/Footer";
-import DailyDarshan from "./assets/images/DailyDarshan.png";
-import Life from "./assets/images/Life.png";
-import Programs from "./assets/images/Programs.png";
-import Sevak from "./assets/images/Sevak.png";
-import Youth from "./assets/images/Youth.png";
-import CircleImage from "./assets/images/Vector.png";
+import DailyDarshan from "./assets/images/DailyDarshan.webp";
+import Life from "./assets/images/Life.webp";
+import Programs from "./assets/images/Programs.webp";
+import Sevak from "./assets/images/Sevak.webp";
+import Youth from "./assets/images/Youth.webp";
+import CircleImage from "./assets/images/Vector.webp";
 import ImageSlider from "./Components/ImageSlider/ImageSlider";
 
 import { Link, NavLink } from "react-router-dom";
-import courseimg from "./assets/coures.png";
-import festivalimg from "./assets/festival.png";
-import yatraimg from "./assets/yatra.png";
-import lord from "./assets/lord.png";
+import courseimg from "./assets/coures.webp";
+import festivalimg from "./assets/festival.webp";
+import yatraimg from "./assets/yatra.webp";
+import lord from "./assets/lord.webp";
 import datas from "./joiningformcontect";
 import SpeakWithPriestForm from "./Components/formsection/SpeakWithPriestForm";
 import RequestKrishnaPrasadForm from "./Components/formsection/RequestKrishnaPrasadForm";
@@ -110,7 +110,7 @@ function Home() {
         {/*  Courses Festival yatra form  Div */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 w-[80%] mx-auto mt-5">
           <div className=" bg-[#c61d21] rounded-[30px] border-8 border-[#c61d21] relative">
-            <img src={courseimg} alt="" />
+            <img loading="lazy" src={courseimg} alt="" />
             <div className="w-full  absolute top-[40%] bg-[#b11a1fc3] py-4 flex items-center justify-center">
               <Link
                 to="/courses"
@@ -122,7 +122,7 @@ function Home() {
             </div>
           </div>
           <div className=" bg-[#c61d21] rounded-[30px] border-8 border-[#c61d21] relative">
-            <img src={festivalimg} alt="" />
+            <img loading="lazy" src={festivalimg} alt="" />
             <div className="w-full  absolute top-[40%] bg-[#b11a1fc3] py-4 flex items-center justify-center">
               <Link
                 to="/festival"
@@ -134,7 +134,7 @@ function Home() {
             </div>
           </div>
           <div className=" bg-[#c61d21] rounded-[30px] border-8 border-[#c61d21] relative">
-            <img src={yatraimg} alt="" />
+            <img loading="lazy" src={yatraimg} alt="" />
             <div className="w-full  absolute top-[40%] bg-[#b11a1fc3] py-4 flex items-center justify-center">
               <Link
                 onClick={() => window.scrollTo(0, 0)}
@@ -194,7 +194,12 @@ function Home() {
             {datas.map((data) => {
               return (
                 <div className=" bg-[#f9eadb]/90 rounded-[10px] border-2 border-[#c61d21] flex gap-4 items-center p-4 hover:scale-105 hover:bg-[#fbd3ab] transition">
-                  <img src={data.img} alt="" className="w-[50px] h-[50px] " />
+                  <img
+                    loading="lazy"
+                    src={data.img}
+                    alt=""
+                    className="w-[50px] h-[50px] "
+                  />
                   <Link
                     className="text-[#600e10] text-base font-bold font-['Lato']  m-0 text-start uppercase no-underline hover:underline"
                     onClick={() =>
@@ -238,6 +243,7 @@ function Home() {
                       onClick={() => window.scrollTo(0, 0)}
                     >
                       <img
+                        loading="lazy"
                         src={CircleImage}
                         alt="Circle Border"
                         className={`circle ${
@@ -245,6 +251,7 @@ function Home() {
                         }`}
                       />
                       <img
+                        loading="lazy"
                         src={item.src}
                         alt={item.title}
                         className="inner-image"
@@ -280,11 +287,17 @@ function Home() {
                     onClick={() => window.scrollTo(0, 0)}
                   >
                     <img
+                      loading="lazy"
                       src={CircleImage}
                       alt="Circle Border"
                       className={`circle ${rotatedIndex === 5 ? "rotate" : ""}`}
                     />
-                    <img src={Sevak} className="inner-image" alt="sevak" />
+                    <img
+                      loading="lazy"
+                      src={Sevak}
+                      className="inner-image"
+                      alt="sevak"
+                    />
                   </NavLink>
                 </div>
               </div>
@@ -314,26 +327,44 @@ function Home() {
           </h1>
           <NewsSlider />
         </div>
-        <div className="w-full pb-10">
-          <div className="container mx-auto px-4">
+        <div className="w-full pb-10 md:pl-20">
+          <div className="container mx-auto pl-12">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {stats.map((stat, index) => (
-                <div
-                  key={index}
-                  className={`flex flex-col items-center justify-center text-center ${
-                    index !== stats.length - 1
-                      ? "lg:border-r-2 border-gray-500"
-                      : ""
-                  }`}
-                >
-                  <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
-                    {stat.number}
-                  </span>
-                  <span className="text-gray-600 text-sm md:text-base">
-                    {stat.description}
-                  </span>
-                </div>
-              ))}
+              <div className="flex flex-col items-center justify-center text-center lg:border-r-2 border-gray-500">
+                <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
+                  112043+
+                </span>
+                <span className="text-gray-600 text-sm md:text-base">
+                  Vedic Books Given
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center justify-center text-center lg:border-r-2 border-gray-500">
+                <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
+                  56,000+
+                </span>
+                <span className="text-gray-600 text-sm md:text-base">
+                  KMS Travelled
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center justify-center text-center lg:border-r-2 border-gray-500">
+                <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
+                  6,687,907+
+                </span>
+                <span className="text-gray-600 text-sm md:text-base">
+                  Covid-19 Free Food Distributed
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center md:-ml-32 justify-center text-center">
+                <span className="text-4xl md:text-5xl  font-bold text-[#c61d21] mb-2">
+                  855+
+                </span>
+                <span className="text-gray-600 text-sm md:text-base">
+                  Places Travelled
+                </span>
+              </div>
             </div>
           </div>
         </div>

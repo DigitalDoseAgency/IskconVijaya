@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./MainBanner.css";
-import leftBg from "../../assets/images/leftBg.png";
-import rightBg from "../../assets/images/rightBg.png";
+import leftBg from "../../assets/images/leftBg.webp";
+import rightBg from "../../assets/images/rightBg.webp";
 
 const MainBanner = () => {
   const [showMore, setShowMore] = useState(false);
@@ -13,7 +13,7 @@ const MainBanner = () => {
   return (
     <>
       <div className="banner d-flex pb-4">
-        <img src={leftBg} alt="Left bg" className="left-bg" />
+        <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" />
         <div className="text-center content">
           <span>ABOUT ISKCON</span>
           <h2 className="headline mt-4 mb-4">
@@ -80,15 +80,15 @@ const MainBanner = () => {
                   </h5>
                 </>
               )}
-<h5>
-              <a className="readMore" onClick={toggleShowMore}>
-                {showMore ? "SHOW LESS <<" : "READ MORE >>"}
-              </a>
+              <h5>
+                <a className="readMore" onClick={toggleShowMore}>
+                  {showMore ? "SHOW LESS <<" : "READ MORE >>"}
+                </a>
               </h5>
             </div>
           </div>
         </div>
-        <img src={rightBg} alt="Right bg" className="right-bg" />
+        <img loading="lazy" src={rightBg} alt="Right bg" className="right-bg" />
       </div>
     </>
   );

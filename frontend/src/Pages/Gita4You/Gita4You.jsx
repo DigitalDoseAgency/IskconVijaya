@@ -2,10 +2,10 @@ import React from "react";
 import "./style.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import heroSecImg from "./assets/heroSec.png";
-import gitaGrpImg from "./assets/gitaGrp.jpg";
-import endGrpImg from "./assets/endGrp.png";
-import jaapmalaImg from "./assets/jaapmala.png";
+import heroSecImg from "./assets/heroSec.webp";
+import gitaGrpImg from "./assets/gitaGrp.webp";
+import endGrpImg from "./assets/endGrp.webp";
+import jaapmalaImg from "./assets/jaapmala.webp";
 
 function Gita4You() {
   return (
@@ -14,7 +14,7 @@ function Gita4You() {
       <div className="w-full gita-container flex flex-col justify-center items-center">
         {/* First Section */}
         <div>
-          <img src={heroSecImg} alt="heroSecImg" />
+          <img loading="lazy" src={heroSecImg} alt="heroSecImg" />
         </div>
 
         {/* Second Section */}
@@ -61,7 +61,7 @@ function Gita4You() {
 
         {/* Third Section */}
         <div className="w-[95%] lg:w-[80%] mb-10 lg:my-16">
-          <img src={gitaGrpImg} alt="gita Grp Img" />
+          <img loading="lazy" src={gitaGrpImg} alt="gita Grp Img" />
         </div>
 
         {/* Fourth Section */}
@@ -77,6 +77,7 @@ function Gita4You() {
         {/* Fifth Section */}
         <div className="w-[95%] lg:w-[80%] lg:mt-5 flex flex-col justify-center items-center border-2 border-solid border-black p-3  rounded-lg space-y-5 lg:space-y-10">
           <img
+            loading="lazy"
             src={endGrpImg}
             alt="end Grp Img"
             className="object-contain lg:p-4 p-2"
@@ -103,7 +104,7 @@ function Gita4You() {
 
         {/* sixth Section */}
         <div className="my-10 lg:my-20 w-[95%] lg:w-[80%]  flex flex-col justify-center items-center border-2 border-solid border-black p-3  rounded-lg space-y-5 lg:space-y-10">
-          <img src={jaapmalaImg} alt="jaapmala Img" />
+          <img loading="lazy" src={jaapmalaImg} alt="jaapmala Img" />
           <p className="text-xl lg:text-3xl text-black font-semibold">
             Japamala & Japabag for daily chanting
           </p>

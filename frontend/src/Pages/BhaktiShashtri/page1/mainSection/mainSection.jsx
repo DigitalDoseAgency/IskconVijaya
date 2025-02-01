@@ -1,5 +1,5 @@
 import React from "react";
-import guru from "../../img/16807694_1378471962242406_8392921627802468018_n1 1.png";
+import guru from "../../img/16807694_1378471962242406_8392921627802468018_n1 1.webp";
 import "./mainSection.css";
 
 const MainSection = () => {
@@ -24,6 +24,7 @@ const MainSection = () => {
           <div className="image-section">
             <div className="image-container">
               <img
+                loading="lazy"
                 src={guru}
                 alt="Spiritual Leader in Traditional Dress"
                 className="spiritual-image"

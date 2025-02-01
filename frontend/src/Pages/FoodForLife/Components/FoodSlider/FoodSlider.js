@@ -6,15 +6,15 @@ import "./FoodSlider.css";
 import ArrowRight from "./ArrowRight.svg";
 import ArrowLeft from "./ArrowLeft.svg";
 
-import image1 from "./assets/images/image1.jpg";
-import image2 from "./assets/images/image2.jpg";
-import image3 from "./assets/images/image3.jpg";
-import image4 from "./assets/images/image4.jpg";
-import image5 from "./assets/images/image5.jpg";
-import image6 from "./assets/images/image6.jpg";
-import image7 from "./assets/images/image7.jpg";
-import image8 from "./assets/images/image8.jpg";
-import image9 from "./assets/images/image9.jpg";
+import image1 from "./assets/images/image1.webp";
+import image2 from "./assets/images/image2.webp";
+import image3 from "./assets/images/image3.webp";
+import image4 from "./assets/images/image4.webp";
+import image5 from "./assets/images/image5.webp";
+import image6 from "./assets/images/image6.webp";
+import image7 from "./assets/images/image7.webp";
+import image8 from "./assets/images/image8.webp";
+import image9 from "./assets/images/image9.webp";
 
 const videos = [
   { image: image1 },
@@ -42,7 +42,12 @@ const NextArrow = (props) => {
       }}
       onClick={onClick}
     >
-      <img src={ArrowRight} alt="Next" style={{ width: "25px" }} />
+      <img
+        loading="lazy"
+        src={ArrowRight}
+        alt="Next"
+        style={{ width: "25px" }}
+      />
     </button>
   );
 };
@@ -62,7 +67,12 @@ const PrevArrow = (props) => {
       }}
       onClick={onClick}
     >
-      <img src={ArrowLeft} alt="Previous" style={{ width: "25px" }} />
+      <img
+        loading="lazy"
+        src={ArrowLeft}
+        alt="Previous"
+        style={{ width: "25px" }}
+      />
     </button>
   );
 };
@@ -106,7 +116,12 @@ const FoodSlider = () => {
         {videos.map((video, index) => (
           <div key={index} className="news-slide">
             <div className="newsCard" onClick={() => handleCardClick(index)}>
-              <img src={video.image} alt="News Image" className="news-img" />
+              <img
+                loading="lazy"
+                src={video.image}
+                alt="News Image"
+                className="news-img"
+              />
             </div>
           </div>
         ))}
@@ -114,7 +129,12 @@ const FoodSlider = () => {
       {isModalOpen && (
         <div className="modal-overlay" onClick={closeModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <img src={largeImage} alt="Large News" className="large-image" />
+            <img
+              loading="lazy"
+              src={largeImage}
+              alt="Large News"
+              className="large-image"
+            />
             <button className="close-button" onClick={closeModal}>
               <FontAwesomeIcon
                 icon={faXmark}

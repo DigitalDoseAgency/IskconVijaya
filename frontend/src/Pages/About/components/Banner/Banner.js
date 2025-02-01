@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Banner.css";
-import leftBg from "../../assets/images/leftBg.png";
-import rightBg from "../../assets/images/rightBg.png";
+import leftBg from "../../assets/images/leftBg.webp";
+import rightBg from "../../assets/images/rightBg.webp";
 
 const Banner = () => {
   const [showMore1, setShowMore1] = useState(false);
@@ -13,7 +13,7 @@ const Banner = () => {
   return (
     <>
       <div className="banner bannerNor d-flex pb-4">
-        <img src={leftBg} alt="Left bg" className="left-bg1" />
+        <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg1" />
         <div className="text-center content">
           <h2 className="headline mt-4 mb-4">
             History of the Hare Krishna Movement
@@ -23,12 +23,12 @@ const Banner = () => {
               <h5>
                 In 1965, at the age of 69,
                 <strong>A. C. Bhaktivedanta Swami Prabhupada</strong>
-                boarded the steamship ‘Jaladuta’ from  on his way to
-                United States. At an age when most people think of retiring
-                Srila Prabhupada undertook this arduous journey to fulfill the
-                mission of Lord Caitanya and follow the instruction of his
-                spiritual master Bhaktisiddhanta Saraswati Thakur to carry the
-                message of Bhagavad-gita and Srimad Bhagavatam to Western world.
+                boarded the steamship ‘Jaladuta’ from on his way to United
+                States. At an age when most people think of retiring Srila
+                Prabhupada undertook this arduous journey to fulfill the mission
+                of Lord Caitanya and follow the instruction of his spiritual
+                master Bhaktisiddhanta Saraswati Thakur to carry the message of
+                Bhagavad-gita and Srimad Bhagavatam to Western world.
               </h5>
               <br className={`${showMore1 ? "show" : "hide"}`} />
               <h5 className={`${showMore1 ? "show" : "hide"}`}>
@@ -55,15 +55,20 @@ const Banner = () => {
                 conducts special projects throughout the world, such as “Food
                 for Life”, the only free vegetarian relief program in the world.
               </h5>
-<h5>
-              <a className={`readMore showRead`} onClick={toggleShowMore1}>
-                {showMore1 ? "SHOW LESS <<" : "READ MORE >>"}
-              </a>
+              <h5>
+                <a className={`readMore showRead`} onClick={toggleShowMore1}>
+                  {showMore1 ? "SHOW LESS <<" : "READ MORE >>"}
+                </a>
               </h5>
             </div>
           </div>
         </div>
-        <img src={rightBg} alt="Right bg" className="right-bg1" />
+        <img
+          loading="lazy"
+          src={rightBg}
+          alt="Right bg"
+          className="right-bg1"
+        />
       </div>
     </>
   );

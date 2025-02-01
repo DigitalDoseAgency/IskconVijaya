@@ -1,5 +1,5 @@
 import { useState } from "react";
-import img1 from "./assets/img3.png";
+import img1 from "./assets/img3.webp";
 
 const SubmitButton = ({ loading }) => {
   return (
@@ -91,6 +91,7 @@ const RequestKrishnaPrasadForm = () => {
       {/* Left Side - Image */}
       <div className="w-[full] md:w-[40%] h-[300px] md:h-full ">
         <img
+          loading="lazy"
           src={img1}
           alt="Request Krishna Prasad"
           className="object-cover w-full h-full"

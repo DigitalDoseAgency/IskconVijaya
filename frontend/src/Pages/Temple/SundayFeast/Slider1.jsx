@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 
-import image1 from "./assets/image1.jpg";
-import image2 from "./assets/image2.jpg";
-import image3 from "./assets/image3.jpg";
-import image4 from "./assets/image4.jpg";
-import image5 from "./assets/image5.jpg";
-import image6 from "./assets/image6.jpg"; 
-import bg from "./assets/bg.jpg";
+import image1 from "./assets/image1.webp";
+import image2 from "./assets/image2.webp";
+import image3 from "./assets/image3.webp";
+import image4 from "./assets/image4.webp";
+import image5 from "./assets/image5.webp";
+import image6 from "./assets/image6.webp";
+import bg from "./assets/bg.webp";
 
 const Slider1 = () => {
   const slides = [
@@ -59,9 +59,7 @@ const Slider1 = () => {
         width: "100%",
       }}
     >
-      <h2
-        className="text-[#F3B01B] mb-5 text-5xl lg:text-6xl font-semibold  font-['Source Serif Pro', 'serif']"
-      >
+      <h2 className="text-[#F3B01B] mb-5 text-5xl lg:text-6xl font-semibold  font-['Source Serif Pro', 'serif']">
         What To Expect
       </h2>
 
@@ -74,23 +72,26 @@ const Slider1 = () => {
         >
           <div className="flex gap-[150px] mb-6 justify-center">
             {/* Show only the first image on mobile */}
-            {slides[currentSlide].images.slice(0, isMobile ? 1 : 2).map((img, index) => (
-              <img
-                key={index}
-                src={img}
-                alt={`Slide ${currentSlide + 1} Image ${index + 1}`}
-                className="object-cover rounded-lg shadow-lg"
-                style={{
-                  width: "450px",
-                  height: "300px",
-                  objectFit: "cover",
-                  borderTop: "5px solid white",
-                  borderBottom: "5px solid white",
-                  borderLeft: "10px solid white",
-                  borderRight: "10px solid white",
-                }}
-              />
-            ))}
+            {slides[currentSlide].images
+              .slice(0, isMobile ? 1 : 2)
+              .map((img, index) => (
+                <img
+                  loading="lazy"
+                  key={index}
+                  src={img}
+                  alt={`Slide ${currentSlide + 1} Image ${index + 1}`}
+                  className="object-cover rounded-lg shadow-lg"
+                  style={{
+                    width: "450px",
+                    height: "300px",
+                    objectFit: "cover",
+                    borderTop: "5px solid white",
+                    borderBottom: "5px solid white",
+                    borderLeft: "10px solid white",
+                    borderRight: "10px solid white",
+                  }}
+                />
+              ))}
           </div>
 
           <div
@@ -108,7 +109,7 @@ const Slider1 = () => {
                 fontSize: "24px",
                 fontWeight: "700",
                 fontFamily: "'Open Sans', sans-serif",
-                color: "#ffdebd"
+                color: "#ffdebd",
               }}
             >
               <span style={{ color: "#F3B01B" }}>
@@ -123,7 +124,6 @@ const Slider1 = () => {
       <button
         onClick={prevSlide}
         className="text-white rounded-full z-10 absolute left-0 transform -translate-y-1/3 flex items-center justify-center text-[50px] w-[150px] h-[150px] right-[100px]"
-        
       >
         &#8249;
       </button>

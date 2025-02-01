@@ -1,40 +1,13 @@
-// import React from "react";
 import "./style.css";
-// import gita1 from "./assets/gita1.png";
-// import gita2 from "./assets/gita2.png";
-// import mobPage from "./assets/mob-page.jpg";
-// import Header from "../../../Components/Header/Header";
-// import Footer from "../../../Components/Footer/Footer";
-
-// function GitaForYou() {
-//   return (
-//     <div className=" w-full">
-//       <Header />
-//       <div className="desktop w-full">
-//         <img src={gita1} alt="" />
-//         <img src={gita2} alt="" />
-//       </div>
-
-//       {/* <div className="mobile w-full">
-//         <img src={mobPage} alt="" />
-//       </div> */}
-//       <Footer />
-//     </div>
-//   );
-// }
-
-// export default GitaForYou;
-
 import React, { useEffect } from "react";
 import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
-import Krishna from "./assets/krishna.png";
-import background from "./assets/background.png";
-import headingImg from "./assets/firstThreeCombinedDesktopBg.png";
-import gitaImg from "./assets/gita.jpeg";
-import vishnuImg from "./assets/vishnu.jpeg";
-import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.png";
-import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.png";
+import background from "./assets/background.webp";
+import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
+import gitaImg from "./assets/gita.webp";
+import vishnuImg from "./assets/vishnu.webp";
+import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
+import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 
 function GitaForYou() {
   useEffect(() => {
@@ -77,6 +50,7 @@ function GitaForYou() {
             {/* Image - Full width on mobile (top) and 4 columns on desktop (right) */}
             <div className="md:col-span-4 md:order-last mb-6 md:mb-0">
               <img
+                loading="lazy"
                 src={gitaImg}
                 alt="Bhagavad Gita Course"
                 className="w-full rounded-lg object-cover shadow-[18px_20px_10px_#e09c89,_0_6px_6px_rgba(0,0,0,0.1),_0_0_0_1px_rgba(255,228,214,0.7)]"
@@ -120,6 +94,7 @@ function GitaForYou() {
                 <div className="md:w-1/2 relative">
                   <div className="w-full h-full gradient-mask">
                     <img
+                      loading="lazy"
                       src={vishnuImg}
                       alt="Krishna and Arjuna"
                       className="w-full h-full object-cover"
@@ -208,12 +183,14 @@ function GitaForYou() {
           </div>
           <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
             <img
+              loading="lazy"
               className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
               src={top}
               alt="Top Left Design"
               loading="lazy"
             />
             <img
+              loading="lazy"
               className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
               src={bottom}
               alt="Bottom Right Design"

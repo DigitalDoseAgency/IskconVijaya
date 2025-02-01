@@ -11,13 +11,11 @@
 }
 
 .mangal-arti {
-  background-image: url(./assets/images/background.png);
+  background-image: url(./assets/images/background.webp);
   object-fit: cover;
 }
 
-
-.card{
-  background: url(./assets/images/background2.png);
+.card {
+  background: url(./assets/images/background2.webp);
   object-fit: cover;
 }
-

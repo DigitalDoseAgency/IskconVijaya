@@ -1,19 +1,18 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import BannerImgMob from "./assets/banner-img-mob.png";
-import BannerImgDesk from "./assets/banner-img-mob2.png";
-import plateIcon from "./assets/plates.png";
-import clockIcon from "./assets/clock.png";
-import costIcon from "./assets/cost.png";
-import iskconIcon from "./assets/iskcon.png";
-import readMoreDesk from "./assets/readMoreDesk.png";
-import readMoreMob from "./assets/readMoreMob.png";
-import menuImgMob from "./assets/menuImgMob.png";
-import menuImgDesk from "./assets/menuImgDesk.png";
-import thirdbg from "./assets/bg3.jpg";
-import barcode1 from "./assets/barcode1.jpg";
-import barcode2 from "./assets/barcode2.jpg";
+import BannerImgDesk from "./assets/banner-img-mob2.webp";
+import plateIcon from "./assets/plates.webp";
+import clockIcon from "./assets/clock.webp";
+import costIcon from "./assets/cost.webp";
+import iskconIcon from "./assets/iskcon.webp";
+import readMoreDesk from "./assets/readMoreDesk.webp";
+import readMoreMob from "./assets/readMoreMob.webp";
+import menuImgMob from "./assets/menuImgMob.webp";
+import menuImgDesk from "./assets/menuImgDesk.webp";
+import thirdbg from "./assets/bg3.webp";
+import barcode1 from "./assets/barcode1.webp";
+import barcode2 from "./assets/barcode2.webp";
 import "./MahaKumbhMela.css";
 import axios from "axios";
 
@@ -49,6 +48,7 @@ function MahaKumbhMela() {
     mobile: "",
     dob: "",
     receive80G: false,
+    panNumber: "",
     receiveMahaPrasadam: false,
     selectedAnnaDaanAmount: null,
     selectedGitaDaanAmount: null,
@@ -214,6 +214,17 @@ function MahaKumbhMela() {
     e.preventDefault();
     if (!validateForm()) return;
 
+    if (
+      formData.donorName === "" ||
+      formData.email === "" ||
+      formData.mobile === "" ||
+      formData.dob === "" ||
+      (formData.want80G && formData.panNumber === "")
+    ) {
+      alert("Please enter all required fields");
+      return;
+    }
+
     const totalAmount = getTotalAmount();
     let isFormDataStored = false; // Flag to prevent duplicate storage
 
@@ -253,6 +264,7 @@ function MahaKumbhMela() {
           sevaDate: formData.sevaDate,
           honoureeName: formData.honoureeName,
           relationship: formData.relationship,
+          ...(formData.receive80G && { panNumber: formData.panNumber }),
         },
         handler: async function (response) {
           try {
@@ -332,6 +344,7 @@ function MahaKumbhMela() {
       mobile: formData.mobile,
       dob: formData.dob,
       receive80G: formData.receive80G,
+      panNumber: formData.panNumber,
       receiveMahaPrasadam: formData.receiveMahaPrasadam,
       ...(formData.receiveMahaPrasadam && {
         mahaPrasadamDetails: formData.mahaPrasadamDetails,
@@ -390,11 +403,16 @@ function MahaKumbhMela() {
       <div className="mahaKumbhMela">
         <div className="relative">
           <div className="w-full">
-            <img src={BannerImgDesk} alt="main Img" className="w-[100vw]" />
+            <img
+              loading="lazy"
+              src={BannerImgDesk}
+              alt="main Img"
+              className="w-[100vw]"
+            />
           </div>
           {/* <div className="bannerImg">
-            <img src={BannerImgMob} className="object-cover" />
-            <img src={BannerImgDesk} className="hidden xl:block object-cover" />
+            <img loading="lazy" src={BannerImgMob} className="object-cover" />
+            <img loading="lazy" src={BannerImgDesk} className="hidden xl:block object-cover" />
           </div> */}
           <div className="bannerData py-3 xl:absolute xl:top-1/2 xl:-translate-y-1/2 xl:px-8 font-Neuton">
             <p className="text-sm xl:text-3xl text-white text-shadow">
@@ -428,24 +446,24 @@ function MahaKumbhMela() {
         <div className="mainPage py-12 xl:pt-0">
           <div className="subBanner grid grid-cols-2 px-10 xl:px-0 gap-1 xl:flex">
             <div className="box">
-              <img src={plateIcon} />
+              <img loading="lazy" src={plateIcon} />
               <p>1 lakh + number of plates serverd daily</p>
             </div>
             <div className="box">
-              <img src={clockIcon} />
+              <img loading="lazy" src={clockIcon} />
               <p>11 AM TO 4 PM Annadaan Timing</p>
             </div>
             <div className="box">
-              <img src={costIcon} />
+              <img loading="lazy" src={costIcon} />
               <p>INR 50 Cost per Meal</p>
             </div>
             <div className="box">
-              <img src={iskconIcon} />
+              <img loading="lazy" src={iskconIcon} />
               <p>ISKCON Camp, sector 19, Gangoli Shivalaya Road</p>
             </div>
           </div>
           <div className="hidden xl:flex flex-col items-center pb-10">
-            <img src={readMoreDesk} className="w-2/3" />
+            <img loading="lazy" src={readMoreDesk} className="w-2/3" />
             <h3 className="text-black font-medium text-2xl w-[35%] text-center italic">
               “gaja turaga sahasraṁ gokulaṁ koṭi dānaṁ kanaka rajata pātram
               methini sāgarantham upaya kula viśuttam koṭi kanyā pradānaṁ nahi
@@ -725,12 +743,21 @@ function MahaKumbhMela() {
                     I would like to receive 80(G) Certificate
                   </label>
                   {show80GDetails && (
-                    <div>
-                      <p className="text-white text-[8px] text-left ml-6">
+                    <div className="mb-3">
+                      <p className="text-white text-[10px] text-left ml-2">
                         Finance Act 2021 mandates uploading donation details for
                         80(G) deductions. Ensure PAN and address details are
                         provided.
                       </p>
+                      <input
+                        type="text"
+                        name="panNumber"
+                        value={formData.panNumber}
+                        onChange={handleInputChange}
+                        placeholder="Pan Number *"
+                        className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400"
+                        required
+                      />
                     </div>
                   )}
 
@@ -894,7 +921,7 @@ function MahaKumbhMela() {
           </div>
           <div className="mainPage pt-20 xl:pt-0 xl:w-[58%]">
             <div className="xl:hidden readMore pt-20 flex flex-col items-center gap-6">
-              <img src={readMoreMob} className="px-3" />
+              <img loading="lazy" src={readMoreMob} className="px-3" />
               <h3 className="text-black font-medium text-base w-4/5 text-center italic">
                 “gaja turaga sahasraṁ gokulaṁ koṭi dānaṁ kanaka rajata pātram
                 methini sāgarantham upaya kula viśuttam koṭi kanyā pradānaṁ nahi
@@ -1032,8 +1059,13 @@ function MahaKumbhMela() {
               </div>
             </div>
             <div className="menu mx-3 mt-6 pb-24">
-              <img src={menuImgMob} className="w-full xl:hidden" />
               <img
+                loading="lazy"
+                src={menuImgMob}
+                className="w-full xl:hidden"
+              />
+              <img
+                loading="lazy"
                 src={menuImgDesk}
                 className="w-full hidden xl:block h-full"
               />
@@ -1133,9 +1165,21 @@ function MahaKumbhMela() {
                     ISCKONVIJAYAWADA@IDFCBANK
                   </p>
                 </div>
-                <img src={barcode1} alt="" width="200px" height="200px" />
+                <img
+                  loading="lazy"
+                  src={barcode1}
+                  alt=""
+                  width="200px"
+                  height="200px"
+                />
                 <span className="font-bold">OR</span>
-                <img src={barcode2} alt="" width="200px" height="200px" />
+                <img
+                  loading="lazy"
+                  src={barcode2}
+                  alt=""
+                  width="200px"
+                  height="200px"
+                />
               </div>
             </div>
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header/Header";
-import backgroundIng from "./assets/backgroundImg.png";
+import backgroundIng from "./assets/backgroundImg.webp";
 import axios from "axios";
 import { redirect, useParams } from "react-router-dom";
 

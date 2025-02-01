@@ -3,12 +3,12 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import "./GauSeva.css";
 import DonationForm from "./donationForm";
-import banner from "./assets/banner.png";
-import cow from "./assets/cow.png";
-import krishna from "./assets/krishna.png";
-import flower1 from "./assets/flower1.png";
-import flower2 from "./assets/flower2.png";
-import gaumobbg from "./assets/mobile/gaumobbg.png";
+import banner from "./assets/banner.webp";
+import cow from "./assets/cow.webp";
+import krishna from "./assets/krishna.webp";
+import flower1 from "./assets/flower1.webp";
+import flower2 from "./assets/flower2.webp";
+import gaumobbg from "./assets/mobile/gaumobbg.webp";
 
 const GauSeva = () => {
   const [copiedText, setCopiedText] = useState(null);
@@ -33,7 +33,7 @@ const GauSeva = () => {
       <Header />
       {/* banner */}
       <div className="relative bg-yellow-200 md:bg-none">
-        <img src={banner} alt="banner" />
+        <img loading="lazy" src={banner} alt="banner" />
         <div className="flex flex-col justify-center items-start absolute w-[50%] top-[4%] md:top-[18%] left-[5%] md:left-[15%] md:gap-4">
           <h3 className='text-black text-[6px] md:text-3xl font-semibold font-["Open Sans"] m-0 w-[110%] md:w-full'>
             "Whoever feeds the cow with grass and water every day derives the
@@ -68,7 +68,12 @@ const GauSeva = () => {
         {/* Krishna Description */}
 
         <div className="hidden md:flex w-[90%] mx-auto gap-2 border-2 border-[#c61d21] bg-[#fff2e2]  px-10 rounded-lg">
-          <img src={krishna} alt="krishna" className="w-[30%] " />
+          <img
+            loading="lazy"
+            src={krishna}
+            alt="krishna"
+            className="w-[30%] "
+          />
           <div className="flex flex-col items-start justify-center ">
             <h3 className="text-[#c61d21] text-[56px] font-bold font-['Open Sans'] text-start">
               Lord Krishna is described as
@@ -101,7 +106,7 @@ const GauSeva = () => {
             </p>
           </div>
           <div className="flex gap-1 items-center">
-            <img src={krishna} alt="" className="w-[30%]" />
+            <img loading="lazy" src={krishna} alt="" className="w-[30%]" />
             <p className="text-black text-[9px] font-normal font-['Open Sans'] text-start m-0">
               (Vishnu Purana 1.19.65), the well-wisher of cows. This was
               well-reflected in His care for cows as a cowherd boy in
@@ -139,7 +144,7 @@ const GauSeva = () => {
               lush green trees for cool breeze
             </p>
           </div>
-          <img src={cow} alt="" className="w-[30%]" />
+          <img loading="lazy" src={cow} alt="" className="w-[30%]" />
         </div>
 
         {/* Gaushal Mobile */}
@@ -171,18 +176,18 @@ const GauSeva = () => {
                 field, lush green trees for cool breeze
               </p>
             </div>
-            <img src={cow} alt="" className="w-[30%]" />
+            <img loading="lazy" src={cow} alt="" className="w-[30%]" />
           </div>
         </div>
 
         {/* Donatation */}
         <div className="w-[95%] md:w-full mx-auto donate md:pb-[2%]">
           <div className="w-full md:w-[70%] flex justify-between mx-auto items-center">
-            <img src={flower1} alt="" className="w-[20%]" />
+            <img loading="lazy" src={flower1} alt="" className="w-[20%]" />
             <h2 className="text-[#c61d21] text-base md:text-6xl font-bold font-['Open Sans'] m-0">
               Donate as your wish
             </h2>
-            <img src={flower2} alt="" className="w-[20%]" />
+            <img loading="lazy" src={flower2} alt="" className="w-[20%]" />
           </div>
           {/* donation section */}
           <div className="flex flex-col md:flex-row justify-around gap-3 w-full md:w-[90%] mx-auto">

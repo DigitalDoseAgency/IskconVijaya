@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import "./styles.css";
 import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
-import swamiphoto from "./assets/swamiphoto.png";
+import swamiphoto from "./assets/swamiphoto.webp";
 
 function Counselling() {
   useEffect(() => {
@@ -13,7 +13,6 @@ function Counselling() {
     <div>
       <Header />
       <div className="flex-col bg-[#ffecdb] md:mt-8">
-        {/* <img src={counselling1}  /> */}
         <div className="md:rounded-b-2xl rounded-none text-center bg-cover bg-center bg-no-repeat w-full overflow-hidden mb-3 background-container">
           <h1
             className="inline-block items-center justify-center mx-auto md:text-4xl text-[20px] md:pt-3 mt-1 bg-red text-white font-bold md:border-2 border-1 border-white py-2.5 px-10 shadow-lg "
@@ -38,9 +37,10 @@ function Counselling() {
             helping you navigate life’s challenges with wisdom and clarity
           </p>
         </div>
-        {/* <img src={counselling2}  /> */}
+        {/* <img loading="lazy" src={counselling2}  /> */}
         <div className="flex md:flex-row flex-col md:mt-12 mt-6 mx-auto items-center max-w-[85%]">
           <img
+            loading="lazy"
             src={swamiphoto}
             alt="swamiphoto"
             className="md:w-[487px] w-[339px] md:h-[720px] h-[416px]  bg-[#ffecdb] "
@@ -184,9 +184,6 @@ function Counselling() {
         </div>
         <Footer />
       </div>
-
-      {/* <div className="mobile w-full"><img src={mobPage}  /></div> */}
-      {/* <Footer /> */}
     </div>
   );
 }
