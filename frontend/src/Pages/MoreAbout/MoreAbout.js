@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./MoreAbout.css";
 import "@fontsource/source-sans-pro";
 import Header from "../../Components/Header/Header";
@@ -8,6 +8,10 @@ import img from "./assets/images/img.webp";
 import Banner from "./components/Banner/Banner";
 
 const MoreAbout = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <Header />

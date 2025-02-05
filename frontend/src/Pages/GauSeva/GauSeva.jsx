@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import "./GauSeva.css";
@@ -11,6 +11,10 @@ import flower2 from "./assets/flower2.webp";
 import gaumobbg from "./assets/mobile/gaumobbg.webp";
 
 const GauSeva = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const [copiedText, setCopiedText] = useState(null);
 
   const copyToClipboard = async (text, id) => {

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./style.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
@@ -8,14 +8,22 @@ import endGrpImg from "./assets/endGrp.webp";
 import jaapmalaImg from "./assets/jaapmala.webp";
 
 function Gita4You() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <Header />
       <div className="w-full gita-container flex flex-col justify-center items-center">
         {/* First Section */}
-        <div>
-          <img loading="lazy" src={heroSecImg} alt="heroSecImg" />
-        </div>
+
+        <img
+          loading="lazy"
+          src={heroSecImg}
+          alt="heroSecImg"
+          className="full-width-image"
+        />
 
         {/* Second Section */}
         <div className="lg:mt-10 p-3 flex flex-col justify-center items-center">

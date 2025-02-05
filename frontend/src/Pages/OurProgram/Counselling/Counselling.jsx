@@ -12,7 +12,7 @@ function Counselling() {
   return (
     <div>
       <Header />
-      <div className="flex-col bg-[#ffecdb] md:mt-8">
+      <div className="flex-col bg-[#ffecdb] md:mt-12">
         <div className="md:rounded-b-2xl rounded-none text-center bg-cover bg-center bg-no-repeat w-full overflow-hidden mb-3 background-container">
           <h1
             className="inline-block items-center justify-center mx-auto md:text-4xl text-[20px] md:pt-3 mt-1 bg-red text-white font-bold md:border-2 border-1 border-white py-2.5 px-10 shadow-lg "

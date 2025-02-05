@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
@@ -22,6 +22,10 @@ import comfort4 from "./assets/image/comfor_care_4.webp";
 import styles from "./SriLanka.module.css";
 import Phone from "./assets/image/phone.webp";
 const SriLanka = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <Header />
