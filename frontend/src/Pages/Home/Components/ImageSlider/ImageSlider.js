@@ -13,14 +13,14 @@ const ImageSlider = () => {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   const slides = [
-    {
-      img: anniversaryImg,
-      link: "/anniversary",
-    },
-    {
-      img: MahaKumbhMela,
-      link: "/MahaKumbhMela",
-    },
+    // {
+    //   img: anniversaryImg,
+    //   link: "/anniversary",
+    // },
+    // {
+    //   img: MahaKumbhMela,
+    //   link: "/MahaKumbhMela",
+    // },
     {
       img: image1,
       link: "/gita4You",
@@ -50,7 +50,7 @@ const ImageSlider = () => {
   };
 
   return (
-    <div className="relative w-full mx-auto overflow-hidden max-h-screen">
+    <div className="relative w-full mx-auto overflow-hidden max-h-full">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -74,7 +74,7 @@ const ImageSlider = () => {
       ))}
 
       {/* Navigation Buttons - Modified for visibility */}
-      <button
+      {/* <button
         onClick={prevSlide}
         className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
                  hover:bg-black/70 transition-colors duration-300 z-20"
@@ -116,7 +116,7 @@ const ImageSlider = () => {
             d="M9 5l7 7-7 7"
           />
         </svg>
-      </button>
+      </button> */}
 
       {/* Slide Indicators */}
       {/* <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">

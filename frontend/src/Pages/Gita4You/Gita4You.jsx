@@ -12,6 +12,10 @@ function Gita4You() {
     window.scrollTo(0, 0);
   }, []);
 
+  const handleClick = () => {
+    window.location.href = "https://www.iskconvjagita4you.org/";
+  };
+
   return (
     <>
       <Header />
@@ -38,7 +42,10 @@ function Gita4You() {
             Classes Start from{" "}
             <span className="font-bold">21 October 2025</span>
           </p>
-          <button className="w-[75%] lg:w-[45%] lg:text-xl lg:font-semibold bg-[#C61D21] p-2 text-white rounded-lg">
+          <button
+            onClick={handleClick}
+            className="w-[75%] lg:w-[45%] lg:text-xl lg:font-semibold bg-[#C61D21] p-2 text-white rounded-lg"
+          >
             Register Now
           </button>
           <p className="text-black text-base lg:text-2xl mt-2">

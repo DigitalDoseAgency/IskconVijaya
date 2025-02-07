@@ -1,12 +1,21 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../Header/Header.js";
 import Footer from "../Footer/Footer.js";
 import banner from "./assets/banner.webp";
 import bg from "./assets/bg.webp";
 import paths from "./course.js";
 import "./course.css";
-
+import { useNavigate } from "react-router-dom";
 function Courses() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleCardClick = (link) => {
+    navigate(link);
+  };
   return (
     <div>
       <Header />
@@ -40,19 +49,20 @@ function Courses() {
           </p>
         </div>
 
-        <div className=" grid grid-cols-1 md:grid-cols-2 box gap-5  md:gap-14 ">
+        <div className="grid grid-cols-1 md:grid-cols-2 box gap-5 md:gap-14">
           {paths.map((path) => (
             <div
-              className=" bg-[#f6f2e8] rounded-xl md:rounded-[25px]  shadow-[-1px_6px_10.6px_7px_rgba(0,0,0,0.25)]"
+              onClick={() => handleCardClick(path.link)}
+              className="bg-[#f6f2e8] rounded-xl md:rounded-[25px] shadow-[-1px_6px_10.6px_7px_rgba(0,0,0,0.25)] cursor-pointer transition-transform hover:scale-105"
               key={path.id}
             >
               <img
                 loading="lazy"
                 src={path.Image}
-                alt=""
-                className="w-[110%] "
+                alt={path.title}
+                className="w-[110%]"
               />
-              <p className="text-[#c61d21] text-base md:text-4xl font-semibold font-['Poppins']  content m-0">
+              <p className="text-[#c61d21] text-base md:text-4xl font-semibold font-['Poppins'] content m-0">
                 {path.title}
               </p>
             </div>

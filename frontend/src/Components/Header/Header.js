@@ -581,21 +581,21 @@ const Header = () => {
                 </li>
               </NavLink>
               <NavLink
-                to="/VaikuntaEkadashi"
-                className="nav-Link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">VAIKUNTA EKADASHI</span>
-                </li>
-              </NavLink>
-              <NavLink
                 to="/MahaKumbhMela"
                 className="nav-link"
                 activeClassName="active"
               >
                 <li>
                   <span className="dropdown-item">MAHA KUMBH MELA</span>
+                </li>
+              </NavLink>
+              <NavLink
+                to="/VaikuntaEkadashi"
+                className="nav-Link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">VAIKUNTA EKADASHI</span>
                 </li>
               </NavLink>
               <NavLink

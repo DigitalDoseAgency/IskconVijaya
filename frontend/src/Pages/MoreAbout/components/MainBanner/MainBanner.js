@@ -12,7 +12,7 @@ const MainBanner = () => {
 
   return (
     <>
-      <div className="banner d-flex pb-4">
+      <div className="banner d-flex pb-4 sm:pt-10">
         <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" />
         <div className="text-center content">
           <span>LEARN MORE ABOUT THE ISKCON</span>

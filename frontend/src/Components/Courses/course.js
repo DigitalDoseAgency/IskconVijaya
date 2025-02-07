@@ -10,31 +10,37 @@ const paths = [
     id: 1,
     title: "YOUTH PREACHING",
     Image: img1,
+    link: "/YouthSeminar",
   },
   {
     id: 2,
     title: "CONGREGATION PREACHING",
     Image: img2,
+    link: "/BhaktiVriksha",
   },
   {
     id: 3,
     title: "BHAGVAD GITA COURSES",
     Image: img3,
+    link: "/GitaForYou",
   },
   {
     id: 4,
     title: "CHILDREN PREACHING",
     Image: img4,
+    link: "/GopalaFunSchool",
   },
   {
     id: 5,
     title: "CORPORATE PROGRAMMES",
     Image: img5,
+    link: "/CorporateProgrammes",
   },
   {
     id: 6,
     title: "SOCIAL WORK",
     Image: img6,
+    link: "#",
   },
 ];
 
