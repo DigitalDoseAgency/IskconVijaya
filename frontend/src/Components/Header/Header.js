@@ -264,7 +264,7 @@ const Header = () => {
                 </li>
               </NavLink>
               <NavLink
-                to="/gita4You"
+                to="/gita4youregistration"
                 className="nav-link"
                 activeClassName="active"
               >
