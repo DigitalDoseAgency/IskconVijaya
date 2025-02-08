@@ -70,10 +70,6 @@ root.render(
           <Route path="/BhaktiVriksha" element={<BhaktiVriksha />} />
           <Route path="/YouthSeminar" element={<YouthSeminar />} />
           <Route path="/GitaForYou" element={<GitaForYou />} />
-          <Route
-            path="/gita4youregistration"
-            element={<Gita4YouRegistration />}
-          />
           <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />
           <Route path="/Counselling" element={<Counselling />} />
           <Route
@@ -92,7 +88,7 @@ root.render(
 
           {/*Temp Route */}
           <Route path="/donation-temp" element={<DonationTemp />} />
-          <Route path="/gita4You" element={<Gita4You />} />
+          <Route path="/gita4You" element={<Gita4YouRegistration />} />
           <Route path="/anniversary" element={<AnvIskcon />} />
 
           <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />

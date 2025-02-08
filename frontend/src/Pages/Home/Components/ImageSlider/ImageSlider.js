@@ -23,7 +23,7 @@ const ImageSlider = () => {
     // },
     {
       img: image1,
-      link: "/gita4youregistration",
+      link: "/gita4You",
     },
   ];
 
