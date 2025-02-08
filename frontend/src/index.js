@@ -43,6 +43,7 @@ import DonationTemp from "./Pages/Donation-temp/DonationTemp";
 import Gita4You from "./Pages/Gita4You/Gita4You";
 import AnvIskcon from "./Pages/23ANV/ANVIscon";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
+import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -69,6 +70,10 @@ root.render(
           <Route path="/BhaktiVriksha" element={<BhaktiVriksha />} />
           <Route path="/YouthSeminar" element={<YouthSeminar />} />
           <Route path="/GitaForYou" element={<GitaForYou />} />
+          <Route
+            path="/gita4youregistration"
+            element={<Gita4YouRegistration />}
+          />
           <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />
           <Route path="/Counselling" element={<Counselling />} />
           <Route
