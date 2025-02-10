@@ -39,8 +39,8 @@ function Program() {
           {/* Main Title */}
           <div className="text-center mb-6">
             <h2 className="text-4xl md:text-6xl font-semibold text-red mb-1">
-              Elevate your<span className="font-bold"> Corporate Culture</span>{" "}
-              with <span className="font-bold">ISKON Vijaywada</span>
+              Elevate your<span> Corporate Culture</span> with{" "}
+              <span>ISKCON Vijayawada</span>
             </h2>
           </div>
 

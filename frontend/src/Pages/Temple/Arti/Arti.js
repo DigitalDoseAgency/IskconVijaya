@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import "./Arti.css";
-import AartiImage from "./assets/images/Arti.webp";
+import AartiImage from "./assets/aartiImg.jpg";
 import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
 import flem from "./assets/images/flem.webp";
