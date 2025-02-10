@@ -86,7 +86,7 @@ function Gita4YouRegistration() {
               >
                 <div className="text-white text-center p-6 absolute top-1/2 left-1/2 transform -translate-x-[49%] -translate-y-[50%] w-[80%]">
                   <h3 className="font-semibold lg:mb-4 text-2xl xl:text-4xl">
-                    Feb 16 - March 5
+                    Feb 19 - March 8
                   </h3>
                   <div className="space-y-2 lg:space-y-5">
                     <h4 className="font-bold text-xl lg:text-3xl">
@@ -165,7 +165,7 @@ function Gita4YouRegistration() {
           </p>
 
           <p className="text-xl lg:text-3xl text-center font-bold text-black pb-8">
-            Classes Start from 16 February 2025
+            Classes Start from 19 February 2025
           </p>
 
           <button

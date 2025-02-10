@@ -329,10 +329,10 @@ function Home() {
         </div>
         <div className="w-full pb-10 md:pl-20">
           <div className="container mx-auto pl-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0">
               <div className="flex flex-col items-center justify-center text-center lg:border-r-2 border-gray-500">
                 <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
-                  112043+
+                  56084+
                 </span>
                 <span className="text-gray-600 text-sm md:text-base">
                   Vedic Books Given
@@ -341,28 +341,28 @@ function Home() {
 
               <div className="flex flex-col items-center justify-center text-center lg:border-r-2 border-gray-500">
                 <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
-                  56,000+
-                </span>
-                <span className="text-gray-600 text-sm md:text-base">
-                  KMS Travelled
-                </span>
-              </div>
-
-              <div className="flex flex-col items-center justify-center text-center lg:border-r-2 border-gray-500">
-                <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
                   6,687,907+
                 </span>
                 <span className="text-gray-600 text-sm md:text-base">
-                  Covid-19 Free Food Distributed
+                  Free Food Distributed
                 </span>
               </div>
 
-              <div className="flex flex-col items-center md:-ml-32 justify-center text-center">
-                <span className="text-4xl md:text-5xl  font-bold text-[#c61d21] mb-2">
-                  855+
+              <div className="flex flex-col items-center justify-center text-center lg:border-r-2 border-gray-500 lg:mt-5">
+                <span className="text-4xl md:text-5xl font-bold text-[#c61d21] mb-2">
+                  3,000+
                 </span>
                 <span className="text-gray-600 text-sm md:text-base">
-                  Places Travelled
+                  Grocery Kits Distributed During The Vijayawada Flood
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center md:-ml-32 justify-center text-center ">
+                <span className="text-4xl md:text-5xl  font-bold text-[#c61d21] mb-2 text-center lg:ml-24">
+                  40,000+
+                </span>
+                <span className="text-gray-600 text-sm md:text-base lg:ml-32">
+                  Participants Completed Gita4You Course
                 </span>
               </div>
             </div>
