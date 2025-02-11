@@ -2,73 +2,185 @@ import React from "react";
 import "./NityaSevak.css";
 
 const NityaSevak = () => {
+  const sevaOptions = [
+    {
+      title: "SAMPURNA SEVA",
+      amount: 10000,
+      paymentLink: "https://razorpay.com/sample-link-1",
+    },
+    {
+      title: "EKADSHI SEVA",
+      amount: 5000,
+      paymentLink: "https://razorpay.com/sample-link-2",
+    },
+    {
+      title: "VAISHNAV BHOJAN SEVA",
+      amount: 3000,
+      paymentLink: "https://razorpay.com/sample-link-3",
+    },
+    {
+      title: "MAHA AARTHI SEVA",
+      amount: 2116,
+      paymentLink: "https://razorpay.com/sample-link-4",
+    },
+    {
+      title: "GAV SEVA",
+      amount: 1500,
+      paymentLink: "https://razorpay.com/sample-link-5",
+    },
+    {
+      title: "ANDAAN SEVA",
+      amount: 2000,
+      paymentLink: "https://razorpay.com/sample-link-6",
+    },
+    {
+      title: "NIVEDANA SEVA",
+      amount: 1200,
+      paymentLink: "https://razorpay.com/sample-link-7",
+    },
+    {
+      title: "PUSHPA SEVA",
+      amount: 1200,
+      paymentLink: "https://razorpay.com/sample-link-8",
+    },
+    {
+      title: "MAHA RAJA BHOG SEVA",
+      amount: 1000,
+      paymentLink: "https://razorpay.com/sample-link-8",
+    },
+    {
+      title: "JAYA VIJAYA SEVA",
+      amount: 1000,
+      paymentLink: "https://razorpay.com/sample-link-8",
+    },
+  ];
+
+  const handleRegister = (link) => {
+    window.open(link, "_blank");
+  };
   return (
     <div className="nitya-sevak">
       <div className="pt-4">
         <h1 className="nitya-sevak-heading">Nitya Sevak</h1>
       </div>
-      <div className="container">
-        <div className="card-section col-12">
-          <div className="card">
-            <div className="card-head">
-              <h2>RADHA SHYAMSUNDAR SEVAK</h2>
-            </div>
-            <div className="card-content">
-              <h5>Monthly Contribution of ₹5000/-</h5>
-              <a href="https://rzp.io/rzp/Yo1FoWLQ">Register Now</a>
-            </div>
+      {/* <div className="grid grid-cols-2">
+        <div className="card">
+          <div className="card-head">
+            <h2>Sampurna Seva</h2>
           </div>
-
-          <div className="card">
-            <div className="card-head">
-              <h2>JAGANNADH SEVAK</h2>
-            </div>
-            <div className="card-content">
-              <h5>Monthly Contribution of ₹3000/-</h5>
-              <a href="https://rzp.io/rzp/fiPOKncP">Register Now</a>
-            </div>
-          </div>
-
-          <div className="card">
-            <div className="card-head">
-              <h2>BALADEV SEVAK</h2>
-            </div>
-            <div className="card-content">
-              <h5>Monthly Contribution of ₹2500/-</h5>
-              <a href="https://rzp.io/rzp/YoUg07w">Register Now</a>
-            </div>
+          <div className="card-content">
+            <h5>10,000 </h5>
+            <a href="https://rzp.io/rzp/Yo1FoWLQ">Register Now</a>
           </div>
         </div>
-        <div className="card-section col-12">
-          <div className="card">
-            <div className="card-head">
-              <h2>SUBHADRA SEVAK</h2>
-            </div>
-            <div className="card-content">
-              <h5>Monthly Contribution of ₹2000/-</h5>
-              <a href="https://rzp.io/rzp/uXpBQyR">Register Now</a>
-            </div>
-          </div>
 
-          <div className="card">
-            <div className="card-head">
-              <h2>SUDARSHAN SEVAK</h2>
-            </div>
-            <div className="card-content">
-              <h5>Monthly Contribution of ₹1500/-</h5>
-              <a href="https://rzp.io/rzp/YKb2qhlh">Register Now</a>
-            </div>
+        <div className="card">
+          <div className="card-head">
+            <h2>Ekadshi Seva</h2>
           </div>
+          <div className="card-content">
+            <h5>Monthly Contribution of ₹3000/-</h5>
+            <a href="https://rzp.io/rzp/fiPOKncP">Register Now</a>
+          </div>
+        </div>
 
-          <div className="card">
-            <div className="card-head">
-              <h2>PRABHUPADA SEVAK</h2>
-            </div>
-            <div className="card-content">
-              <h5>Monthly Contribution of ₹1000/-</h5>
-              <a href="https://rzp.io/rzp/1YR028lc">Register Now</a>
-            </div>
+        <div className="card">
+          <div className="card-head">
+            <h2>BALADEV SEVAK</h2>
           </div>
+          <div className="card-content">
+            <h5>Monthly Contribution of ₹2500/-</h5>
+            <a href="https://rzp.io/rzp/YoUg07w">Register Now</a>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-head">
+            <h2>SUBHADRA SEVAK</h2>
+          </div>
+          <div className="card-content">
+            <h5>Monthly Contribution of ₹2000/-</h5>
+            <a href="https://rzp.io/rzp/uXpBQyR">Register Now</a>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-head">
+            <h2>SUDARSHAN SEVAK</h2>
+          </div>
+          <div className="card-content">
+            <h5>Monthly Contribution of ₹1500/-</h5>
+            <a href="https://rzp.io/rzp/YKb2qhlh">Register Now</a>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-head">
+            <h2>PRABHUPADA SEVAK</h2>
+          </div>
+          <div className="card-content">
+            <h5>Monthly Contribution of ₹1000/-</h5>
+            <a href="https://rzp.io/rzp/1YR028lc">Register Now</a>
+          </div>
+        </div>
+      </div> */}
+
+      {/* <div className="min-h-screen flex items-center justify-center p-1 lg:p-4">
+        <div className="grid grid-cols-2 gap-2">
+          {sevaOptions.map((seva, index) => (
+            <div
+              key={index}
+              className="rounded-2xl shadow-lg text-white text-center p-6"
+              style={{
+                border: "5.21px solid #C61D21",
+                background:
+                  "radial-gradient(50% 50% at 50% 50%, #C61D21 0%, #600E10 100%)",
+              }}
+            >
+              <h2 className="text-xl font-bold mb-4">{seva.title}</h2>
+              <hr className="w-full border-t-2 border-white opacity-90 my-4" />
+              <p className="text-lg font-medium mb-6">
+                ₹{seva.amount.toLocaleString()}
+              </p>
+              <button
+                className="text-red-700 font-semibold py-2 px-4 rounded-lg hover:bg-gray-200 transition underline underline-offset-4"
+                onClick={() => handleRegister(seva.paymentLink)}
+              >
+                Register Now
+              </button>
+            </div>
+          ))}
+        </div>
+      </div> */}
+      <div className="w-full flex items-center justify-center p-4">
+        <div className="sm:w-[80%] grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-28">
+          {sevaOptions.map((seva, index) => (
+            <div
+              key={index}
+              className="rounded-2xl shadow-lg text-white text-center relative lg:w-[80%]"
+              style={{
+                border: "5.21px solid #C61D21",
+                background:
+                  "radial-gradient(50% 50% at 50% 50%, #C61D21 0%, #600E10 100%)",
+              }}
+            >
+              <h2 className="text-xl lg:text-3xl font-bold pt-4 px-2">
+                {seva.title}
+              </h2>
+              <div className="w-full flex justify-center">
+                <hr className="w-full border-t-2 border-white opacity-80" />
+              </div>
+              <p className="text-2xl lg:text-2xl lg:my-8 font-medium mb-2">
+                ₹{seva.amount.toLocaleString()}
+              </p>
+              <button
+                className="text-red-700 lg:text-2xl lg:my-6 font-semibold py-3 rounded-lg underline underline-offset-4 lg:underline-offset-8"
+                onClick={() => handleRegister(seva.paymentLink)}
+              >
+                Register Now
+              </button>
+            </div>
+          ))}
         </div>
       </div>
     </div>
