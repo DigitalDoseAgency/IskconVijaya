@@ -276,14 +276,16 @@ function GitaForYou() {
               Join the 18-Day Gita4You Crash Course and embark on a journey of
               spiritual growth and self-realization.
             </p>
+            <a href="https://www.iskconvjagita4you.org/">
+              <button
+                variant="destructive"
+                size="lg"
+                className="bg-[#C61D21] text-lg md:text-3xl text-white font-semibold rounded-lg hover:bg-[#a01830]  px-8 py-2"
+              >
+                REGISTER NOW
+              </button>
+            </a>
 
-            <button
-              variant="destructive"
-              size="lg"
-              className="bg-[#C61D21] text-lg md:text-3xl text-white font-semibold rounded-lg hover:bg-[#a01830]  px-8 py-2"
-            >
-              REGISTER NOW
-            </button>
             <span className="text-red font-bold pl-4 block sm:inline">
               Seats are limited!
             </span>
