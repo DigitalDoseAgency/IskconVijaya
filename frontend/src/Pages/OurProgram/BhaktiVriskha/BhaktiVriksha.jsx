@@ -27,6 +27,13 @@ function BhaktiVriksha() {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Form Data Submitted:", formData);
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      address: "",
+      specialNote: "",
+    });
     // For now,i'm just printing the data
   };
 
@@ -35,20 +42,20 @@ function BhaktiVriksha() {
     window.scrollTo(0, 0);
   }, []);
   return (
-    <div>
+    <div
+      style={{ backgroundImage: `url(${bgImg})` }}
+      className="w-full bg-cover bg-center bg-no-repeat"
+    >
       <Header />
       <Page1 />
       <Page3 />
-      <div className="flex justify-center items-center min-h-screen">
-        <form
-          onSubmit={handleSubmit}
-          className="w-full max-w-md shadow-lg rounded-xl p-6 space-y-4 border-2 border-red-600"
-        >
-          <h2 className="text-center bg-red-600 text-white font-bold text-lg py-2 rounded-md">
+      <div className="w-[97%] h-auto flex justify-center items-center my-10 mx-auto relative">
+        <div className=" md:w-[70%] shadow-lg rounded-xl space-y-4 border-2 border-red md:text-2xl">
+          <h2 className="text-center bg-red text-white font-bold text-lg p-2 md:py-8 md:text-3xl rounded-md">
             Join Us And Be A Part Of This Growing Tree Of Devotion!
           </h2>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4 p-1 ">
             <div>
               <label className="block font-medium mb-1">Name</label>
               <input
@@ -56,7 +63,7 @@ function BhaktiVriksha() {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
+                className="w-full bg-transparent p-2 border-2 border-solid border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
               />
             </div>
             <div>
@@ -66,20 +73,20 @@ function BhaktiVriksha() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
+                className="w-full p-2 bg-transparent  border-2 border-solid border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4 p-1">
             <div>
-              <label className="block font-medium mb-1">Phone</label>
+              <label className="block font-medium mb-1 ml-1">Phone</label>
               <input
                 type="text"
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
+                className="w-full p-2 bg-transparent  border-2 border-solid border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
               />
             </div>
             <div>
@@ -89,29 +96,29 @@ function BhaktiVriksha() {
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
-                className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
+                className="w-full p-2  bg-transparent  border-2 border-solid border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-medium mb-1">Special Note</label>
+            <label className="block font-medium mb-1 ml-1">Special Note</label>
             <textarea
               name="specialNote"
               value={formData.specialNote}
               onChange={handleChange}
-              className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
+              className="w-full p-2  bg-transparent  border-2 border-solid border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
               rows="3"
             ></textarea>
           </div>
 
           <button
-            type="submit"
-            className="w-full bg-red-600 text-white font-bold py-2 px-4 rounded-md hover:bg-red-700 transition"
+            onClick={handleSubmit}
+            className="w-full bg-red text-white font-bold py-2 px-2 rounded-md"
           >
-            Submit
+            Submit {">"}
           </button>
-        </form>
+        </div>
       </div>
       <Footer />
     </div>
