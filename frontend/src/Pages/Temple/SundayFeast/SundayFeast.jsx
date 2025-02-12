@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Slider1 from "./Slider1";
 import "./sundayfeast.css";
 import img5 from "./assets/img5.webp";
@@ -10,8 +10,38 @@ import img3 from "./assets/img3.webp";
 import img4 from "./assets/img4.webp";
 import { CgMail } from "react-icons/cg";
 import Slider2 from "./Slider2";
+import form_bottom from "./assets/form-bottom.png";
 
 function SundayFeast() {
+  // form data Storing
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    specialNote: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      address: "",
+      specialNote: "",
+    });
+    // For future use
+  };
+
   useEffect(() => {
     // Scroll to top on component mount
     window.scrollTo(0, 0);
@@ -149,13 +179,80 @@ function SundayFeast() {
           </div>
         </div>
 
-        {/* How to Participate */}
-        <div className="w-[382px] h-[629px] lg:w-[88.37rem] lg:h-[35.25rem] bg-[#fff1df]/40 rounded-[5.19px] lg:rounded-xl border-4 border-[#c61d21] lg:my-24 my-7 mx-auto">
-          <div className=" h-[44.66px] lg:w-full lg:h-[115px] bg-[#c61d21] flex items-center justify-center  ">
-            <p className=" text-white text-base lg:text-[1.95rem] font-bold font['Open Sans'] text-center">
-              How to Participate
-            </p>
+        {/* Join Us Section */}
+        <div className="w-[97%] lg:w-[84%] flex flex-col justify-center mt-10 mx-auto rounded-md border-2 border-red md:text-3xl">
+          <h2 className="text-center bg-red text-white font-bold text-lg p-2 md:p-8 md:text-4xl lg:mb-5">
+            Join Us And Be A Part Of This Growing Tree Of Devotion!
+          </h2>
+          <p className="text-sm lg:text-3xl p-2 lg:mb-8 lg:text-center font-semibold">
+            Be a part of our Saturday Satsang at ISKCON Sri Jagannath Mandir.
+            Together, let us chant, learn, and serve in the spirit of devotion.
+          </p>
+
+          <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
+            <div>
+              <label className="block font-medium mb-1 ">Name</label>
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                className="w-full lg:w-[90%] bg-transparent p-2 border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              />
+            </div>
+            <div>
+              <label className="block font-medium mb-1">Email</label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              />
+            </div>
           </div>
+
+          <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
+            <div>
+              <label className="block font-medium mb-1 ml-1 ">Phone</label>
+              <input
+                type="text"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              />
+            </div>
+            <div>
+              <label className="block font-medium mb-1">Address</label>
+              <input
+                type="text"
+                name="address"
+                value={formData.address}
+                onChange={handleChange}
+                className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              />
+            </div>
+          </div>
+
+          <div className="p-1 lg:w-[90%] mx-auto">
+            <label className="block font-medium mb-1 ml-1">Special Note</label>
+            <textarea
+              name="specialNote"
+              value={formData.specialNote}
+              onChange={handleChange}
+              className="w-full lg:mb-5 p-2 bg-transparent border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <button
+            onClick={handleSubmit}
+            className="w-full lg:w-[90%] mx-auto mb-3 lg:mb-5 bg-red lg:text-4xl text-white font-bold py-2 px-2 lg:rounded-md"
+          >
+            Submit {">"}
+          </button>
+
           <div className="w-[338px]  lg:w-[87.43rem] lg:h-[14.31rem] justify-center items-start gap-4 inline-flex flex-col lg:flex-row mt-2 mb-9  pl-7 lg:px-7">
             <div className="w-full lg:w-[22.87rem] h-[145px] lg:h-[14.31rem] relative bg-[#fff0dc] rounded-xl border-2 border-[#c20000] flex-col justify-start items-start flex lg:py-5 py-2 px-4 lg:px-7">
               <div className="w-[60px] lg:w-[5.43rem] text-[#c61d21] text-2xl lg:text-4xl font-bold font-['Lato'] leading-[38px] lg:leading-9">
@@ -185,13 +282,6 @@ function SundayFeast() {
               </div>
             </div>
           </div>
-
-          <p className="text-black text-start text-base lg:text-4xl font-normal font-['Open Sans'] capitalize leading-7 lg:leading-[3.18rem] w-[319px] lg:w-[71.30rem] lg:h-[6.5rem] mx-auto">
-            Be A Part Of{" "}
-            <span className="font-semibold">Out Saturday Satsang</span> At{" "}
-            <span className="font-semibold">ISKCON Sri Jagannath Mandir.</span>{" "}
-            Together, let us chant, learn, and serve in the spirit of devotion.
-          </p>
         </div>
       </div>
 

@@ -1,6 +1,5 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./styles.css";
-
 import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
 import grpImg from "./assets/Group 1707480031 (1).webp";
@@ -12,6 +11,35 @@ import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-
 import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 
 function GopalaFunSchool() {
+  // form data Storing
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    specialNote: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // For future use
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      address: "",
+      specialNote: "",
+    });
+  };
+
   useEffect(() => {
     // Scroll to top on component mount
     window.scrollTo(0, 0);
@@ -188,14 +216,12 @@ function GopalaFunSchool() {
               className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
               src={top}
               alt="Top Left Design"
-              loading="lazy"
             />
             <img
               loading="lazy"
               className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
               src={bottom}
               alt="Bottom Right Design"
-              loading="lazy"
             />
           </div>
         </div>
@@ -230,6 +256,76 @@ function GopalaFunSchool() {
               </p>
             </div>
           </div>
+        </div>
+
+        <div className="w-[97%] lg:w-[78%] flex flex-col justify-center mt-10 mx-auto rounded-md border-2 border-red md:text-3xl">
+          <h2 className="text-center bg-red text-white font-bold text-lg p-2 md:p-8 md:text-4xl lg:mb-5">
+            Join Us And Be A Part Of This Growing Tree Of Devotion!
+          </h2>
+
+          <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
+            <div>
+              <label className="block font-medium mb-1 ">Name</label>
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                className="w-full lg:w-[90%] bg-transparent p-2 border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              />
+            </div>
+            <div>
+              <label className="block font-medium mb-1">Email</label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
+            <div>
+              <label className="block font-medium mb-1 ml-1 ">Phone</label>
+              <input
+                type="text"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              />
+            </div>
+            <div>
+              <label className="block font-medium mb-1">Address</label>
+              <input
+                type="text"
+                name="address"
+                value={formData.address}
+                onChange={handleChange}
+                className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              />
+            </div>
+          </div>
+
+          <div className="p-1 lg:w-[90%] mx-auto">
+            <label className="block font-medium mb-1 ml-1">Special Note</label>
+            <textarea
+              name="specialNote"
+              value={formData.specialNote}
+              onChange={handleChange}
+              className="w-full lg:mb-5 p-2 bg-transparent border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <button
+            onClick={handleSubmit}
+            className="w-full lg:w-[90%] mx-auto lg:mb-5 bg-red lg:text-4xl text-white font-bold py-2 px-2 lg:rounded-md"
+          >
+            Submit {">"}
+          </button>
         </div>
       </div>
       <Footer />
