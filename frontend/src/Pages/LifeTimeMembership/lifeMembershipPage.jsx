@@ -43,14 +43,14 @@ const LifeMembershipPage = () => {
         >
           <div className="firstPart text-center flex flex-column items-center justify-center pt-2 px-4 ">
             <h1 className="text-[50px] text-orange font-bold pt-2 pb-3">
-              Welcome to ISCKON vijayawada
+              Welcome to ISKCON Vijayawada
             </h1>
             <p className="md:text-[26px] text-[16px] w-full text-justify font-semibold md:max-w-[90%]  md:leading-9 md:text-center text-red tracking-none ">
               ISKCON is a non-profit organization that works for social welfare.
               ISKCON has only one aim and that is spreading the values and
-              teachings of our Vedas. ISKCON Vijaywada is a beautiful place for
+              teachings of our Vedas. ISKCON Vijayawada is a beautiful place for
               gaining such values and for making your life even more fruitful
-              and meaningful. It isan unique VCEC or Vedic and cultural
+              and meaningful. It is an unique VCEC or Vedic and cultural
               Education Center. It is located in the heart of a cosmopolitan
               city. This center is determinedly trying to build up the spiritual
               and ethical fabric of society with the help of different cultural
@@ -67,16 +67,16 @@ const LifeMembershipPage = () => {
           </div>
           <div className="secondPart mt-3 items-center px-3">
             <h2 className="leading-tight md:leading-9 text-center pb-2.5 md:text-[42px] text-[32px] bg-[radial-gradient(circle,_#C61D21,_#AA191C,_#600E10)] bg-clip-text text-transparent text-4xl font-bold">
-              Why take a Lifetime Membership from ISKCON Vijaywada?
+              Why take a Lifetime Membership from ISKCON Vijayawada?
             </h2>
             <p className="w-full text-justify md:text-center md:justify-center pt-2.5 md:text-[26px] text-[18px] max-w-[95%] mx-auto md:leading-9 tracking-none font-normal text-black ">
-              Choosing a lifelong membership at ISKCON Vijaywada represents a
+              Choosing a lifelong membership at ISKCON Vijayawada represents a
               commitment to spiritual growth and service. By becoming a patron,
               you will gain personal benefits while actively contributing to the
               global propagation of Krishna awareness.
             </p>
             <p className="w-full text-justify md:text-center md:text-[26px] text-[18px] max-w-[95%] md:max-w-[60%] mx-auto md:leading-9 tracking-none font-normal text-black ">
-              Begin this revolutionary journey with ISKCON Vijayavada and enjoy
+              Begin this revolutionary journey with ISKCON Vijayawada and enjoy
               a lifetime of spiritual importance.
             </p>
 
@@ -88,7 +88,7 @@ const LifeMembershipPage = () => {
               residence. Embrace the spiritual journey without restrictions.
             </p>
             <p className="md:text-[28px] text-[16px] w-full text-justify md:justify-center  max-w-[95%] leading-2 tracking-normal md:text-center mx-auto text-red">
-              Choosing a lifelong membership at ISKCON Vijaywada represents a
+              Choosing a lifelong membership at ISKCON Vijayawada represents a
               commitment to spiritual growth and service. By becoming a patron,
               you will gain personal benefits while actively contributing to the
               global propagation of Krishna awareness.
@@ -195,7 +195,7 @@ const LifeMembershipPage = () => {
                 />
                 <div>
                   <h3 className="mb-3 md:text-3xl text-2xl bg-[radial-gradient(circle,_#C61D21,_#AA191C,_#600E10)] bg-clip-text text-transparent">
-                    Contribution to Iskcon Vijaywada Temple{" "}
+                    Contribution to Iskcon Vijayawada Temple{" "}
                   </h3>
                   <p className="md:text-xl text-base w-full text-justify leading-2 tracking-none font-normal text-black flex md:text-left">
                     Your generous donation is crucial in constructing the Iskcon

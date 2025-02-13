@@ -252,7 +252,7 @@ function SaturdaySatsang() {
             onClick={handleSubmit}
             className="w-full lg:w-[90%] mx-auto lg:mb-5 bg-red lg:text-4xl text-white font-bold py-2 px-2 lg:rounded-md"
           >
-            Submit {">"}
+            Submit
           </button>
         </div>
       </div>

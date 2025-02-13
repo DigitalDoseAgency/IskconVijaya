@@ -61,7 +61,6 @@ function SundayFeast() {
         </h1> */}
         <div className="flex items-center  flex-col lg:flex-row lg:mt-7">
           <img
-            loading="lazy"
             src={img5}
             className="w-[304px] h-[193px] lg:w-[850px] lg:h-[540px] "
             alt=""
@@ -96,7 +95,6 @@ function SundayFeast() {
           </h2>
           <div className="flex items-center justify-center gap-1 lg:gap-8  flex-col lg:flex-row ">
             <img
-              loading="lazy"
               src={img1}
               className="w-[189px] lg:w-[27.93rem] h-[110px] lg:h-[16.31rem] "
               alt=""
@@ -126,7 +124,6 @@ function SundayFeast() {
           <div className="flex flex-col lg:flex-row gap-6 items-center justify-center mt-12">
             <div className="w-full lg:w-[41.68rem] flex-col flex justify-center items-center gap-6 lg:gap-14 ">
               <img
-                loading="lazy"
                 src={img2}
                 alt=""
                 className=" lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
@@ -144,7 +141,6 @@ function SundayFeast() {
 
             <div className="w-full lg:w-[41.68rem]  flex-col flex justify-center items-center gap-6 lg:gap-14 ">
               <img
-                loading="lazy"
                 src={img3}
                 alt=""
                 className="w-[305px] lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
@@ -161,7 +157,6 @@ function SundayFeast() {
             </div>
             <div className="w-full lg:w-[41.68rem]  flex-col flex justify-center items-center gap-6 lg:gap-14 ">
               <img
-                loading="lazy"
                 src={img4}
                 alt=""
                 className="w-[305px] lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
@@ -250,7 +245,7 @@ function SundayFeast() {
             onClick={handleSubmit}
             className="w-full lg:w-[90%] mx-auto mb-3 lg:mb-5 bg-red lg:text-4xl text-white font-bold py-2 px-2 lg:rounded-md"
           >
-            Submit {">"}
+            Submit
           </button>
 
           <div className="w-[338px]  lg:w-[87.43rem] lg:h-[14.31rem] justify-center items-start gap-4 inline-flex flex-col lg:flex-row mt-2 mb-9  pl-7 lg:px-7">

@@ -17,7 +17,7 @@ import ImageSlider from "./Components/ImageSlider/ImageSlider";
 import { Link, NavLink } from "react-router-dom";
 import courseimg from "./assets/coures.webp";
 import festivalimg from "./assets/festival.webp";
-import yatraimg from "./assets/yatra.webp";
+import yatraimg from "./assets/images/yatra.jpg";
 import lord from "./assets/lord.webp";
 import datas from "./joiningformcontect";
 import SpeakWithPriestForm from "./Components/formsection/SpeakWithPriestForm";
@@ -134,7 +134,12 @@ function Home() {
             </div>
           </div>
           <div className=" bg-[#c61d21] rounded-[30px] border-8 border-[#c61d21] relative">
-            <img loading="lazy" src={yatraimg} alt="" />
+            <img
+              loading="lazy"
+              className="w-[100%] h-[100%] object-cover"
+              src={yatraimg}
+              alt=""
+            />
             <div className="w-full  absolute top-[40%] bg-[#b11a1fc3] py-4 flex items-center justify-center">
               <Link
                 onClick={() => window.scrollTo(0, 0)}
