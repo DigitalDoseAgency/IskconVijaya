@@ -409,10 +409,10 @@ const LifeMembershipPage = () => {
                   </button>
                 </li>
                 <li className="md:text-2xl text-base  leading-2 tracking-none font-bold text-black">
-                  <span className=" text-[#C61D21]">IFSC Code:</span> HDFC00568
+                  <span className=" text-[#C61D21]">IFSC Code:</span> HDFC000568
                   <button
                     class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                    onClick={() => copyToClipboard("HDFC00568", "ifscCode")}
+                    onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
                   >
                     {copiedText === "ifscCode" ? "Copied!" : "Copy"}
                   </button>

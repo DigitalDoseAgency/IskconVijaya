@@ -153,11 +153,14 @@ const NityaSevak = () => {
         </div>
       </div> */}
       <div className="w-full flex items-center justify-center p-4">
-        <div className="sm:w-[80%] grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-28">
+
+      <div className="sm:w-[100%] lg:w-[100%] ">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-16 justify-items-center">
           {sevaOptions.map((seva, index) => (
             <div
               key={index}
-              className="rounded-2xl shadow-lg text-white text-center relative lg:w-[80%]"
+              className="rounded-2xl shadow-lg text-white text-center relative w-full sm:w-[100%] lg:w-[100%] flex flex-col justify-between h-full
+               p-6"
               style={{
                 border: "5.21px solid #C61D21",
                 background:
@@ -170,11 +173,11 @@ const NityaSevak = () => {
               <div className="w-full flex justify-center">
                 <hr className="w-full border-t-2 border-white opacity-80" />
               </div>
-              <p className="text-2xl lg:text-2xl lg:my-8 font-medium mb-2">
+              <p className="text-2xl lg:text-2xl  font-medium ">
                 ₹{seva.amount.toLocaleString()}
               </p>
               <button
-                className="text-red-700 lg:text-2xl lg:my-6 font-semibold py-3 rounded-lg underline underline-offset-4 lg:underline-offset-8"
+                className="text-red-700 lg:text-2xl  font-semibold py-3 rounded-lg underline underline-offset-4 lg:underline-offset-8"
                 onClick={() => handleRegister(seva.paymentLink)}
               >
                 Register Now
@@ -183,6 +186,7 @@ const NityaSevak = () => {
           ))}
         </div>
       </div>
+    </div>
     </div>
   );
 };

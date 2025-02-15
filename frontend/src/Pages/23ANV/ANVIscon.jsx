@@ -814,11 +814,11 @@ const AnvIskcon = () => {
             </li>
             <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
               <span className=" text-[#C61D21]">
-                IFSC Code: <span className="text-black">HDFC00568</span>
+                IFSC Code: <span className="text-black">HDFC000568</span>
               </span>
               <button
                 class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                onClick={() => copyToClipboard("HDFC00568", "ifscCode")}
+                onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
               >
                 {copiedText === "ifscCode" ? "Copied!" : "Copy"}
               </button>

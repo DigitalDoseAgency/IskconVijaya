@@ -1,10 +1,39 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./styles.css";
 import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
 import swamiphoto from "./assets/swamiphoto.webp";
+import bgImg from"./assets/bgImg.webp"
 
 function Counselling() {
+  const [formData, setFormData] = useState({
+      name: "",
+      email: "",
+      phone: "",
+      address: "",
+      specialNote: "",
+    });
+  
+    const handleChange = (e) => {
+      const { name, value } = e.target;
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    };
+  
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        address: "",
+        specialNote: "",
+      });
+      // For future use
+    };
+  
   useEffect(() => {
     // Scroll to top on component mount
     window.scrollTo(0, 0);
@@ -13,6 +42,7 @@ function Counselling() {
     <div>
       <Header />
       <div className="flex-col bg-[#ffecdb] md:mt-12">
+        
         <div className="md:rounded-b-2xl rounded-none text-center bg-cover bg-center bg-no-repeat w-full overflow-hidden mb-3 background-container">
           <h1
             className="inline-block items-center justify-center mx-auto md:text-4xl text-[20px] md:pt-3 mt-1 bg-red text-white font-bold md:border-2 border-1 border-white py-2.5 px-10 shadow-lg "
@@ -170,10 +200,7 @@ function Counselling() {
           </p>
         </div>
 
-        <div className="text-center max-w-[95%] mx-auto md:mt-16 mt-4 md:pb-20 pb-10">
-          <h2 className="font-semibold md:text-[68px] text-[32px] text-red font-serif md:pb-4 pb-2 pt-2">
-            Join Our Counseling Sessions
-          </h2>
+        <div className="text-center max-w-[95%] mx-auto md:mt-16 mt-4 md:pb-20 pb-0">
           <p className="md:leading-normal leading-relaxed md:px-16 px-8 w-full text-justify font-semibold md:text-[32px] text-[16px] text-black">
             If you're searching for answers to life’s biggest questions or
             simply need guidance on your spiritual journey, ISKCON Vijayawada’s
@@ -182,6 +209,75 @@ function Counselling() {
             toward a life of inner peace, success, and spiritual fulfillment.
           </p>
         </div>
+        <div className="w-[97%] lg:w-[77%] flex flex-col justify-center my-10 mx-auto rounded-md border-2 border-red md:text-3xl">
+        <h2 className="text-center bg-red text-white font-bold text-lg p-2 md:p-8 md:text-4xl lg:mb-5">
+          Join Our Counseling Sessions
+        </h2>
+
+        <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
+          <div>
+            <label className="block font-medium mb-1 ">Name</label>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className="w-full lg:w-[90%] bg-transparent p-2 border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+            />
+          </div>
+          <div>
+            <label className="block font-medium mb-1">Email</label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
+          <div>
+            <label className="block font-medium mb-1 ml-1 ">Phone</label>
+            <input
+              type="text"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+            />
+          </div>
+          <div>
+            <label className="block font-medium mb-1">Address</label>
+            <input
+              type="text"
+              name="address"
+              value={formData.address}
+              onChange={handleChange}
+              className="w-full lg:w-[90%] p-2 bg-transparent  border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+            />
+          </div>
+        </div>
+
+        <div className="p-1 lg:w-[90%] mx-auto">
+          <label className="block font-medium mb-1 ml-1">Special Note</label>
+          <textarea
+            name="specialNote"
+            value={formData.specialNote}
+            onChange={handleChange}
+            className="w-full lg:mb-5 p-2 bg-transparent border-2 border-solid border-gray-300 lg:border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-red"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <button
+          onClick={handleSubmit}
+          className="w-full lg:w-[90%] mx-auto lg:mb-5 bg-red lg:text-4xl text-white font-bold py-2 px-2 lg:rounded-md"
+        >
+          Submit
+        </button>
+      </div>
         <Footer />
       </div>
     </div>
