@@ -94,7 +94,7 @@ function GopalaFunSchool() {
         </div>
       </div>
 
-      <div className="relative">
+      <div className="relative pb-10">
         <div
           className="absolute inset-0 bg-cover bg-no-repeat bg-center opacity-70 -z-30"
           style={{ backgroundImage: `url(${background})` }}
@@ -226,41 +226,10 @@ function GopalaFunSchool() {
           </div>
         </div>
 
-        <div className="max-w-[100%] md:max-w-[80%] mx-auto p-6">
-          <div className="border-2 border-[#C61D21] rounded-xl overflow-hidden">
-            {/* Header */}
-            <div className="bg-[#C61D21] text-white text-center py-4 text-xl md:text-2xl font-semibold">
-              For Registration and Inquiries
-            </div>
-
-            {/* Content */}
-            <div className="bg-[#feead2] p-8 flex flex-col items-center gap-8">
-              <button
-                variant="destructive"
-                size="lg"
-                className="bg-[#C61D21] text-lg md:text-2xl text-white font-semibold rounded-lg hover:bg-[#a01830]  px-8 py-2"
-              >
-                Click Here
-              </button>
-
-              <p className="text-[#c41e3a] text-lg md:text-2xl text-center font-semibold max-w-2xl">
-                <img
-                  loading="lazy"
-                  src={Diya}
-                  alt="Lotus"
-                  className="inline-block mr-2 w-8 h-6 md:w-10 md:h-8"
-                />
-                Together, let's cultivate a future filled with love, wisdom,
-                <br className="hidden md:block" />
-                and devotion through the teachings of Lord Krishna
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="w-[97%] lg:w-[78%] flex flex-col justify-center mt-10 mx-auto rounded-md border-2 border-red md:text-3xl">
-          <h2 className="text-center bg-red text-white font-bold text-lg p-2 md:p-8 md:text-4xl lg:mb-5">
-            Join Us And Be A Part Of This Growing Tree Of Devotion!
+        
+        <div  id="form" className="w-[97%] lg:w-[78%] flex flex-col justify-center mt-10  mx-auto rounded-md border-2 border-red md:text-3xl">
+          <h2  className="text-center bg-red text-white font-bold text-lg p-2 md:p-8 md:text-4xl lg:mb-5">
+          For Registration and Inquiries
           </h2>
 
           <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
@@ -326,7 +295,21 @@ function GopalaFunSchool() {
           >
             Submit
           </button>
+          <div className=" p-8 flex flex-col items-center gap-8">
+              <p className="text-[#c41e3a] text-lg md:text-2xl text-center font-semibold max-w-2xl">
+                <img
+                  loading="lazy"
+                  src={Diya}
+                  alt="Lotus"
+                  className="inline-block mr-2 w-8 h-6 md:w-10 md:h-8"
+                />
+                Together, let's cultivate a future filled with love, wisdom,
+                <br className="hidden md:block" />
+                and devotion through the teachings of Lord Krishna
+              </p>
+            </div>
         </div>
+       
       </div>
       <Footer />
     </div>

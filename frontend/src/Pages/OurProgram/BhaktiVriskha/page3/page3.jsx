@@ -43,9 +43,9 @@ const Page3 = () => {
                 groups—spreading Lord Caitanya’s message far and wide.
               </p>
 
-              <p className="benefits-cta">
+              {/* <p className="benefits-cta">
                 Join Us And Be A Part Of This Growing Tree Of Devotion!
-              </p>
+              </p> */}
             </div>
           </div>
         </div>

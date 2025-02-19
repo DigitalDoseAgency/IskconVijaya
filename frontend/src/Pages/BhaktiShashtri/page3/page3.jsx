@@ -51,9 +51,9 @@ const Page3 = () => {
                 Share The Teachings With Others.
               </p>
 
-              <p className="benefits-cta">
+              {/* <p className="benefits-cta">
                 Join Us And Be A Part Of This Growing Tree Of Devotion!
-              </p>
+              </p> */}
             </div>
           </div>
         </div>

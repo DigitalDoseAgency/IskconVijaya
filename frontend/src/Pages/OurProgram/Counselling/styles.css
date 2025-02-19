@@ -1,3 +1,4 @@
+
 .background-container {
   background-image: url("./assets/firstThreeCombinedDesktopBg.webp"); /* Default for desktop */
   background-size: cover;
@@ -19,6 +20,9 @@
 
 /* Mobile view styles using media query */
 @media (max-width: 768px) {
+  .my-auto{
+    overflow-x: hidden;
+  }
   .image-container {
     border-radius: 0px; /* Set to zero for mobile */
   }

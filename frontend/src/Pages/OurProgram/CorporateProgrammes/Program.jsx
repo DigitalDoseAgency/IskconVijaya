@@ -95,7 +95,7 @@ function Program() {
         </div>
       </div>
 
-      <div className="relative">
+      <div className="relative pb-10">
         <div
           className="absolute inset-0 bg-cover bg-no-repeat bg-center opacity-70 -z-30"
           style={{ backgroundImage: `url(${background})` }}
@@ -242,47 +242,19 @@ Source Serif Pro']"
               </li>
             </ul>
 
-            <p className="mb-4 text-red font-bold text-xl md:text-2xl">
+            {/* <p className="mb-4 text-red font-bold text-xl md:text-2xl">
               Elevate your corporate culture and invest in the well-being of
               your employees with our transformative corporate programs.
-            </p>
+            </p> */}
           </div>
         </div>
 
-        <div className="max-w-[100%] md:max-w-[85%] mx-auto p-6">
-          <div className="border-2 border-[#C61D21] rounded-xl overflow-hidden">
-            {/* Header */}
-            <div className="bg-[#C61D21] text-white text-center py-4 text-xl md:text-2xl font-semibold">
-              For More Information and Booking:
-            </div>
-
-            {/* Content */}
-
-            <div className="bg-[#feead2] border-2 border-red p-6 md:p-12 rounded-b-lg">
-              <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-4 font-bold">
-                <div className="flex items-center space-x-2">
-                  <Phone className="text-red w-8 h-8" />
-                  <span className="text-lg">8006880038</span>
-                </div>
-
-                <div className="flex items-center space-x-2">
-                  <Mail className="text-red w-8 h-8" />
-                  <span className="text-lg">seva@iskconvijayawada.org</span>
-                </div>
-
-                <div className="flex items-center space-x-2">
-                  <MapPin className="text-red w-8 h-8" />
-                  <span className="text-lg">Iskcon Vijayawada</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+       
 
         <div className="w-[97%] lg:w-[82%] flex flex-col justify-center mt-10 mx-auto rounded-md border-2 border-red md:text-3xl">
-          <h2 className="text-center bg-red text-white font-bold text-lg p-2 md:p-8 md:text-4xl lg:mb-5">
-            Join Us And Be A Part Of This Growing Tree Of Devotion!
-          </h2>
+          <h2 className="text-center bg-red text-white font-bold text-lg p-4 md:p-8 md:text-4xl lg:mb-5">
+          Elevate your corporate culture and invest in the well-being of
+          your employees with our transformative corporate programs.          </h2>
 
           <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
             <div>
@@ -347,6 +319,35 @@ Source Serif Pro']"
           >
             Submit
           </button>
+        </div>
+        <div className="max-w-[100%] md:max-w-[85%] mx-auto p-6">
+          <div className="border-2 border-[#C61D21] rounded-xl overflow-hidden">
+            {/* Header */}
+            <div className="bg-[#C61D21] text-white text-center py-4 text-xl md:text-2xl font-semibold">
+              For More Information and Booking:
+            </div>
+
+            {/* Content */}
+
+            <div className="bg-[#feead2] border-2 border-red p-6 md:p-12 rounded-b-lg">
+              <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-4 font-bold">
+                <div className="flex items-center space-x-2">
+                  <Phone className="text-red w-8 h-8" />
+                  <span className="text-lg">8006880038</span>
+                </div>
+
+                <div className="flex items-center space-x-2">
+                  <Mail className="text-red w-8 h-8" />
+                  <span className="text-lg">seva@iskconvijayawada.org</span>
+                </div>
+
+                <div className="flex items-center space-x-2">
+                  <MapPin className="text-red w-8 h-8" />
+                  <span className="text-lg">Iskcon Vijayawada</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <Footer />

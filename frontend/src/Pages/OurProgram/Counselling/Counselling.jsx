@@ -4,6 +4,7 @@ import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
 import swamiphoto from "./assets/swamiphoto.webp";
 import bgImg from"./assets/bgImg.webp"
+import background from"./assets/background1.webp"
 
 function Counselling() {
   const [formData, setFormData] = useState({
@@ -41,7 +42,7 @@ function Counselling() {
   return (
     <div>
       <Header />
-      <div className="flex-col bg-[#ffecdb] md:mt-12">
+      <div className="flex-col bg-cover bg-no-repeat bg-center md:mt-12" style={{ backgroundImage: `url(${background})` }}>
         
         <div className="md:rounded-b-2xl rounded-none text-center bg-cover bg-center bg-no-repeat w-full overflow-hidden mb-3 background-container">
           <h1
@@ -68,7 +69,7 @@ function Counselling() {
           </p>
         </div>
         {/* <img loading="lazy" src={counselling2}  /> */}
-        <div className="flex md:flex-row flex-col md:mt-12 mt-6 mx-auto items-center max-w-[85%]">
+        <div className="flex xl:flex-row flex-col md:mt-12 mt-6 mx-auto items-center max-w-[85%]">
           <img
             loading="lazy"
             src={swamiphoto}
