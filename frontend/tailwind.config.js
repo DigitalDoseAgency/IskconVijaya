@@ -7,6 +7,8 @@ module.exports = {
         Black_Hans_Snas: '"Black Han Sans", serif',
         Open_Sans: '"Open Sans-Bold", Helvetica',
         Neuton: '"Neuton", serif',
+        josefin: '"Josefin Sans"',
+        garamond: '"EB Garamond"',
       },
       fontSize: {
         64: "64px",
