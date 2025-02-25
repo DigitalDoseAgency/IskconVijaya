@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import logo from "./assets/images/logo.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -7,6 +7,29 @@ import "./Header.css";
 
 const Header = () => {
   const navigate = useNavigate();
+
+
+  const [submenu, setsubmenu] = useState({
+    menu1: false,
+    menu2: false,
+    menu3: false,
+    menu4: false,
+
+  });
+
+  const toggleMenu = (e, menu) => {
+    e.stopPropagation();
+    setsubmenu((prevMenus) => ({
+      menu1: false,
+      menu2: false,
+      menu3: false,
+      menu4: false,
+      [menu]: !prevMenus[menu],
+    }));
+  };
+
+
+
   return (
     <>
       <div className="d-flex pb-2 justify-content-between header sticky top-0 z-50">
@@ -88,6 +111,7 @@ const Header = () => {
               >
                 <li>
                   <span className="dropdown-item">OUR PHILOSOPHY</span>
+
                 </li>
               </NavLink>
               <NavLink
@@ -156,27 +180,167 @@ const Header = () => {
             >
               OUR PROGRAM
             </div>
+
             <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
-              <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">YOUTH PREACHING</span>
-                </li>
-              </NavLink>
-              <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">CONGREGATION PREACHING</span>
-                </li>
-              </NavLink>
-              <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">BAGAVAD GITA COURSES</span>
-                </li>
-              </NavLink>
-              <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">CHILDREN PREACHING</span>
-                </li>
-              </NavLink>
+
+              <li className="dropdown-submenu">
+
+                <span className="dropdown-item " onClick={(e) => toggleMenu(e, "menu1")} >YOUTH PREACHING </span>
+
+
+                {/* <ul className="dropdown-menu">
+                  <NavLink
+                    to="/YouthSeminar"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">YOUTH SEMINAR</span>
+                    </li>
+                  </NavLink>
+                  <NavLink
+                    to="/Counselling"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">COUNSELLING</span>
+                    </li>
+                  </NavLink>
+                </ul> */}
+
+                <ul className={submenu.menu1 ? "disblock" : "disnone"} >
+                  <NavLink
+                    to="/YouthSeminar"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">YOUTH SEMINAR</span>
+                    </li>
+                  </NavLink>
+                  <NavLink
+                    to="/Counselling"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">COUNSELLING</span>
+                    </li>
+                  </NavLink>
+                </ul>
+              </li>
+
+              <li className="dropdown-submenu">
+                <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu2")}>CONGREGATION PREACHING</span>
+
+                {/* <ul className="dropdown-menu">
+                  <NavLink
+                    to="/BhaktiVriksha"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">BHAKTI VRIKSH</span>
+                    </li>
+                  </NavLink>
+                  <NavLink
+                    to="/BhaktiSastri"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">BHAKTI SASTRI</span>
+                    </li>
+                  </NavLink>
+                </ul> */}
+
+
+
+                <ul className={submenu.menu2 ? "disblock" : "disnone"}>
+                  <NavLink
+                    to="/BhaktiVriksha"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">BHAKTI VRIKSH</span>
+                    </li>
+                  </NavLink>
+                  <NavLink
+                    to="/BhaktiSastri"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">BHAKTI SASTRI</span>
+                    </li>
+                  </NavLink>
+                </ul>
+
+              </li>
+
+              <li className="dropdown-submenu">
+                <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu3")}>BHAGVAD GITA COURSES</span>
+
+                {/* <ul className={submenu.menu3 ? "disblock" : "disnone"}>
+                  <NavLink
+                    to="/GitaForYou"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">GITA FOR YOU</span>
+                    </li>
+                  </NavLink>
+                </ul> */}
+
+
+                <ul className={submenu.menu3 ? "disblock" : "disnone"}>
+                  <NavLink
+                    to="/GitaForYou"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">GITA FOR YOU</span>
+                    </li>
+                  </NavLink>
+                </ul>
+
+              </li>
+
+              <li className="dropdown-submenu">
+                <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu4")}>CHILDREN PREACHING</span>
+                {/* <ul className="dropdown-menu">
+                  <NavLink
+                    to="/GopalaFunSchool"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">GOPALA FUN SCHOOL</span>
+                    </li>
+                  </NavLink>
+                </ul> */}
+
+
+                <ul className={submenu.menu4 ? "disblock" : "disnone"}>
+                  <NavLink
+                    to="/GopalaFunSchool"
+                    className="nav-link"
+                    activeClassName="active"
+                  >
+                    <li>
+                      <span className="dropdown-item">GOPALA FUN SCHOOL</span>
+                    </li>
+                  </NavLink>
+                </ul>
+
+              </li>
+
+
+
               <NavLink
                 to="/CorporateProgrammes"
                 className="nav-link"
@@ -396,6 +560,7 @@ const Header = () => {
             >
               TEMPLE
             </div>
+
             <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
               <NavLink to="/Arti" className="nav-link" activeClassName="active">
                 <li>
@@ -439,7 +604,9 @@ const Header = () => {
             >
               OUR PROGRAM
             </div>
+
             <ul className="dropdown-menu" aria-labelledby="programDropdown">
+
               <li className="dropdown-submenu">
                 <span className="dropdown-item">YOUTH PREACHING </span>
                 <ul className="dropdown-menu">
