@@ -724,7 +724,7 @@ const GauraPurnima = () => {
                   )}
 
                   {/* Seva Date */}
-                  <div>
+                  {/* <div>
                     <input
                       type="text"
                       name="sevaDate"
@@ -735,7 +735,7 @@ const GauraPurnima = () => {
                       onBlur={(e) => (e.target.type = "text")}
                     />
                     {errors.sevaDate && <span>{errors.sevaDate}</span>}
-                  </div>
+                  </div> */}
                 </div>
 
                 <div className="innerForm">

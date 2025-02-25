@@ -173,7 +173,7 @@ const NityaSevak = () => {
               <div className="w-full flex justify-center">
                 <hr className="w-full border-t-2 border-white opacity-80" />
               </div>
-              <p className="text-2xl lg:text-2xl  font-medium ">
+              <p className="text-2xl lg:text-2xl  text-white font-medium ">
                 ₹{seva.amount.toLocaleString()}
               </p>
               <button

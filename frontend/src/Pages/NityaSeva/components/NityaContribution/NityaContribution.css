@@ -1,5 +1,5 @@
 .nitya-contribution {
-  padding: 40px 0;
+  padding: 80px 0;
 }
 
 .nitya-contribution h1 {
@@ -48,7 +48,9 @@
   .nitya-contribution .head {
     width: 95%;
   }
-
+  .nitya-contribution {
+    padding: 0 0;
+  }
   .nitya-contribution h3 {
     font-size: 1rem;
     line-height: 1.2;
