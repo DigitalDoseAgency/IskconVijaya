@@ -115,7 +115,7 @@
     }
   
     .option:last-child {
-      grid-column: span 2;
+      /* grid-column: span 2; */
       width: 100%;
     }
   

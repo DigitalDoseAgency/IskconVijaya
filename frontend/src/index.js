@@ -44,7 +44,7 @@ import Gita4You from "./Pages/Gita4You/Gita4You";
 import AnvIskcon from "./Pages/23ANV/ANVIscon";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
-import GutuPurnima from "./Pages/GuruPurnima/GutuPurnima";
+import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -91,7 +91,7 @@ root.render(
           <Route path="/donation-temp" element={<DonationTemp />} />
           <Route path="/gita4You" element={<Gita4YouRegistration />} />
           <Route path="/anniversary" element={<AnvIskcon />} />
-          <Route path="/guruPurnima" element={<GutuPurnima />} />
+          <Route path="/GauraPurnima" element={<GauraPurnima />} />
 
           <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
           {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}

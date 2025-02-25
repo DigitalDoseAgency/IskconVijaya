@@ -282,7 +282,7 @@ const Header = () => {
                 </li>
               </NavLink>
               <NavLink
-                to="/GuruPurnima"
+                to="/GauraPurnima"
                 className="nav-link"
                 activeClassName="active"
               >
@@ -626,7 +626,7 @@ const Header = () => {
                 </li>
               </NavLink>
               <NavLink
-                to="/GuruPurnima"
+                to="/GauraPurnima"
                 className="nav-link"
                 activeClassName="active"
               >

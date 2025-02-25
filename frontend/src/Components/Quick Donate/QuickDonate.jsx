@@ -264,7 +264,7 @@ const DonationForm = () => {
 
     try {
       const response = await fetch(
-        "https://script.google.com/macros/s/AKfycby4SVDltTPIiBgXuzJRWIN9mUSwvWOWSonepljeOM477Wn_rZffxP5kgbUcBYSxgMovow/exec",
+        "https://script.google.com/macros/s/AKfycbyiqjnMeo9RXippkxJkO43vkWPwV6FgLUKfi6--DEheQ7g1au06ra-Vh-HTH3EZlLWfEA/exec",
         {
           method: "POST",
           body: formBody,

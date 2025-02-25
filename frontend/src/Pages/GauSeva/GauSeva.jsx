@@ -69,11 +69,9 @@ const GauSeva = () => {
           </p>
         </div>
       </div>
-      <div className="page w-[100%] pb-[5%]">
-        <DonationForm />
-        {/* Krishna Description */}
+      <div className="page w-[100%] pb-[5%] pt-[5%]">
 
-        <div className="hidden md:flex w-[90%] mx-auto gap-2 border-2 border-[#c61d21] bg-[#fff2e2]  px-10 rounded-lg">
+      <div className="hidden md:flex w-[90%] mx-auto gap-2 border-2 border-[#c61d21] bg-[#fff2e2] px-10 rounded-lg">
           <img
             loading="lazy"
             src={krishna}
@@ -121,17 +119,19 @@ const GauSeva = () => {
             </p>
           </div>
         </div>
+        <DonationForm />
+        {/* Krishna Description */}
 
         {/* Gaushala */}
-        <h3
+        {/* <h3
           className=" text-[#c61d21] text-2xl md:text-[64px] font-bold font-['Open Sans'] text-center my-[3%]"
           style={{
             textShadow: "0 0 20px rgb(255, 255, 0, 0.9)",
           }}
         >
           Our Gaushala at a glance
-        </h3>
-        <div className="md:flex  justify-between w-full gau p-5 hidden  ">
+        </h3> */}
+        {/* <div className="md:flex  justify-between w-full gau p-5 hidden  ">
           <div className="w-[70%]  ">
             <h4 className="text-[#c61d21] text-5xl font-bold font-['Open Sans'] m-0 text-start">
               Care:
@@ -151,10 +151,10 @@ const GauSeva = () => {
             </p>
           </div>
           <img loading="lazy" src={cow} alt="" className="w-[30%]" />
-        </div>
+        </div> */}
 
         {/* Gaushal Mobile */}
-        <div
+        {/* <div
           className="w-full py-3 mb-5 md:hidden"
           style={{
             boxShadow: "0 0 20px #f9c0ab",
@@ -184,10 +184,10 @@ const GauSeva = () => {
             </div>
             <img loading="lazy" src={cow} alt="" className="w-[30%]" />
           </div>
-        </div>
+        </div> */}
 
         {/* Donatation */}
-        <div className="w-[95%] md:w-full mx-auto donate md:pb-[2%]">
+        {/* <div className="w-[95%] md:w-full mx-auto donate md:pb-[2%]">
           <div className="w-full md:w-[70%] flex justify-between mx-auto items-center">
             <img loading="lazy" src={flower1} alt="" className="w-[20%]" />
             <h2 className="text-[#c61d21] text-base md:text-6xl font-bold font-['Open Sans'] m-0">
@@ -195,7 +195,7 @@ const GauSeva = () => {
             </h2>
             <img loading="lazy" src={flower2} alt="" className="w-[20%]" />
           </div>
-        </div>
+        </div> */}
         {/* donation section */}
         <div className="w-[90%] md:w-[70%] border-solid border-2 border-[#C61D21] rounded-lg mx-auto">
           <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">

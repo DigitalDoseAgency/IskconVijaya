@@ -16,10 +16,10 @@ const DonationForm = () => {
   });
 
   const donationOptions = [
-    { amount: 1500, description: "Feed a cow for a week" },
-    { amount: 2500, description: "Feed a cow for 2 weeks" },
-    { amount: 5500, description: "Feed a cow for 3 weeks" },
     { amount: 7500, description: "Feed a cow for a month" },
+    { amount: 5500, description: "Feed a cow for 3 weeks" },
+    { amount: 2500, description: "Feed a cow for 2 weeks" },
+    { amount: 1500, description: "Feed a cow for a week" },
     // { amount: 7500, description: "Feed a cow for a month" },
   ];
 
@@ -252,14 +252,14 @@ const DonationForm = () => {
           className="flex flex-col justify-center items-center md:block"
         >
           <label>
-            Donation Amount<span className="required">*</span>
+            Donate As your Wish<span className="required">*</span>
           </label>
           <input
             type="text"
             name="amount"
             value={formData.amount}
             onChange={handleChange}
-            placeholder="Donation Amount..."
+            placeholder="Donate As your Wish......"
             required
             className="dona"
             style={{
@@ -324,6 +324,10 @@ const DonationForm = () => {
               />
             </div>
           </div>
+          <p className="text-black mt-2 text-[10px]">
+                  (Sankalpa and Archana will be performed for you on your
+                  birthday)
+                </p>
 
           <div className="checkbox-section">
             <label>

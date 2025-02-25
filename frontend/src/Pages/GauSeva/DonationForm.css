@@ -32,7 +32,10 @@
     margin-bottom: 20px;
     text-align: center;
   }
-
+  .option:last-child {
+    /* grid-column: span 2; */
+    width: 100%;
+}
   .option {
     /* background-color: rgba(188, 53, 33, 1); */
 

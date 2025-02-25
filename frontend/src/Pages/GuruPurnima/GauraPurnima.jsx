@@ -3,10 +3,12 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import heroImg from "./assets/hero.png";
 import bgImg from "./assets/background.webp";
+import barcode1 from "./assets/barcode1.webp";
+import barcode2 from "./assets/barcode2.webp";
 import axios from "axios";
 import "./GuruPurnima.css";
 
-const GutuPurnima = () => {
+const GauraPurnima = () => {
   const [formData, setFormData] = useState({
     vastraAlankaranaSeva: false,
     mahaSankhabhisekhaSeva: false,
@@ -41,6 +43,22 @@ const GutuPurnima = () => {
       pincode: "",
     },
   });
+  const [copiedText, setCopiedText] = useState(null);
+
+  const copyToClipboard = async (text, id) => {
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        setCopiedText(id);
+        setTimeout(() => setCopiedText(null), 2000);
+      } else {
+        alert("Copy functionality is not supported in this browser.");
+      }
+    } catch (error) {
+      console.error("Failed to copy text: ", error);
+      alert("Failed to copy. Please try again.");
+    }
+  };
 
   const [errors, setErrors] = useState({});
   const [show80GDetails, setShow80GDetails] = useState(false);
@@ -302,76 +320,14 @@ const GutuPurnima = () => {
   //     return false;
   //   }
   // };
-
-  const storeFormData = async (paymentStatus) => {
-    const totalDonationAmount = getTotalAmount();
-  
-    // Create data object matching the sheet structure
-    const dataToStore = {
-      paymentStatus: paymentStatus,
-      vastraAlankaranaSeva: formData.vastraAlankaranaSeva ? "Yes" : "No",
-      vastraAlankaranaAmount: formData.selectedVastraAlankaranaAmount || formData.customVastraAlankaranaAmount || 0,
-      mahaSankhabhisekhaSeva: formData.mahaSankhabhisekhaSeva ? "Yes" : "No",
-      mahaSankhabhisekhaAmount: formData.selectedMahaSankhabhisekhaAmount || formData.customMahaSankhabhisekhaAmount || 0,
-      mahaAnnadaanSeva: formData.mahaAnnadaanSeva ? "Yes" : "No",
-      mahaAnnadaanAmount: formData.selectedMahaAnnadaanAmount || formData.customMahaAnnadaanAmount || 0,
-      mahaNivedanaSeva: formData.mahaNivedanaSeva ? "Yes" : "No",
-      mahaNivedanaAmount: formData.selectedMahaNivedanaAmount || formData.customMahaNivedanaAmount || 0,
-      totalDonationAmount: totalDonationAmount,
-      sevaDate: formData.sevaDate,
-      honoureeName: formData.honoureeName || "",
-      relationship: formData.relationship || "",
-      donorName: formData.donorName,
-      email: formData.email,
-      mobile: formData.mobile,
-      dob: formData.dob,
-      receive80G: formData.receive80G ? "Yes" : "No",
-      panNumber: formData.receive80G ? formData.panNumber : "",
-      receiveMahaPrasadam: formData.receiveMahaPrasadam ? "Yes" : "No",
-      // Address fields
-      doorNumber: formData.mahaPrasadamDetails.doorNumber || "",
-      houseName: formData.mahaPrasadamDetails.houseName || "",
-      streetName: formData.mahaPrasadamDetails.streetName || "",
-      area: formData.mahaPrasadamDetails.area || "",
-      city: formData.mahaPrasadamDetails.city || "",
-      state: formData.mahaPrasadamDetails.state || "",
-      country: formData.mahaPrasadamDetails.country || "",
-      pincode: formData.mahaPrasadamDetails.pincode || ""
-    };
-  
-    try {
-      const response = await fetch(
-        "https://script.google.com/macros/s/AKfycbz3lAQmBlZV2Vy3OzO5JfdXWa4Nxkk8PJd6twCk2MmhZLLCDn240zBRQbl_bhv2zQH0fg/exec",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(dataToStore)
-        }
-      );
-  
-      const result = await response.json();
-      
-      if (result.status === 'success') {
-        console.log("Data stored successfully in Google Sheets");
-        return true;
-      } else {
-        throw new Error(result.message);
-      }
-    } catch (error) {
-      console.error("Error storing data:", error);
-      alert("An error occurred while storing your donation details. Please try again.");
-      return false;
-    }
-  };
   const handleSubmit = async (e) => {
     e.preventDefault();
+  
     if (!validateForm()) return;
-
+  
     const totalAmount = getTotalAmount();
     let isFormDataStored = false;
-
+  
     try {
       const response = await axios.post(
         `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
@@ -380,38 +336,21 @@ const GutuPurnima = () => {
           currency: "INR",
         }
       );
-
+  
       const order = response.data;
       let sevaDescription = "Donation Payment";
-
-      // Determine seva description
-      const selectedSevas = [];
-      if (formData.vastraAlankaranaSeva)
-        selectedSevas.push("Vastra Alankarana Seva");
-      if (formData.mahaSankhabhisekhaSeva)
-        selectedSevas.push("Maha Sankhabhisekha Seva");
-      if (formData.mahaAnnadaanSeva) selectedSevas.push("Maha Annadaan Seva");
-      if (formData.mahaNivedanaSeva) selectedSevas.push("Maha Nivedana Seva");
-
-      if (selectedSevas.length > 0) {
-        sevaDescription = selectedSevas.join(" & ");
-      }
-
+  
       const options = {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
         amount: totalAmount * 100,
         currency: "INR",
-        name: "ISKCON Maha Kumbh Mela",
+        name: "ISKCON Guru Purnima Donation",
         description: sevaDescription,
         order_id: order.id,
         notes: {
           donorName: formData.donorName,
           donorPhoneNumber: formData.mobile,
           donorEmail: formData.email,
-          sevaDate: formData.sevaDate,
-          honoureeName: formData.honoureeName,
-          relationship: formData.relationship,
-          ...(formData.receive80G && { panNumber: formData.panNumber }),
         },
         handler: async function (response) {
           try {
@@ -424,7 +363,7 @@ const GutuPurnima = () => {
                 donationDetails: { ...formData, amount: totalAmount },
               }
             );
-
+  
             if (verificationResponse.data.success) {
               alert("Payment Successful!");
               if (!isFormDataStored) {
@@ -448,10 +387,10 @@ const GutuPurnima = () => {
         },
         theme: { color: "#C61D21" },
       };
-
+  
       const paymentObject = new window.Razorpay(options);
       paymentObject.open();
-
+  
       paymentObject.on("payment.failed", async function (response) {
         alert("Payment Failed: " + response.error.description);
         if (!isFormDataStored) {
@@ -466,6 +405,73 @@ const GutuPurnima = () => {
         await storeFormData("Payment Failed");
         isFormDataStored = true;
       }
+    }
+    
+  };
+ 
+  
+  const storeFormData = async (paymentStatus) => {
+    const totalDonationAmount = getTotalAmount();
+  
+    const dataToStore = {
+      paymentStatus: paymentStatus,
+      vastraAlankaranaSeva: formData.vastraAlankaranaSeva ? "Yes" : "No",
+      vastraAlankaranaAmount: formData.selectedVastraAlankaranaAmount || formData.customVastraAlankaranaAmount || 0,
+      mahaSankhabhisekhaSeva: formData.mahaSankhabhisekhaSeva ? "Yes" : "No",
+      mahaSankhabhisekhaAmount: formData.selectedMahaSankhabhisekhaAmount || formData.customMahaSankhabhisekhaAmount || 0,
+      mahaAnnadaanSeva: formData.mahaAnnadaanSeva ? "Yes" : "No",
+      mahaAnnadaanAmount: formData.selectedMahaAnnadaanAmount || formData.customMahaAnnadaanAmount || 0,
+      mahaNivedanaSeva: formData.mahaNivedanaSeva ? "Yes" : "No",
+      mahaNivedanaAmount: formData.selectedMahaNivedanaAmount || formData.customMahaNivedanaAmount || 0,
+      totalDonationAmount: totalDonationAmount,
+      sevaDate: formData.sevaDate,
+      honoureeName: formData.honoureeName || "",
+      relationship: formData.relationship || "",
+      donorName: formData.donorName,
+      email: formData.email,
+      mobile: formData.mobile,
+      dob: formData.dob,
+      receive80G: formData.receive80G ? "Yes" : "No",
+      panNumber: formData.receive80G ? formData.panNumber : "",
+      receiveMahaPrasadam: formData.receiveMahaPrasadam ? "Yes" : "No",
+      doorNumber: formData.mahaPrasadamDetails.doorNumber || "",
+      houseName: formData.mahaPrasadamDetails.houseName || "",
+      streetName: formData.mahaPrasadamDetails.streetName || "",
+      area: formData.mahaPrasadamDetails.area || "",
+      country: formData.mahaPrasadamDetails.country || "",
+      state: formData.mahaPrasadamDetails.state || "",
+      city: formData.mahaPrasadamDetails.city || "",
+      pincode: formData.mahaPrasadamDetails.pincode || ""
+    };
+  
+    console.log("Data to store:", dataToStore);
+  
+    try {
+      const response = await fetch(
+        "https://script.google.com/macros/s/AKfycbyx6CtT_9hugxYxneq_Eh5uMzKjHqMRnkTNodNIBsgeybS5bGDQBmORe-_ft6yTPioz3w/exec", // Replace with your Google Script URL
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          mode: "no-cors",
+          body: JSON.stringify(dataToStore)
+        }
+      );
+  
+      const result = await response.json();
+      console.log("Response from server:", result);
+  
+      if (result.status === 'success') {
+        console.log("Data stored successfully in Google Sheets");
+        return true;
+      } else {
+        throw new Error(result.message);
+      }
+    } catch (error) {
+      console.error("Error storing data:", error);
+      alert("An error occurred while storing your donation details. Please try again.");
+      return false;
     }
   };
 
@@ -1121,12 +1127,126 @@ const GutuPurnima = () => {
                 </div>
               </form>
             </div>
+             
           </div>
+          
         </div>
+        <div className="w-[90%] md:w-[70%] border-solid border-2 border-[#C61D21] rounded-lg mx-auto">
+                      <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+                        Donation Through Bank (NEFT/RTGS){" "}
+                      </h2>
+                      <ul className=" flex flex-col justify-center xl:pl-80 md:pl-40 pl-0 md:items-start md:space-y-5 space-y-2 leading-4 my-4 items-center ">
+                        <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                          <span className="md:text-2xl text-base text-[#C61D21] ">
+                            Bank Name:<span className="text-black"> HDFC Bank</span>
+                          </span>{" "}
+                          <button
+                            class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                            onClick={() => copyToClipboard("HDFC Bank", "bankName")}
+                          >
+                            {copiedText === "bankName" ? "Copied!" : "Copy"}
+                          </button>
+                        </li>
+                        <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                          <span className="md:text-2xl text-base text-[#C61D21]">
+                            Account Name:<span className="text-black"> ISKCON</span>
+                          </span>{" "}
+                          <button
+                            class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
+                            onClick={() => copyToClipboard("ISKCON", "accountName")}
+                          >
+                            {copiedText === "accountName" ? "Copied!" : "Copy"}
+                          </button>
+                        </li>
+                        <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                          <span className=" text-[#C61D21]">
+                            Account Number:{" "}
+                            <span className="text-black">50100436709020</span>
+                          </span>{" "}
+                          <button
+                            class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                            onClick={() =>
+                              copyToClipboard("50100436709020", "accountNumber")
+                            }
+                          >
+                            {copiedText === "accountNumber" ? "Copied!" : "Copy"}
+                          </button>
+                        </li>
+                        <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
+                          <span className=" text-[#C61D21]">
+                            IFSC Code: <span className="text-black">HDFC000568</span>
+                          </span>
+                          <button
+                            class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                            onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
+                          >
+                            {copiedText === "ifscCode" ? "Copied!" : "Copy"}
+                          </button>
+                        </li>
+                        <li className="w-full md:text-2xl text-base leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                          <span className=" text-[#C61D21]">
+                            Branch: <span className="text-black">ONE TOWN VIJAYAWADA </span>
+                          </span>{" "}
+                          <button
+                            class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                            onClick={() => copyToClipboard("ONE TOWN VIJAYAWADA", "branch")}
+                          >
+                            {copiedText === "branch" ? "Copied!" : "Copy"}
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+            
+                    <div className="mb-3 w-[90%] md:w-[70%] md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden mx-auto">
+                      <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+                        Donate Through UPI
+                      </h2>
+            
+                      <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
+                        <div className="md:block flex gap-2">
+                          <h2 className="md:text-2xl text-base text-[#C61D21]">UPI ID:</h2>
+                          <p className="md:text-xl text-base  text-black">
+                            {" "}
+                            ISCKONVIJAYAWADA@IDFCBANK
+                          </p>
+                        </div>
+                        <img
+                          loading="lazy"
+                          src={barcode1}
+                          alt=""
+                          width="200px"
+                          height="200px"
+                        />
+                        <p className="lg:text-3xl text-lg font-semibold text-[#C61D21]">
+                          OR
+                        </p>
+                        <img
+                          loading="lazy"
+                          src={barcode2}
+                          alt=""
+                          width="200px"
+                          height="200px"
+                        />
+                      </div>
+                    </div>
+            
+                    <div className="text-left md:mx-44 pb-10 p-2 ">
+                      <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
+                        After Donation:
+                      </h2>
+                      <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
+                        Once you have donated, please share the transaction details or
+                        receipt via WhatsApp at{" "}
+                        <span className="text-red">+91 9955685568</span>. This helps us
+                        acknowledge your contribution and issue a receipt for tax exemption
+                        under Section 80G of the Income Tax Act.
+                      </p>
+                    </div>
       </div>
+       
       <Footer />
     </>
   );
 };
 
-export default GutuPurnima;
+export default GauraPurnima;
