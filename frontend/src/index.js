@@ -44,7 +44,7 @@ import AnvIskcon from "./Pages/23ANV/ANVIscon";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
 import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
-import JointheFamily from "./Pages/JointheFamily/JointheFamily";
+import JointheFamily from "./Pages/JoinTheFamily/JointheFamily"
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

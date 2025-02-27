@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import logo from "./assets/images/logo.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -7,6 +7,29 @@ import "./Header.css";
 
 const Header = () => {
   const navigate = useNavigate();
+
+
+  const [submenu, setsubmenu] = useState({
+    menu1: false,
+    menu2: false,
+    menu3: false,
+    menu4: false,
+
+  });
+
+  const toggleMenu = (e, menu) => {
+    e.stopPropagation();
+    setsubmenu((prevMenus) => ({
+      menu1: false,
+      menu2: false,
+      menu3: false,
+      menu4: false,
+      [menu]: !prevMenus[menu],
+    }));
+  };
+
+
+
   return (
     <>
       <div className="d-flex pb-2 justify-content-between header sticky top-0 z-50">
@@ -47,22 +70,27 @@ const Header = () => {
         </div>
       </div>
 
-      <div className="mob">
+      <div className="fixed w-full z-50 mob">
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
-          <div className="pt-2 pb-2 nav-bar">
+          <div className="pt-2 pb-2 px-4 nav-bar">
             <NavLink exact to="/" className="nav-link" activeClassName="active">
               HOME
             </NavLink>
-            <div
-              className="nav-link dropdown-toggle"
-              id="navbarDropdown"
-              role="button"
-              data-bs-toggle="dropdown"
+
+            {/* ABOUT */}
+            <button
+              className="nav-link"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#hiddendata"
+              aria-controls="hiddendata"
               aria-expanded="false"
             >
               ABOUT
-            </div>
-            <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
+              <span className="float-right">+</span>
+
+            </button>
+            <ul className="collapse pl-0 pb-0" id="hiddendata">
               <NavLink
                 to="/about"
                 className="nav-link"
@@ -88,6 +116,7 @@ const Header = () => {
               >
                 <li>
                   <span className="dropdown-item">OUR PHILOSOPHY</span>
+
                 </li>
               </NavLink>
               <NavLink
@@ -111,16 +140,19 @@ const Header = () => {
             </ul>
 
             {/* Temple  */}
-            <div
-              className="nav-link dropdown-toggle"
-              id="navbarDropdown"
-              role="button"
-              data-bs-toggle="dropdown"
+            <button
+              className="nav-link"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#hiddendata1"
+              aria-controls="hiddendata1"
               aria-expanded="false"
             >
               TEMPLE
-            </div>
-            <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
+              <span className="float-right">+</span>
+
+            </button>
+            <ul className="collapse pl-0 pb-0" id="hiddendata1">
               <NavLink to="/arti" className="nav-link" activeClassName="active">
                 <li>
                   <span className="dropdown-item">AARTI</span>
@@ -147,36 +179,105 @@ const Header = () => {
             </ul>
 
             {/* OUR PROGRAM */}
-            <div
-              className="nav-link dropdown-toggle"
-              id="navbarDropdown"
-              role="button"
-              data-bs-toggle="dropdown"
+            <button
+              className="nav-link"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#hiddendata2"
+              aria-controls="hiddendata2"
               aria-expanded="false"
             >
               OUR PROGRAM
-            </div>
-            <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
-              <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">YOUTH PREACHING</span>
-                </li>
-              </NavLink>
-              <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">CONGREGATION PREACHING</span>
-                </li>
-              </NavLink>
-              <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">BAGAVAD GITA COURSES</span>
-                </li>
-              </NavLink>
-              <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">CHILDREN PREACHING</span>
-                </li>
-              </NavLink>
+
+              <span className="float-right">+</span>
+            </button>
+            <ul className="collapse pl-0 pb-0" id="hiddendata2">
+
+              <li className="nav-link">
+                <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu1")} >YOUTH PREACHING <span className="ml-2" style={{ float: "right" }}> {!submenu.menu1 ? "+" : "x"} </span> </span>
+              </li>
+
+              <div className={submenu.menu1 ? "disblock" : "disnone"} >
+                <NavLink
+                  to="/YouthSeminar"
+                  className="nav-link"
+                  activeClassName="active"
+                >
+                  <li>
+                    <span className="dropdown-item">YOUTH SEMINAR</span>
+                  </li>
+                </NavLink>
+                <NavLink
+                  to="/Counselling"
+                  className="nav-link"
+                  activeClassName="active"
+                >
+                  <li>
+                    <span className="dropdown-item">COUNSELLING</span>
+                  </li>
+                </NavLink>
+              </div>
+
+              <li className="nav-link">
+                <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu2")}>CONGREGATION PREACHING  <span className="ml-2" style={{ float: "right" }}> {!submenu.menu2 ? "+" : "x"} </span>   </span>
+
+              </li>
+              <div className={submenu.menu2 ? "disblock" : "disnone"}>
+                <NavLink
+                  to="/BhaktiVriksha"
+                  className="nav-link"
+                  activeClassName="active"
+                >
+                  <li>
+                    <span className="dropdown-item">BHAKTI VRIKSH</span>
+                  </li>
+                </NavLink>
+                <NavLink
+                  to="/BhaktiSastri"
+                  className="nav-link"
+                  activeClassName="active"
+                >
+                  <li>
+                    <span className="dropdown-item">BHAKTI SASTRI</span>
+                  </li>
+                </NavLink>
+              </div>
+
+              <li className="nav-link">
+                <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu3")}>BHAGVAD GITA COURSES  <span className="ml-2" style={{ float: "right" }}> {!submenu.menu3 ? "+" : "x"} </span> </span>
+
+              </li>
+              <div className={submenu.menu3 ? "disblock" : "disnone"}>
+                <NavLink
+                  to="/GitaForYou"
+                  className="nav-link"
+                  activeClassName="active"
+                >
+                  <li>
+                    <span className="dropdown-item">GITA FOR YOU</span>
+                  </li>
+                </NavLink>
+              </div>
+
+              <li className="nav-link">
+                <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu4")}>CHILDREN PREACHING  <span className="ml-2" style={{ float: "right" }}> {!submenu.menu4 ? "+" : "x"} </span> </span>
+
+
+              </li>
+              <div className={submenu.menu4 ? "disblock" : "disnone"}>
+                <NavLink
+                  to="/GopalaFunSchool"
+                  className="nav-link"
+                  activeClassName="active"
+                >
+                  <li>
+                    <span className="dropdown-item">GOPALA FUN SCHOOL</span>
+                  </li>
+                </NavLink>
+              </div>
+
+
+
               <NavLink
                 to="/CorporateProgrammes"
                 className="nav-link"
@@ -186,6 +287,7 @@ const Header = () => {
                   <span className="dropdown-item">CORPORATE PROGRAMMES</span>
                 </li>
               </NavLink>
+
               <NavLink to="/" className="nav-link" activeClassName="active">
                 <li>
                   <span className="dropdown-item">SOCIAL WORK</span>
@@ -194,16 +296,19 @@ const Header = () => {
             </ul>
 
             {/*DONATE  */}
-            <div
-              className="nav-link dropdown-toggle"
-              id="navbarDropdown"
-              role="button"
-              data-bs-toggle="dropdown"
+            <button
+              className="nav-link"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#hiddendata3"
+              aria-controls="hiddendata3"
               aria-expanded="false"
             >
               DONATE
-            </div>
-            <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
+              <span className="float-right">+</span>
+
+            </button>
+            <ul className="collapse pl-0 pb-0" id="hiddendata3">
               <NavLink
                 to="/LifeMembership"
                 className="nav-link"
@@ -297,16 +402,20 @@ const Header = () => {
             </NavLink>
 
             {/* SAMSKARA */}
-            <div
-              className="nav-link dropdown-toggle"
-              id="navbarDropdown"
-              role="button"
-              data-bs-toggle="dropdown"
+            <button
+              className="nav-link"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#hiddendata4"
+              aria-controls="hiddendata4"
               aria-expanded="false"
             >
               SAMSKARA
-            </div>
-            <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
+              <span className="float-right">+</span>
+
+            </button>
+
+            <ul className="collapse pl-0 pb-0" id="hiddendata4">
               <NavLink
                 to="/kirtan-booking"
                 className="nav-link"
@@ -396,6 +505,7 @@ const Header = () => {
             >
               TEMPLE
             </div>
+
             <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
               <NavLink to="/Arti" className="nav-link" activeClassName="active">
                 <li>
@@ -439,9 +549,12 @@ const Header = () => {
             >
               OUR PROGRAM
             </div>
+
             <ul className="dropdown-menu" aria-labelledby="programDropdown">
+
               <li className="dropdown-submenu">
-                <span className="dropdown-item">YOUTH PREACHING </span>
+
+                <span className="dropdown-item">YOUTH PREACHING <span className="float-right">+</span> </span>
                 <ul className="dropdown-menu">
                   <NavLink
                     to="/YouthSeminar"
@@ -465,7 +578,7 @@ const Header = () => {
               </li>
 
               <li className="dropdown-submenu">
-                <span className="dropdown-item">CONGREGATION PREACHING</span>
+                <span className="dropdown-item">CONGREGATION PREACHING <span className="float-right">+</span> </span>
                 <ul className="dropdown-menu">
                   <NavLink
                     to="/BhaktiVriksha"
@@ -489,7 +602,7 @@ const Header = () => {
               </li>
 
               <li className="dropdown-submenu">
-                <span className="dropdown-item">BHAGVAD GITA COURSES</span>
+                <span className="dropdown-item">BHAGVAD GITA COURSES <span className="float-right">+</span>  </span>
                 <ul className="dropdown-menu">
                   <NavLink
                     to="/GitaForYou"
@@ -504,7 +617,7 @@ const Header = () => {
               </li>
 
               <li className="dropdown-submenu">
-                <span className="dropdown-item">CHILDREN PREACHING</span>
+                <span className="dropdown-item">CHILDREN PREACHING <span className="float-right">+</span> </span>
                 <ul className="dropdown-menu">
                   <NavLink
                     to="/GopalaFunSchool"
