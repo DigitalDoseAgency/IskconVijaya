@@ -508,9 +508,9 @@ const GauraPurnima = () => {
             qualification. To this day, He continues to bless all those who
             sincerely chant the Hare Krishna maha-mantra:
           </p>
-          <h2 className="font-garamond text-lg lg:text-3xl lg:p-4 text-[#681D18] font-semibold">
+          <h2 className="font-garamond text-sm lg:text-4xl lg:p-4 text-[#681D18] font-semibold">
             <em>
-              Hare Krishna Hare Krishna Krishna Krishna Hare Hare Hare Rama Hare
+              Hare Krishna Hare Krishna Krishna Krishna Hare Hare <br />Hare Rama Hare
               Rama Rama Rama Hare Hare
             </em>
           </h2>
@@ -525,9 +525,9 @@ const GauraPurnima = () => {
             blessings of Sri Chaitanya Mahaprabhu. As a token of gratitude, we
             will send special mahaprasadam to your home.
           </p>
-          <h2 className="font-garamond text-lg lg:text-3xl lg:p-4 text-[#681D18] font-semibold">
+          <h2 className="font-garamond text-sm lg:text-4xl lg:p-4 text-[#681D18] font-semibold">
             <em>
-              Come, celebrate Gaura Purnima with us and experience
+              Come, celebrate Gaura Purnima with us and experience <br />
               transcendental joy!
             </em>
           </h2>

@@ -9,7 +9,6 @@ import Philosophy from "./Pages/Philosophy/Philosophy";
 import Mission from "./Pages/Mission/Mission";
 import MoreAbout from "./Pages/MoreAbout/MoreAbout";
 import NityaSeva from "./Pages/NityaSeva/NityaSeva";
-
 import Arti from "./Pages/Temple/Arti/Arti";
 import SaturdaySatsang from "./Pages/Temple/SaturdaySatsang/SaturdaySatsang";
 import SundayFeast from "./Pages/Temple/SundayFeast/SundayFeast";
@@ -45,6 +44,7 @@ import AnvIskcon from "./Pages/23ANV/ANVIscon";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
 import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
+import JointheFamily from "./Pages/JointheFamily/JointheFamily";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -94,6 +94,7 @@ root.render(
           <Route path="/GauraPurnima" element={<GauraPurnima />} />
 
           <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
+          <Route path="/JointheFamily" element={<JointheFamily />} />
           {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}
         </Routes>
         <WhatsAppScroll />
