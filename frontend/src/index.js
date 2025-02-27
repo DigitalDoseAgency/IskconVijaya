@@ -22,6 +22,7 @@ import GitaForYou from "./Pages/OurProgram/GitaForYou/GitaForYou";
 import GopalaFunSchool from "./Pages/OurProgram/GopalaForSchool/GopalaFunSchool";
 import Counselling from "./Pages/OurProgram/Counselling/Counselling";
 import CorporateProgrammes from "./Pages/OurProgram/CorporateProgrammes/Program";
+import SocialWork from "./Pages/OurProgram/Social Work/SocialWork";
 import PoliciesUsage from "./Components/Footer/PoliciesUsage";
 import PolicyDetail from "./Components/Footer/PolicyDetail";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -73,6 +74,8 @@ root.render(
           <Route path="/GitaForYou" element={<GitaForYou />} />
           <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />
           <Route path="/Counselling" element={<Counselling />} />
+          <Route path="/SocialWork" element={<SocialWork />} />
+          
           <Route
             path="/CorporateProgrammes"
             element={<CorporateProgrammes />}
