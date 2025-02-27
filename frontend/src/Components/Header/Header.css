@@ -14,13 +14,18 @@
     background-color: white;
     padding: 0 130px;
     justify-content: space-between;
+    
 
   }
 
   .nav-link {
     color: #5c5c5c !important;
     font-weight: 400 !important;
-    font-size: 18px !important;
+    font-size: 15px !important;
+    width: 100%;
+    text-align: left;
+
+
   }
 
   .nav-link .active {
@@ -30,6 +35,8 @@
 
   .nav-Link {
     text-decoration: none !important;
+
+
   }
 
   .dropdown-menu .dropdown-item:hover,
@@ -37,6 +44,11 @@
   .dropdown-menu .dropdown-item:active {
     background-color: transparent;
     color: #5c5c5c;
+
+  }
+
+  .dropdown-item{
+    padding: 0px 16px ;
   }
 
   .dropdown-item:hover {
@@ -44,6 +56,7 @@
   }
 
   .dropdown-menu {
+   
     cursor: pointer;
   }
 
@@ -51,49 +64,32 @@
     position: relative;
   }
 
-  /* .dropdown-submenu > .dropdown-menu {
-    top: 30px;
-    left: 80px;
-    margin-top: -5px;
-    display: none;
-  }
-
-  
-  .dropdown-submenu:hover > .dropdown-menu {
-    display: block;
-    animation: slideIn 0.3s ease-in-out;
-  } */
-
+ 
 
   /* --- */
 
   .disblock {
     display: block;
+    padding: 0px 0px 0px 1.3rem;
+
   }
 
   .disnone {
     display: none;
   }
 
-  .dropdown-submenu ul li {
-    font-size: 1rem;
+  .disblock .dropdown-item {
+    font-size: 15px;
 
   }
+
+  
+ 
 
 
   /* --- */
 
 
-  /* @keyframes slideIn {
-    from {
-      opacity: 0;
-      transform: translateX(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  } */
 
   @media (max-width: 768px) {
     .nav-bar {
@@ -139,15 +135,15 @@
     background-color: white;
     padding: 0 130px;
     justify-content: space-between;
-    background-color: #c61d21;
+    /* background-color: #c61d21; */
 
   }
 
   .nav-link {
-    /* color: #5c5c5c !important; */
+    color: #5c5c5c !important;
     font-weight: 400 !important;
     font-size: 18px !important;
-    color: white;
+    /* color: white; */
     position: relative;
   }
 
@@ -202,12 +198,15 @@
     left: 100%;
     margin-top: -5px;
     display: none;
+    
   }
 
   /* Show submenu on hover */
   .dropdown-submenu:hover>.dropdown-menu {
     display: block;
     animation: slideIn 0.3s ease-in-out;
+    
+
   }
 
   /* Keep submenu visible while hovering */
