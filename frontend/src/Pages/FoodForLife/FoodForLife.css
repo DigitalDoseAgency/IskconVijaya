@@ -291,12 +291,11 @@ input::-webkit-inner-spin-button {
     background-color: rgba(188, 53, 33, 1);
   }
 
-  p {
+  /* p {
     margin-top: 10px;
     color: #777;
-    /* font-size: 12px; */
     text-align: center;
-  }
+  } */
 
 
 @media (max-width: 678px) {

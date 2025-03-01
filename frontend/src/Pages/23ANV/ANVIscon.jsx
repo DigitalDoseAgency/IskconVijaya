@@ -441,9 +441,7 @@ const AnvIskcon = () => {
 
         {/* Third Section */}
         <div>
-          <p className="text-3xl text-center lg:text-4xl text-black font-semibold lg:font-bold mb-5">
-            Event Highlights
-          </p>
+         
           <div className="w-[100%] space-y-6 lg:space-y-0 lg:gap-6 flex lg:grid lg:grid-cols-2 flex-col items-center justify-center">
             {eventData.map((event) => (
               <div

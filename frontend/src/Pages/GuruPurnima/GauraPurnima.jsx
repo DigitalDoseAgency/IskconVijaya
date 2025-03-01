@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import heroImg from "./assets/hero.png";
+import heroImg from "./assets/hero.webp";
 import bgImg from "./assets/background.webp";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
@@ -494,13 +494,13 @@ const GauraPurnima = () => {
       >
         <img src={heroImg} alt="heroImg" className="w-full" />
         <div className="font-josefin text-center space-y-3 lg:space-y-5 text-xs lg:text-xl lg:p-4 p-1">
-          <p className="lg:p-2">
+          <p className="lg:p-2 gauraP">
             Sri Gaura Purnima is the most auspicious appearance day of Sri
             Chaitanya Mahaprabhu, the golden avatar of Lord Krishna, who
             descended to establish the yuga-dharma—congregational chanting of
             the holy names of the Lord
           </p>
-          <p className="lg:p-2">
+          <p className="lg:p-2 gauraP">
             Understanding the suffering of souls in this age of Kali, Lord
             Krishna appeared as Sri Chaitanya Mahaprabhu, not with weapons, but
             with the greatest gift—Harinaam Sankirtan. He mercifully distributed
@@ -514,7 +514,7 @@ const GauraPurnima = () => {
               Rama Rama Rama Hare Hare
             </em>
           </h2>
-          <p className="lg:p-2">
+          <p className="lg:p-2 gauraP">
             Join us on March 14, 2025, at ISKCON Vijayawada to celebrate this
             most divine occasion. The festival will feature a grand abhishekam
             of Sri Sri Nitai Gauranga with panchamrita, panchagavya, and a
