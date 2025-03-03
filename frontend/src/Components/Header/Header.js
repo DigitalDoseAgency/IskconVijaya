@@ -293,6 +293,11 @@ const Header = () => {
                   <span className="dropdown-item">SOCIAL WORK</span>
                 </li>
               </NavLink>
+              <NavLink to="/EmployeeEngagementProgram" className="nav-link" activeClassName="active">
+                <li>
+                  <span className="dropdown-item">EMPLOYEE ENGAGEMENT PROGRAM</span>
+                </li>
+              </NavLink>
             </ul>
 
             {/*DONATE  */}
@@ -643,6 +648,11 @@ const Header = () => {
               <NavLink to="/SocialWork" className="nav-Link" activeClassName="active">
                 <li>
                   <span className="dropdown-item">SOCIAL WORK</span>
+                </li>
+              </NavLink>
+              <NavLink to="/EmployeeEngagementProgram" className="nav-Link" activeClassName="active">
+                <li>
+                  <span className="dropdown-item">EMPLOYEE ENGAGEMENT PROGRAM</span>
                 </li>
               </NavLink>
             </ul>

@@ -46,6 +46,8 @@ import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
 import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
 import JointheFamily from "./Pages/JoinTheFamily/JointheFamily"
+import CorporateProgram2 from "./Pages/CorporateProgram2/CorporateProgram2";
+
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -79,6 +81,11 @@ root.render(
           <Route
             path="/CorporateProgrammes"
             element={<CorporateProgrammes />}
+          />
+            {/* temp page rahul */}
+            <Route
+            path="/EmployeeEngagementProgram"
+            element={<CorporateProgram2 />}
           />
           <Route path="/policies-usage" element={<PoliciesUsage />} />
           <Route path="/policies-usage/:slug" element={<PolicyDetail />} />
