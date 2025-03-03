@@ -187,10 +187,10 @@ function GitaForYou() {
               className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
               src={top}
               alt="Top Left Design"
-              loading="lazy"
+              
             />
             <img
-              loading="lazy"
+              
               className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
               src={bottom}
               alt="Bottom Right Design"

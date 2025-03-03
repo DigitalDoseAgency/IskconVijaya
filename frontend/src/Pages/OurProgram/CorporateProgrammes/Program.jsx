@@ -81,6 +81,7 @@ function Program() {
               className="h-56 md:h-[90%] rounded-xl shadow-[18px_20px_10px_#e09c89,_0_6px_6px_rgba(0,0,0,0.1),_0_0_0_1px_rgba(255,228,214,0.7)]"
             />
           </div>
+
           <div className="mb-8 text-lg md:text-3xl leading-relaxed text-gray-800">
             <p className="text-justify">
               At <strong>ISKCON Vijayawada</strong>, we recognize the importance
@@ -107,6 +108,7 @@ function Program() {
               <h1 className="text-center font-['Source_Serif_4'] font-semibold text-[#f3b01b] mb-3 text-[32px] leading-[1.2] sm:text-[54px] lg:text-[70px]">
                 Why Choose Our Corporate Programs ?
               </h1>
+
               <ul className="list-disc mx-auto my-2 px-4 md:px-5 leading-[1.5] text-[#f3b01b] text-[16px] text-justify sm:text-[26px] sm:leading-[1.8] sm:px-10 lg:text-[32px] lg:leading-[2] lg:my-[30px] lg:max-w-[1600px]">
                 <li className="my-[15px] sm:my-[20px]">
                   <strong className="text-[#f3b01b]">
@@ -137,6 +139,7 @@ function Program() {
                   </span>
                 </li>
               </ul>
+              
             </div>
           </div>
           <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
@@ -249,12 +252,12 @@ Source Serif Pro']"
           </div>
         </div>
 
-       
+
 
         <div className="w-[97%] lg:w-[82%] flex flex-col justify-center mt-10 mx-auto rounded-md border-2 border-red md:text-3xl">
           <h2 className="text-center bg-red text-white font-bold text-lg p-4 md:p-8 md:text-4xl lg:mb-5">
-          Elevate your corporate culture and invest in the well-being of
-          your employees with our transformative corporate programs.          </h2>
+            Elevate your corporate culture and invest in the well-being of
+            your employees with our transformative corporate programs.          </h2>
 
           <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
             <div>
