@@ -78,13 +78,15 @@ root.render(
           <Route path="/Counselling" element={<Counselling />} />
           <Route path="/SocialWork" element={<SocialWork />} />
           
-          <Route
+          {/* Old corporate Porgram Route */}
+
+          {/* <Route
             path="/CorporateProgrammes"
             element={<CorporateProgrammes />}
-          />
+          /> */}
             {/* temp page rahul */}
             <Route
-            path="/EmployeeEngagementProgram"
+            path="/CorporateProgrammes"
             element={<CorporateProgram2 />}
           />
           <Route path="/policies-usage" element={<PoliciesUsage />} />

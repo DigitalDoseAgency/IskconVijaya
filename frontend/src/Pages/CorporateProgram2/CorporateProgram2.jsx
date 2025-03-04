@@ -6,7 +6,8 @@ import backimg from "./assets/image.png";
 import rightpng from "./assets/image21456.png"
 import leftpng from "./assets/image21455.png"
 
-import tempimg from "./assets/temp.png"
+import grpImg from "./assets/grp_img.webp"
+import offeringImg from "./assets/pro.webp"
 import bgimage2 from "./assets/bgimage2.png"
 import lamp from "./assets/Vector.png"
 import floral from "./assets/floral.png"
@@ -39,7 +40,7 @@ const CorporateProgram2 = () => {
                     <div className="relative z-10 max-w-[100%] md:max-w-[90%] mx-auto px-4 py-2">
 
                         <div className="flex justify-center mb-8">
-                            <div className="text-center bg-red text-white px-1  mt-3 py-3  text-1xl md:text-4xl sm:text-1xl font-bold border-2 border-white rounded-b-xl">
+                            <div className="text-center bg-red text-white px-1   py-3  text-1xl md:text-4xl sm:text-1xl font-bold border-2 border-white rounded-b-xl">
                                 ISKCON Corporate Services & Employee Engagement Program
 
                             </div>
@@ -58,7 +59,7 @@ const CorporateProgram2 = () => {
                         <div className="mb-8 leading-relaxed text-gray-800 flex justify-center">
                             <img
                                 loading="lazy"
-                                src={tempimg}
+                                src={grpImg}
                                 className="h-56 md:h-[513px] md:w-[1000px] sm:h-[50%] rounded-xl shadow-[18px_20px_10px_#e09c89,_0_6px_6px_rgba(0,0,0,0.1),_0_0_0_1px_rgba(255,228,214,0.7)]"
                             />
                         </div>
@@ -92,7 +93,7 @@ const CorporateProgram2 = () => {
                             <h1 className='text-center bg-red w-full text-[#FFDEBD] py-2 text4xl'>Our Mission</h1>
 
                             <div className='d-flex flex-wrap justify-content-evenly'>
-                                <img className="md:w-[710px] md:h-[610px] mt-4 w-[265px] h-[187px]" src={tempimg}></img>
+                                <img className="md:w-[710px] md:h-[610px] mt-4 w-[280px] h-[250px] md:mb-4" src={offeringImg}></img>
 
                                 <div className='w-[662px] md:p-5 px-4'>
 
