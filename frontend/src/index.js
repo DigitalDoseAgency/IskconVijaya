@@ -21,7 +21,7 @@ import YouthSeminar from "./Pages/OurProgram/YouthSeminar/YouthSeminar";
 import GitaForYou from "./Pages/OurProgram/GitaForYou/GitaForYou";
 import GopalaFunSchool from "./Pages/OurProgram/GopalaForSchool/GopalaFunSchool";
 import Counselling from "./Pages/OurProgram/Counselling/Counselling";
-import CorporateProgrammes from "./Pages/OurProgram/CorporateProgrammes/Program";
+// import CorporateProgrammes from "./Pages/OurProgram/CorporateProgrammes/Program";
 import SocialWork from "./Pages/OurProgram/Social Work/SocialWork";
 import PoliciesUsage from "./Components/Footer/PoliciesUsage";
 import PolicyDetail from "./Components/Footer/PolicyDetail";
