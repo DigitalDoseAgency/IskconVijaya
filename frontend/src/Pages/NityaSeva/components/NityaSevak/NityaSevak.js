@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./NityaSevak.css";
+import axios from "axios";
 
 const NityaSevak = () => {
   const sevaOptions = [
@@ -55,15 +56,75 @@ const NityaSevak = () => {
     },
   ];
 
-  const handleRegister = (link) => {
-    window.open(link, "_blank");
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  const handleRegister = async (seva) => {
+    try {
+      // Create order on backend
+      const response = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
+        {
+          amount: seva.amount * 100, // Razorpay expects amount in paise
+          currency: "INR",
+        }
+      );
+
+      const order = response.data;
+
+      const options = {
+        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
+        amount: seva.amount * 100,
+        currency: "INR",
+        name: "Nitya Sevak",
+        description: seva.title,
+        order_id: order.id,
+        handler: async function (response) {
+          try {
+            // Verify payment
+            const verificationResponse = await axios.post(
+              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
+              {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }
+            );
+
+            if (verificationResponse.data.success) {
+              alert("Payment Successful!");
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Payment verification failed");
+          }
+        },
+        theme: { color: "#C61D21" },
+      };
+
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.open();
+
+      paymentObject.on("payment.failed", function (response) {
+        alert("Payment Failed: " + response.error.description);
+      });
+    } catch (error) {
+      console.error("Error initiating payment:", error);
+      alert("Failed to initiate payment. Please try again.");
+    }
   };
+
   return (
+    
     <div className="nitya-sevak">
-      <div className="pt-4">
-        <h1 className="nitya-sevak-heading">Nitya Sevak</h1>
-      </div>
-      {/* <div className="grid grid-cols-2">
+       {/* <div className="grid grid-cols-2">
         <div className="card">
           <div className="card-head">
             <h2>Sampurna Seva</h2>
@@ -152,41 +213,42 @@ const NityaSevak = () => {
           ))}
         </div>
       </div> */}
+      <div className="pt-4">
+        <h1 className="nitya-sevak-heading">Nitya Sevak</h1>
+      </div>
       <div className="w-full flex items-center justify-center p-4">
-
-      <div className="sm:w-[100%] lg:w-[100%] ">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-16 justify-items-center">
-          {sevaOptions.map((seva, index) => (
-            <div
-              key={index}
-              className="rounded-2xl shadow-lg text-white text-center relative w-full sm:w-[100%] lg:w-[100%] flex flex-col justify-between h-full
-               p-6"
-              style={{
-                border: "5.21px solid #C61D21",
-                background:
-                  "radial-gradient(50% 50% at 50% 50%, #C61D21 0%, #600E10 100%)",
-              }}
-            >
-              <h2 className="text-xl lg:text-3xl font-bold pt-4 px-2">
-                {seva.title}
-              </h2>
-              <div className="w-full flex justify-center">
-                <hr className="w-full border-t-2 border-white opacity-80" />
-              </div>
-              <p className="text-2xl lg:text-2xl  text-white font-medium ">
-                ₹{seva.amount.toLocaleString()}
-              </p>
-              <button
-                className="text-red-700 lg:text-2xl  font-semibold py-3 rounded-lg underline underline-offset-4 lg:underline-offset-8"
-                onClick={() => handleRegister(seva.paymentLink)}
+        <div className="sm:w-[100%] lg:w-[100%]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-16 justify-items-center">
+            {sevaOptions.map((seva, index) => (
+              <div
+                key={index}
+                className="rounded-2xl shadow-lg text-white text-center relative w-full sm:w-[100%] lg:w-[100%] flex flex-col justify-between h-full p-6"
+                style={{
+                  border: "5.21px solid #C61D21",
+                  background:
+                    "radial-gradient(50% 50% at 50% 50%, #C61D21 0%, #600E10 100%)",
+                }}
               >
-                Register Now
-              </button>
-            </div>
-          ))}
+                <h2 className="text-xl lg:text-3xl font-bold pt-4 px-2">
+                  {seva.title}
+                </h2>
+                <div className="w-full flex justify-center">
+                  <hr className="w-full border-t-2 border-white opacity-80" />
+                </div>
+                <p className="text-2xl lg:text-2xl text-white font-medium">
+                  ₹{seva.amount.toLocaleString()}
+                </p>
+                <button
+                  className="text-red-700 lg:text-2xl font-semibold py-3 rounded-lg underline underline-offset-4 lg:underline-offset-8"
+                  onClick={() => handleRegister(seva)}
+                >
+                  Register Now
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
     </div>
   );
 };
