@@ -9,6 +9,7 @@ import barcode1 from "./assests/barcode1.webp";
 import barcode2 from "./assests/barcode2.webp";
 import mobileImage from "./assests/bgmobielescree2.webp";
 import DesktopImage from "./assests/threemerged.webp";
+import { Helmet } from "react-helmet";
 
 const LifeMembershipPage = () => {
   useEffect(() => {
@@ -33,6 +34,61 @@ const LifeMembershipPage = () => {
   };
   return (
     <>
+      <Helmet>
+        {/* Basic SEO */}
+        <title>
+          Donate to ISKCON Vijayawada | Support Spiritual & Charity Work
+        </title>
+        <meta
+          name="description"
+          content="Support ISKCON Vijayawada by making a donation. Contribute to temple activities, food distribution, and spiritual education programs."
+        />
+        <meta
+          name="keywords"
+          content="ISKCON donations, temple charity, Krishna seva donation, donate for spiritual cause, temple support, spiritual service, ISKCON Vijayawada donation"
+        />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta name="robots" content="index, follow" />
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/LifeMembership"
+        />
+
+        {/* Open Graph (Facebook, LinkedIn) */}
+        <meta
+          property="og:title"
+          content="Donate to ISKCON Vijayawada | Support Spiritual & Charity Work"
+        />
+        <meta
+          property="og:description"
+          content="Join ISKCON Vijayawada’s mission by donating towards temple services, food distribution, and spiritual education programs."
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/LifeMembership"
+        />
+        <meta property="og:type" content="website" />
+
+        {/* Twitter Card (for sharing on Twitter) */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Donate to ISKCON Vijayawada | Support Spiritual & Charity Work"
+        />
+        <meta
+          name="twitter:description"
+          content="Help ISKCON Vijayawada in its spiritual and charity mission. Donate to support temple activities, food distribution, and education."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       {/* <img loading="lazy" className='w-full' src={upperPage} alt="" /> */}
       <div className="bg-[#FEEEDC] z-1 md:mt-8">

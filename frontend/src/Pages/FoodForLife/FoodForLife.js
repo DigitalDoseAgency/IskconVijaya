@@ -5,6 +5,7 @@ import Banner from "./assets/images/MainBanner.webp";
 import FoodSlider from "./Components/FoodSlider/FoodSlider";
 import axios from "axios";
 import "./FoodForLife.css";
+import { Helmet } from "react-helmet";
 
 const FoodForLife = () => {
   useEffect(() => {
@@ -12,269 +13,358 @@ const FoodForLife = () => {
   }, []);
 
   const [formData, setFormData] = useState({
-      annaDaanSeva: true,
-      gitaDaanSeva: false,
-      sevaDate: "",
-      honoureeName: "",
-      relationship: "",
-      donorName: "",
-      email: "",
-      mobile: "",
-      dob: "",
-      receive80G: false,
-      panNumber: "",
-      receiveMahaPrasadam: false,
-      selectedAnnaDaanAmount: null,
-      selectedGitaDaanAmount: null,
-      mahaPrasadamDetails: {
-        doorNumber: "",
-        houseName: "",
-        streetName: "",
-        area: "",
-        country: "",
-        state: "",
-        city: "",
-        pincode: "",
-      },
-    });
-  
-    const [errors, setErrors] = useState({});
-    const [show80GDetails, setShow80GDetails] = useState(false);
-    const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
-    const handleInputChange = (e) => {
-      const { name, value, type, checked } = e.target;
-  
-      setFormData((prevData) => {
-        const updatedData = {
-          ...prevData,
-          [name]: type === "checkbox" ? checked : value,
-        };
-        if (name === "customAnnaDaanAmount" && value) {
-          updatedData.selectedAnnaDaanAmount = parseFloat(value);
-        } else if (name === "customGitaDaanAmount" && value) {
-          updatedData.selectedGitaDaanAmount = parseFloat(value);
-        }
-  
-        return updatedData;
-      });
-    };
-  
-    const handle80GCheckboxChange = (e) => {
-      setShow80GDetails(e.target.checked);
-      handleInputChange(e);
-    };
-  
-    const handleMahaPrasadamCheckboxChange = (e) => {
-      setShowMahaPrasadamDetails(e.target.checked);
-      handleInputChange(e);
-    };
-  
-    const handleAmountSelect = (section, amount) => {
-      setFormData((prevData) => {
-        if (section === "annaDaan") {
-          const newAmount =
-            prevData.selectedAnnaDaanAmount === amount ? null : amount;
-          return { ...prevData, selectedAnnaDaanAmount: newAmount };
-        } else if (section === "gitaDaan") {
-          // Deselect if the same amount is clicked again
-          const newAmount =
-            prevData.selectedGitaDaanAmount === amount ? null : amount;
-          return { ...prevData, selectedGitaDaanAmount: newAmount };
-        }
-        return prevData;
-      });
-    };
-    const handleSubmit = async (e) => {
-      e.preventDefault();
-      if (!validateForm()) return;
-  
-      if (
-        formData.donorName === "" ||
-        formData.email === "" ||
-        formData.mobile === "" ||
-        formData.dob === "" ||
-        (formData.want80G && formData.panNumber === "")
-      ) {
-        alert("Please enter all required fields");
-        return;
+    annaDaanSeva: true,
+    gitaDaanSeva: false,
+    sevaDate: "",
+    honoureeName: "",
+    relationship: "",
+    donorName: "",
+    email: "",
+    mobile: "",
+    dob: "",
+    receive80G: false,
+    panNumber: "",
+    receiveMahaPrasadam: false,
+    selectedAnnaDaanAmount: null,
+    selectedGitaDaanAmount: null,
+    mahaPrasadamDetails: {
+      doorNumber: "",
+      houseName: "",
+      streetName: "",
+      area: "",
+      country: "",
+      state: "",
+      city: "",
+      pincode: "",
+    },
+  });
+
+  const [errors, setErrors] = useState({});
+  const [show80GDetails, setShow80GDetails] = useState(false);
+  const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    setFormData((prevData) => {
+      const updatedData = {
+        ...prevData,
+        [name]: type === "checkbox" ? checked : value,
+      };
+      if (name === "customAnnaDaanAmount" && value) {
+        updatedData.selectedAnnaDaanAmount = parseFloat(value);
+      } else if (name === "customGitaDaanAmount" && value) {
+        updatedData.selectedGitaDaanAmount = parseFloat(value);
       }
-  
-      const totalAmount = getTotalAmount();
-      let isFormDataStored = false; // Flag to prevent duplicate storage
-  
-      try {
-        // Create order on backend
-        const response = await axios.post(
-          `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
-          {
-            amount: totalAmount,
-            currency: "INR",
-          }
-        );
-  
-        const order = response.data;
-        let sevaDescription = "Donation Payment";
-  
-        // Determine the seva description
-        if (formData.annaDaanSeva && formData.gitaDaanSeva) {
-          sevaDescription = "Anna Daan Seva & Gita Daan Seva";
-        } else if (formData.annaDaanSeva) {
-          sevaDescription = "Anna Daan Seva";
-        } else if (formData.gitaDaanSeva) {
-          sevaDescription = "Gita Daan Seva";
-        }
-  
-        const options = {
-          key: process.env.REACT_APP_RAZORPAY_KEY_ID,
-          amount: totalAmount * 100,
+
+      return updatedData;
+    });
+  };
+
+  const handle80GCheckboxChange = (e) => {
+    setShow80GDetails(e.target.checked);
+    handleInputChange(e);
+  };
+
+  const handleMahaPrasadamCheckboxChange = (e) => {
+    setShowMahaPrasadamDetails(e.target.checked);
+    handleInputChange(e);
+  };
+
+  const handleAmountSelect = (section, amount) => {
+    setFormData((prevData) => {
+      if (section === "annaDaan") {
+        const newAmount =
+          prevData.selectedAnnaDaanAmount === amount ? null : amount;
+        return { ...prevData, selectedAnnaDaanAmount: newAmount };
+      } else if (section === "gitaDaan") {
+        // Deselect if the same amount is clicked again
+        const newAmount =
+          prevData.selectedGitaDaanAmount === amount ? null : amount;
+        return { ...prevData, selectedGitaDaanAmount: newAmount };
+      }
+      return prevData;
+    });
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    if (
+      formData.donorName === "" ||
+      formData.email === "" ||
+      formData.mobile === "" ||
+      formData.dob === "" ||
+      (formData.want80G && formData.panNumber === "")
+    ) {
+      alert("Please enter all required fields");
+      return;
+    }
+
+    const totalAmount = getTotalAmount();
+    let isFormDataStored = false; // Flag to prevent duplicate storage
+
+    try {
+      // Create order on backend
+      const response = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
+        {
+          amount: totalAmount,
           currency: "INR",
-          name: "ISKCON Maha Kumbh Mela",
-          description: sevaDescription,
-          order_id: order.id,
-          notes: {
-            donorName: formData.donorName,
-            donorPhoneNumber: formData.mobile,
-            donorEmail: formData.email,
-            sevaDate: formData.sevaDate,
-            honoureeName: formData.honoureeName,
-            relationship: formData.relationship,
-            ...(formData.receive80G && { panNumber: formData.panNumber }),
-          },
-          handler: async function (response) {
-            try {
-              // Verify payment
-              const verificationResponse = await axios.post(
-                `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
-                {
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                  donationDetails: { ...formData, amount: totalAmount },
-                }
-              );
-  
-              if (verificationResponse.data.success) {
-                alert("Payment Successful!");
-                if (!isFormDataStored) {
-                  await storeFormData("Payment Successful");
-                  isFormDataStored = true; // Mark data as stored
-                }
+        }
+      );
+
+      const order = response.data;
+      let sevaDescription = "Donation Payment";
+
+      // Determine the seva description
+      if (formData.annaDaanSeva && formData.gitaDaanSeva) {
+        sevaDescription = "Anna Daan Seva & Gita Daan Seva";
+      } else if (formData.annaDaanSeva) {
+        sevaDescription = "Anna Daan Seva";
+      } else if (formData.gitaDaanSeva) {
+        sevaDescription = "Gita Daan Seva";
+      }
+
+      const options = {
+        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
+        amount: totalAmount * 100,
+        currency: "INR",
+        name: "ISKCON Maha Kumbh Mela",
+        description: sevaDescription,
+        order_id: order.id,
+        notes: {
+          donorName: formData.donorName,
+          donorPhoneNumber: formData.mobile,
+          donorEmail: formData.email,
+          sevaDate: formData.sevaDate,
+          honoureeName: formData.honoureeName,
+          relationship: formData.relationship,
+          ...(formData.receive80G && { panNumber: formData.panNumber }),
+        },
+        handler: async function (response) {
+          try {
+            // Verify payment
+            const verificationResponse = await axios.post(
+              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
+              {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                donationDetails: { ...formData, amount: totalAmount },
               }
-            } catch (err) {
-              console.error(err);
-              alert("Payment verification failed");
+            );
+
+            if (verificationResponse.data.success) {
+              alert("Payment Successful!");
               if (!isFormDataStored) {
-                await storeFormData("Payment Failed");
+                await storeFormData("Payment Successful");
                 isFormDataStored = true; // Mark data as stored
               }
             }
-          },
-          prefill: {
-            name: formData.donorName,
-            email: formData.email,
-            contact: formData.mobile,
-          },
-          theme: { color: "#C61D21" },
-        };
-  
-        const paymentObject = new window.Razorpay(options);
-        paymentObject.open();
-  
-        paymentObject.on("payment.failed", async function (response) {
-          alert("Payment Failed: " + response.error.description);
-          if (!isFormDataStored) {
-            await storeFormData("Payment Failed");
-            isFormDataStored = true; // Mark data as stored
+          } catch (err) {
+            console.error(err);
+            alert("Payment verification failed");
+            if (!isFormDataStored) {
+              await storeFormData("Payment Failed");
+              isFormDataStored = true; // Mark data as stored
+            }
           }
-        });
-      } catch (error) {
-        console.error("Error initiating payment:", error);
-        alert("Failed to initiate payment. Please try again.");
+        },
+        prefill: {
+          name: formData.donorName,
+          email: formData.email,
+          contact: formData.mobile,
+        },
+        theme: { color: "#C61D21" },
+      };
+
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.open();
+
+      paymentObject.on("payment.failed", async function (response) {
+        alert("Payment Failed: " + response.error.description);
         if (!isFormDataStored) {
           await storeFormData("Payment Failed");
           isFormDataStored = true; // Mark data as stored
         }
+      });
+    } catch (error) {
+      console.error("Error initiating payment:", error);
+      alert("Failed to initiate payment. Please try again.");
+      if (!isFormDataStored) {
+        await storeFormData("Payment Failed");
+        isFormDataStored = true; // Mark data as stored
       }
+    }
+  };
+
+  const storeFormData = async (paymentStatus) => {
+    const sheetDbURL = "https://sheetdb.io/api/v1/8y5xejo71udvy";
+    const totalDonationAmount =
+      (formData.selectedAnnaDaanAmount || 0) +
+      (formData.selectedGitaDaanAmount || 0);
+
+    const dataToStore = {
+      paymentStatus, // New column
+      annaDaanSeva: formData.annaDaanSeva ? "Yes" : "",
+      gitaDaanSeva: formData.gitaDaanSeva ? "Yes" : "",
+      selectedAnnaDaanAmount: formData.selectedAnnaDaanAmount || 0,
+      selectedGitaDaanAmount: formData.selectedGitaDaanAmount || 0,
+      totalDonationAmount,
+      sevaDate: formData.sevaDate,
+      honoureeName: formData.honoureeName,
+      relationship: formData.relationship,
+      donorName: formData.donorName,
+      email: formData.email,
+      mobile: formData.mobile,
+      dob: formData.dob,
+      receive80G: formData.receive80G,
+      panNumber: formData.panNumber,
+      receiveMahaPrasadam: formData.receiveMahaPrasadam,
+      ...(formData.receiveMahaPrasadam && {
+        mahaPrasadamDetails: formData.mahaPrasadamDetails,
+      }),
     };
-  
-    const storeFormData = async (paymentStatus) => {
-      const sheetDbURL = "https://sheetdb.io/api/v1/8y5xejo71udvy";
-      const totalDonationAmount =
-        (formData.selectedAnnaDaanAmount || 0) +
-        (formData.selectedGitaDaanAmount || 0);
-  
-      const dataToStore = {
-        paymentStatus, // New column
-        annaDaanSeva: formData.annaDaanSeva ? "Yes" : "",
-        gitaDaanSeva: formData.gitaDaanSeva ? "Yes" : "",
-        selectedAnnaDaanAmount: formData.selectedAnnaDaanAmount || 0,
-        selectedGitaDaanAmount: formData.selectedGitaDaanAmount || 0,
-        totalDonationAmount,
-        sevaDate: formData.sevaDate,
-        honoureeName: formData.honoureeName,
-        relationship: formData.relationship,
-        donorName: formData.donorName,
-        email: formData.email,
-        mobile: formData.mobile,
-        dob: formData.dob,
-        receive80G: formData.receive80G,
-        panNumber: formData.panNumber,
-        receiveMahaPrasadam: formData.receiveMahaPrasadam,
-        ...(formData.receiveMahaPrasadam && {
-          mahaPrasadamDetails: formData.mahaPrasadamDetails,
-        }),
-      };
-  
-      try {
-        const response = await fetch(sheetDbURL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data: dataToStore }),
-        });
-  
-        if (response.ok) {
-          console.log("Data stored successfully.");
-        } else {
-          alert("Error storing donor data.");
-        }
-      } catch (error) {
-        console.error("Error storing data: ", error);
-        alert("An error occurred while storing details. Please try again.");
+
+    try {
+      const response = await fetch(sheetDbURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: dataToStore }),
+      });
+
+      if (response.ok) {
+        console.log("Data stored successfully.");
+      } else {
+        alert("Error storing donor data.");
       }
+    } catch (error) {
+      console.error("Error storing data: ", error);
+      alert("An error occurred while storing details. Please try again.");
+    }
+  };
+
+  const getTotalAmount = () => {
+    const annaAmount =
+      formData.selectedAnnaDaanAmount ||
+      parseFloat(formData.customAnnaDaanAmount) ||
+      0;
+    const gitaAmount =
+      formData.selectedGitaDaanAmount ||
+      parseFloat(formData.customGitaDaanAmount) ||
+      0;
+    return annaAmount + gitaAmount;
+  };
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
     };
-  
-    const getTotalAmount = () => {
-      const annaAmount =
-        formData.selectedAnnaDaanAmount ||
-        parseFloat(formData.customAnnaDaanAmount) ||
-        0;
-      const gitaAmount =
-        formData.selectedGitaDaanAmount ||
-        parseFloat(formData.customGitaDaanAmount) ||
-        0;
-      return annaAmount + gitaAmount;
-    };
-  
-    useEffect(() => {
-      const script = document.createElement("script");
-      script.src = "https://checkout.razorpay.com/v1/checkout.js";
-      script.async = true;
-      document.body.appendChild(script);
-      return () => {
-        document.body.removeChild(script);
-      };
-    }, []);
-  
-    // const [isReadMoreVisible, setIsReadMoreVisible] = useState(false);
-  
-    // const toggleReadMore = () => {
-    //   setIsReadMoreVisible((prev) => !prev);
-    // };
-    const validateForm = () => {
-      return true;
-    };
+  }, []);
+
+  // const [isReadMoreVisible, setIsReadMoreVisible] = useState(false);
+
+  // const toggleReadMore = () => {
+  //   setIsReadMoreVisible((prev) => !prev);
+  // };
+  const validateForm = () => {
+    return true;
+  };
   return (
     <>
+      <Helmet>
+        {/* Basic SEO */}
+        <title>
+          Annadan Seva at ISKCON Vijayawada | Free Food Distribution
+        </title>
+        <meta
+          name="description"
+          content="Join ISKCON Vijayawada’s Annadan Seva. Help distribute free meals to the needy and support our food charity program."
+        />
+        <meta
+          name="keywords"
+          content="ISKCON Annadan Seva, free food donation, Krishna temple charity, food for the needy"
+        />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta name="robots" content="index, follow" />
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/food-for-life"
+        />
+
+        {/* Open Graph (Facebook & LinkedIn) */}
+        <meta
+          property="og:title"
+          content="Annadan Seva at ISKCON Vijayawada | Free Food Distribution"
+        />
+        <meta
+          property="og:description"
+          content="Join ISKCON Vijayawada’s Annadan Seva. Help distribute free meals to the needy and support our food charity program."
+        />
+        <meta property="og:image" content={Banner} />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/food-for-life"
+        />
+        <meta property="og:type" content="website" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Annadan Seva at ISKCON Vijayawada | Free Food Distribution"
+        />
+        <meta
+          name="twitter:description"
+          content="Join ISKCON Vijayawada’s Annadan Seva. Help distribute free meals to the needy and support our food charity program."
+        />
+        <meta name="twitter:image" content={Banner} />
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "ISKCON Vijayawada",
+            url: "https://www.iskconvijayawada.org",
+            logo: "https://www.iskconvijayawada.org/path-to-logo.jpg",
+            sameAs: [
+              "https://www.facebook.com/iskconvijayawada",
+              "https://twitter.com/iskconvijayawada",
+              "https://www.instagram.com/iskconvijayawada",
+            ],
+            contactPoint: {
+              "@type": "ContactPoint",
+              telephone: "+91-8006880038",
+              email: "seva@iskconvijayawada.org",
+              contactType: "customer service",
+            },
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "ISKCON House, Skew Bridge, KrishnaLanka",
+              addressLocality: "Vijayawada",
+              postalCode: "520013",
+              addressCountry: "IN",
+            },
+            department: {
+              "@type": "NGO",
+              name: "Food for Life",
+              url: "https://www.iskconvijayawada.org/food-for-life",
+              description:
+                "Food for Life is ISKCON's initiative to distribute free vegetarian meals to underprivileged individuals, aiming to eradicate hunger and promote equality.",
+              parentOrganization: {
+                "@type": "Organization",
+                name: "ISKCON Vijayawada",
+                url: "https://www.iskconvijayawada.org",
+              },
+            },
+          })}
+        </script>
+      </Helmet>
+
       <Header />
       <img
         loading="lazy"
@@ -376,61 +466,65 @@ const FoodForLife = () => {
             </div>
           </div> */}
           <div className="xl:flex flex-row-reverse justify-content-center">
-          <div className=" xl:w-[72%] xl:pb-24">
-            <div className="donationDetail mx-2 bg-[#C61D21] py-10 px-2 rounded-3xl xl:h-full">
-              <form onSubmit={handleSubmit} className="text-white">
-                <h2 className="text-center text-2xl xl:text-4xl">
-                  Donation Details
-                </h2>
+            <div className=" xl:w-[72%] xl:pb-24">
+              <div className="donationDetail mx-2 bg-[#C61D21] py-10 px-2 rounded-3xl xl:h-full">
+                <form onSubmit={handleSubmit} className="text-white">
+                  <h2 className="text-center text-2xl xl:text-4xl">
+                    Donation Details
+                  </h2>
 
-                <div className="innerForm sevaContainer">
-                  {/* Anna Daan Seva */}
-                  <label>
-                    <div
-                      // type="checkbox"
-                      name="annaDaanSeva"
-                      checked={formData.annaDaanSeva}
-                      onChange={handleInputChange}
-                      style={{ accentColor: "blue" }}
-                    />
-                    Anna Daan Seva
-                  </label>
-                  {formData.annaDaanSeva && (
-                  <div className="grid grid-cols-2 -mt-4">
-                  {[
-                    { amount: 60000, text: "(Feed 2000 People)" },
-                    { amount: 30000, text: "(Feed 1000 People)" },
-                    { amount: 15000, text: "(Feed 500 People)" },
-                    { amount: 7500, text: "(Feed 250 People)" },
-                    { amount: 3000, text: "(Feed 100 People)" },
-                  ].map((item) => (
-                    <button
-                      className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
-                      type="button"
-                      key={item.amount}
-                      onClick={() => handleAmountSelect("annaDaan", item.amount)}
-                      style={{
-                        backgroundColor:
-                          formData.selectedAnnaDaanAmount === item.amount ? "#fac785" : "",
-                        margin: "5px",
-                      }}
-                    >
-                      ₹ {item.amount.toLocaleString("en-IN")}  {item.text}
-                    </button>
-                      ))}
-                      <input
-                        type="number"
-                        name="customAnnaDaanAmount"
-                        placeholder="Donate as you wish"
-                        value={formData.customAnnaDaanAmount || ""}
+                  <div className="innerForm sevaContainer">
+                    {/* Anna Daan Seva */}
+                    <label>
+                      <div
+                        // type="checkbox"
+                        name="annaDaanSeva"
+                        checked={formData.annaDaanSeva}
                         onChange={handleInputChange}
-                        className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount"
+                        style={{ accentColor: "blue" }}
                       />
-                    </div>
-                  )} 
+                      Anna Daan Seva
+                    </label>
+                    {formData.annaDaanSeva && (
+                      <div className="grid grid-cols-2 -mt-4">
+                        {[
+                          { amount: 60000, text: "(Feed 2000 People)" },
+                          { amount: 30000, text: "(Feed 1000 People)" },
+                          { amount: 15000, text: "(Feed 500 People)" },
+                          { amount: 7500, text: "(Feed 250 People)" },
+                          { amount: 3000, text: "(Feed 100 People)" },
+                        ].map((item) => (
+                          <button
+                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                            type="button"
+                            key={item.amount}
+                            onClick={() =>
+                              handleAmountSelect("annaDaan", item.amount)
+                            }
+                            style={{
+                              backgroundColor:
+                                formData.selectedAnnaDaanAmount === item.amount
+                                  ? "#fac785"
+                                  : "",
+                              margin: "5px",
+                            }}
+                          >
+                            ₹ {item.amount.toLocaleString("en-IN")} {item.text}
+                          </button>
+                        ))}
+                        <input
+                          type="number"
+                          name="customAnnaDaanAmount"
+                          placeholder="Donate as you wish"
+                          value={formData.customAnnaDaanAmount || ""}
+                          onChange={handleInputChange}
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount"
+                        />
+                      </div>
+                    )}
 
-                  {/* Gita Daan Seva */}
-                  {/* <label>
+                    {/* Gita Daan Seva */}
+                    {/* <label>
                     <input
                       type="checkbox"
                       name="gitaDaanSeva"
@@ -469,23 +563,23 @@ const FoodForLife = () => {
                     </div>
                   )} */}
 
-                  {/* Seva Date */}
+                    {/* Seva Date */}
 
-                  <div>
-                    <input
-                      type="text"
-                      name="sevaDate"
-                      value={formData.sevaDate}
-                      onChange={handleInputChange}
-                      placeholder="Seva Date"
-                      onFocus={(e) => (e.target.type = "date")}
-                      onBlur={(e) => (e.target.type = "text")}
-                    />
-                    {errors.sevaDate && <span>{errors.sevaDate}</span>}
+                    <div>
+                      <input
+                        type="text"
+                        name="sevaDate"
+                        value={formData.sevaDate}
+                        onChange={handleInputChange}
+                        placeholder="Seva Date"
+                        onFocus={(e) => (e.target.type = "date")}
+                        onBlur={(e) => (e.target.type = "text")}
+                      />
+                      {errors.sevaDate && <span>{errors.sevaDate}</span>}
+                    </div>
                   </div>
-                </div>
 
-                {/* <div className="innerForm">
+                  {/* <div className="innerForm">
                   <div className="text-center">
                     <h3>In memory of</h3>
                     <p className="text-white -mt-2">
@@ -513,269 +607,270 @@ const FoodForLife = () => {
                   </label>
                 </div> */}
 
-                <div className="innerForm">
-                  <h3 className="text-center">Personal Details</h3>
-                  <label className="xl:w-full">
-                    <input
-                      type="text"
-                      name="donorName"
-                      value={formData.donorName}
-                      onChange={handleInputChange}
-                      placeholder="Donor Name"
-                      className="mt-2"
-                    />
-                    {errors.donorName && (
-                      <span className="block -mt-2 ml-2">
-                        {errors.donorName}
-                      </span>
-                    )}
-                  </label>
-                  <label className="xl:w-full">
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="Email ID"
-                    />
-                    {errors.email && (
-                      <span className="block -mt-2 ml-2">{errors.email}</span>
-                    )}
-                  </label>
-                  <div className="flex gap-2">
-                    <label className="flex-1">
-                      <input
-                        type="tel"
-                        name="mobile"
-                        value={formData.mobile}
-                        onChange={handleInputChange}
-                        placeholder="Mobile Number"
-                        className="p-[10px] md:w-full"
-                      />
-                      {errors.mobile && (
-                        <span className="block mt-1 ml-2">{errors.mobile}</span>
-                      )}
-                    </label>
-                    <label className="flex-1">
+                  <div className="innerForm">
+                    <h3 className="text-center">Personal Details</h3>
+                    <label className="xl:w-full">
                       <input
                         type="text"
-                        name="dob"
-                        value={formData.dob}
+                        name="donorName"
+                        value={formData.donorName}
                         onChange={handleInputChange}
-                        className="text-[#909192] p-2 border rounded-md"
-                        placeholder="Date Of Birth"
-                        onFocus={(e) => (e.target.type = "date")}
-                        onBlur={(e) => (e.target.type = "text")}
+                        placeholder="Donor Name"
+                        className="mt-2"
                       />
-                      {errors.dob && (
-                        <span className="block -mt-2 ml-2">{errors.dob}</span>
+                      {errors.donorName && (
+                        <span className="block -mt-2 ml-2">
+                          {errors.donorName}
+                        </span>
                       )}
                     </label>
+                    <label className="xl:w-full">
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="Email ID"
+                      />
+                      {errors.email && (
+                        <span className="block -mt-2 ml-2">{errors.email}</span>
+                      )}
+                    </label>
+                    <div className="flex gap-2">
+                      <label className="flex-1">
+                        <input
+                          type="tel"
+                          name="mobile"
+                          value={formData.mobile}
+                          onChange={handleInputChange}
+                          placeholder="Mobile Number"
+                          className="p-[10px] md:w-full"
+                        />
+                        {errors.mobile && (
+                          <span className="block mt-1 ml-2">
+                            {errors.mobile}
+                          </span>
+                        )}
+                      </label>
+                      <label className="flex-1">
+                        <input
+                          type="text"
+                          name="dob"
+                          value={formData.dob}
+                          onChange={handleInputChange}
+                          className="text-[#909192] p-2 border rounded-md"
+                          placeholder="Date Of Birth"
+                          onFocus={(e) => (e.target.type = "date")}
+                          onBlur={(e) => (e.target.type = "text")}
+                        />
+                        {errors.dob && (
+                          <span className="block -mt-2 ml-2">{errors.dob}</span>
+                        )}
+                      </label>
+                    </div>
                   </div>
-                </div>
-                <p className="text-white mt-2 text-[10px]">
-                  (Sankalpa and Archana will be performed for you on your
-                  birthday)
-                </p>
+                  <p className="text-white mt-2 text-[10px]">
+                    (Sankalpa and Archana will be performed for you on your
+                    birthday)
+                  </p>
 
-                <p className="text-white -mt-2 text-xs">
-                  By continuing, you are agreeing to{" "}
-                  <a className="underline text-[#EEF9A3]">
-                    Terms of Use and Privacy Policy
-                  </a>
-                </p>
+                  <p className="text-white -mt-2 text-xs">
+                    By continuing, you are agreeing to{" "}
+                    <a className="underline text-[#EEF9A3]">
+                      Terms of Use and Privacy Policy
+                    </a>
+                  </p>
 
-                {/* Additional checkboxes */}
-                <div className="px-3 tandd mt-8">
-                  <label>
-                    <input
-                      type="checkbox"
-                      name="receive80G"
-                      checked={formData.receive80G}
-                      onChange={handle80GCheckboxChange}
-                      style={{ accentColor: "blue" }}
-                    />
-                    I would like to receive 80(G) Certificate
-                  </label>
-                  {show80GDetails && (
-                    <div className="mb-3">
-                      <p className="text-white text-[10px] text-left ml-2">
-                        Finance Act 2021 mandates uploading donation details for
-                        80(G) deductions. Ensure PAN and address details are
-                        provided.
-                      </p>
+                  {/* Additional checkboxes */}
+                  <div className="px-3 tandd mt-8">
+                    <label>
                       <input
-                        type="text"
-                        name="panNumber"
-                        value={formData.panNumber}
-                        onChange={handleInputChange}
-                        placeholder="Pan Number *"
-                        className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400"
-                        required
+                        type="checkbox"
+                        name="receive80G"
+                        checked={formData.receive80G}
+                        onChange={handle80GCheckboxChange}
+                        style={{ accentColor: "blue" }}
                       />
-                    </div>
-                  )}
+                      I would like to receive 80(G) Certificate
+                    </label>
+                    {show80GDetails && (
+                      <div className="mb-3">
+                        <p className="text-white text-[10px] text-left ml-2">
+                          Finance Act 2021 mandates uploading donation details
+                          for 80(G) deductions. Ensure PAN and address details
+                          are provided.
+                        </p>
+                        <input
+                          type="text"
+                          name="panNumber"
+                          value={formData.panNumber}
+                          onChange={handleInputChange}
+                          placeholder="Pan Number *"
+                          className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400"
+                          required
+                        />
+                      </div>
+                    )}
 
-                  <label>
-                    <input
-                      type="checkbox"
-                      name="receiveMahaPrasadam"
-                      checked={formData.receiveMahaPrasadam}
-                      onChange={handleMahaPrasadamCheckboxChange}
-                      style={{ accentColor: "blue" }}
-                    />
-                    I would like to receive Maha prasadam (Only within India)
-                  </label>
-                  {showMahaPrasadamDetails && (
-                    <div className="mt-3">
+                    <label>
                       <input
-                        type="text"
-                        name="doorNumber"
-                        placeholder="Door Number"
-                        className="text-black"
-                        value={formData.mahaPrasadamDetails.doorNumber}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            mahaPrasadamDetails: {
-                              ...prev.mahaPrasadamDetails,
-                              doorNumber: e.target.value,
-                            },
-                          }))
-                        }
+                        type="checkbox"
+                        name="receiveMahaPrasadam"
+                        checked={formData.receiveMahaPrasadam}
+                        onChange={handleMahaPrasadamCheckboxChange}
+                        style={{ accentColor: "blue" }}
                       />
-                      <input
-                        type="text"
-                        className="text-black"
-                        name="houseName"
-                        placeholder="House / Apartment / Building Name"
-                        value={formData.mahaPrasadamDetails.houseName}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            mahaPrasadamDetails: {
-                              ...prev.mahaPrasadamDetails,
-                              houseName: e.target.value,
-                            },
-                          }))
-                        }
-                      />
-                      <input
-                        type="text"
-                        className="text-black"
-                        name="streetName"
-                        placeholder="Street Name"
-                        value={formData.mahaPrasadamDetails.streetName}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            mahaPrasadamDetails: {
-                              ...prev.mahaPrasadamDetails,
-                              streetName: e.target.value,
-                            },
-                          }))
-                        }
-                      />
-                      <input
-                        type="text"
-                        className="text-black"
-                        name="area"
-                        placeholder="Location / Area"
-                        value={formData.mahaPrasadamDetails.area}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            mahaPrasadamDetails: {
-                              ...prev.mahaPrasadamDetails,
-                              area: e.target.value,
-                            },
-                          }))
-                        }
-                      />
-                      <input
-                        type="text"
-                        className="text-black"
-                        name="country"
-                        placeholder="Country"
-                        value={formData.mahaPrasadamDetails.country}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            mahaPrasadamDetails: {
-                              ...prev.mahaPrasadamDetails,
-                              country: e.target.value,
-                            },
-                          }))
-                        }
-                      />
-                      <input
-                        type="text"
-                        className="text-black"
-                        name="state"
-                        placeholder="State"
-                        value={formData.mahaPrasadamDetails.state}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            mahaPrasadamDetails: {
-                              ...prev.mahaPrasadamDetails,
-                              state: e.target.value,
-                            },
-                          }))
-                        }
-                      />
-                      <input
-                        type="text"
-                        className="text-black"
-                        name="city"
-                        placeholder="City"
-                        value={formData.mahaPrasadamDetails.city}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            mahaPrasadamDetails: {
-                              ...prev.mahaPrasadamDetails,
-                              city: e.target.value,
-                            },
-                          }))
-                        }
-                      />
-                      <input
-                        type="text"
-                        className="text-black"
-                        name="pincode"
-                        placeholder="Pincode"
-                        value={formData.mahaPrasadamDetails.pincode}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            mahaPrasadamDetails: {
-                              ...prev.mahaPrasadamDetails,
-                              pincode: e.target.value,
-                            },
-                          }))
-                        }
-                      />
-                    </div>
-                  )}
-                </div>
+                      I would like to receive Maha prasadam (Only within India)
+                    </label>
+                    {showMahaPrasadamDetails && (
+                      <div className="mt-3">
+                        <input
+                          type="text"
+                          name="doorNumber"
+                          placeholder="Door Number"
+                          className="text-black"
+                          value={formData.mahaPrasadamDetails.doorNumber}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                doorNumber: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="houseName"
+                          placeholder="House / Apartment / Building Name"
+                          value={formData.mahaPrasadamDetails.houseName}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                houseName: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="streetName"
+                          placeholder="Street Name"
+                          value={formData.mahaPrasadamDetails.streetName}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                streetName: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="area"
+                          placeholder="Location / Area"
+                          value={formData.mahaPrasadamDetails.area}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                area: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="country"
+                          placeholder="Country"
+                          value={formData.mahaPrasadamDetails.country}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                country: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="state"
+                          placeholder="State"
+                          value={formData.mahaPrasadamDetails.state}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                state: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="city"
+                          placeholder="City"
+                          value={formData.mahaPrasadamDetails.city}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                city: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="pincode"
+                          placeholder="Pincode"
+                          value={formData.mahaPrasadamDetails.pincode}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                pincode: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                      </div>
+                    )}
+                  </div>
 
-                <div className="flex justify-center mt-8">
-                  <button
-                    type="submit"
-                    className="bg-[#FAE29C] text-black px-12 py-3 rounded-2xl font-bold"
-                  >
-                    Donate{" "}
-                    {getTotalAmount() > 0
-                      ? "₹ " + getTotalAmount().toLocaleString("en-IN")
-                      : ""}
-                  </button>
-                </div>
-              </form>
+                  <div className="flex justify-center mt-8">
+                    <button
+                      type="submit"
+                      className="bg-[#FAE29C] text-black px-12 py-3 rounded-2xl font-bold"
+                    >
+                      Donate{" "}
+                      {getTotalAmount() > 0
+                        ? "₹ " + getTotalAmount().toLocaleString("en-IN")
+                        : ""}
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
-          
-        </div>
         </div>
       </div>
       <Footer />

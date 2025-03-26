@@ -8,6 +8,8 @@ import gitaImg from "./assets/gita.webp";
 import vishnuImg from "./assets/vishnu.webp";
 import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
 import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
+import { Helmet } from "react-helmet";
+
 
 function GitaForYou() {
   useEffect(() => {
@@ -17,6 +19,50 @@ function GitaForYou() {
 
   return (
     <div>
+      <Helmet>
+        {/* Primary Meta Tags */}
+        <title>
+          Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses
+        </title>
+        <meta
+          name="description"
+          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+        />
+        <meta
+          name="keywords"
+          content="Bhagavad Gita teachings, ISKCON discourses, spiritual wisdom, Krishna philosophy"
+        />
+        <meta name="author" content="ISKCON Vijayawada" />
+
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/GitaForYou"
+        />
+        <meta
+          property="og:title"
+          content="Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses"
+        />
+        <meta
+          property="og:description"
+          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+        />
+        <meta property="og:image" content={gitaImg} />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses"
+        />
+        <meta
+          name="twitter:description"
+          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+        />
+        <meta name="twitter:image" content={gitaImg} />
+      </Helmet>
+
       <Header />
 
       <div className="w-full relative md:mt-12">

@@ -6,6 +6,9 @@ import bg from "./assets/bg.webp";
 import paths from "./course.js";
 import "./course.css";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet";
+
+
 function Courses() {
   const navigate = useNavigate();
 
@@ -18,6 +21,50 @@ function Courses() {
   };
   return (
     <div>
+      <Helmet>
+        {/* Primary Meta Tags */}
+        <title>
+          Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses
+        </title>
+        <meta
+          name="description"
+          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+        />
+        <meta
+          name="keywords"
+          content="Bhagavad Gita teachings, ISKCON discourses, spiritual wisdom, Krishna philosophy"
+        />
+        <meta name="author" content="ISKCON Vijayawada" />
+
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/courses"
+        />
+        <meta
+          property="og:title"
+          content="Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses"
+        />
+        <meta
+          property="og:description"
+          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+        />
+        <meta property="og:image" content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses"
+        />
+        <meta
+          name="twitter:description"
+          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+        />
+        <meta name="twitter:image" content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png" />
+      </Helmet>
+      
       <Header />
       {/* Banner Section */}
       <div className="w-full relative">
