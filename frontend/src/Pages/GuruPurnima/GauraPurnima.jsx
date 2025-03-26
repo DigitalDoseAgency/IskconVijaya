@@ -13,6 +13,9 @@ import axios from "axios";
 import "./GuruPurnima.css";
 
 const GauraPurnima = () => {
+    useEffect(() => {
+      window.scrollTo(0, 0);
+    }, []);
   const [formData, setFormData] = useState({
     vastraAlankaranaSeva: false,
     mahaSankhabhisekhaSeva: false,

@@ -71,7 +71,7 @@ const BookAYagnaForm = ({ defaultDate }) => {
       formData.date.trim() == "" ||
       formData.note.trim() == ""
     ) {
-      alert("Plaese enter all fields!");
+      alert("Please enter all fields!");
       return;
     }
     setIsLoading(true);

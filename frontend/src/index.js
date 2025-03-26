@@ -47,6 +47,7 @@ import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
 import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
 import JointheFamily from "./Pages/JoinTheFamily/JointheFamily"
 import CorporateProgram2 from "./Pages/CorporateProgram2/CorporateProgram2";
+import RamNavami from "./Pages/RamNavami/Ramnavami";
 
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -107,6 +108,7 @@ root.render(
 
           <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
           <Route path="/JointheFamily" element={<JointheFamily />} />
+          <Route path="/RamNavami" element={<RamNavami />} />
           {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}
         </Routes>
         <WhatsAppScroll />

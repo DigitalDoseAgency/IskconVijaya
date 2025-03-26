@@ -3,8 +3,9 @@ import Slider from "react-slick";
 import "./ImageSlider.css";
 import image1 from "./assets/images/image1.webp";
 import { NavLink } from "react-router-dom";
-import MahaKumbhMela from "./assets/images/image3.webp";
-import anniversaryImg from "./assets/images/Untitled design (3).webp";
+// import MahaKumbhMela from "./assets/images/image3.webp";
+// import anniversaryImg from "./assets/images/Untitled design (3).webp";
+import Ramnavami from "./assets/images/ramnavami.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -13,6 +14,10 @@ const ImageSlider = () => {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   const slides = [
+    {
+      img: Ramnavami,
+      link: "/RamNavami",
+    },
     // {
     //   img: anniversaryImg,
     //   link: "/anniversary",
@@ -74,7 +79,7 @@ const ImageSlider = () => {
       ))}
 
       {/* Navigation Buttons - Modified for visibility */}
-      {/* <button
+      <button
         onClick={prevSlide}
         className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
                  hover:bg-black/70 transition-colors duration-300 z-20"
@@ -116,10 +121,10 @@ const ImageSlider = () => {
             d="M9 5l7 7-7 7"
           />
         </svg>
-      </button> */}
+      </button>
 
       {/* Slide Indicators */}
-      {/* <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
         {slides.map((_, index) => (
           <button
             key={index}
@@ -132,7 +137,7 @@ const ImageSlider = () => {
             aria-label={`Go to slide ${index + 1}`}
           />
         ))}
-      </div> */}
+      </div>
     </div>
   );
 };

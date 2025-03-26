@@ -395,7 +395,16 @@ const Header = () => {
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">Gaura Purnima</span>
+                  <span className="dropdown-item">GAURA PURNIMA</span>
+                </li>
+              </NavLink>
+              <NavLink
+                to="/RamNavami"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">RAM NAVAMI</span>
                 </li>
               </NavLink>
             </ul>
@@ -748,7 +757,16 @@ const Header = () => {
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">Gaura Purnima</span>
+                  <span className="dropdown-item">GAURA PURNIMA</span>
+                </li>
+              </NavLink>
+              <NavLink
+                to="/RamNavami"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">RAM NAVAMI</span>
                 </li>
               </NavLink>
             </ul>

@@ -493,7 +493,7 @@ const DonationForm = () => {
       image: OfferPooja,
       additionalFields: null,
     },
-    "Sponsor sanskritan": {
+    "Sponsor sankirtan": {
       image: SponsorSankritan,
       additionalFields: null,
     },

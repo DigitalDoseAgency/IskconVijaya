@@ -26,7 +26,8 @@ import BookKirtanForm from "./Components/formsection/BookKirtanForm";
 import GetConnectForm from "./Components/formsection/GetConnectForm";
 import DownloadVideoForm from "./Components/formsection/DownloadVideoForm";
 import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
-
+import StepsToBhakti from "./Components/formsection/StepsToBhakti";
+import { Popup } from "react-leaflet";
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
   const [isOpen, setIsOpen] = useState({ status: false, data: null });
@@ -42,17 +43,24 @@ function Home() {
   const renderForm = () => {
     switch (isOpen.data) {
       case 1:
-        return <SpeakWithPriestForm />;
+        return <GetConnectForm />;
       case 2:
-        return <BookKirtanForm />;
+        return <SpeakWithPriestForm />;
       case 3:
         return <RequestKrishnaPrasadForm />;
-      case 4:
-        return <BookAYagnaForm />;
+        case 4:
+          window.open("https://wa.me/+918006880038", "_blank");
+          return null; // or return some message like "Redirecting to WhatsApp..."
       case 5:
-        return <DownloadVideoForm />;
+        return <BookKirtanForm />;
       case 6:
-        return <GetConnectForm />;
+        return <BookAYagnaForm />;
+      case 7:
+        return <StepsToBhakti />;
+
+      case 8:
+        return <DownloadVideoForm />;
+
       default:
         return <p>No form available</p>;
     }
@@ -161,11 +169,11 @@ function Home() {
             marginTop: "3%",
           }}
         >
-          {/* Modal / Popup */}
-          {isOpen.status && (
+          {/*  Old  card's popup  Modal / Popup */}
+          {/* {isOpen.status && (
             <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
               <div className="relative flex bg-white rounded-lg shadow-lg w-[90%] md:w-[60%]">
-                {/* Close Button */}
+               
                 <button
                   onClick={closePopup}
                   className="absolute top-2 right-2 text-gray-600 hover:text-black text-4xl font-bold"
@@ -173,11 +181,34 @@ function Home() {
                   &times;
                 </button>
 
-                {/* Render Dynamic Form */}
+                
                 {renderForm()}
               </div>
             </div>
           )}
+           */}
+          {/* new Popup after changes to card and switch cases and render form */}
+          {isOpen.status &&
+            (isOpen.data === 4 ? (
+              // Case 4: Only redirect (no popup)
+              <>{renderForm()}</>
+            ) : (
+              // All other cases: Show popup with close button
+              <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+                <div className="relative flex bg-white rounded-lg shadow-lg w-[90%] md:w-[60%]">
+                  {/* Close Button (hidden for case 4) */}
+                  <button
+                    onClick={closePopup}
+                    className="absolute top-2 right-2 text-gray-600 hover:text-black text-4xl font-bold"
+                  >
+                    &times;
+                  </button>
+
+                  {/* Render Dynamic Form */}
+                  {renderForm()}
+                </div>
+              </div>
+            ))}
           <div
             className="w-full md:w-[50%] "
             style={{

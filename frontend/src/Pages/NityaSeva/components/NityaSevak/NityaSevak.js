@@ -1,218 +1,107 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import "./NityaSevak.css";
-import axios from "axios";
+import {CircleX} from'lucide-react';
+
+import SevaForm from "../NityaForms/SevaForm";
+import img1 from '../NityaForms/assets/img1.webp'
+import img2 from '../NityaForms/assets/img2.webp'
+import img3 from '../NityaForms/assets/img3.webp'
+import img4 from '../NityaForms/assets/img4.webp'
+import img5 from '../NityaForms/assets/img5.webp'
+import img6 from '../NityaForms/assets/img6.webp'
+import img7 from '../NityaForms/assets/img7.webp'
+import img8 from '../NityaForms/assets/img8.webp'
+import img9 from '../NityaForms/assets/img9.webp'
+import img10 from '../NityaForms/assets/img10.webp'
 
 const NityaSevak = () => {
   const sevaOptions = [
     {
+      id: 1,
       title: "SAMPURNA SEVA",
       amount: 10000,
-      paymentLink: "https://razorpay.com/sample-link-1",
+      image: img1
     },
     {
+      id: 2,
       title: "EKADSHI SEVA",
       amount: 5000,
-      paymentLink: "https://razorpay.com/sample-link-2",
+      image: img2
     },
     {
+      id: 3,
       title: "VAISHNAV BHOJAN SEVA",
       amount: 3000,
-      paymentLink: "https://razorpay.com/sample-link-3",
+      image: img3
     },
     {
+      id: 4,
       title: "MAHA AARTHI SEVA",
       amount: 2116,
-      paymentLink: "https://razorpay.com/sample-link-4",
+      image: img4
     },
     {
+      id: 5,
       title: "GAV SEVA",
       amount: 1500,
-      paymentLink: "https://razorpay.com/sample-link-5",
+      image: img5
     },
     {
+      id: 6,
       title: "ANDAAN SEVA",
       amount: 2000,
-      paymentLink: "https://razorpay.com/sample-link-6",
+      image:img6
     },
     {
+      id: 7,
       title: "NIVEDANA SEVA",
       amount: 1200,
-      paymentLink: "https://razorpay.com/sample-link-7",
+      image:img7
     },
     {
+      id: 8,
       title: "PUSHPA SEVA",
       amount: 1200,
-      paymentLink: "https://razorpay.com/sample-link-8",
+      image:img8
+
     },
     {
+      id: 9,
       title: "MAHA RAJA BHOG SEVA",
       amount: 1000,
-      paymentLink: "https://razorpay.com/sample-link-8",
+      image:img9
+
     },
     {
+      id: 10,
       title: "JAYA VIJAYA SEVA",
       amount: 1000,
-      paymentLink: "https://razorpay.com/sample-link-8",
+      image:img10
+
     },
   ];
 
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.async = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
+  const [isOpen, setIsOpen] = useState({ status: false, data: null });
 
-  const handleRegister = async (seva) => {
-    try {
-      // Create order on backend
-      const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
-        {
-          amount: seva.amount * 100, // Razorpay expects amount in paise
-          currency: "INR",
-        }
-      );
-
-      const order = response.data;
-
-      const options = {
-        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
-        amount: seva.amount * 100,
-        currency: "INR",
-        name: "Nitya Sevak",
-        description: seva.title,
-        order_id: order.id,
-        handler: async function (response) {
-          try {
-            // Verify payment
-            const verificationResponse = await axios.post(
-              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
-              {
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-              }
-            );
-
-            if (verificationResponse.data.success) {
-              alert("Payment Successful!");
-            }
-          } catch (err) {
-            console.error(err);
-            alert("Payment verification failed");
-          }
-        },
-        theme: { color: "#C61D21" },
-      };
-
-      const paymentObject = new window.Razorpay(options);
-      paymentObject.open();
-
-      paymentObject.on("payment.failed", function (response) {
-        alert("Payment Failed: " + response.error.description);
-      });
-    } catch (error) {
-      console.error("Error initiating payment:", error);
-      alert("Failed to initiate payment. Please try again.");
-    }
-  };
+  const closePopup = () => setIsOpen({ status: false, data: null });
 
   return (
-    
     <div className="nitya-sevak">
-       {/* <div className="grid grid-cols-2">
-        <div className="card">
-          <div className="card-head">
-            <h2>Sampurna Seva</h2>
-          </div>
-          <div className="card-content">
-            <h5>10,000 </h5>
-            <a href="https://rzp.io/rzp/Yo1FoWLQ">Register Now</a>
-          </div>
-        </div>
+{isOpen.status && (
+       <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+       <div className="relative">
+        <button
+  onClick={closePopup}
+  className="absolute top-4 right-5 sm:right-20 text-4xl font-bold z-50 text-black"
+>
 
-        <div className="card">
-          <div className="card-head">
-            <h2>Ekadshi Seva</h2>
-          </div>
-          <div className="card-content">
-            <h5>Monthly Contribution of ₹3000/-</h5>
-            <a href="https://rzp.io/rzp/fiPOKncP">Register Now</a>
-          </div>
-        </div>
+           <CircleX size={34} color="black" />
+         </button>
+         <SevaForm sevaData={isOpen.data} onClose={closePopup} />
+       </div>
+     </div>
+      )}
 
-        <div className="card">
-          <div className="card-head">
-            <h2>BALADEV SEVAK</h2>
-          </div>
-          <div className="card-content">
-            <h5>Monthly Contribution of ₹2500/-</h5>
-            <a href="https://rzp.io/rzp/YoUg07w">Register Now</a>
-          </div>
-        </div>
-
-        <div className="card">
-          <div className="card-head">
-            <h2>SUBHADRA SEVAK</h2>
-          </div>
-          <div className="card-content">
-            <h5>Monthly Contribution of ₹2000/-</h5>
-            <a href="https://rzp.io/rzp/uXpBQyR">Register Now</a>
-          </div>
-        </div>
-
-        <div className="card">
-          <div className="card-head">
-            <h2>SUDARSHAN SEVAK</h2>
-          </div>
-          <div className="card-content">
-            <h5>Monthly Contribution of ₹1500/-</h5>
-            <a href="https://rzp.io/rzp/YKb2qhlh">Register Now</a>
-          </div>
-        </div>
-
-        <div className="card">
-          <div className="card-head">
-            <h2>PRABHUPADA SEVAK</h2>
-          </div>
-          <div className="card-content">
-            <h5>Monthly Contribution of ₹1000/-</h5>
-            <a href="https://rzp.io/rzp/1YR028lc">Register Now</a>
-          </div>
-        </div>
-      </div> */}
-
-      {/* <div className="min-h-screen flex items-center justify-center p-1 lg:p-4">
-        <div className="grid grid-cols-2 gap-2">
-          {sevaOptions.map((seva, index) => (
-            <div
-              key={index}
-              className="rounded-2xl shadow-lg text-white text-center p-6"
-              style={{
-                border: "5.21px solid #C61D21",
-                background:
-                  "radial-gradient(50% 50% at 50% 50%, #C61D21 0%, #600E10 100%)",
-              }}
-            >
-              <h2 className="text-xl font-bold mb-4">{seva.title}</h2>
-              <hr className="w-full border-t-2 border-white opacity-90 my-4" />
-              <p className="text-lg font-medium mb-6">
-                ₹{seva.amount.toLocaleString()}
-              </p>
-              <button
-                className="text-red-700 font-semibold py-2 px-4 rounded-lg hover:bg-gray-200 transition underline underline-offset-4"
-                onClick={() => handleRegister(seva.paymentLink)}
-              >
-                Register Now
-              </button>
-            </div>
-          ))}
-        </div>
-      </div> */}
       <div className="pt-4">
         <h1 className="nitya-sevak-heading">Nitya Sevak</h1>
       </div>
@@ -240,7 +129,7 @@ const NityaSevak = () => {
                 </p>
                 <button
                   className="text-red-700 lg:text-2xl font-semibold py-3 rounded-lg underline underline-offset-4 lg:underline-offset-8"
-                  onClick={() => handleRegister(seva)}
+                  onClick={() => setIsOpen({ status: true, data: seva })}
                 >
                   Register Now
                 </button>

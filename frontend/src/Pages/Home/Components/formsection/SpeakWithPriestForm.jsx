@@ -98,7 +98,8 @@ const SpeakWithPriestForm = () => {
       {/* Right Side - Form */}
       <div className="w-[full] md:w-[60%] p-6 flex flex-col justify-start items-start">
         <h2 className="text-[#1b1616] text-2xl font-bold font-['Poppins'] m-0">
-          Speak with a Senior Priest
+        SPEAK TO SENIOR MENTOR
+
           <hr
             className="w-[300%] text-black"
             style={{
