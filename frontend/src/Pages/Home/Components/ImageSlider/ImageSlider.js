@@ -1,10 +1,7 @@
 import React from "react";
-import Slider from "react-slick";
 import "./ImageSlider.css";
 import image1 from "./assets/images/image1.webp";
 import { NavLink } from "react-router-dom";
-// import MahaKumbhMela from "./assets/images/image3.webp";
-// import anniversaryImg from "./assets/images/Untitled design (3).webp";
 import Ramnavami from "./assets/images/ramnavami.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -18,14 +15,6 @@ const ImageSlider = () => {
       img: Ramnavami,
       link: "/RamNavami",
     },
-    // {
-    //   img: anniversaryImg,
-    //   link: "/anniversary",
-    // },
-    // {
-    //   img: MahaKumbhMela,
-    //   link: "/MahaKumbhMela",
-    // },
     {
       img: image1,
       link: "https://www.iskconvjagita4you.org",
@@ -41,18 +30,6 @@ const ImageSlider = () => {
     }
     return () => clearInterval(interval);
   }, []);
-
-  const nextSlide = () => {
-    setIsAutoPlaying(false);
-    setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
-  };
-
-  const prevSlide = () => {
-    setIsAutoPlaying(false);
-    setCurrentSlide((prevSlide) =>
-      prevSlide === 0 ? slides.length - 1 : prevSlide - 1
-    );
-  };
 
   return (
     <div className="relative w-full mx-auto overflow-hidden max-h-full">
@@ -78,51 +55,6 @@ const ImageSlider = () => {
         </div>
       ))}
 
-      {/* Navigation Buttons - Modified for visibility */}
-      <button
-        onClick={prevSlide}
-        className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
-                 hover:bg-black/70 transition-colors duration-300 z-20"
-        aria-label="Previous slide"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M15 19l-7-7 7-7"
-          />
-        </svg>
-      </button>
-
-      <button
-        onClick={nextSlide}
-        className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
-                 hover:bg-black/70 transition-colors duration-300 z-20"
-        aria-label="Next slide"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M9 5l7 7-7 7"
-          />
-        </svg>
-      </button>
-
       {/* Slide Indicators */}
       <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
         {slides.map((_, index) => (
@@ -133,7 +65,7 @@ const ImageSlider = () => {
               setCurrentSlide(index);
             }}
             className={`w-2 h-2 rounded-full transition-all duration-300 
-              ${index === currentSlide ? "bg-white w-4" : "bg-white/50"}`}
+           ${index === currentSlide ? "bg-white w-4" : "bg-white/50"}`}
             aria-label={`Go to slide ${index + 1}`}
           />
         ))}

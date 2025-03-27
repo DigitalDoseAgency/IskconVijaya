@@ -48,6 +48,8 @@ import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
 import JointheFamily from "./Pages/JoinTheFamily/JointheFamily"
 import CorporateProgram2 from "./Pages/CorporateProgram2/CorporateProgram2";
 import RamNavami from "./Pages/RamNavami/Ramnavami";
+import BottomNavigation from "./Components/BottomNavigation/BottomNavigation"
+// import VisiterCounter from './Components/visiterCounter/visiterCounter'
 
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -111,7 +113,9 @@ root.render(
           <Route path="/RamNavami" element={<RamNavami />} />
           {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}
         </Routes>
+        {/* <VisiterCounter/> */}
         <WhatsAppScroll />
+        <BottomNavigation/>
       </div>
     </Router>
   </React.StrictMode>
