@@ -92,7 +92,7 @@ const BottomNavigation = () => {
       {isMounted && openSubmenu && (
         <div 
           ref={submenuRef}
-          className="submenu-container fixed-bottom shadow-lg pb-3 animate-submenu" 
+          className="submenu-container fixed-bottom shadow-lg pb-3 animate-submenu-mobile" 
           style={{ 
             bottom: "56px",
             zIndex: 1029,
@@ -130,7 +130,7 @@ const BottomNavigation = () => {
                 {navConfig[openSubmenu].submenu.map((item, index) => (
                   <button
                     key={index}
-                    className="list-group-item list-group-item-action border-0 py-3 text-start submenu-item"
+                    className="list-group-item list-group-item-action border-0 py-3 text-start submenu-item-mobile"
                     style={{
                       backgroundColor: "rgba(255,255,255,0.1)", 
                       color: "white",
@@ -218,16 +218,7 @@ const BottomNavigation = () => {
 
       {/* Add a style tag for animations */}
       <style jsx>{`
-        @keyframes slideIn {
-          from {
-            width: 0;
-            opacity: 0;
-          }
-          to {
-            width: 100%;
-            opacity: 1;
-          }
-        }
+     
 
         @keyframes submenuEnter {
           from {
@@ -240,12 +231,12 @@ const BottomNavigation = () => {
           }
         }
 
-        .submenu-item {
+        .submenu-item-mobile {
           animation: submenuEnter 0.4s ease forwards;
           opacity: 0;
         }
 
-        .animate-submenu {
+        .animate-submenu-mobile {
           animation: submenuEnter 0.4s ease forwards;
         }
       `}</style>
