@@ -28,6 +28,8 @@ import DownloadVideoForm from "./Components/formsection/DownloadVideoForm";
 import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
 import StepsToBhakti from "./Components/formsection/StepsToBhakti";
 import { Popup } from "react-leaflet";
+import { Helmet } from "react-helmet";
+
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
   const [isOpen, setIsOpen] = useState({ status: false, data: null });
@@ -90,6 +92,43 @@ function Home() {
 
   return (
     <>
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "http://schema.org",
+            "@type": "HinduTemple",
+            name: "ISKCON Vijayawada",
+            url: "https://www.iskconvijayawada.org/",
+            logo: "https://www.iskconvijayawada.org/logo.png",
+            image: "https://www.iskconvijayawada.org/temple-image.jpg",
+            description:
+              "ISKCON Vijayawada is a spiritual sanctuary dedicated to Lord Krishna, offering a serene environment for devotion and cultural heritage exploration.",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Karakatta Road, Undavalli",
+              addressLocality: "Vijayawada",
+              addressRegion: "Andhra Pradesh",
+              postalCode: "552501",
+              addressCountry: "IN",
+            },
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: 16.5083,
+              longitude: 80.648,
+            },
+            openingHours: "Mo-Su 05:00-20:00",
+            contactPoint: {
+              "@type": "ContactPoint",
+              telephone: "+91-8006880038",
+              contactType: "customer service",
+            },
+            sameAs: [
+              "https://www.facebook.com/iskconvja1/",
+              "https://www.instagram.com/iskconvijayawada/",
+            ],
+          })}
+        </script>
+      </Helmet>
       <Header />
       <div className="mainPage md:mt-8">
         {/* <HomeSlider /> */}

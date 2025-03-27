@@ -13,6 +13,7 @@ import img6 from "./assets/image6.webp";
 import img7 from "./assets/image7.webp";
 import img8 from "./assets/image8.webp";
 import img9 from "./assets/image9.webp";
+import { Helmet } from "react-helmet";
 
 const Flame = () => {
   useEffect(() => {
@@ -22,6 +23,41 @@ const Flame = () => {
 
   return (
     <>
+      <Helmet>
+        <title>
+          ISKCON Vijayawada Darshan & Aarti Timings | Visit the Temple
+        </title>
+        <meta
+          name="description"
+          content="Plan your visit to ISKCON Vijayawada. Check darshan and aarti timings, and experience the divine presence of Lord Krishna with live temple rituals."
+        />
+        <meta
+          name="keywords"
+          content="ISKCON darshan timings, Vijayawada temple visit, Krishna aarti schedule, temple timings"
+        />
+        <meta
+          property="og:title"
+          content="ISKCON Vijayawada Darshan & Aarti Timings | Visit the Temple"
+        />
+        <meta
+          property="og:description"
+          content="Plan your visit to ISKCON Vijayawada. Check darshan and aarti timings, and experience the divine presence of Lord Krishna with live temple rituals."
+        />
+        <meta property="og:image" content={AartiImage} />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/Arti"
+        />
+        <meta
+          name="twitter:title"
+          content="ISKCON Vijayawada Darshan & Aarti Timings | Visit the Temple"
+        />
+        <meta
+          name="twitter:description"
+          content="Plan your visit to ISKCON Vijayawada. Check darshan and aarti timings, and experience the divine presence of Lord Krishna with live temple rituals."
+        />
+        <meta name="twitter:image" content={AartiImage} />
+      </Helmet>
       <Header />
       <div className="flame-container">
         <img

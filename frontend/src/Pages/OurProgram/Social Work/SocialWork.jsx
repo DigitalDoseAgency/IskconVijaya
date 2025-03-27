@@ -9,16 +9,64 @@ import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
 import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
 import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 import diya from "./assets/Vector (10).webp";
-
+import { Helmet } from "react-helmet";
 
 function SocialWork() {
-
   useEffect(() => {
     // Scroll to top on component mount
     window.scrollTo(0, 0);
   }, []);
   return (
     <div>
+      <Helmet>
+        {/* Basic SEO */}
+        <title>
+          Volunteer at ISKCON Vijayawada | Seva & Service Opportunities
+        </title>
+        <meta
+          name="description"
+          content="Contribute to ISKCON Vijayawada’s mission by volunteering. Serve the temple, distribute food, and participate in spiritual programs."
+        />
+        <meta
+          name="keywords"
+          content="volunteer opportunities, ISKCON Vijayawada, temple service, food distribution, spiritual programs, seva work"
+        />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta name="robots" content="index, follow" />
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/SocialWork"
+        />
+
+        {/* Open Graph for Social Media */}
+        <meta
+          property="og:title"
+          content="Volunteer at ISKCON Vijayawada | Seva & Service Opportunities"
+        />
+        <meta
+          property="og:description"
+          content="Join ISKCON Vijayawada as a volunteer and contribute to spiritual and social upliftment. Engage in temple service, food distribution, and seva programs."
+        />
+        <meta property="og:image" content={banner} />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/SocialWork"
+        />
+        <meta property="og:type" content="website" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Volunteer at ISKCON Vijayawada | Seva & Service Opportunities"
+        />
+        <meta
+          name="twitter:description"
+          content="Join ISKCON Vijayawada’s volunteer programs and serve through food distribution, spiritual events, and community service."
+        />
+        <meta name="twitter:image" content={banner} />
+      </Helmet>
+
       <Header />
 
       <div className="w-full relative md:mt-12">
@@ -139,7 +187,7 @@ function SocialWork() {
             </h2>
 
             <div className="space-y-2 list-disc md:pl-6 mb-6 text-xl md:text-2xl">
-              <ul  className="my-10 pl-0">
+              <ul className="my-10 pl-0">
                 The Parivartan Project is our flagship initiative aimed at
                 shaping young minds through character-building workshops, life
                 skills training, and de-addiction programs in schools and
@@ -150,7 +198,7 @@ function SocialWork() {
                 students empowered with moral values, leadership skills, and
                 self-discipline.
               </ul>
-              <ul className="my-10 pl-0" >
+              <ul className="my-10 pl-0">
                 <span className="font-bold">How You Can Help:</span>{" "}
                 <li> • Fund educational resources and outreach programs.</li>
                 <li>• Sponsor student scholarships and leadership training.</li>
@@ -250,21 +298,27 @@ function SocialWork() {
               className="text-2xl md:text-3xl font-semibold text-red my-4 text-center font-['
                  Source Serif Pro']"
             >
-Environmental Sustainability – Tree Plantation & Cow Protection(Gau Seva)            </h2>
+              Environmental Sustainability – Tree Plantation & Cow
+              Protection(Gau Seva){" "}
+            </h2>
 
             <div className="space-y-2 list-disc md:pl-6 mb-6 text-xl md:text-2xl">
               <ul className="my-10 pl-0">
-              We believe in sustainable living and are actively involved in tree plantation drives, organic farming, and cow protection (Gau Seva) to restore ecological balance.{" "}
+                We believe in sustainable living and are actively involved in
+                tree plantation drives, organic farming, and cow protection (Gau
+                Seva) to restore ecological balance.{" "}
               </ul>
               <ul className="my-10 pl-0">
-                <span className="font-bold ">Impact:</span> Hundreds of trees planted, cows sheltered, and sustainable farming promoted.
+                <span className="font-bold ">Impact:</span> Hundreds of trees
+                planted, cows sheltered, and sustainable farming promoted.
               </ul>
               <ul className="pl-0 my-10">
                 <span className="font-bold">How You Can Help:</span>{" "}
-                <li> • Sponsor tree plantation and eco-friendly initiatives.</li>
                 <li>
-                  • Support organic farming and cow care projects.
+                  {" "}
+                  • Sponsor tree plantation and eco-friendly initiatives.
                 </li>
+                <li>• Support organic farming and cow care projects.</li>
                 <li>
                   • Partner with us for corporate sustainability programs.
                 </li>
@@ -283,24 +337,25 @@ Environmental Sustainability – Tree Plantation & Cow Protection(Gau Seva)     
               className="text-2xl md:text-3xl font-semibold text-red my-4 text-center font-['
                  Source Serif Pro']"
             >
-Disaster Relief & Humanitarian Aid            </h2>
+              Disaster Relief & Humanitarian Aid{" "}
+            </h2>
 
             <div className="space-y-2 list-disc md:pl-6 mb-6 text-xl md:text-2xl">
               <ul className="my-10 pl-0">
-              ISKCON Vijayawada has been on the ground during natural calamities, providing food, clothing, and medical aid to disaster victims.{" "}
+                ISKCON Vijayawada has been on the ground during natural
+                calamities, providing food, clothing, and medical aid to
+                disaster victims.{" "}
               </ul>
               <ul className="my-10 pl-0">
-                <span className="font-bold ">Impact:</span> ISKCON Vijayawada has been on the ground during natural calamities, providing food, clothing, and medical aid to disaster victims.
+                <span className="font-bold ">Impact:</span> ISKCON Vijayawada
+                has been on the ground during natural calamities, providing
+                food, clothing, and medical aid to disaster victims.
               </ul>
               <ul className="pl-0 my-10">
                 <span className="font-bold">How You Can Help:</span>{" "}
                 <li> • Fund emergency relief kits and logistics.</li>
-                <li>
-                  • Support long-term rehabilitation programs.
-                </li>
-                <li>
-                  • Volunteer with us in relief efforts.
-                </li>
+                <li>• Support long-term rehabilitation programs.</li>
+                <li>• Volunteer with us in relief efforts.</li>
               </ul>
             </div>
 
@@ -311,71 +366,99 @@ Disaster Relief & Humanitarian Aid            </h2>
           </div>
         </div>
 
-
         <div className="relative bg-[#c61d21] text-white min-h-[30vh] overflow-hidden w-full box-border px-2 md:px-4 py-4">
-  <div className="relative z-10 max-w-[100%] md:max-w-[85%] mx-auto">
-    <div className="w-full">
-      <h1 className="text-center font-['Source_Serif_4'] font-semibold text-[#f3b01b] mb-3 text-[32px] leading-[1.2] sm:text-[54px] lg:text-[70px]">
-        Why Choose ISKCON Vijayawada for CSR?
-      </h1>
-      <ul className="list-none mx-auto my-2 px-4 md:px-5 leading-[1.5] text-[#f3b01b] text-[16px] text-justify sm:text-[26px] sm:leading-[1.8] sm:px-10 lg:text-[28px] lg:leading-[2] lg:my-[30px] lg:max-w-[1600px]">
-        {[
-          "A Trusted Name in Social Service: Decades of experience in humanitarian work.",
-          "CSR Compliant & Transparent: 100% aligned with Companies Act, 2013 (Schedule VII).",
-          "Measurable Impact & Reporting: Detailed reports and audits for corporate partners.",
-          "Brand Recognition & Media Exposure: Corporate partners receive certifications,media coverage,and branding opportunities."
-        ].map((text, index) => (
-          <li key={index} className="my-[15px] sm:my-[20px] flex items-center gap-4">
+          <div className="relative z-10 max-w-[100%] md:max-w-[85%] mx-auto">
+            <div className="w-full">
+              <h1 className="text-center font-['Source_Serif_4'] font-semibold text-[#f3b01b] mb-3 text-[32px] leading-[1.2] sm:text-[54px] lg:text-[70px]">
+                Why Choose ISKCON Vijayawada for CSR?
+              </h1>
+              <ul className="list-none mx-auto my-2 px-4 md:px-5 leading-[1.5] text-[#f3b01b] text-[16px] text-justify sm:text-[26px] sm:leading-[1.8] sm:px-10 lg:text-[28px] lg:leading-[2] lg:my-[30px] lg:max-w-[1600px]">
+                {[
+                  "A Trusted Name in Social Service: Decades of experience in humanitarian work.",
+                  "CSR Compliant & Transparent: 100% aligned with Companies Act, 2013 (Schedule VII).",
+                  "Measurable Impact & Reporting: Detailed reports and audits for corporate partners.",
+                  "Brand Recognition & Media Exposure: Corporate partners receive certifications,media coverage,and branding opportunities.",
+                ].map((text, index) => (
+                  <li
+                    key={index}
+                    className="my-[15px] sm:my-[20px] flex items-center gap-4"
+                  >
+                    <img
+                      className="h-[1em] sm:h-[1.2em] lg:h-[1em] w-auto object-contain"
+                      src={diya}
+                      alt=""
+                    />
+                    <span className="text-[#ffdebd]">{text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
             <img
-              className="h-[1em] sm:h-[1.2em] lg:h-[1em] w-auto object-contain"
-              src={diya}
-              alt=""
+              loading="lazy"
+              className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
+              src={top}
+              alt="Top Left Design"
             />
-            <span className="text-[#ffdebd]">{text}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-  <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
-    <img
-      loading="lazy"
-      className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
-      src={top}
-      alt="Top Left Design"
-    />
-    <img
-      loading="lazy"
-      className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
-      src={bottom}
-      alt="Bottom Right Design"
-    />
-  </div>
-</div>
+            <img
+              loading="lazy"
+              className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
+              src={bottom}
+              alt="Bottom Right Design"
+            />
+          </div>
+        </div>
 
-<div className="max-w-[100%] md:max-w-[85%] mx-auto p-6">
-  <div className="text-center mb-6">
-    <h2 className="text-2xl md:text-5xl font-semibold text-red  ">
-      Join Us <span> in Making</span> <span>a Difference!</span>
-    </h2>
-    <p className="md:my-10  text-1xl md:text-3xl">Join Us in Making a Difference!</p>
-    <div className="md:my-10 my-2">
-      <p className="text-lg md:text-3xl">📞 <span className="font-semibold">Call:</span> 
-        <a href="tel:8006880038" className="text-black no-underline">8006880038</a>
-      </p>
-      <p className="text-lg md:text-3xl"> 📲 <span className="font-semibold">WhatsApp:</span> 
-        <a href="https://wa.me/9955685568" target="_blank" rel="noopener noreferrer" className="text-black no-underline">9955685568</a>
-      </p>
-      <p className="text-lg md:text-3xl"> 📧 <span className="font-semibold">Email:</span> 
-        <a href="mailto:csr@iskconvijayawada.org" className="text-black no-underline">csr@iskconvijayawada.org</a>
-      </p>
-      <p className="text-lg md:text-3xl  font-semibold"> Your CSR partnership with ISKCON Vijayawada is more than a donation—it’s an investment in a better future.</p>
-      <p className="text-lg md:text-3xl"> 🚀<span>Let’s create impact together.</span> Contact us today!</p>
-    </div>
-  </div>
-</div>
-
-
+        <div className="max-w-[100%] md:max-w-[85%] mx-auto p-6">
+          <div className="text-center mb-6">
+            <h2 className="text-2xl md:text-5xl font-semibold text-red  ">
+              Join Us <span> in Making</span> <span>a Difference!</span>
+            </h2>
+            <p className="md:my-10  text-1xl md:text-3xl">
+              Join Us in Making a Difference!
+            </p>
+            <div className="md:my-10 my-2">
+              <p className="text-lg md:text-3xl">
+                📞 <span className="font-semibold">Call:</span>
+                <a href="tel:8006880038" className="text-black no-underline">
+                  8006880038
+                </a>
+              </p>
+              <p className="text-lg md:text-3xl">
+                {" "}
+                📲 <span className="font-semibold">WhatsApp:</span>
+                <a
+                  href="https://wa.me/9955685568"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-black no-underline"
+                >
+                  9955685568
+                </a>
+              </p>
+              <p className="text-lg md:text-3xl">
+                {" "}
+                📧 <span className="font-semibold">Email:</span>
+                <a
+                  href="mailto:csr@iskconvijayawada.org"
+                  className="text-black no-underline"
+                >
+                  csr@iskconvijayawada.org
+                </a>
+              </p>
+              <p className="text-lg md:text-3xl  font-semibold">
+                {" "}
+                Your CSR partnership with ISKCON Vijayawada is more than a
+                donation—it’s an investment in a better future.
+              </p>
+              <p className="text-lg md:text-3xl">
+                {" "}
+                🚀<span>Let’s create impact together.</span> Contact us today!
+              </p>
+            </div>
+          </div>
+        </div>
 
         {/* <div className="max-w-[100%] md:max-w-[80%] mx-auto p-6"></div> */}
 

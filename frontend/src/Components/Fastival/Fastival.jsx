@@ -7,10 +7,58 @@ import boxes from "./boxes.js";
 import line from "./assets/line.webp";
 import { Link } from "react-router-dom";
 import { slugify } from "../utils/slugify.js";
+import { Helmet } from "react-helmet";
 
 function Fastival() {
   return (
     <div>
+      {/* Seo content for the this page  */}
+      <Helmet>
+        <title>
+          ISKCON Vijayawada Events & Festivals | Upcoming Temple Celebrations
+        </title>
+        <meta
+          name="description"
+          content="Stay updated with ISKCON Vijayawada’s event calendar. Join spiritual celebrations like Janmashtami, Rath Yatra, and more. See schedules & participate!"
+        />
+        <meta
+          name="keywords"
+          content="ISKCON events, Vijayawada temple festival, Krishna festival schedule, ISKCON celebrations"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="ISKCON Vijayawada Events & Festivals | Upcoming Temple Celebrations"
+        />
+        <meta
+          property="og:description"
+          content="Stay updated with ISKCON Vijayawada’s event calendar. Join spiritual celebrations like Janmashtami, Rath Yatra, and more. See schedules & participate!"
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/festival"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="ISKCON Vijayawada Events & Festivals | Upcoming Temple Celebrations"
+        />
+        <meta
+          name="twitter:description"
+          content="Stay updated with ISKCON Vijayawada’s event calendar. Join spiritual celebrations like Janmashtami, Rath Yatra, and more. See schedules & participate!"
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       {/* Banner Section */}
       <Header />
       <div className="relative w-full">
