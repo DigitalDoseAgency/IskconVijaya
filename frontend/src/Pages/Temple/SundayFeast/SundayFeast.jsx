@@ -65,19 +65,19 @@ function SundayFeast() {
             className="w-[304px] h-[193px] lg:w-[850px] lg:h-[540px] "
             alt=""
           />
-          <div className="flex flex-col  justify-start items-start">
-            <p className="w-[350px] h-[29.16px] lg:w-[653px] lg:h-[85px]  text-[#c61d21] text-2xl lg:text-5xl font-semibold font-['Source Serif Pro'] capitalize text-start">
+          <div className="flex flex-col  justify-start items-start lg:h-[500px]">
+            <p className="w-[350px] h-[29.16px] lg:w-[653px] lg:h-[85px]  text-[#c61d21] text-2xl lg:text-5xl font-semibold font-['Source Serif Pro'] capitalize text-center">
               Join Us for the Sunday Feast!
             </p>
 
-            <p className="w-[350px] lg:w-[591px] lg:h-[313px] text-black lg:text-5xl font-light font-['Inter'] capitalize text-base text-start">
+            <p className="w-[350px] lg:w-[591px] lg:h-[313px] text-black lg:text-5xl font-light font-['Inter'] capitalize text-base text-justify">
               At <strong className="font-semibold">ISKCON Vijayawada,</strong>{" "}
               we invite you to experience the joy and devotion of our Sunday
               Feast. This weekly event is more than just a meal.
             </p>
           </div>
         </div>
-        <p className="w-[350px] lg:w-[85rem] text-[#c61d21] textbase lg:text-4xl font-bold font-['Inter'] text-start lg:my-16 mx-auto">
+        <p className="w-[350px] lg:w-[85rem] text-[#c61d21] textbase lg:text-4xl font-bold font-['Inter'] text-justify lg:text-start lg:my-16 mx-auto">
           It is an opportunity to come together as a community, nourish our
           bodies and souls, and immerse ourselves in the teachings of Lord
           Krishna
@@ -89,7 +89,7 @@ function SundayFeast() {
 
       <div className="w-full bg2 lg:bg-cover bg-center py-10 bg-contain">
         {/* Shehedule Of Event */}
-        <div className="w-[382px] lg:w-[89.93rem] h-[317px] lg:h-[31.43rem] flex flex-col gap-6 lg:gap-12 items-center justify-center px-14 lg:py-10 bg-[#fff1df]/40 border-2 rounded-[5.19px] border-[#bc3521] backdrop-blur-[80.60px] mx-auto lg:mb-32 mb-10 lg:mt-20">
+        <div className="w-[382px] lg:w-[89.93rem] h-[317px] lg:h-[31.43rem] flex flex-col gap-2 lg:gap-12 items-center justify-center px-14 lg:py-10 bg-[#fff1df]/40 border-2 rounded-[5.19px] border-[#bc3521] backdrop-blur-[80.60px] mx-auto lg:mb-32 mb-10 lg:mt-20">
           <h2 className="text-2xl lg:text-6xl text-[#c61d21] font-bold lg:font-semibold font-['Source Serif'] lg:mt-10">
             Schedule of Events
           </h2>
@@ -101,7 +101,7 @@ function SundayFeast() {
             />
             <ul className="w-[331px] lg:w-[50rem] list-disc text-start ">
               <li className="  ">
-                <p className="font-normal text-black font-['Open Sans'] leading-[3.125rem] capitalize text-baase lg:text-3xl text-start m-0">
+                <p className="font-normal text-black font-['Open Sans'] lg:leading-[3.125rem] capitalize text-baase lg:text-3xl text-start m-0">
                   <strong className="  font-bold  ">Time : </strong>
                   Every Sunday from 8 AM to 11 AM.
                 </p>
