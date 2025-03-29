@@ -2,16 +2,16 @@ import React from 'react'
 import Header from '../../Components/Header/Header'
 import Footer from '../../Components/Footer/Footer'
 
-import backimg from "./assets/image.png";
-import rightpng from "./assets/image21456.png"
-import leftpng from "./assets/image21455.png"
+import backimg from "./assets/image.webp";
+import rightpng from "./assets/image21456.webp"
+import leftpng from "./assets/image21455.webp"
 
 import grpImg from "./assets/grp_img.webp"
 import offeringImg from "./assets/pro.webp"
-import bgimage2 from "./assets/bgimage2.png"
+import bgimage2 from "./assets/bgimage2.webp"
 import lamp from "./assets/Vector.png"
-import floral from "./assets/floral.png"
-import floralleft from "./assets/floralleft.png"
+import floral from "./assets/floral.webp"
+import floralleft from "./assets/floralleft.webp"
 
 
 

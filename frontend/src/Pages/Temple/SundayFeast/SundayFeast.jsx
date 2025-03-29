@@ -10,7 +10,7 @@ import img3 from "./assets/img3.webp";
 import img4 from "./assets/img4.webp";
 import { CgMail } from "react-icons/cg";
 import Slider2 from "./Slider2";
-import form_bottom from "./assets/form-bottom.png";
+import form_bottom from "./assets/form-bottom.webp";
 
 function SundayFeast() {
   // form data Storing

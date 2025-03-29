@@ -5,11 +5,11 @@ import NityaContent from "./components/NityaContent/NityaContent";
 import NityaSevak from "./components/NityaSevak/NityaSevak";
 import NityaContribution from "./components/NityaContribution/NityaContribution";
 import img from "./assets/images/img.webp";
-import mainBanner from "./assets/images/mainBanner.webp";
+import mainBanner from "./assets/images/mainBanner1.webp";
 import becomeNityaSevak from "./assets/images/becomeNityaSevak.webp";
-import becomeNityaSevakCard from "./assets/images/becomeNityaSevakCard.webp";
+// import becomeNityaSevakCard from "./assets/images/becomeNityaSevakCard.webp";
+import NityaSevaCard from "./components/NityaSevakCard/NityaSevacard";
 import "./NityaSeva.css";
-
 const NityaSeva = () => {
   useEffect(() => {
     // Scroll to top on component mount
@@ -19,14 +19,34 @@ const NityaSeva = () => {
     <>
       <Header />
       <div className="nitya-seva-page">
-        <div>
+        <div className="banner-container">
+          <div className="image-wrapper">
+            <img
+              loading="lazy"
+              src={mainBanner}
+              alt="Main Banner"
+              className="nitya-seva-banner"
+            />
+            <div className="text-overlay">
+              <h2 className="main-heading">
+                Become A
+              </h2>
+              <h1 className="main-heading2">
+                Nitya Sevak
+              </h1>
+              <p className="sub-heading">स्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानव:</p>
+              <p className="sub-heading2">Make your Work, A Worship</p>
+            </div>
+          </div>
+        </div>
+        {/* <div>
           <img
             loading="lazy"
             src={mainBanner}
             alt="Main Banner"
             className="nitya-seva-banner"
           />
-        </div>
+        </div> */}
         <NityaContent />
         <div className="d-flex justify-content-center">
           <h5 className="head-nitya-seva">
@@ -45,20 +65,8 @@ const NityaSeva = () => {
             className="nitya-seva-img"
           />
         </div>
-        <div className="d-inline-block image-wrapper">
-          <img
-            loading="lazy"
-            src={becomeNityaSevak}
-            alt="Become Nitya Sevak"
-            className="become-nitya-sevak"
-          />
-          <img
-            loading="lazy"
-            src={becomeNityaSevakCard}
-            alt="Become Nitya Sevak Card"
-            className="become-nitya-sevak-card"
-          />
-        </div>
+
+        <NityaSevaCard />
         <NityaSevak />
         <NityaContribution />
       </div>

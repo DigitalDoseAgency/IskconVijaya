@@ -3,9 +3,9 @@ import { Star } from "lucide-react";
 import scrollImage from "./assets/scroll.png";
 import starImage from "./assets/Star 1.png";
 import bgImage from "./assets/bg.png"; // Import your background image
-import spirit1 from "./assets/sprit1.png";
-import spirit2 from "./assets/spirit2.png";
-import spirit3 from "./assets/sprit-2.png";
+import spirit1 from "./assets/sprit1.webp";
+import spirit2 from "./assets/spirit2.webp";
+import spirit3 from "./assets/sprit-2.webp";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 
