@@ -42,6 +42,31 @@ function Home() {
   }, []);
 
   // Function to dynamically render form components
+  // const renderForm = () => {
+  //   switch (isOpen.data) {
+  //     case 1:
+  //       return <GetConnectForm />;
+  //     case 2:
+  //       return <SpeakWithPriestForm />;
+  //     case 3:
+  //       return <RequestKrishnaPrasadForm />;
+  //       case 4:
+  //         window.open("https://wa.me/+918006880038", "_blank");
+  //         return null; // or return some message like "Redirecting to WhatsApp..."
+  //     case 5:
+  //       return <BookKirtanForm />;
+  //     case 6:
+  //       return <BookAYagnaForm />;
+  //     case 7:
+  //       return <StepsToBhakti />;
+
+  //     case 8:
+  //       return <DownloadVideoForm />;
+
+  //     default:
+  //       return <p>No form available</p>;
+  //   }
+  // };
   const renderForm = () => {
     switch (isOpen.data) {
       case 1:
@@ -50,19 +75,19 @@ function Home() {
         return <SpeakWithPriestForm />;
       case 3:
         return <RequestKrishnaPrasadForm />;
-        case 4:
-          window.open("https://wa.me/+918006880038", "_blank");
-          return null; // or return some message like "Redirecting to WhatsApp..."
+      case 4:
+        window.open("https://wa.me/+918006880038", "_blank");
+        return null;
       case 5:
-        return <BookKirtanForm />;
+        window.location.href = "/kirtan-booking"; // Redirects to a new page
+        return null;
       case 6:
         return <BookAYagnaForm />;
       case 7:
-        return <StepsToBhakti />;
-
+        window.location.href = "/StepsToBhakti"; // Redirects to a new page
+        return null;
       case 8:
         return <DownloadVideoForm />;
-
       default:
         return <p>No form available</p>;
     }
@@ -304,7 +329,7 @@ function Home() {
               },
               { src: Life, title: "Life Membership", link: "/LifeMembership" },
               { src: Youth, title: "Youth Programs", link: "/YouthSeminar" },
-              { src: Programs, title: "Our Programs", link: "#" },
+              { src: Programs, title: "Our Programs", link: "/RamNavami" },
               { src: Sevak, title: "Become Nitya Sevak", link: "/nitya-seva" },
             ].map((item, index) => (
               <div className="item" key={index}>

@@ -3,6 +3,7 @@ import "./ImageSlider.css";
 import image1 from "./assets/images/image1.webp";
 import { NavLink } from "react-router-dom";
 import Ramnavami from "./assets/images/ramnavami.webp";
+import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -12,6 +13,11 @@ const ImageSlider = () => {
 
   const slides = [
     {
+      img: CultureCamp,
+      link: 0,
+    },
+    
+    {
       img: Ramnavami,
       link: "/RamNavami",
     },
@@ -19,6 +25,7 @@ const ImageSlider = () => {
       img: image1,
       link: "https://www.iskconvjagita4you.org",
     },
+  
   ];
 
   useEffect(() => {
@@ -26,10 +33,21 @@ const ImageSlider = () => {
     if (isAutoPlaying) {
       interval = setInterval(() => {
         setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
-      }, 6000);
+      }, 5000);
     }
     return () => clearInterval(interval);
   }, []);
+  const nextSlide = () => {
+    setIsAutoPlaying(false);
+    setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setIsAutoPlaying(false);
+    setCurrentSlide((prevSlide) =>
+      prevSlide === 0 ? slides.length - 1 : prevSlide - 1
+    );
+  };
 
   return (
     <div className="relative w-full mx-auto overflow-hidden max-h-full">
@@ -54,7 +72,49 @@ const ImageSlider = () => {
           </Link>
         </div>
       ))}
+ <button
+        onClick={prevSlide}
+        className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
+                 hover:bg-black/70 transition-colors duration-300 z-20"
+        aria-label="Previous slide"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </button>
 
+      <button
+        onClick={nextSlide}
+        className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
+                 hover:bg-black/70 transition-colors duration-300 z-20"
+        aria-label="Next slide"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </button>
       {/* Slide Indicators */}
       <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
         {slides.map((_, index) => (

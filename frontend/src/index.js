@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./index.css";
+
 import Home from "./Pages/Home/Home";
 import About from "./Pages/About/About";
 import Founder from "./Pages/Founder/Founder";
@@ -48,15 +49,20 @@ import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
 import JointheFamily from "./Pages/JoinTheFamily/JointheFamily"
 import CorporateProgram2 from "./Pages/CorporateProgram2/CorporateProgram2";
 import RamNavami from "./Pages/RamNavami/Ramnavami";
+import Gallery from "./Pages/Gallery/Gallery.jsx";
+import StepsToBhakti from "./Pages/StepsToBhakti/stepstoBhakti.jsx";
 import BottomNavigation from "./Components/BottomNavigation/BottomNavigation"
+import BackgroundMusic from './Components/Bgmusic/backgroundMusic.jsx'
 // import VisiterCounter from './Components/visiterCounter/visiterCounter'
 
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
+
 root.render(
   <React.StrictMode>
     <Router>
       <div>
+      <BackgroundMusic />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -111,6 +117,8 @@ root.render(
           <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
           <Route path="/JointheFamily" element={<JointheFamily />} />
           <Route path="/RamNavami" element={<RamNavami />} />
+          <Route path="/StepsToBhakti" element={<StepsToBhakti />} />
+          <Route path="/HD-Photos-Videos" element={<Gallery />} />
           {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}
         </Routes>
         {/* <VisiterCounter/> */}

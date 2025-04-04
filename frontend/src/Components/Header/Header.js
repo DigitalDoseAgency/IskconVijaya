@@ -410,7 +410,7 @@ const Header = () => {
             </ul>
 
             <NavLink to="#" className="nav-link" activeClassName="active">
-              SHOP
+              BlOG
             </NavLink>
 
             {/* SAMSKARA */}
@@ -773,7 +773,7 @@ const Header = () => {
           </div>
 
           <NavLink to="#" className="nav-link" activeClassName="active">
-            SHOP
+            BlOG
           </NavLink>
           <div className="nav-item dropdown">
             <div
