@@ -76,6 +76,111 @@ function YouthSeminar() {
           content="Join ISKCON Vijayawada’s youth programs and workshops for spiritual guidance and self-improvement."
         />
         <meta name="twitter:image" content={Krishna} />
+
+
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "EducationEvent",
+            name: "Youth Spiritual Seminar - ISKCON Vijayawada",
+            description:
+              "An enlightening seminar for youth on Vedic wisdom, spiritual values, and personal development hosted by ISKCON Vijayawada.",
+            url: "https://www.iskconvijayawada.org/YouthSeminar",
+            image: "https://www.iskconvijayawada.org/images/youth-seminar.jpg",
+            startDate: "2025-05-15T09:00:00+05:30",
+            endDate: "2025-05-17T17:00:00+05:30",
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
+            location: [
+              {
+                "@type": "Place",
+                name: "ISKCON Vijayawada Temple",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "ISKCON Krishna Temple, NH-16 Service Road",
+                  addressLocality: "Vijayawada",
+                  addressRegion: "Andhra Pradesh",
+                  postalCode: "520008",
+                  addressCountry: "IN",
+                },
+              },
+              {
+                "@type": "VirtualLocation",
+                url: "https://www.iskconvijayawada.org/live",
+              },
+            ],
+            organizer: {
+              "@type": "Organization",
+              name: "ISKCON Youth Forum Vijayawada",
+              url: "https://www.iskconvijayawada.org/youth",
+              parentOrganization: {
+                "@type": "Organization",
+                name: "ISKCON Vijayawada",
+                url: "https://www.iskconvijayawada.org",
+              },
+            },
+            offers: {
+              "@type": "Offer",
+              url: "https://www.iskconvijayawada.org/YouthSeminar/register",
+              price: "500",
+              priceCurrency: "INR",
+              availability: "https://schema.org/LimitedAvailability",
+              validFrom: "2024-12-01",
+              validThrough: "2025-05-10",
+            },
+            performer: [
+              {
+                "@type": "Person",
+                name: "HG Radha Krishna Das",
+                jobTitle: "Youth Mentor",
+              },
+              {
+                "@type": "Person",
+                name: "HG Gauranga Priya Devi Dasi",
+                jobTitle: "Youth Counselor",
+              },
+            ],
+            typicalAgeRange: "16-35",
+            isAccessibleForFree: false,
+            keywords: [
+              "youth seminar",
+              "spiritual workshop",
+              "Vedic wisdom",
+              "personal growth",
+              "ISKCON youth",
+            ],
+            eventSchedule: {
+              "@type": "Schedule",
+              repeatFrequency: "P1Y",
+              byMonth: 5,
+            },
+            breadcrumb: {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: "https://www.iskconvijayawada.org",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Events",
+                  item: "https://www.iskconvijayawada.org/events",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: "Youth Seminar",
+                  item: "https://www.iskconvijayawada.org/YouthSeminar",
+                },
+              ],
+            },
+          })}
+        </script>
+
       </Helmet>
 
       <Header />

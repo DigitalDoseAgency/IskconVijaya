@@ -6,8 +6,10 @@ import FoodSlider from "./Components/FoodSlider/FoodSlider";
 import axios from "axios";
 import "./FoodForLife.css";
 import { Helmet } from "react-helmet";
+
 import barcode1 from "./assets/images/barcode1.webp";
 import barcode2 from "./assets/images/barcode2.webp";
+
 
 const FoodForLife = () => {
   useEffect(() => {
@@ -887,6 +889,7 @@ const [copiedText, setCopiedText] = useState(null);
               </div>
             </div>
           </div>
+
           {/* donation Through Bank */}
                   <div className="mx-4 ">
                     <div className="md:mx-44 md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
