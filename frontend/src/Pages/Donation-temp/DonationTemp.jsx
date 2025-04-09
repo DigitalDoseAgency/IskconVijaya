@@ -11,6 +11,7 @@ import vaikuntha from "./assets/vaikuntha.webp";
 import gita4u from "./assets/gita4u.webp";
 import GauraPurnima from "./assets/GauraPurnima.webp";
 import Jointhefamily from "./assets/Jointhefamily.webp";
+import RamNavami from "./assets/SitaRama.webp";
 
 import { useNavigate } from "react-router-dom";
 
@@ -106,6 +107,13 @@ function DonationTemp() {
       description: "Join the Family - ISKCON Vijayawada.",
       link: "/JointheFamily",
       image: Jointhefamily,
+    },
+    {
+      id: 9,
+      title: "Ram Navami",
+      description: "Ram Navami - ISKCON Vijayawada.",
+      link: "/RamNavami",
+      image: RamNavami,
     },
    
   ];

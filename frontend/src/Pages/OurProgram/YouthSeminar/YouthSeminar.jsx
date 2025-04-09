@@ -77,6 +77,7 @@ function YouthSeminar() {
         />
         <meta name="twitter:image" content={Krishna} />
 
+
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
           {JSON.stringify({
@@ -179,6 +180,7 @@ function YouthSeminar() {
             },
           })}
         </script>
+
       </Helmet>
 
       <Header />

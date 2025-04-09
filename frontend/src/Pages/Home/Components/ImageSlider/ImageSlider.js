@@ -1,10 +1,9 @@
 import React from "react";
-import Slider from "react-slick";
 import "./ImageSlider.css";
 import image1 from "./assets/images/image1.webp";
 import { NavLink } from "react-router-dom";
-import MahaKumbhMela from "./assets/images/image3.webp";
-import anniversaryImg from "./assets/images/Untitled design (3).webp";
+import Ramnavami from "./assets/images/ramnavami.webp";
+import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -13,18 +12,20 @@ const ImageSlider = () => {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   const slides = [
-    // {
-    //   img: anniversaryImg,
-    //   link: "/anniversary",
-    // },
-    // {
-    //   img: MahaKumbhMela,
-    //   link: "/MahaKumbhMela",
-    // },
+    {
+      img: CultureCamp,
+      link: 0,
+    },
+    
+    {
+      img: Ramnavami,
+      link: "/RamNavami",
+    },
     {
       img: image1,
       link: "https://www.iskconvjagita4you.org",
     },
+  
   ];
 
   useEffect(() => {
@@ -32,11 +33,10 @@ const ImageSlider = () => {
     if (isAutoPlaying) {
       interval = setInterval(() => {
         setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
-      }, 6000);
+      }, 5000);
     }
     return () => clearInterval(interval);
   }, []);
-
   const nextSlide = () => {
     setIsAutoPlaying(false);
     setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
@@ -72,9 +72,7 @@ const ImageSlider = () => {
           </Link>
         </div>
       ))}
-
-      {/* Navigation Buttons - Modified for visibility */}
-      {/* <button
+ <button
         onClick={prevSlide}
         className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
                  hover:bg-black/70 transition-colors duration-300 z-20"
@@ -116,10 +114,9 @@ const ImageSlider = () => {
             d="M9 5l7 7-7 7"
           />
         </svg>
-      </button> */}
-
+      </button>
       {/* Slide Indicators */}
-      {/* <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
         {slides.map((_, index) => (
           <button
             key={index}
@@ -128,11 +125,11 @@ const ImageSlider = () => {
               setCurrentSlide(index);
             }}
             className={`w-2 h-2 rounded-full transition-all duration-300 
-              ${index === currentSlide ? "bg-white w-4" : "bg-white/50"}`}
+           ${index === currentSlide ? "bg-white w-4" : "bg-white/50"}`}
             aria-label={`Go to slide ${index + 1}`}
           />
         ))}
-      </div> */}
+      </div>
     </div>
   );
 };

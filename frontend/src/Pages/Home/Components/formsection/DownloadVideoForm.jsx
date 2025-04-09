@@ -107,7 +107,7 @@ const DownloadVideoForm = () => {
       <div className="w-[full] md:w-[60%] p-6 flex flex-col justify-start items-start md:gap-5">
         <div>
           <h2 className="text-[#1b1616] text-2xl font-bold font-['Poppins'] m-0">
-            DOWNLOAD HD QUALITY OF PRABHUPAD VIDEOS
+          NEED HD QUALITY PHOTOS & VIDEOS OF ISKCON
             <hr
               className="w-[300%] text-black"
               style={{

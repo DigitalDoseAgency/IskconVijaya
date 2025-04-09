@@ -40,8 +40,14 @@ import news38 from "./assets/images/newsArticle2.webp";
 import news39 from "./assets/images/newsArticle3.webp";
 import news40 from "./assets/images/newsArticle4.webp";
 import news41 from "./assets/images/newsArticle5.webp";
+import news42 from "./assets/images/news42.webp";
+import news43 from "./assets/images/news43.webp";
+import news44 from "./assets/images/news44.webp";
 
 const videos = [
+  { image: news42 },
+  { image: news43 },
+  { image: news44 },
   { image: news3 },
   { image: news5 },
   { image: news6 },
@@ -77,6 +83,7 @@ const videos = [
   { image: news39 },
   { image: news40 },
   { image: news41 },
+  
 ];
 
 const NextArrow = (props) => {

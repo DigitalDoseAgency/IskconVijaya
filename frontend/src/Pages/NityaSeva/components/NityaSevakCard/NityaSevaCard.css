@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans+KR&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Racing+Sans+One&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Stardos+Stencil:wght@400;700&display=swap');
+
+.nitya-seva-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    max-width: 100%; /* Changed from 1200px to 100% */
+    margin: 0 auto;
+    min-height: 80vh; /* Ensure it's at least full viewport height */
+}
+  
+.nitya-seva-image {
+ padding: 120px;
+  object-position: center;
+
+}
+  
+.nitya-seva-content {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    width: 70%;
+    padding: 5%;
+    border-radius: 8px;
+}
+  
+.nitya-seva-bulletpoints {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+  
+.nitya-seva-bulletpoints li {
+    font-family: "Poppins", sans-serif;    
+    position: relative;
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: clamp(1rem, 2.1vw, 1.6rem); /* Responsive font size */
+    line-height: 1.5;
+    color: #ffffff;
+}
+  
+.nitya-seva-bulletpoints li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #ffffff;
+}
+  
+/* Tablet View */
+@media (max-width: 992px) {
+    .nitya-seva-bulletpoints li {
+        font-size: clamp(0.9rem, 1.8vw, 1.4rem);
+    }
+}
+  
+/* Small Tablet View */
+@media (max-width: 768px) {
+    .nitya-seva-content {
+        width: 60%;
+        right: 2%;
+    }
+    
+    .nitya-seva-bulletpoints li {
+        font-size: clamp(0.85rem, 2vw, 1.2rem);
+    }
+}
+  
+/* Mobile View */
+@media (max-width: 576px) {
+    .nitya-seva-container {
+        display: flex;
+        flex-direction: column;
+        min-height: auto; /* Allow natural height on mobile */
+    }
+    
+    .nitya-seva-bulletpoints li:before{
+        font-size: 1rem;
+    }
+    
+    .nitya-seva-image {
+        padding: 20px;
+        object-position: center;
+    }
+    
+    .nitya-seva-content {
+        position: absolute;
+        padding: 17px;
+        top: 50%;
+        right: 3%;
+        transform: translateY(-50%);
+        width: 70%;
+        border-radius: 8px;
+    }
+    
+    .nitya-seva-bulletpoints li {
+        font-size: 7px;
+        margin: 0;
+        padding-bottom: 7px;
+
+    }
+}
