@@ -1,12 +1,164 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" 
- xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
- xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 
- http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator https://sitemap-generator.org/ -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
-   <loc>https://www.iskconvijayawada.org/</loc>
-   <lastmod>2025-04-09T10:53:47.665Z</lastmod>
-   <priority>1.00</priority>
- </url>
+    <loc>https://www.iskconvijayawada.org/</loc>
+    <lastmod>2025-04-09T10:53:47.665Z</lastmod>
+    <priority>1.00</priority>
+  </url>
+
+
+  <url>
+    <loc>https://www.iskconvijayawada.org/about</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/founder</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/philosophy</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/mission</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/more-about-iskcon</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/nitya-seva</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/GauSeva</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/MahaKumbhMela</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/Arti</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/SaturdaySatsang</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/SundayFeast</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/srilanka-ramayana-yatra</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/LifeMembership</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/food-for-life</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/BhaktiSastri</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/BhaktiVriksha</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/YouthSeminar</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/GitaForYou</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/GopalaFunSchool</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/Counselling</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/SocialWork</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/CorporateProgrammes</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/policies-usage</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/kirtan-booking</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/yagna-booking</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/festival</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/courses</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/HowToReach</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/QuickDonate</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/donation-temp</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/gita4You</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/anniversary</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/GauraPurnima</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/VaikuntaEkadashi</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/JointheFamily</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/RamNavami</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/StepsToBhakti</loc>
+    
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/HD-Photos-Videos</loc>
+    
+  </url>
 </urlset>
