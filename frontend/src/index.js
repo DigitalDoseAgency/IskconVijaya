@@ -53,6 +53,7 @@ import Gallery from "./Pages/Gallery/Gallery.jsx";
 import StepsToBhakti from "./Pages/StepsToBhakti/stepstoBhakti.jsx";
 import BottomNavigation from "./Components/BottomNavigation/BottomNavigation"
 import BackgroundMusic from './Components/Bgmusic/backgroundMusic.jsx'
+import ChandanYatra from "./Pages/Chandan Yatra/ChandanYatra.jsx";
 // import VisiterCounter from './Components/visiterCounter/visiterCounter'
 
 
@@ -117,6 +118,7 @@ root.render(
           <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
           <Route path="/JointheFamily" element={<JointheFamily />} />
           <Route path="/RamNavami" element={<RamNavami />} />
+          <Route path="/ChandanYatra" element={<ChandanYatra />} />
           <Route path="/StepsToBhakti" element={<StepsToBhakti />} />
           <Route path="/HD-Photos-Videos" element={<Gallery />} />
           {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}

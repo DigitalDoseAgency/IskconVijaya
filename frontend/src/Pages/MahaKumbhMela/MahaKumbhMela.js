@@ -1077,7 +1077,7 @@ function MahaKumbhMela() {
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
           {/* donation Through Bank */}
-          <div className="mx-4 ">
+          <div className="mx-3 ">
             <div className="md:mx-44 md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
               <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                 Donation Through Bank (NEFT/RTGS){" "}
@@ -1149,53 +1149,51 @@ function MahaKumbhMela() {
           </div>
 
           {/* UPI Payment */}
-          <div className="mx-4 ">
-            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
-              <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
-                Donate Through UPI
-              </h2>
-
-              <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
-                <div className="md:block flex gap-2 px-1">
-                  <h2 className="md:text-2xl text-sm text-[#C61D21]">
-                    UPI ID:
-                  </h2>
-                  <p className="md:text-xl text-sm  text-black">
-                    {" "}
-                    ISCKONVIJAYAWADA@IDFCBANK
-                  </p>
-                </div>
-                <img
-                  loading="lazy"
-                  src={barcode1}
-                  alt=""
-                  width="200px"
-                  height="200px"
-                />
-                <span className="font-bold">OR</span>
-                <img
-                  loading="lazy"
-                  src={barcode2}
-                  alt=""
-                  width="200px"
-                  height="200px"
-                />
-              </div>
-            </div>
-
-            <div className="text-left md:mx-44 mt-5 pb-10">
-              <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
-                After Donation:
-              </h2>
-              <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
-                Once you have donated, please share the transaction details or
-                receipt via WhatsApp at{" "}
-                <span className="text-red">+91 9955685568</span>. This helps us
-                acknowledge your contribution and issue a receipt for tax
-                exemption under Section 80G of the Income Tax Act.
-              </p>
-            </div>
-          </div>
+          <div className="mx-3">
+                      <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
+                        <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+                          Donate Through UPI
+                        </h2>
+          
+                        <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
+                          <div className="md:block flex gap-2 px-1">
+                            <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
+                            <p className="md:text-xl text-sm mt-0  text-black">
+                              {" "}
+                              ISCKONVIJAYAWADA@IDFCBANK
+                            </p>
+                          </div>
+                          <img
+                            loading="lazy"
+                            src={barcode1}
+                            alt=""
+                            width="200px"
+                            height="200px"
+                          />
+                          <span className="font-bold">OR</span>
+                          <img
+                            loading="lazy"
+                            src={barcode2}
+                            alt=""
+                            width="200px"
+                            height="200px"
+                          />
+                        </div>
+                      </div>
+          
+                      <div className="text-left md:mx-44 mt-5 pb-10">
+                        <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
+                          After Donation:
+                        </h2>
+                        <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
+                          Once you have donated, please share the transaction details or
+                          receipt via WhatsApp at{" "}
+                          <span className="text-red">+91 9955685568</span>. This helps us
+                          acknowledge your contribution and issue a receipt for tax
+                          exemption under Section 80G of the Income Tax Act.
+                        </p>
+                      </div>
+                    </div>
         </div>
       </div>
       <Footer />

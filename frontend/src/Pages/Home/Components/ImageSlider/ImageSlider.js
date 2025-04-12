@@ -3,6 +3,7 @@ import "./ImageSlider.css";
 import image1 from "./assets/images/image1.webp";
 import { NavLink } from "react-router-dom";
 import Ramnavami from "./assets/images/ramnavami.webp";
+import ChandanYatra from "./assets/images/ChandanYatraBG.webp";
 import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -16,16 +17,20 @@ const ImageSlider = () => {
       img: CultureCamp,
       link: 0,
     },
-    
+    {
+      img: ChandanYatra,
+      link: "/ChandanYatra",
+    },
     {
       img: Ramnavami,
       link: "/RamNavami",
     },
+
     {
       img: image1,
       link: "https://www.iskconvjagita4you.org",
     },
-  
+
   ];
 
   useEffect(() => {
@@ -54,11 +59,10 @@ const ImageSlider = () => {
       {slides.map((slide, index) => (
         <div
           key={index}
-          className={`transition-opacity duration-100 ${
-            index === currentSlide
+          className={`transition-opacity duration-100 ${index === currentSlide
               ? "opacity-100"
               : "opacity-0 absolute inset-0 -z-10"
-          }`}
+            }`}
         >
           <Link to={slide.link} className="block w-full">
             <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/8]">
@@ -72,7 +76,7 @@ const ImageSlider = () => {
           </Link>
         </div>
       ))}
- <button
+      <button
         onClick={prevSlide}
         className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
                  hover:bg-black/70 transition-colors duration-300 z-20"

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "proxy": "https://www.iskconvijayawada.org",
+  
   "dependencies": {
     "@fontsource/dm-serif-display": "^5.1.0",
     "@fontsource/source-sans-pro": "^5.1.0",

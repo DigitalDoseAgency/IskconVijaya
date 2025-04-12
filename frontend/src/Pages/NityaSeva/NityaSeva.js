@@ -86,7 +86,7 @@ const NityaSeva = () => {
         <NityaSevak />
         <NityaContribution />
         {/* donation Through Bank */}
-        <div className="mx-4 ">
+        <div className="mx-3 ">
           <div className="md:mx-44 md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
             <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
               Donation Through Bank (NEFT/RTGS){" "}
@@ -158,7 +158,7 @@ const NityaSeva = () => {
         </div>
 
         {/* UPI Payment */}
-        <div className="mx-4 ">
+        <div className="mx-3 ">
           <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
             <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
               Donate Through UPI

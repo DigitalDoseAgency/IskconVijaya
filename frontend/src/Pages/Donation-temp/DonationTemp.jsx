@@ -12,6 +12,7 @@ import gita4u from "./assets/gita4u.webp";
 import GauraPurnima from "./assets/GauraPurnima.webp";
 import Jointhefamily from "./assets/Jointhefamily.webp";
 import RamNavami from "./assets/SitaRama.webp";
+import ChandanYatra from "./assets/ChandanYatraBG.webp";
 
 import { useNavigate } from "react-router-dom";
 
@@ -21,33 +22,33 @@ function DonationTemp() {
   }, []);
   const navigate = useNavigate();
 
-//  const eventData = [
-//     {
-//       id: 1,
-//       title: "Vaikuntha Ekadashi",
-//       image: vaikuntha,
-//       href:"/VaikuntaEkadashi"
-//     },
-//     {
-//       id: 2,
-//       title: "Gita 4 You",
-//       image: gita4u,
-//       href:"/gita4You"
-//     },
-//     {
-//       id: 3,
-//       title: "Gaura Purnima",
-//       image: GauraPurnima,
-//       href:"/GauraPurnima"
+  //  const eventData = [
+  //     {
+  //       id: 1,
+  //       title: "Vaikuntha Ekadashi",
+  //       image: vaikuntha,
+  //       href:"/VaikuntaEkadashi"
+  //     },
+  //     {
+  //       id: 2,
+  //       title: "Gita 4 You",
+  //       image: gita4u,
+  //       href:"/gita4You"
+  //     },
+  //     {
+  //       id: 3,
+  //       title: "Gaura Purnima",
+  //       image: GauraPurnima,
+  //       href:"/GauraPurnima"
 
-//     },
-//     {
-//       id: 4,
-//       title: "Join the Family of Lord Krishna",
-//       image: Jointhefamily,
-//       href: "/JointheFamily"
-//     },
-//   ];
+  //     },
+  //     {
+  //       id: 4,
+  //       title: "Join the Family of Lord Krishna",
+  //       image: Jointhefamily,
+  //       href: "/JointheFamily"
+  //     },
+  //   ];
   const donateCardData = [
     {
       id: 1,
@@ -115,7 +116,14 @@ function DonationTemp() {
       link: "/RamNavami",
       image: RamNavami,
     },
-   
+    {
+      id: 9,
+      title: "Chandan Yatra",
+      description: "Chandan Yatra - ISKCON Vijayawada.",
+      link: "/ChandanYatra",
+      image: ChandanYatra,
+    },
+
   ];
 
   return (
@@ -142,38 +150,38 @@ function DonationTemp() {
           </p>
         </div>
         <div className="w-full px-4 grid grid-cols-1 lg:grid-cols-3 gap-6">
-  {donateCardData.map((donate) => (
-    <div
-      className="w-full bg-[#C61D21] flex flex-col items-center p-[0.7rem] rounded-xl"
-      key={donate.id}
-    >
-      <div className="w-full border-4 border-white rounded-lg">
-        <img
-          loading="lazy"
-          src={donate.image}
-          alt={donate.title}
-          className="w-full h-80 object-cover object-top rounded-lg"
-        />
-      </div>
-      <div className="w-full py-4 grid"> 
-        <p className="text-[#FFBA21] text-xl lg:text-3xl font-bold text-center mb-3"> 
-          {donate.title}
-        </p>
-        <p className="text-white text-sm lg:text-xl lg:w-[90%] mx-auto text-center mb-4"> 
-          {donate.description}
-        </p>
-        <button
-          onClick={() => {
-            navigate(donate.link);
-          }}
-          className="w-[50%] text-white bg-[#F3B01B] mx-auto p-2 text-xl font-bold border-solid border-2 border-white rounded-xl"
-        >
-          Donate Now
-        </button>
-      </div>
-    </div>
-  ))}
-</div>
+          {donateCardData.map((donate) => (
+            <div
+              className="w-full bg-[#C61D21] flex flex-col items-center p-[0.7rem] rounded-xl"
+              key={donate.id}
+            >
+              <div className="w-full border-4 border-white rounded-lg">
+                <img
+                  loading="lazy"
+                  src={donate.image}
+                  alt={donate.title}
+                  className="w-full h-80 object-cover object-top rounded-lg"
+                />
+              </div>
+              <div className="w-full py-4 grid">
+                <p className="text-[#FFBA21] text-xl lg:text-3xl font-bold text-center mb-3">
+                  {donate.title}
+                </p>
+                <p className="text-white text-sm lg:text-xl lg:w-[90%] mx-auto text-center mb-4">
+                  {donate.description}
+                </p>
+                <button
+                  onClick={() => {
+                    navigate(donate.link);
+                  }}
+                  className="w-[50%] text-white bg-[#F3B01B] mx-auto p-2 text-xl font-bold border-solid border-2 border-white rounded-xl"
+                >
+                  Donate Now
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
 
         {/* <div className="w-[100%] space-y-6 lg:space-y-0 lg:gap-6 flex lg:grid lg:grid-cols-2 flex-col items-center justify-center my-5 ">
             {eventData.map((event) => (
@@ -190,11 +198,11 @@ function DonationTemp() {
             ))}
           </div> */}
       </div>
-      
- <div>
-          
-          
-        </div>
+
+      <div>
+
+
+      </div>
 
       <Footer />
     </>
