@@ -3,7 +3,9 @@
   font-family: "Open Sans", sans-serif;
 }
 
-
+.chandanyatra-banner-img {
+  width: 100vw;
+}
 
 .ramnavami-content-bg {
   background-size: cover;

@@ -325,11 +325,11 @@ function ChandanYatra() {
             loading="lazy"
             src={BannerImgDesk}
             alt="main Img"
-            className="md:mt-[45px]"
+            className="md:mt-[45px] chandanyatra-banner-img "
           />
         </div>
         <div
-          className="ramnavami-content-bg"
+          className="ramnavami-content-bg "
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
           <div className="ramnavami-content">
