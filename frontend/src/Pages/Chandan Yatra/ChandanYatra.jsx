@@ -325,7 +325,7 @@ function ChandanYatra() {
             loading="lazy"
             src={BannerImgDesk}
             alt="main Img"
-            className="md:mt-[45px] chandanyatra-banner-img "
+            className="md:mt-[45px] chandanyatra-banner-img"
           />
         </div>
         <div
@@ -868,15 +868,15 @@ function ChandanYatra() {
 
           </div>
           {/* donation Through Bank */}
-          <div className="mx-3 ">
-            <div className="md:mx-44 md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
+          <div className="mx-2">
+            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
               <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                 Donation Through Bank (NEFT/RTGS){" "}
               </h2>
               <div className="flex justify-center items-center">
-                <ul className="w-max flex flex-col justify-center text-center   md:space-y-5 space-y-2 leading-4 my-4 items-center ">
-                  <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className="md:text-2xl text-base text-[#C61D21] ">
+                <ul className="flex flex-col justify-center items-center leading-4 space-y-4 list-none px-0 mx-0  my-2">
+                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                    <span className="md:text-2xl text-[15px] text-[#C61D21] ">
                       Bank Name:<span className="text-black"> HDFC Bank</span>
                     </span>{" "}
                     <button
@@ -887,8 +887,8 @@ function ChandanYatra() {
                     </button>
                   </li>
 
-                  <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className="md:text-2xl text-base text-[#C61D21]">
+                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                    <span className="md:text-2xl text-[15px] text-[#C61D21]">
                       Account Name:<span className="text-black"> ISKCON</span>
                     </span>{" "}
                     <button
@@ -898,7 +898,7 @@ function ChandanYatra() {
                       {copiedText === "accountName" ? "Copied!" : "Copy"}
                     </button>
                   </li>
-                  <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
                     <span className=" text-[#C61D21]">
                       Account Number:{" "}
                       <span className="text-black">50100436709020</span>
@@ -912,7 +912,7 @@ function ChandanYatra() {
                       {copiedText === "accountNumber" ? "Copied!" : "Copy"}
                     </button>
                   </li>
-                  <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
+                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
                     <span className=" text-[#C61D21]">
                       IFSC Code: <span className="text-black">HDFC000568</span>
                     </span>
@@ -923,7 +923,7 @@ function ChandanYatra() {
                       {copiedText === "ifscCode" ? "Copied!" : "Copy"}
                     </button>
                   </li>
-                  <li className="w-full md:text-2xl text-base leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <li className="w-full md:text-2xl text-[15px] leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
                     <span className=" text-[#C61D21]">
                       Branch:{" "}
                       <span className="text-black">ONE TOWN VIJAYAWADA </span>
@@ -943,7 +943,7 @@ function ChandanYatra() {
           </div>
 
           {/* UPI Payment */}
-          <div className="mx-3 ">
+          <div className="mx-2">
             <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
               <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                 Donate Through UPI

@@ -942,11 +942,10 @@ function MahaKumbhMela() {
                 {isReadMoreVisible ? "Read less" : "Read more"}
               </button>
               <div
-                className={`readMoreContent transition-all duration-300 ease-in-out ${
-                  isReadMoreVisible
-                    ? "max-h-[120vh] opacity-100"
-                    : "max-h-0 opacity-0"
-                } overflow-hidden`}
+                className={`readMoreContent transition-all duration-300 ease-in-out ${isReadMoreVisible
+                  ? "max-h-[120vh] opacity-100"
+                  : "max-h-0 opacity-0"
+                  } overflow-hidden`}
               >
                 <div className="infoBox mx-4">
                   <div className="innerInfoBox">
@@ -1077,79 +1076,82 @@ function MahaKumbhMela() {
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
           {/* donation Through Bank */}
-          <div className="mx-3 ">
-            <div className="md:mx-44 md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
+
+          <div className="mx-2">
+            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
               <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                 Donation Through Bank (NEFT/RTGS){" "}
               </h2>
-              <ul className=" flex flex-col justify-center xl:pl-80 md:pl-40 pl-0 md:items-start md:space-y-5 space-y-2 leading-4 my-4 items-center ">
-                <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                  <span className="md:text-2xl text-base text-[#C61D21] ">
-                    Bank Name:<span className="text-black"> HDFC Bank</span>
-                  </span>{" "}
-                  <button
-                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                    onClick={() => copyToClipboard("HDFC Bank", "bankName")}
-                  >
-                    {copiedText === "bankName" ? "Copied!" : "Copy"}
-                  </button>
-                </li>
-                <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                  <span className="md:text-2xl text-base text-[#C61D21]">
-                    Account Name:<span className="text-black"> ISKCON</span>
-                  </span>{" "}
-                  <button
-                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
-                    onClick={() => copyToClipboard("ISKCON", "accountName")}
-                  >
-                    {copiedText === "accountName" ? "Copied!" : "Copy"}
-                  </button>
-                </li>
-                <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                  <span className=" text-[#C61D21]">
-                    Account Number:{" "}
-                    <span className="text-black">50100436709020</span>
-                  </span>{" "}
-                  <button
-                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                    onClick={() =>
-                      copyToClipboard("50100436709020", "accountNumber")
-                    }
-                  >
-                    {copiedText === "accountNumber" ? "Copied!" : "Copy"}
-                  </button>
-                </li>
-                <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
-                  <span className=" text-[#C61D21]">
-                    IFSC Code: <span className="text-black">HDFC000568</span>
-                  </span>
-                  <button
-                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                    onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
-                  >
-                    {copiedText === "ifscCode" ? "Copied!" : "Copy"}
-                  </button>
-                </li>
-                <li className="w-full md:text-2xl text-base leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                  <span className=" text-[#C61D21]">
-                    Branch:{" "}
-                    <span className="text-black">ONE TOWN VIJAYAWADA </span>
-                  </span>{" "}
-                  <button
-                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                    onClick={() =>
-                      copyToClipboard("ONE TOWN VIJAYAWADA", "branch")
-                    }
-                  >
-                    {copiedText === "branch" ? "Copied!" : "Copy"}
-                  </button>
-                </li>
-              </ul>
+              <div className="flex justify-center items-center">
+                <ul className="flex flex-col justify-center items-center leading-4 space-y-4 list-none px-0 mx-0  my-2">
+                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                    <span className="md:text-2xl text-[15px] text-[#C61D21] ">
+                      Bank Name:<span className="text-black"> HDFC Bank</span>
+                    </span>{" "}
+                    <button
+                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                      onClick={() => copyToClipboard("HDFC Bank", "bankName")}
+                    >
+                      {copiedText === "bankName" ? "Copied!" : "Copy"}
+                    </button>
+                  </li>
+
+                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                    <span className="md:text-2xl text-[15px] text-[#C61D21]">
+                      Account Name:<span className="text-black"> ISKCON</span>
+                    </span>{" "}
+                    <button
+                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
+                      onClick={() => copyToClipboard("ISKCON", "accountName")}
+                    >
+                      {copiedText === "accountName" ? "Copied!" : "Copy"}
+                    </button>
+                  </li>
+                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                    <span className=" text-[#C61D21]">
+                      Account Number:{" "}
+                      <span className="text-black">50100436709020</span>
+                    </span>{" "}
+                    <button
+                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                      onClick={() =>
+                        copyToClipboard("50100436709020", "accountNumber")
+                      }
+                    >
+                      {copiedText === "accountNumber" ? "Copied!" : "Copy"}
+                    </button>
+                  </li>
+                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
+                    <span className=" text-[#C61D21]">
+                      IFSC Code: <span className="text-black">HDFC000568</span>
+                    </span>
+                    <button
+                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                      onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
+                    >
+                      {copiedText === "ifscCode" ? "Copied!" : "Copy"}
+                    </button>
+                  </li>
+                  <li className="w-full md:text-2xl text-[15px] leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                    <span className=" text-[#C61D21]">
+                      Branch:{" "}
+                      <span className="text-black">ONE TOWN VIJAYAWADA </span>
+                    </span>{" "}
+                    <button
+                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                      onClick={() =>
+                        copyToClipboard("ONE TOWN VIJAYAWADA", "branch")
+                      }
+                    >
+                      {copiedText === "branch" ? "Copied!" : "Copy"}
+                    </button>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-
           {/* UPI Payment */}
-          <div className="mx-3">
+          <div className="mx-2 ">
                       <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
                         <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                           Donate Through UPI
@@ -1158,7 +1160,7 @@ function MahaKumbhMela() {
                         <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
                           <div className="md:block flex gap-2 px-1">
                             <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
-                            <p className="md:text-xl text-sm mt-0  text-black">
+                            <p className="md:text-xl text-sm mt-0 text-black">
                               {" "}
                               ISCKONVIJAYAWADA@IDFCBANK
                             </p>
@@ -1194,6 +1196,8 @@ function MahaKumbhMela() {
                         </p>
                       </div>
                     </div>
+
+
         </div>
       </div>
       <Footer />
