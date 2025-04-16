@@ -21,15 +21,15 @@ const ImageSlider = () => {
       img: ChandanYatra,
       link: "/ChandanYatra",
     },
-    {
-      img: Ramnavami,
-      link: "/RamNavami",
-    },
+    // {
+    //   img: Ramnavami,
+    //   link: "/RamNavami",
+    // },
 
-    {
-      img: image1,
-      link: "https://www.iskconvjagita4you.org",
-    },
+    // {
+    //   img: image1,
+    //   link: "https://www.iskconvjagita4you.org",
+    // },
 
   ];
 
