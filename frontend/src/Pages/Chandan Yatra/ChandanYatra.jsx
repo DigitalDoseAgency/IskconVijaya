@@ -7,7 +7,7 @@ import "./ChandanYatra.css";
 import axios from "axios";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
-
+import { Helmet } from "react-helmet";
 
 function ChandanYatra() {
   useEffect(() => {
@@ -15,8 +15,6 @@ function ChandanYatra() {
   }, []);
 
   const [formData, setFormData] = useState({
-
-
     chandanSeva: false,
     garlandSeva: false,
 
@@ -31,14 +29,11 @@ function ChandanYatra() {
     panNumber: "",
     receiveMahaPrasadam: false,
 
-
     selectedChandanSevaAmount: null,
     selectedGarlandSevaAmount: null,
 
     customChandanSevaAmount: "",
     customGarlandSevaAmount: "",
-
-
 
     mahaPrasadamDetails: {
       doorNumber: "",
@@ -56,8 +51,6 @@ function ChandanYatra() {
   const [show80GDetails, setShow80GDetails] = useState(false);
   const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
 
-
-
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -69,8 +62,7 @@ function ChandanYatra() {
 
       if (name === "customChandanSevaAmount" && value) {
         updatedData.selectedChandanSevaAmount = parseFloat(value);
-      }
-      else if (name === "customGarlandSevaAmount" && value) {
+      } else if (name === "customGarlandSevaAmount" && value) {
         updatedData.selectedGarlandSevaAmount = parseFloat(value);
       }
 
@@ -91,7 +83,6 @@ function ChandanYatra() {
   const handleAmountSelect = (section, amount) => {
     setFormData((prevData) => {
       switch (section) {
-
         case "chandanSeva":
           return {
             ...prevData,
@@ -127,7 +118,6 @@ function ChandanYatra() {
   };
 
   const getTotalAmount = () => {
-
     const chandanSevaAmount =
       formData.selectedChandanSevaAmount ||
       parseFloat(formData.customChandanSevaAmount) ||
@@ -136,9 +126,7 @@ function ChandanYatra() {
       formData.selectedGarlandSevaAmount ||
       parseFloat(formData.customGarlandSevaAmount) ||
       0;
-    return (
-      chandanSevaAmount + garlandSevaAmount
-    );
+    return chandanSevaAmount + garlandSevaAmount;
   };
 
   const handleSubmit = async (e) => {
@@ -236,32 +224,63 @@ function ChandanYatra() {
     const formDataToSend = new URLSearchParams();
 
     // Add all fields to the form data
-    formDataToSend.append('paymentStatus', paymentStatus);
+    formDataToSend.append("paymentStatus", paymentStatus);
 
-    formDataToSend.append('chandanSeva', formData.chandanSeva ? "Yes" : "No");
-    formDataToSend.append('chandanSevaAmount', formData.selectedChandanSevaAmount || formData.customChandanSevaAmount || 0);
-    formDataToSend.append('garlandSeva', formData.garlandSeva ? "Yes" : "No");
-    formDataToSend.append('garlandSevaAmount', formData.selectedGarlandSevaAmount || formData.customGarlandSevaAmount || 0);
+    formDataToSend.append("chandanSeva", formData.chandanSeva ? "Yes" : "No");
+    formDataToSend.append(
+      "chandanSevaAmount",
+      formData.selectedChandanSevaAmount ||
+        formData.customChandanSevaAmount ||
+        0
+    );
+    formDataToSend.append("garlandSeva", formData.garlandSeva ? "Yes" : "No");
+    formDataToSend.append(
+      "garlandSevaAmount",
+      formData.selectedGarlandSevaAmount ||
+        formData.customGarlandSevaAmount ||
+        0
+    );
 
-    formDataToSend.append('totalDonationAmount', totalDonationAmount);
-    formDataToSend.append('sevaDate', formData.sevaDate || "");
-    formDataToSend.append('honoureeName', formData.honoureeName || "");
-    formDataToSend.append('relationship', formData.relationship || "");
-    formDataToSend.append('donorName', formData.donorName);
-    formDataToSend.append('email', formData.email);
-    formDataToSend.append('mobile', formData.mobile);
-    formDataToSend.append('dob', formData.dob);
-    formDataToSend.append('receive80G', formData.receive80G ? "Yes" : "No");
-    formDataToSend.append('panNumber', formData.receive80G ? formData.panNumber : "");
-    formDataToSend.append('receiveMahaPrasadam', formData.receiveMahaPrasadam ? "Yes" : "No");
-    formDataToSend.append('doorNumber', formData.mahaPrasadamDetails.doorNumber || "");
-    formDataToSend.append('houseName', formData.mahaPrasadamDetails.houseName || "");
-    formDataToSend.append('streetName', formData.mahaPrasadamDetails.streetName || "");
-    formDataToSend.append('area', formData.mahaPrasadamDetails.area || "");
-    formDataToSend.append('country', formData.mahaPrasadamDetails.country || "");
-    formDataToSend.append('state', formData.mahaPrasadamDetails.state || "");
-    formDataToSend.append('city', formData.mahaPrasadamDetails.city || "");
-    formDataToSend.append('pincode', formData.mahaPrasadamDetails.pincode || "");
+    formDataToSend.append("totalDonationAmount", totalDonationAmount);
+    formDataToSend.append("sevaDate", formData.sevaDate || "");
+    formDataToSend.append("honoureeName", formData.honoureeName || "");
+    formDataToSend.append("relationship", formData.relationship || "");
+    formDataToSend.append("donorName", formData.donorName);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("mobile", formData.mobile);
+    formDataToSend.append("dob", formData.dob);
+    formDataToSend.append("receive80G", formData.receive80G ? "Yes" : "No");
+    formDataToSend.append(
+      "panNumber",
+      formData.receive80G ? formData.panNumber : ""
+    );
+    formDataToSend.append(
+      "receiveMahaPrasadam",
+      formData.receiveMahaPrasadam ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "doorNumber",
+      formData.mahaPrasadamDetails.doorNumber || ""
+    );
+    formDataToSend.append(
+      "houseName",
+      formData.mahaPrasadamDetails.houseName || ""
+    );
+    formDataToSend.append(
+      "streetName",
+      formData.mahaPrasadamDetails.streetName || ""
+    );
+    formDataToSend.append("area", formData.mahaPrasadamDetails.area || "");
+    formDataToSend.append(
+      "country",
+      formData.mahaPrasadamDetails.country || ""
+    );
+    formDataToSend.append("state", formData.mahaPrasadamDetails.state || "");
+    formDataToSend.append("city", formData.mahaPrasadamDetails.city || "");
+    formDataToSend.append(
+      "pincode",
+      formData.mahaPrasadamDetails.pincode || ""
+    );
 
     try {
       const response = await fetch(
@@ -271,25 +290,24 @@ function ChandanYatra() {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
           },
-          body: formDataToSend.toString()
+          body: formDataToSend.toString(),
         }
       );
 
       if (!response.ok) {
-        throw new Error('Network response was not ok');
+        throw new Error("Network response was not ok");
       }
 
       console.log("Data stored successfully in Google Sheets");
       return true;
     } catch (error) {
       console.error("Error storing data:", error);
-      alert("An error occurred while storing your donation details. Please try again.");
+      alert(
+        "An error occurred while storing your donation details. Please try again."
+      );
       return false;
     }
   };
-
-
-
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -318,6 +336,50 @@ function ChandanYatra() {
 
   return (
     <>
+      <Helmet>
+        <title>Chandan Yatra Festival Iskcon Vijayawada – Cool Devotion for the Lord</title>
+        <meta
+          name="description"
+          content="Celebrate Chandan Yatra at ISKCON Vijayawada, where deities are lovingly adorned with sandalwood paste, kirtans, and rituals to please Lord Krishna."
+        />
+        <meta
+          name="keywords"
+          content="Chandan Yatra ISKCON Vijayawada, ISKCON Vijayawada sandalwood festival Krishna, ISKCON Vijayawada Krishna deity festival, Chandan seva celebration ISKCON Vijayawada"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Chandan Yatra Festival Iskcon Vijayawada – Cool Devotion for the Lord"
+        />
+        <meta
+          property="og:description"
+          content="Celebrate Chandan Yatra at ISKCON Vijayawada, where deities are lovingly adorned with sandalwood paste, kirtans, and rituals to please Lord Krishna."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/ChandanYatra"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Chandan Yatra Festival Iskcon Vijayawada – Cool Devotion for the Lord"
+        />
+        <meta
+          name="twitter:description"
+          content="Celebrate Chandan Yatra at ISKCON Vijayawada, where deities are lovingly adorned with sandalwood paste, kirtans, and rituals to please Lord Krishna."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="ramnavami-container">
         <div className="ramnavami-banner">
@@ -333,27 +395,29 @@ function ChandanYatra() {
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
           <div className="ramnavami-content">
-            <h2 className="ramnavami-headline">
-              Chandan Yatra 2025
-            </h2>
+            <h2 className="ramnavami-headline">Chandan Yatra 2025</h2>
             <h2 className="ramnavami-subheadline">
               A Grand Celebration at ISKCON Vijayawada
             </h2>
             <div className="ramnavami-text-container">
               <div className="ramnavami-text-content ">
                 <p>
-                  Chandan Yatra is one of the most intimate and loving services offered to Lord Sri Sri
-                  Radha Syamasundara at ISKCON Vijayawada. Starting on the auspicious occasion of Akshaya Tritiya,
-                  this 21-day festival sees Their
-                  Lordships adorned with cooling sandalwood paste, offering them relief from the summer heat.
+                  Chandan Yatra is one of the most intimate and loving services
+                  offered to Lord Sri Sri Radha Syamasundara at ISKCON
+                  Vijayawada. Starting on the auspicious occasion of Akshaya
+                  Tritiya, this 21-day festival sees Their Lordships adorned
+                  with cooling sandalwood paste, offering them relief from the
+                  summer heat.
                 </p>
 
                 <p>
-                  This is a rare and blessed opportunity for you to serve the Lord personally and receive His unlimited mercy!
+                  This is a rare and blessed opportunity for you to serve the
+                  Lord personally and receive His unlimited mercy!
                 </p>
 
                 <p>
-                  By participating in this once-a-year festival, you become a direct part of this sacred tradition at ISKCON Vijayawada!
+                  By participating in this once-a-year festival, you become a
+                  direct part of this sacred tradition at ISKCON Vijayawada!
                 </p>
 
                 {/* <div className="ramnavami-event-details">
@@ -362,8 +426,9 @@ function ChandanYatra() {
                   <p><strong>📍 Venue:</strong> ISKCON SRI RADHA SHYAMSUNDAR MANDIR</p>
                 </div> */}
 
-                <h1 className="text-2xl text-center font-bold my-4">Choose Your Special Seva & Receive Personalized Blessings!</h1>
-
+                <h1 className="text-2xl text-center font-bold my-4">
+                  Choose Your Special Seva & Receive Personalized Blessings!
+                </h1>
               </div>
             </div>
           </div>
@@ -377,8 +442,6 @@ function ChandanYatra() {
                   </h2>
 
                   <div className="innerForm sevaContainer">
-
-
                     {/* Chandan Seva */}
                     <label>
                       <input
@@ -393,7 +456,10 @@ function ChandanYatra() {
                     {formData.chandanSeva && (
                       <>
                         <div className="grid grid-cols-2 -mt-4">
-                          {[{ money: 501, text: "One Bowl, One Blessing" }, { money: 11000, text: "Complete Chandan Seva" }].map((amount) => (
+                          {[
+                            { money: 501, text: "One Bowl, One Blessing" },
+                            { money: 11000, text: "Complete Chandan Seva" },
+                          ].map((amount) => (
                             <button
                               className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
                               type="button"
@@ -403,13 +469,15 @@ function ChandanYatra() {
                               }
                               style={{
                                 backgroundColor:
-                                  formData.selectedChandanSevaAmount === amount.money
+                                  formData.selectedChandanSevaAmount ===
+                                  amount.money
                                     ? "#fac785"
                                     : "",
                                 margin: "5px",
                               }}
                             >
-                              ₹ {amount.money.toLocaleString("en-IN")}/- {amount.text}
+                              ₹ {amount.money.toLocaleString("en-IN")}/-{" "}
+                              {amount.text}
                             </button>
                           ))}
                           <input
@@ -437,9 +505,7 @@ function ChandanYatra() {
                     </label>
                     {formData.garlandSeva && (
                       <>
-
                         <div className="grid grid-cols-2 -mt-4">
-
                           {[2000].map((amount) => (
                             <button
                               className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
@@ -456,7 +522,8 @@ function ChandanYatra() {
                                 margin: "5px",
                               }}
                             >
-                              ₹ {amount.toLocaleString("en-IN")}/-  "Garland of Grace"
+                              ₹ {amount.toLocaleString("en-IN")}/- "Garland of
+                              Grace"
                             </button>
                           ))}
                           <input
@@ -470,9 +537,6 @@ function ChandanYatra() {
                         </div>
                       </>
                     )}
-
-
-
                   </div>
 
                   <div className="innerForm">
@@ -865,7 +929,6 @@ function ChandanYatra() {
                 </form>
               </div>
             </div>
-
           </div>
           {/* donation Through Bank */}
           <div className="mx-2">
@@ -951,7 +1014,9 @@ function ChandanYatra() {
 
               <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
                 <div className="md:block flex gap-2 px-1">
-                  <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
+                  <h2 className="md:text-2xl text-sm text-[#C61D21]">
+                    UPI ID:
+                  </h2>
                   <p className="md:text-xl text-sm  text-black">
                     {" "}
                     ISCKONVIJAYAWADA@IDFCBANK
@@ -988,10 +1053,7 @@ function ChandanYatra() {
               </p>
             </div>
           </div>
-
-
         </div>
-
       </div>
 
       <Footer />

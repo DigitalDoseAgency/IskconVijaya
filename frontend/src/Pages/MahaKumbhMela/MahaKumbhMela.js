@@ -15,6 +15,7 @@ import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
 import "./MahaKumbhMela.css";
 import axios from "axios";
+import { Helmet } from "react-helmet";
 
 function MahaKumbhMela() {
   useEffect(() => {
@@ -399,6 +400,52 @@ function MahaKumbhMela() {
 
   return (
     <>
+      <Helmet>
+        <title>
+          Maha Kumbh Mela with ISKCON – Holy Pilgrimage & Spiritual Renewal
+        </title>
+        <meta
+          name="description"
+          content="Join ISKCON Vijayawada’s Maha Kumbh Mela pilgrimage—an unforgettable spiritual journey of holy dips, kirtans, and divine association at sacred rivers."
+        />
+        <meta
+          name="keywords"
+          content="Maha Kumbh Mela ISKCON, Kumbh Mela pilgrimage, spiritual tours India, Vedic festivals"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Maha Kumbh Mela with ISKCON – Holy Pilgrimage & Spiritual Renewal"
+        />
+        <meta
+          property="og:description"
+          content="Join ISKCON Vijayawada’s Maha Kumbh Mela pilgrimage—an unforgettable spiritual journey of holy dips, kirtans, and divine association at sacred rivers."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/MahaKumbhMela"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Maha Kumbh Mela with ISKCON – Holy Pilgrimage & Spiritual Renewal"
+        />
+        <meta
+          name="twitter:description"
+          content="Join ISKCON Vijayawada’s Maha Kumbh Mela pilgrimage—an unforgettable spiritual journey of holy dips, kirtans, and divine association at sacred rivers."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="mahaKumbhMela">
         <div className="relative">
@@ -942,10 +989,11 @@ function MahaKumbhMela() {
                 {isReadMoreVisible ? "Read less" : "Read more"}
               </button>
               <div
-                className={`readMoreContent transition-all duration-300 ease-in-out ${isReadMoreVisible
-                  ? "max-h-[120vh] opacity-100"
-                  : "max-h-0 opacity-0"
-                  } overflow-hidden`}
+                className={`readMoreContent transition-all duration-300 ease-in-out ${
+                  isReadMoreVisible
+                    ? "max-h-[120vh] opacity-100"
+                    : "max-h-0 opacity-0"
+                } overflow-hidden`}
               >
                 <div className="infoBox mx-4">
                   <div className="innerInfoBox">
@@ -1152,52 +1200,52 @@ function MahaKumbhMela() {
           </div>
           {/* UPI Payment */}
           <div className="mx-2 ">
-                      <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
-                        <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
-                          Donate Through UPI
-                        </h2>
-          
-                        <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
-                          <div className="md:block flex gap-2 px-1">
-                            <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
-                            <p className="md:text-xl text-sm mt-0 text-black">
-                              {" "}
-                              ISCKONVIJAYAWADA@IDFCBANK
-                            </p>
-                          </div>
-                          <img
-                            loading="lazy"
-                            src={barcode1}
-                            alt=""
-                            width="200px"
-                            height="200px"
-                          />
-                          <span className="font-bold">OR</span>
-                          <img
-                            loading="lazy"
-                            src={barcode2}
-                            alt=""
-                            width="200px"
-                            height="200px"
-                          />
-                        </div>
-                      </div>
-          
-                      <div className="text-left md:mx-44 mt-5 pb-10">
-                        <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
-                          After Donation:
-                        </h2>
-                        <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
-                          Once you have donated, please share the transaction details or
-                          receipt via WhatsApp at{" "}
-                          <span className="text-red">+91 9955685568</span>. This helps us
-                          acknowledge your contribution and issue a receipt for tax
-                          exemption under Section 80G of the Income Tax Act.
-                        </p>
-                      </div>
-                    </div>
+            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
+              <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+                Donate Through UPI
+              </h2>
 
+              <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
+                <div className="md:block flex gap-2 px-1">
+                  <h2 className="md:text-2xl text-sm text-[#C61D21]">
+                    UPI ID:
+                  </h2>
+                  <p className="md:text-xl text-sm mt-0 text-black">
+                    {" "}
+                    ISCKONVIJAYAWADA@IDFCBANK
+                  </p>
+                </div>
+                <img
+                  loading="lazy"
+                  src={barcode1}
+                  alt=""
+                  width="200px"
+                  height="200px"
+                />
+                <span className="font-bold">OR</span>
+                <img
+                  loading="lazy"
+                  src={barcode2}
+                  alt=""
+                  width="200px"
+                  height="200px"
+                />
+              </div>
+            </div>
 
+            <div className="text-left md:mx-44 mt-5 pb-10">
+              <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
+                After Donation:
+              </h2>
+              <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
+                Once you have donated, please share the transaction details or
+                receipt via WhatsApp at{" "}
+                <span className="text-red">+91 9955685568</span>. This helps us
+                acknowledge your contribution and issue a receipt for tax
+                exemption under Section 80G of the Income Tax Act.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
       <Footer />

@@ -45,23 +45,23 @@ function YouthSeminar() {
     <div>
       <Helmet>
         <title>
-          ISKCON Vijayawada Youth Programs | Spiritual Guidance for Students
+          ISKCON Youth Seminars – Empowering the Next Spiritual Generation
         </title>
         <meta
           name="description"
-          content="Join ISKCON Vijayawada’s youth programs and workshops. Learn about spirituality, self-improvement, and Krishna consciousness for young minds."
+          content="Attend youth seminars by ISKCON Vijayawada focused on values, leadership, and Krishna consciousness for inspired, empowered, and spiritually strong youth."
         />
         <meta
           name="keywords"
-          content="ISKCON youth programs, spiritual workshops, student guidance, youth activities Vijayawada"
+          content="ISKCON youth seminar, Krishna youth programs, spiritual youth event, bhakti for youth"
         />
         <meta
           property="og:title"
-          content="ISKCON Vijayawada Youth Programs | Spiritual Guidance for Students"
+          content="ISKCON Youth Seminars – Empowering the Next Spiritual Generation"
         />
         <meta
           property="og:description"
-          content="Join ISKCON Vijayawada’s youth programs and workshops. Learn about spirituality, self-improvement, and Krishna consciousness for young minds."
+          content="Attend youth seminars by ISKCON Vijayawada focused on values, leadership, and Krishna consciousness for inspired, empowered, and spiritually strong youth."
         />
         <meta property="og:type" content="website" />
         <meta
@@ -70,13 +70,12 @@ function YouthSeminar() {
         />
         <meta property="og:image" content={Krishna} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="ISKCON Vijayawada Youth Programs" />
+        <meta name="twitter:title" content="ISKCON Youth Seminars – Empowering the Next Spiritual Generation" />
         <meta
           name="twitter:description"
-          content="Join ISKCON Vijayawada’s youth programs and workshops for spiritual guidance and self-improvement."
+          content="Attend youth seminars by ISKCON Vijayawada focused on values, leadership, and Krishna consciousness for inspired, empowered, and spiritually strong youth."
         />
         <meta name="twitter:image" content={Krishna} />
-
 
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
@@ -180,7 +179,6 @@ function YouthSeminar() {
             },
           })}
         </script>
-
       </Helmet>
 
       <Header />

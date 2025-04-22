@@ -120,6 +120,52 @@ function Home() {
   return (
     <>
       <Helmet>
+        {/* Primary Meta Tags */}
+        <title>
+          ISKCON Vijayawada – Krishna Consciousness Temple & Spiritual Center
+        </title>
+        <meta
+          name="description"
+          content="Discover ISKCON Vijayawada, a center for Krishna consciousness offering spiritual wisdom, devotional services, and community programs for all ages."
+        />
+        <meta
+          name="keywords"
+          content="ISKCON Vijayawada, Krishna temple Vijayawada, bhakti yoga center vijayawada, iskcon devotional temple Andhra Pradesh"
+        />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:title"
+          content="ISKCON Vijayawada – Krishna Consciousness Temple & Spiritual Center"
+        />
+        <meta
+          property="og:description"
+          content="Discover ISKCON Vijayawada, a center for Krishna consciousness offering spiritual wisdom, devotional services, and community programs for all ages."
+        />
+        <meta property="og:url" content="https://www.iskconvijayawada.org" />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="ISKCON Vijayawada – Krishna Consciousness Temple & Spiritual Center"
+        />
+        <meta
+          name="twitter:description"
+          content="Discover ISKCON Vijayawada, a center for Krishna consciousness offering spiritual wisdom, devotional services, and community programs for all ages."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "http://schema.org",

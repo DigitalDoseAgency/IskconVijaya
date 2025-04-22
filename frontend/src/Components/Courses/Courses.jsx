@@ -8,7 +8,6 @@ import "./course.css";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
 
-
 function Courses() {
   const navigate = useNavigate();
 
@@ -22,49 +21,49 @@ function Courses() {
   return (
     <div>
       <Helmet>
-        {/* Primary Meta Tags */}
-        <title>
-          Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses
-        </title>
+        <title>ISKCON Vijayawada Courses – Learn Vedic Wisdom & Bhakti</title>
         <meta
           name="description"
-          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+          content="Explore ISKCON Vijayawada’s spiritual courses including Gita study, Bhakti Sastri, yoga, and leadership training rooted in timeless Vedic teachings."
         />
         <meta
           name="keywords"
-          content="Bhagavad Gita teachings, ISKCON discourses, spiritual wisdom, Krishna philosophy"
+          content="ISKCON Vijayawada courses, Iskcon vijayawada Gita study programs,Iskcon vijayawada Bhakti classes, Vedic education ISKCON vijayawada"
         />
+        <meta name="robots" content="index, follow" />
         <meta name="author" content="ISKCON Vijayawada" />
-
-        {/* Open Graph / Facebook */}
+        <meta
+          property="og:title"
+          content="ISKCON Vijayawada Courses – Learn Vedic Wisdom & Bhakti"
+        />
+        <meta
+          property="og:description"
+          content="Explore ISKCON Vijayawada’s spiritual courses including Gita study, Bhakti Sastri, yoga, and leadership training rooted in timeless Vedic teachings."
+        />
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
           content="https://www.iskconvijayawada.org/courses"
         />
         <meta
-          property="og:title"
-          content="Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses"
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
-        <meta
-          property="og:description"
-          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
-        />
-        <meta property="og:image" content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png" />
-
-        {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses"
+          content="ISKCON Vijayawada Courses – Learn Vedic Wisdom & Bhakti"
         />
         <meta
           name="twitter:description"
-          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+          content="Explore ISKCON Vijayawada’s spiritual courses including Gita study, Bhakti Sastri, yoga, and leadership training rooted in timeless Vedic teachings."
         />
-        <meta name="twitter:image" content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png" />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
       </Helmet>
-      
+
       <Header />
       {/* Banner Section */}
       <div className="w-full relative">

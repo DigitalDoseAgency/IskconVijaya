@@ -35,53 +35,42 @@ const LifeMembershipPage = () => {
   return (
     <>
       <Helmet>
-        {/* Basic SEO */}
-        <title>
-          Donate to ISKCON Vijayawada | Support Spiritual & Charity Work
-        </title>
+        <title>ISKCON Life Membership – Join the Global Krishna Family</title>
         <meta
           name="description"
-          content="Support ISKCON Vijayawada by making a donation. Contribute to temple activities, food distribution, and spiritual education programs."
+          content="Become an ISKCON Life Member and receive access to ISKCON temples worldwide, spiritual guidance, and lifelong connection to the Krishna consciousness mission."
         />
         <meta
           name="keywords"
-          content="ISKCON donations, temple charity, Krishna seva donation, donate for spiritual cause, temple support, spiritual service, ISKCON Vijayawada donation"
+          content="ISKCON Life Membership, join ISKCON, Krishna family membership, temple member benefits"
         />
-        <meta name="author" content="ISKCON Vijayawada" />
         <meta name="robots" content="index, follow" />
-        <link
-          rel="canonical"
-          href="https://www.iskconvijayawada.org/LifeMembership"
-        />
-
-        {/* Open Graph (Facebook, LinkedIn) */}
+        <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Donate to ISKCON Vijayawada | Support Spiritual & Charity Work"
+          content="ISKCON Life Membership – Join the Global Krishna Family"
         />
         <meta
           property="og:description"
-          content="Join ISKCON Vijayawada’s mission by donating towards temple services, food distribution, and spiritual education programs."
+          content="Become an ISKCON Life Member and receive access to ISKCON temples worldwide, spiritual guidance, and lifelong connection to the Krishna consciousness mission."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/LifeMembership"
         />
         <meta
           property="og:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
-        <meta
-          property="og:url"
-          content="https://www.iskconvijayawada.org/LifeMembership"
-        />
-        <meta property="og:type" content="website" />
-
-        {/* Twitter Card (for sharing on Twitter) */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Donate to ISKCON Vijayawada | Support Spiritual & Charity Work"
+          content="ISKCON Life Membership – Join the Global Krishna Family"
         />
         <meta
           name="twitter:description"
-          content="Help ISKCON Vijayawada in its spiritual and charity mission. Donate to support temple activities, food distribution, and education."
+          content="Become an ISKCON Life Member and receive access to ISKCON temples worldwide, spiritual guidance, and lifelong connection to the Krishna consciousness mission."
         />
         <meta
           name="twitter:image"
@@ -286,8 +275,9 @@ const LifeMembershipPage = () => {
         <div
           className=" w-full bg-cover items-center md:pl-44  pt-5 md:pt-10 md:b-[70px] overflow-hidden"
           style={{
-            backgroundImage: `url(${window.innerWidth >= 768 ? DesktopImage : mobileImage
-              })`,
+            backgroundImage: `url(${
+              window.innerWidth >= 768 ? DesktopImage : mobileImage
+            })`,
           }}
         >
           <div className="flex flex-col items-start md:px-6 justify-center pl-10">
@@ -494,7 +484,6 @@ const LifeMembershipPage = () => {
               </div>
             </div>
           </div>
-
         </div>
 
         <div className="mx-2">

@@ -6,10 +6,8 @@ import FoodSlider from "./Components/FoodSlider/FoodSlider";
 import axios from "axios";
 import "./FoodForLife.css";
 import { Helmet } from "react-helmet";
-
 import barcode1 from "./assets/images/barcode1.webp";
 import barcode2 from "./assets/images/barcode2.webp";
-
 
 const FoodForLife = () => {
   useEffect(() => {
@@ -295,92 +293,47 @@ const FoodForLife = () => {
   return (
     <>
       <Helmet>
-        {/* Basic SEO */}
-        <title>
-          Annadan Seva at ISKCON Vijayawada | Free Food Distribution
-        </title>
+        <title>ISKCON Food for Life – Feeding the Needy with Compassion</title>
         <meta
           name="description"
-          content="Join ISKCON Vijayawada’s Annadan Seva. Help distribute free meals to the needy and support our food charity program."
+          content="Support ISKCON Vijayawada’s Food for Life program—offering free vegetarian meals to the poor, promoting compassion, and serving sacred prasadam daily."
         />
         <meta
           name="keywords"
-          content="ISKCON Annadan Seva, free food donation, Krishna temple charity, food for the needy"
+          content="ISKCON food for life, free meal program, prasadam distribution, feed the needy Krishna"
         />
-        <meta name="author" content="ISKCON Vijayawada" />
         <meta name="robots" content="index, follow" />
-        <link
-          rel="canonical"
-          href="https://www.iskconvijayawada.org/food-for-life"
-        />
-
-        {/* Open Graph (Facebook & LinkedIn) */}
+        <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Annadan Seva at ISKCON Vijayawada | Free Food Distribution"
+          content="ISKCON Food for Life – Feeding the Needy with Compassion"
         />
         <meta
           property="og:description"
-          content="Join ISKCON Vijayawada’s Annadan Seva. Help distribute free meals to the needy and support our food charity program."
+          content="Support ISKCON Vijayawada’s Food for Life program—offering free vegetarian meals to the poor, promoting compassion, and serving sacred prasadam daily."
         />
-        <meta property="og:image" content={Banner} />
+        <meta property="og:type" content="website" />
         <meta
           property="og:url"
           content="https://www.iskconvijayawada.org/food-for-life"
         />
-        <meta property="og:type" content="website" />
-
-        {/* Twitter Card */}
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Annadan Seva at ISKCON Vijayawada | Free Food Distribution"
+          content="ISKCON Food for Life – Feeding the Needy with Compassion"
         />
         <meta
           name="twitter:description"
-          content="Join ISKCON Vijayawada’s Annadan Seva. Help distribute free meals to the needy and support our food charity program."
+          content="Support ISKCON Vijayawada’s Food for Life program—offering free vegetarian meals to the poor, promoting compassion, and serving sacred prasadam daily."
         />
-        <meta name="twitter:image" content={Banner} />
-
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "ISKCON Vijayawada",
-            url: "https://www.iskconvijayawada.org",
-            logo: "https://www.iskconvijayawada.org/path-to-logo.jpg",
-            sameAs: [
-              "https://www.facebook.com/iskconvijayawada",
-              "https://twitter.com/iskconvijayawada",
-              "https://www.instagram.com/iskconvijayawada",
-            ],
-            contactPoint: {
-              "@type": "ContactPoint",
-              telephone: "+91-8006880038",
-              email: "seva@iskconvijayawada.org",
-              contactType: "customer service",
-            },
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "ISKCON House, Skew Bridge, KrishnaLanka",
-              addressLocality: "Vijayawada",
-              postalCode: "520013",
-              addressCountry: "IN",
-            },
-            department: {
-              "@type": "NGO",
-              name: "Food for Life",
-              url: "https://www.iskconvijayawada.org/food-for-life",
-              description:
-                "Food for Life is ISKCON's initiative to distribute free vegetarian meals to underprivileged individuals, aiming to eradicate hunger and promote equality.",
-              parentOrganization: {
-                "@type": "Organization",
-                name: "ISKCON Vijayawada",
-                url: "https://www.iskconvijayawada.org",
-              },
-            },
-          })}
-        </script>
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
       </Helmet>
 
       <Header />
@@ -889,133 +842,129 @@ const FoodForLife = () => {
               </div>
             </div>
           </div>
-
-
-
-
         </div>
         {/* donation Through Bank */}
 
         <div className="mx-2">
-            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
-              <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
-                Donation Through Bank (NEFT/RTGS){" "}
-              </h2>
-              <div className="flex justify-center items-center">
-                <ul className="flex flex-col justify-center items-center leading-4 space-y-4 list-none px-0 mx-0  my-2">
-                  <li className="w-full md:text-2xl text-[14px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className="md:text-2xl text-[14px] text-[#C61D21] ">
-                      Bank Name:<span className="text-black"> HDFC Bank</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("HDFC Bank", "bankName")}
-                    >
-                      {copiedText === "bankName" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
+          <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
+            <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+              Donation Through Bank (NEFT/RTGS){" "}
+            </h2>
+            <div className="flex justify-center items-center">
+              <ul className="flex flex-col justify-center items-center leading-4 space-y-4 list-none px-0 mx-0  my-2">
+                <li className="w-full md:text-2xl text-[14px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <span className="md:text-2xl text-[14px] text-[#C61D21] ">
+                    Bank Name:<span className="text-black"> HDFC Bank</span>
+                  </span>{" "}
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() => copyToClipboard("HDFC Bank", "bankName")}
+                  >
+                    {copiedText === "bankName" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
 
-                  <li className="w-full md:text-2xl text-[14px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className="md:text-2xl text-[14px] text-[#C61D21]">
-                      Account Name:<span className="text-black"> ISKCON</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("ISKCON", "accountName")}
-                    >
-                      {copiedText === "accountName" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[14px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className=" text-[#C61D21]">
-                      Account Number:{" "}
-                      <span className="text-black">50100436709020</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() =>
-                        copyToClipboard("50100436709020", "accountNumber")
-                      }
-                    >
-                      {copiedText === "accountNumber" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[14px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
-                    <span className=" text-[#C61D21]">
-                      IFSC Code: <span className="text-black">HDFC000568</span>
-                    </span>
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
-                    >
-                      {copiedText === "ifscCode" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[14px] leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className=" text-[#C61D21]">
-                      Branch:{" "}
-                      <span className="text-black">ONE TOWN VIJAYAWADA </span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() =>
-                        copyToClipboard("ONE TOWN VIJAYAWADA", "branch")
-                      }
-                    >
-                      {copiedText === "branch" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                </ul>
-              </div>
+                <li className="w-full md:text-2xl text-[14px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <span className="md:text-2xl text-[14px] text-[#C61D21]">
+                    Account Name:<span className="text-black"> ISKCON</span>
+                  </span>{" "}
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() => copyToClipboard("ISKCON", "accountName")}
+                  >
+                    {copiedText === "accountName" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
+                <li className="w-full md:text-2xl text-[14px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <span className=" text-[#C61D21]">
+                    Account Number:{" "}
+                    <span className="text-black">50100436709020</span>
+                  </span>{" "}
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() =>
+                      copyToClipboard("50100436709020", "accountNumber")
+                    }
+                  >
+                    {copiedText === "accountNumber" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
+                <li className="w-full md:text-2xl text-[14px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
+                  <span className=" text-[#C61D21]">
+                    IFSC Code: <span className="text-black">HDFC000568</span>
+                  </span>
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
+                  >
+                    {copiedText === "ifscCode" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
+                <li className="w-full md:text-2xl text-[14px] leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <span className=" text-[#C61D21]">
+                    Branch:{" "}
+                    <span className="text-black">ONE TOWN VIJAYAWADA </span>
+                  </span>{" "}
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() =>
+                      copyToClipboard("ONE TOWN VIJAYAWADA", "branch")
+                    }
+                  >
+                    {copiedText === "branch" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
+              </ul>
             </div>
           </div>
+        </div>
 
         {/* UPI Payment */}
         <div className="mx-2 ">
-                    <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
-                      <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
-                        Donate Through UPI
-                      </h2>
-        
-                      <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
-                        <div className="md:block flex gap-2 px-1">
-                          <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
-                          <p className="md:text-xl text-sm mt-0  text-black">
-                            {" "}
-                            ISCKONVIJAYAWADA@IDFCBANK
-                          </p>
-                        </div>
-                        <img
-                          loading="lazy"
-                          src={barcode1}
-                          alt=""
-                          width="200px"
-                          height="200px"
-                        />
-                        <span className="font-bold">OR</span>
-                        <img
-                          loading="lazy"
-                          src={barcode2}
-                          alt=""
-                          width="200px"
-                          height="200px"
-                        />
-                      </div>
-                    </div>
-        
-                    <div className="text-left md:mx-44 mt-5 pb-10">
-                      <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
-                        After Donation:
-                      </h2>
-                      <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
-                        Once you have donated, please share the transaction details or
-                        receipt via WhatsApp at{" "}
-                        <span className="text-red">+91 9955685568</span>. This helps us
-                        acknowledge your contribution and issue a receipt for tax
-                        exemption under Section 80G of the Income Tax Act.
-                      </p>
-                    </div>
-                  </div>
+          <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
+            <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+              Donate Through UPI
+            </h2>
+
+            <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
+              <div className="md:block flex gap-2 px-1">
+                <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
+                <p className="md:text-xl text-sm mt-0  text-black">
+                  {" "}
+                  ISCKONVIJAYAWADA@IDFCBANK
+                </p>
+              </div>
+              <img
+                loading="lazy"
+                src={barcode1}
+                alt=""
+                width="200px"
+                height="200px"
+              />
+              <span className="font-bold">OR</span>
+              <img
+                loading="lazy"
+                src={barcode2}
+                alt=""
+                width="200px"
+                height="200px"
+              />
+            </div>
+          </div>
+
+          <div className="text-left md:mx-44 mt-5 pb-10">
+            <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
+              After Donation:
+            </h2>
+            <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
+              Once you have donated, please share the transaction details or
+              receipt via WhatsApp at{" "}
+              <span className="text-red">+91 9955685568</span>. This helps us
+              acknowledge your contribution and issue a receipt for tax
+              exemption under Section 80G of the Income Tax Act.
+            </p>
+          </div>
+        </div>
       </div>
       <Footer />
     </>

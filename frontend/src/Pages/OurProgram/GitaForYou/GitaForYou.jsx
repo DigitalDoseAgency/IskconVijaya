@@ -10,7 +10,6 @@ import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-
 import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 import { Helmet } from "react-helmet";
 
-
 function GitaForYou() {
   useEffect(() => {
     // Scroll to top on component mount
@@ -20,47 +19,49 @@ function GitaForYou() {
   return (
     <div>
       <Helmet>
-        {/* Primary Meta Tags */}
         <title>
-          Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses
+          Gita for You – Bhagavad Gita Made Simple by ISKCON Vijayawada
         </title>
         <meta
           name="description"
-          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+          content="Discover “Gita for You” by ISKCON Vijayawada—a simplified, practical guide to understanding the Bhagavad Gita and applying Krishna’s wisdom to daily life."
         />
         <meta
           name="keywords"
-          content="Bhagavad Gita teachings, ISKCON discourses, spiritual wisdom, Krishna philosophy"
+          content="Gita for You, Bhagavad Gita simplified, ISKCON Gita teachings, Krishna wisdom for life"
         />
+        <meta name="robots" content="index, follow" />
         <meta name="author" content="ISKCON Vijayawada" />
-
-        {/* Open Graph / Facebook */}
+        <meta
+          property="og:title"
+          content="Gita for You – Bhagavad Gita Made Simple by ISKCON Vijayawada"
+        />
+        <meta
+          property="og:description"
+          content="Discover “Gita for You” by ISKCON Vijayawada—a simplified, practical guide to understanding the Bhagavad Gita and applying Krishna’s wisdom to daily life."
+        />
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
           content="https://www.iskconvijayawada.org/GitaForYou"
         />
         <meta
-          property="og:title"
-          content="Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses"
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
-        <meta
-          property="og:description"
-          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
-        />
-        <meta property="og:image" content={gitaImg} />
-
-        {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Learn Bhagavad Gita Teachings | ISKCON Vijayawada Discourses"
+          content="Gita for You – Bhagavad Gita Made Simple by ISKCON Vijayawada"
         />
         <meta
           name="twitter:description"
-          content="Explore Krishna’s teachings from the Bhagavad Gita. Join spiritual discourses at ISKCON Vijayawada and deepen your understanding of Vedic wisdom."
+          content="Discover “Gita for You” by ISKCON Vijayawada—a simplified, practical guide to understanding the Bhagavad Gita and applying Krishna’s wisdom to daily life."
         />
-        <meta name="twitter:image" content={gitaImg} />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
       </Helmet>
 
       <Header />

@@ -15,6 +15,7 @@ import marigoldImg from "./assets/marigold.webp";
 import whiteFlowerImg from "./assets/whiteFlower.webp";
 import lilyImg from "./assets/lily.webp";
 import axios from "axios";
+import { Helmet } from "react-helmet";
 
 const AnvIskcon = () => {
   useEffect(() => {
@@ -408,6 +409,49 @@ const AnvIskcon = () => {
   }, []);
   return (
     <>
+      <Helmet>
+        <title>ISKCON Vijayawada Anniversary – Celebrating Devotion & Service</title>
+        <meta
+          name="description"
+          content="Celebrate the ISKCON Vijayawada temple anniversary with us—special events, kirtans, prasadam, and reflections on years of devotion and seva."
+        />
+        <meta
+          name="keywords"
+          content="ISKCON vijayawada  anniversary event, ISKCON vijayawada  Temple anniversary celebration, Krishna event Vijayawada, ISKCON vijayawada milestone celebration"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="ISKCON Vijayawada Anniversary – Celebrating Devotion & Service"
+        />
+        <meta
+          property="og:description"
+          content="Celebrate the ISKCON Vijayawada temple anniversary with us—special events, kirtans, prasadam, and reflections on years of devotion and seva."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/anniversary"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="ISKCON Vijayawada Anniversary – Celebrating Devotion & Service"
+        />
+        <meta
+          name="twitter:description"
+          content="Celebrate the ISKCON Vijayawada temple anniversary with us—special events, kirtans, prasadam, and reflections on years of devotion and seva."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
       <Header />
       <div className="w-full gita-container flex flex-col justify-center items-center space-y-5 md:space-y-10">
         {/* First Section */}
@@ -441,7 +485,6 @@ const AnvIskcon = () => {
 
         {/* Third Section */}
         <div>
-         
           <div className="w-[100%] space-y-6 lg:space-y-0 lg:gap-6 flex lg:grid lg:grid-cols-2 flex-col items-center justify-center">
             {eventData.map((event) => (
               <div
