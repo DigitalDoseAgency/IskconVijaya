@@ -350,7 +350,7 @@ function Narasimha() {
 
     try {
       const response = await fetch(
-          "https://script.google.com/macros/s/AKfycbzFoA7Dg-Igqgd9GqEEqK-YB4k76MTJ8nUw0HuDuEVFKyMRkrQqH03FiDVPbKetm53SJQ/exec",
+        "https://script.google.com/macros/s/AKfycbzFoA7Dg-Igqgd9GqEEqK-YB4k76MTJ8nUw0HuDuEVFKyMRkrQqH03FiDVPbKetm53SJQ/exec",
         {
           method: "POST",
           headers: {
@@ -517,7 +517,7 @@ function Narasimha() {
                     </label>
                     {formData.annadaanSeva && (
                       <div className="grid grid-cols-2 -mt-4">
-                        {[5000, 3500, 2000,1000].map((amount) => (
+                        {[5000, 3500, 2000, 1000].map((amount) => (
                           <button
                             className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
                             type="button"
@@ -562,7 +562,7 @@ function Narasimha() {
                     </label>
                     {formData.mahaYaganSeva && (
                       <div className="grid grid-cols-2 -mt-4">
-                        {[15000,10000,5000,2116].map((amount) => (
+                        {[15000, 10000, 5000, 2116].map((amount) => (
                           <button
                             className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
                             type="button"
@@ -605,7 +605,7 @@ function Narasimha() {
                     </label>
                     {formData.mahaNivedanaSeva && (
                       <div className="grid grid-cols-2 -mt-4">
-                        {[8000,4000,2000,1000].map((amount) => (
+                        {[8000, 4000, 2000, 1000].map((amount) => (
                           <button
                             className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
                             type="button"
@@ -647,7 +647,7 @@ function Narasimha() {
                     </label>
                     {formData.garlandSingharaSeva && (
                       <div className="grid grid-cols-2 -mt-4">
-                        {[5000,3000,2000,1000].map((amount) => (
+                        {[5000, 3000, 2000, 1000].map((amount) => (
                           <button
                             className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
                             type="button"
@@ -690,7 +690,7 @@ function Narasimha() {
                     </label>
                     {formData.mahaSankhabhisekhamSeva && (
                       <div className="grid grid-cols-2 -mt-4">
-                        {[8000,4000,2000,1000].map((amount) => (
+                        {[8000, 4000, 2000, 1000].map((amount) => (
                           <button
                             className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
                             type="button"
@@ -735,7 +735,7 @@ function Narasimha() {
 
                     {formData.mandirAlnkarnaSeva && (
                       <div className="grid grid-cols-2 -mt-4">
-                        {[5000, 3000, 2000,1000].map((amount) => (
+                        {[5000, 3000, 2000, 1000].map((amount) => (
                           <button
                             className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
                             type="button"
@@ -1168,9 +1168,25 @@ function Narasimha() {
 
           </div>
 
+          <div className="mx-2 mt-4 md:mt-0">
+            <div className="text-left md:mx-44 pb-10">
+              <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
+                Note:
+              </h2>
+              <p className="md:text-2xl  text-base text-black w-full text-justify font-semibold">
+                Donors contributing {" "}
+                <span className="text-red"> ₹2,116 </span>
+                or more will be specially invited to sit in the sacred Sri
+                Sudarshana Narasimha Maha Yajna — with options to participate both onsite at the
+                temple or virtually from home
+              </p>
+            </div>
+
+          </div>
+
           {/* donation Through Bank */}
           <div className="mx-2">
-            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
+            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-1 justify-center items-center  overflow-hidden">
               <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                 Donation Through Bank (NEFT/RTGS){" "}
               </h2>
