@@ -13,12 +13,9 @@ import GauraPurnima from "./assets/GauraPurnima.webp";
 import Jointhefamily from "./assets/Jointhefamily.webp";
 import RamNavami from "./assets/SitaRama.webp";
 import ChandanYatra from "./assets/ChandanYatraBG.webp";
-<<<<<<< HEAD
 import Narasimha from "./assets/NARASHIMA.jpg";
 
-=======
 import { Helmet } from "react-helmet";
->>>>>>> 99c47d2191630ffef2e4228bf8356f1478934835
 import { useNavigate } from "react-router-dom";
 
 function DonationTemp() {
@@ -125,7 +122,6 @@ function DonationTemp() {
       link: "/ChandanYatra",
       image: ChandanYatra,
     },
-<<<<<<< HEAD
     {
       id: 10,
       title: "Narasimha Chaturdashi",
@@ -135,8 +131,6 @@ function DonationTemp() {
     }
     
 
-=======
->>>>>>> 99c47d2191630ffef2e4228bf8356f1478934835
   ];
 
   return (
