@@ -523,7 +523,7 @@ function Narasimha() {
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
-          content="https://www.iskconvijayawada.org/about"
+          content=" https://www.iskconvijayawada.org/NarasimhaChaturdashi "
         />
         <meta
           property="og:image"
