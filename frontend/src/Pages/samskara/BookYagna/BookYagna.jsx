@@ -16,6 +16,7 @@ import "./bookyagna.css";
 import { useEffect, useState } from "react";
 import { RiArrowLeftWideLine, RiArrowRightWideLine } from "react-icons/ri";
 import BookAYagnaForm from "../../Home/Components/formsection/BookAYagnaForm";
+import { Helmet } from "react-helmet";
 
 const BookYagna = () => {
   const [selectedDate, setSelectedDate] = useState("");
@@ -113,6 +114,50 @@ const BookYagna = () => {
   }, []);
   return (
     <>
+      <Helmet>
+        <title>Book a Yagna – ISKCON Vijayawada Vedic Fire Ceremonies</title>
+        <meta
+          name="description"
+          content="Book a yagna with ISKCON Vijayawada for auspicious beginnings, home purification, or spiritual growth with trained priests and authentic Vedic rituals."
+        />
+        <meta
+          name="keywords"
+          content="yagna booking ISKCON vijaywada,  book Vedic yagna iskcon vijayawada, Krishna fire ceremony iskcon vijayawada, puja services ISKCON vijayawada"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Book a Yagna – ISKCON Vijayawada Vedic Fire Ceremonies"
+        />
+        <meta
+          property="og:description"
+          content="Book a yagna with ISKCON Vijayawada for auspicious beginnings, home purification, or spiritual growth with trained priests and authentic Vedic rituals."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/yagna-booking"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Book a Yagna – ISKCON Vijayawada Vedic Fire Ceremonies"
+        />
+        <meta
+          name="twitter:description"
+          content="Book a yagna with ISKCON Vijayawada for auspicious beginnings, home purification, or spiritual growth with trained priests and authentic Vedic rituals."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       {/* Header Section */}
       <header className="relative">

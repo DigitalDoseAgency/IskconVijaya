@@ -19,52 +19,47 @@ function SocialWork() {
   return (
     <div>
       <Helmet>
-        {/* Basic SEO */}
-        <title>
-          Volunteer at ISKCON Vijayawada | Seva & Service Opportunities
-        </title>
+        <title>ISKCON Vijayawada Social Work – Serving Humanity with Heart</title>
         <meta
           name="description"
-          content="Contribute to ISKCON Vijayawada’s mission by volunteering. Serve the temple, distribute food, and participate in spiritual programs."
+          content="Explore ISKCON Vijayawada’s social work initiatives—feeding the poor, educational programs, and outreach that blend compassion with Krishna consciousness."
         />
         <meta
           name="keywords"
-          content="volunteer opportunities, ISKCON Vijayawada, temple service, food distribution, spiritual programs, seva work"
+          content="ISKCON social work, Krishna charity programs, food relief ISKCON, Vedic humanitarian service"
         />
-        <meta name="author" content="ISKCON Vijayawada" />
         <meta name="robots" content="index, follow" />
-        <link
-          rel="canonical"
-          href="https://www.iskconvijayawada.org/SocialWork"
-        />
-
-        {/* Open Graph for Social Media */}
+        <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Volunteer at ISKCON Vijayawada | Seva & Service Opportunities"
+          content="ISKCON Vijayawada Social Work – Serving Humanity with Heart"
         />
         <meta
           property="og:description"
-          content="Join ISKCON Vijayawada as a volunteer and contribute to spiritual and social upliftment. Engage in temple service, food distribution, and seva programs."
+          content="Explore ISKCON Vijayawada’s social work initiatives—feeding the poor, educational programs, and outreach that blend compassion with Krishna consciousness."
         />
-        <meta property="og:image" content={banner} />
+        <meta property="og:type" content="website" />
         <meta
           property="og:url"
           content="https://www.iskconvijayawada.org/SocialWork"
         />
-        <meta property="og:type" content="website" />
-
-        {/* Twitter Card */}
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Volunteer at ISKCON Vijayawada | Seva & Service Opportunities"
+          content="ISKCON Vijayawada Social Work – Serving Humanity with Heart"
         />
         <meta
           name="twitter:description"
-          content="Join ISKCON Vijayawada’s volunteer programs and serve through food distribution, spiritual events, and community service."
+          content="Explore ISKCON Vijayawada’s social work initiatives—feeding the poor, educational programs, and outreach that blend compassion with Krishna consciousness."
         />
-        <meta name="twitter:image" content={banner} />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
       </Helmet>
 
       <Header />

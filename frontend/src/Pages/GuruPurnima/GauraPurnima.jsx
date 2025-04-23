@@ -11,6 +11,7 @@ import Kirtan from "./assets/Kirtan.webp";
 import mahaabhishek from "./assets/Mahaabhishekam.webp";
 import axios from "axios";
 import "./GuruPurnima.css";
+import { Helmet } from "react-helmet";
 
 const GauraPurnima = () => {
   useEffect(() => {
@@ -529,6 +530,50 @@ const GauraPurnima = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Gaura Purnima Festival – Celebrate Lord Chaitanya’s Appearance</title>
+        <meta
+          name="description"
+          content="Celebrate Gaura Purnima at ISKCON Vijayawada with kirtans, abhishekam, and spiritual joy honoring the divine appearance of Lord Chaitanya Mahaprabhu."
+        />
+        <meta
+          name="keywords"
+          content="Gaura Purnima ISKCON Vijayawada, Lord Chaitanya festival ISKCON Vijayawada, Chaitanya Mahaprabhu celebration ISKCON Vijayawada , Krishna festivals ISKCON Vijayawada"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Gaura Purnima Festival – Celebrate Lord Chaitanya’s Appearance"
+        />
+        <meta
+          property="og:description"
+          content="Celebrate Gaura Purnima at ISKCON Vijayawada with kirtans, abhishekam, and spiritual joy honoring the divine appearance of Lord Chaitanya Mahaprabhu."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/GauraPurnima"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Gaura Purnima Festival – Celebrate Lord Chaitanya’s Appearance"
+        />
+        <meta
+          name="twitter:description"
+          content="Celebrate Gaura Purnima at ISKCON Vijayawada with kirtans, abhishekam, and spiritual joy honoring the divine appearance of Lord Chaitanya Mahaprabhu."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div
         className="w-full bg-cover bg-center bg-no-repeat space-y-4 lg:space-y-8"
@@ -684,7 +729,7 @@ const GauraPurnima = () => {
                           style={{
                             backgroundColor:
                               formData.selectedMahaSankhabhisekhaAmount ===
-                                amount
+                              amount
                                 ? "#fac785"
                                 : "",
                             margin: "5px",
@@ -1196,82 +1241,80 @@ const GauraPurnima = () => {
           </div>
         </div>
 
-
-
         {/* donation Through Bank */}
         <div className="mx-2">
-            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
-              <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
-                Donation Through Bank (NEFT/RTGS){" "}
-              </h2>
-              <div className="flex justify-center items-center">
-                <ul className="flex flex-col justify-center items-center leading-4 space-y-4 list-none px-0 mx-0  my-2">
-                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className="md:text-2xl text-[15px] text-[#C61D21] ">
-                      Bank Name:<span className="text-black"> HDFC Bank</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("HDFC Bank", "bankName")}
-                    >
-                      {copiedText === "bankName" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
+          <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
+            <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+              Donation Through Bank (NEFT/RTGS){" "}
+            </h2>
+            <div className="flex justify-center items-center">
+              <ul className="flex flex-col justify-center items-center leading-4 space-y-4 list-none px-0 mx-0  my-2">
+                <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <span className="md:text-2xl text-[15px] text-[#C61D21] ">
+                    Bank Name:<span className="text-black"> HDFC Bank</span>
+                  </span>{" "}
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() => copyToClipboard("HDFC Bank", "bankName")}
+                  >
+                    {copiedText === "bankName" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
 
-                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className="md:text-2xl text-[15px] text-[#C61D21]">
-                      Account Name:<span className="text-black"> ISKCON</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("ISKCON", "accountName")}
-                    >
-                      {copiedText === "accountName" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className=" text-[#C61D21]">
-                      Account Number:{" "}
-                      <span className="text-black">50100436709020</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() =>
-                        copyToClipboard("50100436709020", "accountNumber")
-                      }
-                    >
-                      {copiedText === "accountNumber" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
-                    <span className=" text-[#C61D21]">
-                      IFSC Code: <span className="text-black">HDFC000568</span>
-                    </span>
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
-                    >
-                      {copiedText === "ifscCode" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[15px] leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className=" text-[#C61D21]">
-                      Branch:{" "}
-                      <span className="text-black">ONE TOWN VIJAYAWADA </span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() =>
-                        copyToClipboard("ONE TOWN VIJAYAWADA", "branch")
-                      }
-                    >
-                      {copiedText === "branch" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                </ul>
-              </div>
+                <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <span className="md:text-2xl text-[15px] text-[#C61D21]">
+                    Account Name:<span className="text-black"> ISKCON</span>
+                  </span>{" "}
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() => copyToClipboard("ISKCON", "accountName")}
+                  >
+                    {copiedText === "accountName" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
+                <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <span className=" text-[#C61D21]">
+                    Account Number:{" "}
+                    <span className="text-black">50100436709020</span>
+                  </span>{" "}
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() =>
+                      copyToClipboard("50100436709020", "accountNumber")
+                    }
+                  >
+                    {copiedText === "accountNumber" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
+                <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
+                  <span className=" text-[#C61D21]">
+                    IFSC Code: <span className="text-black">HDFC000568</span>
+                  </span>
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
+                  >
+                    {copiedText === "ifscCode" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
+                <li className="w-full md:text-2xl text-[15px] leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                  <span className=" text-[#C61D21]">
+                    Branch:{" "}
+                    <span className="text-black">ONE TOWN VIJAYAWADA </span>
+                  </span>{" "}
+                  <button
+                    class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                    onClick={() =>
+                      copyToClipboard("ONE TOWN VIJAYAWADA", "branch")
+                    }
+                  >
+                    {copiedText === "branch" ? "Copied!" : "Copy"}
+                  </button>
+                </li>
+              </ul>
             </div>
           </div>
+        </div>
 
         {/* UPI Payment */}
         <div className="mx-2 ">

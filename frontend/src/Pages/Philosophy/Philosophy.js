@@ -7,6 +7,7 @@ import MainBanner from "./components/MainBanner/MainBanner";
 import img from "./assets/images/img.webp";
 import img1 from "./assets/images/img1.webp";
 import Banner from "./components/Banner/Banner";
+import { Helmet } from "react-helmet";
 
 const Philosophy = () => {
   useEffect(() => {
@@ -32,6 +33,50 @@ const Philosophy = () => {
 
   return (
     <>
+      <Helmet>
+        <title>ISKCON Vijayawada Philosophy – Krishna Conscious Living</title>
+        <meta
+          name="description"
+          content="Delve into ISKCON Vijayawada’s core philosophy of Krishna consciousness based on the Bhagavad Gita, bhakti yoga, and Vedic wisdom for modern life."
+        />
+        <meta
+          name="keywords"
+          content="Krishna philosophy, ISKCON philosophy, bhakti yoga teachings, Vedic wisdom ISKCON"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="ISKCON Vijayawada Philosophy – Krishna Conscious Living"
+        />
+        <meta
+          property="og:description"
+          content="Delve into ISKCON Vijayawada’s core philosophy of Krishna consciousness based on the Bhagavad Gita, bhakti yoga, and Vedic wisdom for modern life."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/philosophy"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="ISKCON Vijayawada Philosophy – Krishna Conscious Living"
+        />
+        <meta
+          name="twitter:description"
+          content="Delve into ISKCON Vijayawada’s core philosophy of Krishna consciousness based on the Bhagavad Gita, bhakti yoga, and Vedic wisdom for modern life."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="philosophy-page md:mt-8">
         <MainBanner />

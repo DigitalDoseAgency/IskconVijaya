@@ -6,8 +6,8 @@ import Footer from "../../Components/Footer/Footer";
 import thirdbg from "./assets/bg3.webp";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
-
 import SevasPage from "./fix";
+import { Helmet } from "react-helmet";
 
 const VaikuntaEkadashi = () => {
   useEffect(() => {
@@ -32,6 +32,50 @@ const VaikuntaEkadashi = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Vaikunta Ekadashi with Iskcon Vijayawada – A Divine Day of Fasting & Devotion</title>
+        <meta
+          name="description"
+          content="Observe Vaikunta Ekadashi with ISKCON Vijayawada—fasting, temple rituals, and special darshan to seek blessings and enter the divine Vaikuntha realm."
+        />
+        <meta
+          name="keywords"
+          content="Vaikunta Ekadashi ISKCON Vijayawada, ISKCON Vijayawada Ekadashi fasting Krishna,ISKCON Vijayawada Vaikuntha darshan, ISKCON spiritual days"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Vaikunta Ekadashi with Iskcon Vijayawada – A Divine Day of Fasting & Devotion"
+        />
+        <meta
+          property="og:description"
+          content="Observe Vaikunta Ekadashi with ISKCON Vijayawada—fasting, temple rituals, and special darshan to seek blessings and enter the divine Vaikuntha realm."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/VaikuntaEkadashi"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Vaikunta Ekadashi with Iskcon Vijayawada – A Divine Day of Fasting & Devotion"
+        />
+        <meta
+          name="twitter:description"
+          content="Observe Vaikunta Ekadashi with ISKCON Vijayawada—fasting, temple rituals, and special darshan to seek blessings and enter the divine Vaikuntha realm."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div
         className="vaikunta-container bg-cover bg-center"

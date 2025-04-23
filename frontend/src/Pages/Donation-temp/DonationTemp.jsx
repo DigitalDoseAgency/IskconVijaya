@@ -13,7 +13,7 @@ import GauraPurnima from "./assets/GauraPurnima.webp";
 import Jointhefamily from "./assets/Jointhefamily.webp";
 import RamNavami from "./assets/SitaRama.webp";
 import ChandanYatra from "./assets/ChandanYatraBG.webp";
-
+import { Helmet } from "react-helmet";
 import { useNavigate } from "react-router-dom";
 
 function DonationTemp() {
@@ -53,24 +53,21 @@ function DonationTemp() {
     {
       id: 1,
       title: "Annadaan",
-      description:
-        "Annadaan - ISKCON Vijayawada.",
+      description: "Annadaan - ISKCON Vijayawada.",
       link: "/food-for-life",
       image: langerImg,
     },
     {
       id: 2,
       title: "Maha Kumbh Mela",
-      description:
-        "Maha Kumbh Mela - ISKCON Vijayawada.",
+      description: "Maha Kumbh Mela - ISKCON Vijayawada.",
       link: "/MahaKumbhMela",
       image: riverImg,
     },
     {
       id: 3,
       title: "Nitya Seva",
-      description:
-        "Nitya Seva - ISKCON Vijayawada. ",
+      description: "Nitya Seva - ISKCON Vijayawada. ",
       link: "/nitya-seva",
       image: poojaImg,
     },
@@ -123,11 +120,54 @@ function DonationTemp() {
       link: "/ChandanYatra",
       image: ChandanYatra,
     },
-
   ];
 
   return (
     <>
+      <Helmet>
+        <title>Donate to ISKCON Vijayawada – Offerings for Krishna Seva</title>
+        <meta
+          name="description"
+          content="Your donation helps ISKCON Vijayawada continue daily worship, food distribution, education, and outreach programs rooted in Krishna consciousness."
+        />
+        <meta
+          name="keywords"
+          content="ISKCON Vijayawada donation, iskcon vijayawada temple offerings, iskcon vijayawada  Krishna seva support, iskcon vijayawada donate for prasadam"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Donate to ISKCON Vijayawada – Offerings for Krishna Seva"
+        />
+        <meta
+          property="og:description"
+          content="Your donation helps ISKCON Vijayawada continue daily worship, food distribution, education, and outreach programs rooted in Krishna consciousness."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/donation-temp"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Donate to ISKCON Vijayawada – Offerings for Krishna Seva"
+        />
+        <meta
+          name="twitter:description"
+          content="Your donation helps ISKCON Vijayawada continue daily worship, food distribution, education, and outreach programs rooted in Krishna consciousness."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="donate-container w-full !pb-4">
         <div>
@@ -199,10 +239,7 @@ function DonationTemp() {
           </div> */}
       </div>
 
-      <div>
-
-
-      </div>
+      <div></div>
 
       <Footer />
     </>
