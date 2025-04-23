@@ -413,9 +413,20 @@ const Header = () => {
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">Chandan Yatra</span>
+                  <span className="dropdown-item">CHANDAN YATRA</span>
                 </li>
               </NavLink>
+              
+              <NavLink
+                to="/NarasimhaChaturdashi"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">NARASHIMHA CHATURDASHI </span>
+                </li>
+              </NavLink>
+
             </ul>
 
             <NavLink to="#" className="nav-link" activeClassName="active">
@@ -784,7 +795,16 @@ const Header = () => {
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">Chandan Yatra</span>
+                  <span className="dropdown-item">CHANDAN YATRA</span>
+                </li>
+              </NavLink>
+              <NavLink
+                to="/NarasimhaChaturdashi"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">NARASHIMHA CHATURDASHI </span>
                 </li>
               </NavLink>
             </ul>

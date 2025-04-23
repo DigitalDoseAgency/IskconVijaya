@@ -13,6 +13,7 @@ import GauraPurnima from "./assets/GauraPurnima.webp";
 import Jointhefamily from "./assets/Jointhefamily.webp";
 import RamNavami from "./assets/SitaRama.webp";
 import ChandanYatra from "./assets/ChandanYatraBG.webp";
+import Narasimha from "./assets/NARASHIMA.jpg";
 
 import { useNavigate } from "react-router-dom";
 
@@ -123,6 +124,14 @@ function DonationTemp() {
       link: "/ChandanYatra",
       image: ChandanYatra,
     },
+    {
+      id: 10,
+      title: "Narasimha Chaturdashi",
+      description: "Narasimha Chaturdashi - ISKCON Vijayawada.",
+      link: "/NarasimhaChaturdashi",
+      image: Narasimha,
+    }
+    
 
   ];
 
