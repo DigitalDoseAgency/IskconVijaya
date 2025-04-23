@@ -3,8 +3,17 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import Banner from "./assets/banner.webp";
 import background from "./assets/background.webp";
-import { Container, Form, Button, Row, Col, Card, Alert } from "react-bootstrap";
+import {
+  Container,
+  Form,
+  Button,
+  Row,
+  Col,
+  Card,
+  Alert,
+} from "react-bootstrap";
 import "./JointheFamily.css";
+import { Helmet } from "react-helmet";
 
 const JointheFamily = () => {
   useEffect(() => {
@@ -24,7 +33,19 @@ const JointheFamily = () => {
   const [showAlert, setShowAlert] = useState(false);
 
   const addRelative = () => {
-    setRelatives([...relatives, { id: Date.now(), name: "", relation: "", occasion: "", anniversary: "", address: "", pin: "", phone: "" }]);
+    setRelatives([
+      ...relatives,
+      {
+        id: Date.now(),
+        name: "",
+        relation: "",
+        occasion: "",
+        anniversary: "",
+        address: "",
+        pin: "",
+        phone: "",
+      },
+    ]);
   };
 
   const removeRelative = (id) => {
@@ -37,16 +58,20 @@ const JointheFamily = () => {
   };
 
   const handleRelativeInputChange = (id, field, value) => {
-    setRelatives(relatives.map(relative =>
-      relative.id === id ? { ...relative, [field]: value } : relative
-    ));
+    setRelatives(
+      relatives.map((relative) =>
+        relative.id === id ? { ...relative, [field]: value } : relative
+      )
+    );
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Check if all required fields are filled
-    const isFormValid = Object.values(formData).every((value) => value.trim() !== "");
+    const isFormValid = Object.values(formData).every(
+      (value) => value.trim() !== ""
+    );
 
     if (!isFormValid) {
       setShowAlert(true);
@@ -56,26 +81,29 @@ const JointheFamily = () => {
     // Prepare the data to be sent
     const data = {
       ...formData,
-      relatives: relatives.map(relative => ({
+      relatives: relatives.map((relative) => ({
         name: relative.name || "",
         relation: relative.relation || "",
         occasion: relative.occasion || "",
         anniversary: relative.anniversary || "",
         address: relative.address || "",
         pin: relative.pin || "",
-        phone: relative.phone || ""
-      }))
+        phone: relative.phone || "",
+      })),
     };
 
     try {
-      const response = await fetch('https://script.google.com/macros/s/AKfycbxJ_3GXpbSq44DUe2t9r67In9Qm0CMIGLqDrxCOLhWAssOcgtn5yexannccTylBhqso/exec', {
-        method: 'POST',
-        body: JSON.stringify(data),
-        mode: "no-cors",
-        headers: {
-          'Content-Type': 'application/json'
+      const response = await fetch(
+        "https://script.google.com/macros/s/AKfycbxJ_3GXpbSq44DUe2t9r67In9Qm0CMIGLqDrxCOLhWAssOcgtn5yexannccTylBhqso/exec",
+        {
+          method: "POST",
+          body: JSON.stringify(data),
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json",
+          },
         }
-      });
+      );
 
       if (response.ok) {
         alert("Form submitted successfully!");
@@ -101,6 +129,50 @@ const JointheFamily = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Join the ISKCON Vijayawada Family – Serve, Grow & Connect</title>
+        <meta
+          name="description"
+          content="Join the ISKCON Vijayawada family and become part of a global Krishna conscious community dedicated to devotion, seva, learning, and spiritual growth."
+        />
+        <meta
+          name="keywords"
+          content="Join ISKCON Vijayawada, Krishna devotee community vijayawada, vijayawada ISKCON volunteer, become part of ISKCON family"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Join the ISKCON Vijayawada Family – Serve, Grow & Connect"
+        />
+        <meta
+          property="og:description"
+          content="Join the ISKCON Vijayawada family and become part of a global Krishna conscious community dedicated to devotion, seva, learning, and spiritual growth."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/JointheFamily"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Join the ISKCON Vijayawada Family – Serve, Grow & Connect"
+        />
+        <meta
+          name="twitter:description"
+          content="Join the ISKCON Vijayawada family and become part of a global Krishna conscious community dedicated to devotion, seva, learning, and spiritual growth."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="banner-container">
         <h1 className="banner-heading">JOIN THE FAMILY OF LORD KRISHNA</h1>
@@ -111,20 +183,38 @@ const JointheFamily = () => {
           className="Join-family-banner"
         />
       </div>
-      <div className=" inset-0 bg-cover bg-no-repeat bg-center -z-30" style={{ backgroundImage: `url(${background})` }}>
-        <h4 className="text-center fw-bold text-danger py-7">JOIN THE FAMILY OF LORD KRISHNA</h4>
+      <div
+        className=" inset-0 bg-cover bg-no-repeat bg-center -z-30"
+        style={{ backgroundImage: `url(${background})` }}
+      >
+        <h4 className="text-center fw-bold text-danger py-7">
+          JOIN THE FAMILY OF LORD KRISHNA
+        </h4>
         <Container className="d-flex justify-content-center pb-5">
-          <Card className="p-4" style={{ width: "50rem", background: "transparent", border: "2px solid red" }}>
+          <Card
+            className="p-4"
+            style={{
+              width: "50rem",
+              background: "transparent",
+              border: "2px solid red",
+            }}
+          >
             <Form onSubmit={handleSubmit}>
               {showAlert && (
-                <Alert variant="danger" onClose={() => setShowAlert(false)} dismissible>
+                <Alert
+                  variant="danger"
+                  onClose={() => setShowAlert(false)}
+                  dismissible
+                >
                   Please enter all the details.
                 </Alert>
               )}
               <Row>
                 <Col md={6}>
                   <Form.Group>
-                    <Form.Label className="form-label-red">Your Name</Form.Label>
+                    <Form.Label className="form-label-red">
+                      Your Name
+                    </Form.Label>
                     <Form.Control
                       className="bg-transparent text-dark"
                       style={{ border: "2px solid red" }}
@@ -139,7 +229,9 @@ const JointheFamily = () => {
                 </Col>
                 <Col md={6}>
                   <Form.Group>
-                    <Form.Label className="form-label-red">Your Date of Birth</Form.Label>
+                    <Form.Label className="form-label-red">
+                      Your Date of Birth
+                    </Form.Label>
                     <Form.Control
                       className="bg-transparent text-dark"
                       style={{ border: "2px solid red" }}
@@ -155,7 +247,9 @@ const JointheFamily = () => {
               <Row className="mt-3">
                 <Col md={6}>
                   <Form.Group>
-                    <Form.Label className="form-label-red">Your Contact Number</Form.Label>
+                    <Form.Label className="form-label-red">
+                      Your Contact Number
+                    </Form.Label>
                     <Form.Control
                       className="bg-transparent text-dark"
                       style={{ border: "2px solid red" }}
@@ -170,7 +264,9 @@ const JointheFamily = () => {
                 </Col>
                 <Col md={6}>
                   <Form.Group>
-                    <Form.Label className="form-label-red">Spouse Name</Form.Label>
+                    <Form.Label className="form-label-red">
+                      Spouse Name
+                    </Form.Label>
                     <Form.Control
                       className="bg-transparent text-dark"
                       style={{ border: "2px solid red" }}
@@ -187,7 +283,9 @@ const JointheFamily = () => {
               <Row className="mt-3">
                 <Col md={6}>
                   <Form.Group>
-                    <Form.Label className="form-label-red">Spouse Date of Birth</Form.Label>
+                    <Form.Label className="form-label-red">
+                      Spouse Date of Birth
+                    </Form.Label>
                     <Form.Control
                       className="bg-transparent text-dark"
                       style={{ border: "2px solid red" }}
@@ -201,7 +299,9 @@ const JointheFamily = () => {
                 </Col>
                 <Col md={6}>
                   <Form.Group>
-                    <Form.Label className="form-label-red">Spouse Contact Number</Form.Label>
+                    <Form.Label className="form-label-red">
+                      Spouse Contact Number
+                    </Form.Label>
                     <Form.Control
                       className="bg-transparent text-dark"
                       style={{ border: "2px solid red" }}
@@ -218,7 +318,9 @@ const JointheFamily = () => {
               <Row className="mt-3">
                 <Col md={6}>
                   <Form.Group>
-                    <Form.Label className="form-label-red">Marriage Anniversary</Form.Label>
+                    <Form.Label className="form-label-red">
+                      Marriage Anniversary
+                    </Form.Label>
                     <Form.Control
                       className="bg-transparent text-dark"
                       style={{ border: "2px solid red" }}
@@ -231,44 +333,70 @@ const JointheFamily = () => {
                   </Form.Group>
                 </Col>
               </Row>
-              <Form.Label className="form-label-red mt-3">Would you like to add relatives?</Form.Label>
+              <Form.Label className="form-label-red mt-3">
+                Would you like to add relatives?
+              </Form.Label>
               <Button
                 className="mt-2 addRelativebtn"
                 variant="danger"
                 size="xs"
-                style={{ padding: "2px 6px", fontSize: "10px", minWidth: "auto" }}
+                style={{
+                  padding: "2px 6px",
+                  fontSize: "10px",
+                  minWidth: "auto",
+                }}
                 onClick={addRelative}
               >
                 Add Relatives
               </Button>
 
               {relatives.map((relative) => (
-                <Card className="mt-3 p-3" style={{ background: "transparent", border: "none" }} key={relative.id}>
+                <Card
+                  className="mt-3 p-3"
+                  style={{ background: "transparent", border: "none" }}
+                  key={relative.id}
+                >
                   <Row>
                     <Col md={5}>
                       <Form.Group>
-                        <Form.Label className="form-label-red">Name of the Relative</Form.Label>
+                        <Form.Label className="form-label-red">
+                          Name of the Relative
+                        </Form.Label>
                         <Form.Control
                           className="bg-transparent text-dark"
                           style={{ border: "2px solid red" }}
                           type="text"
                           placeholder="Relative Name"
                           value={relative.name}
-                          onChange={(e) => handleRelativeInputChange(relative.id, 'name', e.target.value)}
+                          onChange={(e) =>
+                            handleRelativeInputChange(
+                              relative.id,
+                              "name",
+                              e.target.value
+                            )
+                          }
                           required
                         />
                       </Form.Group>
                     </Col>
                     <Col md={5}>
                       <Form.Group>
-                        <Form.Label className="form-label-red">Relation</Form.Label>
+                        <Form.Label className="form-label-red">
+                          Relation
+                        </Form.Label>
                         <Form.Control
                           className="bg-transparent text-dark"
                           style={{ border: "2px solid red" }}
                           type="text"
                           placeholder="Relation"
                           value={relative.relation}
-                          onChange={(e) => handleRelativeInputChange(relative.id, 'relation', e.target.value)}
+                          onChange={(e) =>
+                            handleRelativeInputChange(
+                              relative.id,
+                              "relation",
+                              e.target.value
+                            )
+                          }
                           required
                         />
                       </Form.Group>
@@ -288,27 +416,43 @@ const JointheFamily = () => {
                   <Row className="mt-3">
                     <Col md={6}>
                       <Form.Group>
-                        <Form.Label className="form-label-red">Birth/Marriage/Death Anniversary</Form.Label>
+                        <Form.Label className="form-label-red">
+                          Birth/Marriage/Death Anniversary
+                        </Form.Label>
                         <Form.Control
                           className="bg-transparent text-dark"
                           style={{ border: "2px solid red" }}
                           type="date"
                           value={relative.anniversary}
-                          onChange={(e) => handleRelativeInputChange(relative.id, 'anniversary', e.target.value)}
+                          onChange={(e) =>
+                            handleRelativeInputChange(
+                              relative.id,
+                              "anniversary",
+                              e.target.value
+                            )
+                          }
                           required
                         />
                       </Form.Group>
                     </Col>
                     <Col md={6}>
                       <Form.Group>
-                        <Form.Label className="form-label-red">Specify Occasion</Form.Label>
+                        <Form.Label className="form-label-red">
+                          Specify Occasion
+                        </Form.Label>
                         <div className="d-flex gap-3 align-items-center">
                           <Form.Check
                             type="radio"
                             label="Birthday"
                             name={`occasion-${relative.id}`}
                             checked={relative.occasion === "Birthday"}
-                            onChange={() => handleRelativeInputChange(relative.id, 'occasion', "Birthday")}
+                            onChange={() =>
+                              handleRelativeInputChange(
+                                relative.id,
+                                "occasion",
+                                "Birthday"
+                              )
+                            }
                             required
                           />
                           <Form.Check
@@ -316,7 +460,13 @@ const JointheFamily = () => {
                             label="Marriage"
                             name={`occasion-${relative.id}`}
                             checked={relative.occasion === "Marriage"}
-                            onChange={() => handleRelativeInputChange(relative.id, 'occasion', "Marriage")}
+                            onChange={() =>
+                              handleRelativeInputChange(
+                                relative.id,
+                                "occasion",
+                                "Marriage"
+                              )
+                            }
                             required
                           />
                           <Form.Check
@@ -324,7 +474,13 @@ const JointheFamily = () => {
                             label="Death"
                             name={`occasion-${relative.id}`}
                             checked={relative.occasion === "Death"}
-                            onChange={() => handleRelativeInputChange(relative.id, 'occasion', "Death")}
+                            onChange={() =>
+                              handleRelativeInputChange(
+                                relative.id,
+                                "occasion",
+                                "Death"
+                              )
+                            }
                             required
                           />
                         </div>
@@ -334,14 +490,22 @@ const JointheFamily = () => {
                   <Row className="mt-3">
                     <Col md={6}>
                       <Form.Group>
-                        <Form.Label className="form-label-red">Address</Form.Label>
+                        <Form.Label className="form-label-red">
+                          Address
+                        </Form.Label>
                         <Form.Control
                           className="bg-transparent text-dark"
                           style={{ border: "2px solid red" }}
                           type="text"
                           placeholder="Address"
                           value={relative.address}
-                          onChange={(e) => handleRelativeInputChange(relative.id, 'address', e.target.value)}
+                          onChange={(e) =>
+                            handleRelativeInputChange(
+                              relative.id,
+                              "address",
+                              e.target.value
+                            )
+                          }
                           required
                         />
                       </Form.Group>
@@ -355,7 +519,13 @@ const JointheFamily = () => {
                           type="text"
                           placeholder="PIN"
                           value={relative.pin}
-                          onChange={(e) => handleRelativeInputChange(relative.id, 'pin', e.target.value)}
+                          onChange={(e) =>
+                            handleRelativeInputChange(
+                              relative.id,
+                              "pin",
+                              e.target.value
+                            )
+                          }
                           required
                         />
                       </Form.Group>
@@ -364,14 +534,22 @@ const JointheFamily = () => {
                   <Row className="mt-3">
                     <Col md={6}>
                       <Form.Group>
-                        <Form.Label className="form-label-red">Relative Phone Number</Form.Label>
+                        <Form.Label className="form-label-red">
+                          Relative Phone Number
+                        </Form.Label>
                         <Form.Control
                           className="bg-transparent text-dark"
                           style={{ border: "2px solid red" }}
                           type="text"
                           placeholder="Relative Phone Number"
                           value={relative.phone}
-                          onChange={(e) => handleRelativeInputChange(relative.id, 'phone', e.target.value)}
+                          onChange={(e) =>
+                            handleRelativeInputChange(
+                              relative.id,
+                              "phone",
+                              e.target.value
+                            )
+                          }
                           required
                         />
                       </Form.Group>

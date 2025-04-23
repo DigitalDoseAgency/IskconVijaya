@@ -6,7 +6,7 @@ import grpImg from "./assets/Group 1707480031 (1).webp";
 import background from "./assets/background.webp";
 import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
 import Diya from "./assets/Vector (10).webp";
-
+import { Helmet } from "react-helmet";
 import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
 import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 
@@ -46,6 +46,50 @@ function GopalaFunSchool() {
   }, []);
   return (
     <div>
+      <Helmet>
+        <title>Gopala Fun School Vijayawada– Spiritual Learning for Kids by ISKCON</title>
+        <meta
+          name="description"
+          content="Enroll your children in Gopala Fun School by ISKCON Vijayawada—a fun-filled, value-based education blending Krishna stories, bhajans, and activities."
+        />
+        <meta
+          name="keywords"
+          content="ISKCON kids school, Krishna classes for kids, Gopala Fun School, spiritual education for children"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Gopala Fun School Vijayawada– Spiritual Learning for Kids by ISKCON"
+        />
+        <meta
+          property="og:description"
+          content="Enroll your children in Gopala Fun School by ISKCON Vijayawada—a fun-filled, value-based education blending Krishna stories, bhajans, and activities."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/GopalaFunSchool"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Gopala Fun School Vijayawada– Spiritual Learning for Kids by ISKCON"
+        />
+        <meta
+          name="twitter:description"
+          content="Enroll your children in Gopala Fun School by ISKCON Vijayawada—a fun-filled, value-based education blending Krishna stories, bhajans, and activities."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
 
       <div className="w-full relative md:mt-12">
@@ -226,10 +270,12 @@ function GopalaFunSchool() {
           </div>
         </div>
 
-        
-        <div  id="form" className="w-[97%] lg:w-[78%] flex flex-col justify-center mt-10  mx-auto rounded-md border-2 border-red md:text-3xl">
-          <h2  className="text-center bg-red text-white font-bold text-lg p-2 md:p-8 md:text-4xl lg:mb-5">
-          For Registration and Inquiries
+        <div
+          id="form"
+          className="w-[97%] lg:w-[78%] flex flex-col justify-center mt-10  mx-auto rounded-md border-2 border-red md:text-3xl"
+        >
+          <h2 className="text-center bg-red text-white font-bold text-lg p-2 md:p-8 md:text-4xl lg:mb-5">
+            For Registration and Inquiries
           </h2>
 
           <div className="grid grid-cols-2 gap-4 p-1 lg:w-[90%] lg:mb-5 mx-auto">
@@ -296,20 +342,19 @@ function GopalaFunSchool() {
             Submit
           </button>
           <div className=" p-8 flex flex-col items-center gap-8">
-              <p className="text-[#c41e3a] text-lg md:text-2xl text-center font-semibold max-w-2xl">
-                <img
-                  loading="lazy"
-                  src={Diya}
-                  alt="Lotus"
-                  className="inline-block mr-2 w-8 h-6 md:w-10 md:h-8"
-                />
-                Together, let's cultivate a future filled with love, wisdom,
-                <br className="hidden md:block" />
-                and devotion through the teachings of Lord Krishna
-              </p>
-            </div>
+            <p className="text-[#c41e3a] text-lg md:text-2xl text-center font-semibold max-w-2xl">
+              <img
+                loading="lazy"
+                src={Diya}
+                alt="Lotus"
+                className="inline-block mr-2 w-8 h-6 md:w-10 md:h-8"
+              />
+              Together, let's cultivate a future filled with love, wisdom,
+              <br className="hidden md:block" />
+              and devotion through the teachings of Lord Krishna
+            </p>
+          </div>
         </div>
-       
       </div>
       <Footer />
     </div>

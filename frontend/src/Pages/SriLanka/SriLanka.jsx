@@ -21,6 +21,9 @@ import comfort3 from "./assets/image/comfor_care_3.webp";
 import comfort4 from "./assets/image/comfor_care_4.webp";
 import styles from "./SriLanka.module.css";
 import Phone from "./assets/image/phone.webp";
+import { Helmet } from "react-helmet";
+
+
 const SriLanka = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -28,6 +31,49 @@ const SriLanka = () => {
 
   return (
     <>
+     <Helmet>
+        <title>Sri Lanka Ramayana Yatra – ISKCON’s Divine Spiritual Tour</title>
+        <meta
+          name="description"
+          content="Join ISKCON Vijayawada’s Sri Lanka Ramayana Yatra, retracing Lord Rama’s journey with guided tours, kirtans, and spiritual experiences across sacred sites."
+        />
+        <meta
+          name="keywords"
+          content="Ramayana Yatra ISKCON, Sri Lanka spiritual tour, Lord Rama yatra, Ramayana pilgrimage"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Sri Lanka Ramayana Yatra – ISKCON’s Divine Spiritual Tour"
+        />
+        <meta
+          property="og:description"
+          content="Join ISKCON Vijayawada’s Sri Lanka Ramayana Yatra, retracing Lord Rama’s journey with guided tours, kirtans, and spiritual experiences across sacred sites."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/srilanka-ramayana-yatra"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Sri Lanka Ramayana Yatra – ISKCON’s Divine Spiritual Tour"
+        />
+        <meta
+          name="twitter:description"
+          content="Join ISKCON Vijayawada’s Sri Lanka Ramayana Yatra, retracing Lord Rama’s journey with guided tours, kirtans, and spiritual experiences across sacred sites."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
       <Header />
       <img loading="lazy" src={RamayanBanner} alt="" className="w-full" />
       <div className={styles.ramayanPage}>

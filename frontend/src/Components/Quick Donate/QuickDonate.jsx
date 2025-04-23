@@ -18,6 +18,8 @@ import { Calendar } from "lucide-react";
 import FoodForLife from "../../Pages/FoodForLife/FoodForLife";
 import cow from "./assests/cow.webp";
 import bhojan from "./assests/bhojan.webp";
+import { Helmet } from "react-helmet";
+
 
 const SpinnerButton = ({ isLoading, onClick, children }) => {
   return (
@@ -506,6 +508,50 @@ const DonationForm = () => {
   const navigate = useNavigate();
   return (
     <>
+      <Helmet>
+        <title>Quick Donate – Support ISKCON Vijayawada’s Spiritual Mission</title>
+        <meta
+          name="description"
+          content="Support ISKCON Vijayawada through a quick and secure donation. Help us serve prasadam, maintain the temple, and spread Krishna consciousness."
+        />
+        <meta
+          name="keywords"
+          content="donate to ISKCON vijayawada , iskcon vijayawada quick Krishna donation, ISKCON vijayawada temple support, iskcon vijayawada online temple donation"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Quick Donate – Support ISKCON Vijayawada’s Spiritual Mission"
+        />
+        <meta
+          property="og:description"
+          content="Support ISKCON Vijayawada through a quick and secure donation. Help us serve prasadam, maintain the temple, and spread Krishna consciousness."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/QuickDonate"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Quick Donate – Support ISKCON Vijayawada’s Spiritual Mission"
+        />
+        <meta
+          name="twitter:description"
+          content="Support ISKCON Vijayawada through a quick and secure donation. Help us serve prasadam, maintain the temple, and spread Krishna consciousness."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="bg-[#FEEEDC]">
         {/* Banner */}

@@ -8,6 +8,8 @@ import spirit2 from "./assets/spirit2.webp";
 import spirit3 from "./assets/sprit-2.webp";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
+import { Helmet } from "react-helmet";
+
 
 function Gita4YouRegistration() {
   useEffect(() => {
@@ -32,6 +34,50 @@ function Gita4YouRegistration() {
   ];
   return (
     <>
+      <Helmet>
+        <title>Gita4You – Learn the Bhagavad Gita with ISKCON Vijayawada</title>
+        <meta
+          name="description"
+          content="Gita4You is ISKCON Vijayawada’s initiative to teach the Bhagavad Gita in a simple, engaging, and transformative way for modern spiritual seekers."
+        />
+        <meta
+          name="keywords"
+          content="Gita4You ISKCON Vijayawada, ISKCON Vijayawada  Bhagavad Gita course, ISKCON Vijayawada learn Gita online, ISKCON Vijayawada Krishna wisdom classes"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Gita4You – Learn the Bhagavad Gita with ISKCON Vijayawada"
+        />
+        <meta
+          property="og:description"
+          content="Gita4You is ISKCON Vijayawada’s initiative to teach the Bhagavad Gita in a simple, engaging, and transformative way for modern spiritual seekers."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/gita4You"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Gita4You – Learn the Bhagavad Gita with ISKCON Vijayawada"
+        />
+        <meta
+          name="twitter:description"
+          content="Gita4You is ISKCON Vijayawada’s initiative to teach the Bhagavad Gita in a simple, engaging, and transformative way for modern spiritual seekers."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="w-full md:mt-8">
         <div className="flex flex-row gap-0 ">

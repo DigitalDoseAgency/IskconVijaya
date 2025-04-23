@@ -18,26 +18,24 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>
-          About ISKCON Vijayawada | History, Mission & Spiritual Journey
-        </title>
+        <title>About ISKCON Vijayawada – Our Purpose, People & Devotion</title>
         <meta
           name="description"
-          content="Discover the history and mission of ISKCON Vijayawada. Learn about Krishna Consciousness, temple activities, and how we serve the spiritual community."
+          content="Learn about ISKCON Vijayawada’s vision, leadership, and how we promote Krishna consciousness through seva, devotion, and community spiritual programs."
         />
         <meta
           name="keywords"
-          content="ISKCON Vijayawada, Krishna temple history, about ISKCON, temple mission, spiritual journey"
+          content="About ISKCON Vijayawada, Krishna temple vision, ISKCON Andhra Pradesh, spiritual mission"
         />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="About ISKCON Vijayawada | History, Mission & Spiritual Journey"
+          content="About ISKCON Vijayawada – Our Purpose, People & Devotion"
         />
         <meta
           property="og:description"
-          content="Discover the history and mission of ISKCON Vijayawada. Learn about Krishna Consciousness, temple activities, and how we serve the spiritual community."
+          content="Learn about ISKCON Vijayawada’s vision, leadership, and how we promote Krishna consciousness through seva, devotion, and community spiritual programs."
         />
         <meta property="og:type" content="website" />
         <meta
@@ -51,17 +49,16 @@ const About = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="About ISKCON Vijayawada | History, Mission & Spiritual Journey"
+          content="About ISKCON Vijayawada – Our Purpose, People & Devotion"
         />
         <meta
           name="twitter:description"
-          content="Discover the history and mission of ISKCON Vijayawada. Learn about Krishna Consciousness, temple activities, and how we serve the spiritual community."
+          content="Learn about ISKCON Vijayawada’s vision, leadership, and how we promote Krishna consciousness through seva, devotion, and community spiritual programs. "
         />
         <meta
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
-
 
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
@@ -120,7 +117,6 @@ const About = () => {
             },
           })}
         </script>
-
       </Helmet>
       <Header />
       <div className="about-page md:mt-8">

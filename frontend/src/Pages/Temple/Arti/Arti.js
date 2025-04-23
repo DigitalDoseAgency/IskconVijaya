@@ -25,113 +25,50 @@ const Flame = () => {
     <>
       <Helmet>
         <title>
-          ISKCON Vijayawada Darshan & Aarti Timings | Visit the Temple
+          Aarti at ISKCON Vijayawada – Divine Temple Worship Services
         </title>
         <meta
           name="description"
-          content="Plan your visit to ISKCON Vijayawada. Check darshan and aarti timings, and experience the divine presence of Lord Krishna with live temple rituals."
+          content="Attend Aarti at ISKCON Vijayawada and immerse yourself in devotional music, lamp offerings, and blissful moments with Lord Krishna and Radha."
         />
         <meta
           name="keywords"
-          content="ISKCON darshan timings, Vijayawada temple visit, Krishna aarti schedule, temple timings"
+          content="ISKCON Aarti timings, Krishna Aarti ISKCON, temple worship Vijayawada, devotional music"
         />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="ISKCON Vijayawada Darshan & Aarti Timings | Visit the Temple"
+          content="Aarti at ISKCON Vijayawada – Divine Temple Worship Services"
         />
         <meta
           property="og:description"
-          content="Plan your visit to ISKCON Vijayawada. Check darshan and aarti timings, and experience the divine presence of Lord Krishna with live temple rituals."
+          content="Attend Aarti at ISKCON Vijayawada and immerse yourself in devotional music, lamp offerings, and blissful moments with Lord Krishna and Radha."
         />
-        <meta property="og:image" content={AartiImage} />
+        <meta property="og:type" content="website" />
         <meta
           property="og:url"
           content="https://www.iskconvijayawada.org/Arti"
         />
         <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
           name="twitter:title"
-          content="ISKCON Vijayawada Darshan & Aarti Timings | Visit the Temple"
+          content="Aarti at ISKCON Vijayawada – Divine Temple Worship Services"
         />
         <meta
           name="twitter:description"
-          content="Plan your visit to ISKCON Vijayawada. Check darshan and aarti timings, and experience the divine presence of Lord Krishna with live temple rituals."
+          content="Attend Aarti at ISKCON Vijayawada and immerse yourself in devotional music, lamp offerings, and blissful moments with Lord Krishna and Radha."
         />
-        <meta name="twitter:image" content={AartiImage} />
-
-        {/* JSON-LD Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Event",
-            name: "Daily Arti Ceremony at ISKCON Vijayawada",
-            description:
-              "Experience the divine Arti (worship ceremony) of Lord Krishna at ISKCON Vijayawada, performed with traditional Vedic rituals, bhajans, and offerings.",
-            url: "https://www.iskconvijayawada.org/Arti",
-            image: "https://www.iskconvijayawada.org/images/arti-ceremony.jpg",
-            startDate: "2025-04-05T04:30:00+05:30",
-            endDate: "2025-04-05T05:00:00+05:30",
-            eventStatus: "https://schema.org/EventScheduled",
-            eventAttendanceMode:
-              "https://schema.org/OfflineEventAttendanceMode",
-            location: {
-              "@type": "Place",
-              name: "ISKCON Temple Vijayawada",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "ISKCON Krishna Temple, NH-16 Service Road",
-                addressLocality: "Vijayawada",
-                addressRegion: "Andhra Pradesh",
-                postalCode: "520008",
-                addressCountry: "IN",
-              },
-            },
-            organizer: {
-              "@type": "Organization",
-              name: "ISKCON Vijayawada",
-              url: "https://www.iskconvijayawada.org",
-            },
-            offers: {
-              "@type": "Offer",
-              url: "https://www.iskconvijayawada.org/Arti",
-              price: "0",
-              priceCurrency: "INR",
-              availability: "https://schema.org/InStock",
-              validFrom: "2025-04-05",
-            },
-            performer: {
-              "@type": "PerformingGroup",
-              name: "ISKCON Devotees",
-            },
-            typicalAgeRange: "All ages",
-            isAccessibleForFree: true,
-            keywords: [
-              "Arti",
-              "Mangala Arti",
-              "Krishna worship",
-              "ISKCON rituals",
-              "Vedic ceremony",
-            ],
-            breadcrumb: {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Home",
-                  item: "https://www.iskconvijayawada.org",
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "Arti",
-                  item: "https://www.iskconvijayawada.org/Arti",
-                },
-              ],
-            },
-          })}
-        </script>
-
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
       </Helmet>
+
       <Header />
       <div className="flame-container">
         <img

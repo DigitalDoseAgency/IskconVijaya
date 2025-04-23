@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import bannerImg from "./assets/bgImage.webp"; // Adjust the import path
+import { Helmet } from "react-helmet";
 
 export default function BhaktiStepsPage() {
   useEffect(() => {
@@ -136,6 +137,52 @@ export default function BhaktiStepsPage() {
 
   return (
     <>
+      <Helmet>
+        <title>
+          Steps to Bhakti – Begin Your Journey in Krishna Consciousness
+        </title>
+        <meta
+          name="description"
+          content="Learn the essential steps to bhakti with ISKCON Vijayawada—start your journey in Krishna consciousness through chanting, seva, and spiritual learning."
+        />
+        <meta
+          name="keywords"
+          content="Steps to Bhakti, Krishna consciousness guide, bhakti yoga basics, how to start devotion ISKCON"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Steps to Bhakti – Begin Your Journey in Krishna Consciousness"
+        />
+        <meta
+          property="og:description"
+          content="Learn the essential steps to bhakti with ISKCON Vijayawada—start your journey in Krishna consciousness through chanting, seva, and spiritual learning."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/StepsToBhakti"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Steps to Bhakti – Begin Your Journey in Krishna Consciousness"
+        />
+        <meta
+          name="twitter:description"
+          content="Learn the essential steps to bhakti with ISKCON Vijayawada—start your journey in Krishna consciousness through chanting, seva, and spiritual learning."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="min-h-screen flex flex-col">
         <div
