@@ -5,15 +5,14 @@ import BannerImgDesk from "./assets/NARASHIMA.jpg";
 import thirdbg from "./assets/bg3.webp";
 import "./Narasimha.css";
 import axios from "axios";
-import img1 from './assets/img1.jpg'
-import img2 from './assets/img2.jpg'
-import img3 from './assets/MahaKirtan.jpg'
-import img4 from './assets/kathaimg3.jpg'
-import img5 from './assets/img4.jpg'
-
+import img1 from "./assets/img1.jpg";
+import img2 from "./assets/img2.jpg";
+import img3 from "./assets/MahaKirtan.jpg";
+import img4 from "./assets/kathaimg3.jpg";
+import img5 from "./assets/img4.jpg";
+import { Helmet } from "react-helmet";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
-
 
 function Narasimha() {
   useEffect(() => {
@@ -21,7 +20,6 @@ function Narasimha() {
   }, []);
 
   const [formData, setFormData] = useState({
-
     annadaanSeva: false,
     mahaYaganSeva: false,
     mahaNivedanaSeva: false,
@@ -40,8 +38,6 @@ function Narasimha() {
     panNumber: "",
     receiveMahaPrasadam: false,
 
-
-
     selectedAnnadaanAmount: false,
     selectedMahaYaganAmount: false,
     selectedMahaNivedanaAmount: false,
@@ -55,7 +51,6 @@ function Narasimha() {
     customGarlandSingharaAmount: "",
     customMahaSankhabhisekhamAmount: "",
     customMandirAlnkarnaAmount: "",
-
 
     mahaPrasadamDetails: {
       doorNumber: "",
@@ -72,8 +67,6 @@ function Narasimha() {
   const [errors, setErrors] = useState({});
   const [show80GDetails, setShow80GDetails] = useState(false);
   const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
-
-
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -115,7 +108,6 @@ function Narasimha() {
   const handleAmountSelect = (section, amount) => {
     setFormData((prevData) => {
       switch (section) {
-
         case "annadaan":
           return {
             ...prevData,
@@ -148,7 +140,9 @@ function Narasimha() {
           return {
             ...prevData,
             selectedMahaSankhabhisekhamAmount:
-              prevData.selectedMahaSankhabhisekhamAmount === amount ? null : amount,
+              prevData.selectedMahaSankhabhisekhamAmount === amount
+                ? null
+                : amount,
             customMahaSankhabhisekhamAmount: "",
           };
         case "MandirAlnkarna":
@@ -180,7 +174,6 @@ function Narasimha() {
   };
 
   const getTotalAmount = () => {
-
     const annadaanAmount =
       formData.selectedAnnadaanAmount ||
       parseFloat(formData.customAnnadaanAmount) ||
@@ -205,7 +198,6 @@ function Narasimha() {
       formData.selectedMandirAlnkarnaAmount ||
       parseFloat(formData.customMandirAlnkarnaAmount) ||
       0;
-
 
     return (
       annadaanAmount +
@@ -312,41 +304,102 @@ function Narasimha() {
     const formDataToSend = new URLSearchParams();
 
     // Add all fields to the form data
-    formDataToSend.append('paymentStatus', paymentStatus);
+    formDataToSend.append("paymentStatus", paymentStatus);
 
+    formDataToSend.append("annadaanSeva", formData.annadaanSeva ? "Yes" : "No");
+    formDataToSend.append(
+      "annadaanAmount",
+      formData.selectedAnnadaanAmount || formData.customAnnadaanAmount || 0
+    );
+    formDataToSend.append(
+      "mahaYaganSeva",
+      formData.mahaYaganSeva ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "mahaYaganAmount",
+      formData.selectedMahaYaganAmount || formData.customMahaYaganAmount || 0
+    );
+    formDataToSend.append(
+      "mahaNivedanaSeva",
+      formData.mahaNivedanaSeva ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "mahaNivedanaAmount",
+      formData.selectedMahaNivedanaAmount ||
+        formData.customMahaNivedanaAmount ||
+        0
+    );
+    formDataToSend.append(
+      "garlandSingharaSeva",
+      formData.garlandSingharaSeva ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "garlandSingharaAmount",
+      formData.selectedGarlandSingharaAmount ||
+        formData.customGarlandSingharaAmount ||
+        0
+    );
+    formDataToSend.append(
+      "mahaSankhabhisekhamSeva",
+      formData.mahaSankhabhisekhamSeva ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "mahaSankhabhisekhamAmount",
+      formData.selectedMahaSankhabhisekhamAmount ||
+        formData.customMahaSankhabhisekhamAmount ||
+        0
+    );
+    formDataToSend.append(
+      "mandirAlnkarnaSeva",
+      formData.mandirAlnkarnaSeva ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "mandirAlnkarnaAmount",
+      formData.selectedMandirAlnkarnaAmount ||
+        formData.customMandirAlnkarnaAmount ||
+        0
+    );
 
-    formDataToSend.append('annadaanSeva', formData.annadaanSeva ? "Yes" : "No");
-    formDataToSend.append('annadaanAmount', formData.selectedAnnadaanAmount || formData.customAnnadaanAmount || 0);
-    formDataToSend.append('mahaYaganSeva', formData.mahaYaganSeva ? "Yes" : "No");
-    formDataToSend.append('mahaYaganAmount', formData.selectedMahaYaganAmount || formData.customMahaYaganAmount || 0);
-    formDataToSend.append('mahaNivedanaSeva', formData.mahaNivedanaSeva ? "Yes" : "No");
-    formDataToSend.append('mahaNivedanaAmount', formData.selectedMahaNivedanaAmount || formData.customMahaNivedanaAmount || 0);
-    formDataToSend.append('garlandSingharaSeva', formData.garlandSingharaSeva ? "Yes" : "No");
-    formDataToSend.append('garlandSingharaAmount', formData.selectedGarlandSingharaAmount || formData.customGarlandSingharaAmount || 0);
-    formDataToSend.append('mahaSankhabhisekhamSeva', formData.mahaSankhabhisekhamSeva ? "Yes" : "No");
-    formDataToSend.append('mahaSankhabhisekhamAmount', formData.selectedMahaSankhabhisekhamAmount || formData.customMahaSankhabhisekhamAmount || 0);
-    formDataToSend.append('mandirAlnkarnaSeva', formData.mandirAlnkarnaSeva ? "Yes" : "No");
-    formDataToSend.append('mandirAlnkarnaAmount', formData.selectedMandirAlnkarnaAmount || formData.customMandirAlnkarnaAmount || 0);
-
-    formDataToSend.append('totalDonationAmount', totalDonationAmount);
-    formDataToSend.append('sevaDate', formData.sevaDate || "");
-    formDataToSend.append('honoureeName', formData.honoureeName || "");
-    formDataToSend.append('relationship', formData.relationship || "");
-    formDataToSend.append('donorName', formData.donorName);
-    formDataToSend.append('email', formData.email);
-    formDataToSend.append('mobile', formData.mobile);
-    formDataToSend.append('dob', formData.dob);
-    formDataToSend.append('receive80G', formData.receive80G ? "Yes" : "No");
-    formDataToSend.append('panNumber', formData.receive80G ? formData.panNumber : "");
-    formDataToSend.append('receiveMahaPrasadam', formData.receiveMahaPrasadam ? "Yes" : "No");
-    formDataToSend.append('doorNumber', formData.mahaPrasadamDetails.doorNumber || "");
-    formDataToSend.append('houseName', formData.mahaPrasadamDetails.houseName || "");
-    formDataToSend.append('streetName', formData.mahaPrasadamDetails.streetName || "");
-    formDataToSend.append('area', formData.mahaPrasadamDetails.area || "");
-    formDataToSend.append('country', formData.mahaPrasadamDetails.country || "");
-    formDataToSend.append('state', formData.mahaPrasadamDetails.state || "");
-    formDataToSend.append('city', formData.mahaPrasadamDetails.city || "");
-    formDataToSend.append('pincode', formData.mahaPrasadamDetails.pincode || "");
+    formDataToSend.append("totalDonationAmount", totalDonationAmount);
+    formDataToSend.append("sevaDate", formData.sevaDate || "");
+    formDataToSend.append("honoureeName", formData.honoureeName || "");
+    formDataToSend.append("relationship", formData.relationship || "");
+    formDataToSend.append("donorName", formData.donorName);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("mobile", formData.mobile);
+    formDataToSend.append("dob", formData.dob);
+    formDataToSend.append("receive80G", formData.receive80G ? "Yes" : "No");
+    formDataToSend.append(
+      "panNumber",
+      formData.receive80G ? formData.panNumber : ""
+    );
+    formDataToSend.append(
+      "receiveMahaPrasadam",
+      formData.receiveMahaPrasadam ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "doorNumber",
+      formData.mahaPrasadamDetails.doorNumber || ""
+    );
+    formDataToSend.append(
+      "houseName",
+      formData.mahaPrasadamDetails.houseName || ""
+    );
+    formDataToSend.append(
+      "streetName",
+      formData.mahaPrasadamDetails.streetName || ""
+    );
+    formDataToSend.append("area", formData.mahaPrasadamDetails.area || "");
+    formDataToSend.append(
+      "country",
+      formData.mahaPrasadamDetails.country || ""
+    );
+    formDataToSend.append("state", formData.mahaPrasadamDetails.state || "");
+    formDataToSend.append("city", formData.mahaPrasadamDetails.city || "");
+    formDataToSend.append(
+      "pincode",
+      formData.mahaPrasadamDetails.pincode || ""
+    );
 
     try {
       const response = await fetch(
@@ -356,35 +409,41 @@ function Narasimha() {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
           },
-          body: formDataToSend.toString()
+          body: formDataToSend.toString(),
         }
       );
 
       if (!response.ok) {
-        throw new Error('Network response was not ok');
+        throw new Error("Network response was not ok");
       }
 
       console.log("Data stored successfully in Google Sheets");
       return true;
     } catch (error) {
       console.error("Error storing data:", error);
-      alert("An error occurred while storing your donation details. Please try again.");
+      alert(
+        "An error occurred while storing your donation details. Please try again."
+      );
       return false;
     }
   };
   const EventCard = ({ Image, title, fullWidth = false }) => (
-    <div className={`bg-white  rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 ${fullWidth ? 'md:col-span-2' : ''}`}>
+    <div
+      className={`bg-white  rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 ${
+        fullWidth ? "md:col-span-2" : ""
+      }`}
+    >
       {/* Image container - full width with increased height */}
-      <div className="w-full h-64 overflow-hidden">  {/* Changed from h-48 to h-64 */}
-        <img
-          src={Image}
-          alt=""
-          className="w-full h-full object-cover"
-        />
+      <div className="w-full h-64 overflow-hidden">
+        {" "}
+        {/* Changed from h-48 to h-64 */}
+        <img src={Image} alt="" className="w-full h-full object-cover" />
       </div>
 
       {/* Title with red background - reduced padding */}
-      <div className="p-2 bg-[#C61D21] h-full">  {/* Changed from p-4 to p-2 */}
+      <div className="p-2 bg-[#C61D21] h-full">
+        {" "}
+        {/* Changed from p-4 to p-2 */}
         <h3 className="text-lg font-bold text-center text-white">{title}</h3>
       </div>
     </div>
@@ -410,8 +469,8 @@ function Narasimha() {
     {
       Image: img5,
       title: "Maha Annadaan",
-      fullWidth: false
-    }
+      fullWidth: false,
+    },
   ];
 
   useEffect(() => {
@@ -441,6 +500,50 @@ function Narasimha() {
 
   return (
     <>
+      <Helmet>
+        <title>Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival</title>
+        <meta
+          name="description"
+          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+        />
+        <meta
+          name="keywords"
+          content="Chandan Yatra 2025 iskcon,  ISKCON Vijayawada, Akshaya Tritiya 2025, Lord Jagannath, Krishna festival 2025, sandalwood festival 2025, Hindu festivals, temple events, devotional celebrations, Radha Shyamsundar, ISKCON festivals, spiritual events, Vijayawada temple, Chandan Yatra 2025, ISKCON India, sandalwood festival 2025 iskcon vijayawada"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival"
+        />
+        <meta
+          property="og:description"
+          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content=" https://www.iskconvijayawada.org/NarasimhaChaturdashi "
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival"
+        />
+        <meta
+          name="twitter:description"
+          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
+
       <Header />
       <div className="ramnavami-container">
         <div className="ramnavami-banner">
@@ -465,16 +568,15 @@ function Narasimha() {
             <div className="ramnavami-text-container">
               <div className="ramnavami-text-content">
                 <p>
-                  Join us on Sunday,<strong> 11th May 2025</strong>, for the grand celebration of <strong> Sri Narasimha Chaturdashi</strong>,
-                  commemorating the auspicious appearance of Lord Narasimhadeva, the half-man, half-lion
-                  incarnation of Lord Vishnu. This sacred day marks the Lord's descent to protect His devotee
-                  Prahlada and annihilate the demon Hiranyakashipu, exemplifying the triumph of devotion over
-                  tyranny
-
+                  Join us on Sunday,<strong> 11th May 2025</strong>, for the
+                  grand celebration of{" "}
+                  <strong> Sri Narasimha Chaturdashi</strong>, commemorating the
+                  auspicious appearance of Lord Narasimhadeva, the half-man,
+                  half-lion incarnation of Lord Vishnu. This sacred day marks
+                  the Lord's descent to protect His devotee Prahlada and
+                  annihilate the demon Hiranyakashipu, exemplifying the triumph
+                  of devotion over tyranny
                 </p>
-
-
-
               </div>
             </div>
           </div>
@@ -482,7 +584,9 @@ function Narasimha() {
           <div className="xl:flex justify-between pb-4 px-4">
             {/* Event Highlights Cards - Left Side */}
             <div className="xl:w-[55%] mb-8 xl:mb-0">
-              <h2 className="text-3xl font-bold text-center text-[#C61D21] mb-6">Festival Highlights</h2>
+              <h2 className="text-3xl font-bold text-center text-[#C61D21] mb-6">
+                Festival Highlights
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {eventHighlights.map((event, index) => (
                   <EventCard
@@ -504,7 +608,6 @@ function Narasimha() {
                   </h2>
 
                   <div className="innerForm sevaContainer">
-
                     <label>
                       <input
                         type="checkbox"
@@ -541,13 +644,11 @@ function Narasimha() {
                           name="customAnnadaanAmount"
                           placeholder="₹ Enter Amount"
                           value={formData.customAnnadaanAmount || ""}
-
                           onChange={handleInputChange}
                           className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
                         />
                       </div>
                     )}
-
 
                     <label>
                       <input
@@ -557,7 +658,6 @@ function Narasimha() {
                         onChange={handleInputChange}
                         style={{ accentColor: "blue" }}
                       />
-
                       Maha Yagan Seva
                     </label>
                     {formData.mahaYaganSeva && (
@@ -600,7 +700,6 @@ function Narasimha() {
                         onChange={handleInputChange}
                         style={{ accentColor: "blue" }}
                       />
-
                       Maha Nivedana Seva
                     </label>
                     {formData.mahaNivedanaSeva && (
@@ -658,7 +757,7 @@ function Narasimha() {
                             style={{
                               backgroundColor:
                                 formData.selectedGarlandSingharaAmount ===
-                                  amount
+                                amount
                                   ? "#fac785"
                                   : "",
                               margin: "5px",
@@ -701,7 +800,7 @@ function Narasimha() {
                             style={{
                               backgroundColor:
                                 formData.selectedMahaSankhabhisekhamAmount ===
-                                  amount
+                                amount
                                   ? "#fac785"
                                   : "",
                               margin: "5px",
@@ -718,7 +817,6 @@ function Narasimha() {
                           onChange={handleInputChange}
                           className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
                         />
-
                       </div>
                     )}
 
@@ -764,15 +862,6 @@ function Narasimha() {
                         />
                       </div>
                     )}
-
-
-
-
-
-
-
-
-
                   </div>
 
                   <div className="innerForm">
@@ -1165,7 +1254,6 @@ function Narasimha() {
                 </form>
               </div>
             </div>
-
           </div>
 
           <div className="mx-2 mt-4 md:mt-0">
@@ -1174,14 +1262,12 @@ function Narasimha() {
                 Note:
               </h2>
               <p className="md:text-2xl  text-base text-black w-full text-justify font-semibold">
-                Donors contributing {" "}
-                <span className="text-red"> ₹2,116 </span>
+                Donors contributing <span className="text-red"> ₹2,116 </span>
                 or more will be specially invited to sit in the sacred Sri
-                Sudarshana Narasimha Maha Yajna — with options to participate both onsite at the
-                temple or virtually from home
+                Sudarshana Narasimha Maha Yajna — with options to participate
+                both onsite at the temple or virtually from home
               </p>
             </div>
-
           </div>
 
           {/* donation Through Bank */}
@@ -1268,7 +1354,9 @@ function Narasimha() {
 
               <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
                 <div className="md:block flex gap-2 px-1">
-                  <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
+                  <h2 className="md:text-2xl text-sm text-[#C61D21]">
+                    UPI ID:
+                  </h2>
                   <p className="md:text-xl text-sm  text-black">
                     {" "}
                     ISCKONVIJAYAWADA@IDFCBANK
@@ -1305,9 +1393,7 @@ function Narasimha() {
               </p>
             </div>
           </div>
-
         </div>
-
       </div>
 
       <Footer />
