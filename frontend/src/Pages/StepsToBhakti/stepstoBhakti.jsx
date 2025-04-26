@@ -2558,7 +2558,7 @@ export default function BhaktiStepsPage() {
                       name="spiritualName"
                       value={formData.spiritualName}
                       onChange={handleChange}
-                      placeholder="Spiritual Name"
+                      placeholder="Initiated Name"
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
                       required
                     />
@@ -2569,7 +2569,7 @@ export default function BhaktiStepsPage() {
                       name="spiritualMaster"
                       value={formData.spiritualMaster}
                       onChange={handleChange}
-                      placeholder="Spiritual Master"
+                      placeholder="Spiritual Master (Aspiring)"
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
                       required
                     />
@@ -2580,7 +2580,7 @@ export default function BhaktiStepsPage() {
                       name="connectedWith"
                       value={formData.connectedWith}
                       onChange={handleChange}
-                      placeholder="Connected with Devotee/Center"
+                      placeholder="Connected to Mentor/Bhakti Vriksa"
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
                       required
                     />
@@ -2637,9 +2637,9 @@ export default function BhaktiStepsPage() {
                 </form>
               </div>
             </div>
-          </div >
-        </main >
-      </div >
+          </div>
+        </main>
+      </div>
       <Footer />
     </>
   );

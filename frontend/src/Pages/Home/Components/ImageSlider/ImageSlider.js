@@ -74,6 +74,8 @@ const ImageSlider = () => {
             <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/8]">
               <img
                 loading="lazy"
+                decoding="async"
+                
                 src={slide.img}
                 alt={`Slide ${index + 1}`}
                 className="w-full h-full object-fill"

@@ -230,7 +230,7 @@ function Home() {
         {/*  Courses Festival yatra form  Div */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 w-[80%] mx-auto mt-5">
           <div className=" bg-[#c61d21] rounded-[30px] border-8 border-[#c61d21] relative">
-            <img loading="lazy" src={courseimg} alt="" />
+            <img loading="lazy" decoding="async" src={courseimg} alt="" />
             <div className="w-full  absolute top-[40%] bg-[#b11a1fc3] py-4 flex items-center justify-center">
               <Link
                 to="/courses"
@@ -242,7 +242,7 @@ function Home() {
             </div>
           </div>
           <div className=" bg-[#c61d21] rounded-[30px] border-8 border-[#c61d21] relative">
-            <img loading="lazy" src={festivalimg} alt="" />
+            <img loading="lazy" decoding="async" src={festivalimg} alt="" />
             <div className="w-full  absolute top-[40%] bg-[#b11a1fc3] py-4 flex items-center justify-center">
               <Link
                 to="/festival"
@@ -256,6 +256,7 @@ function Home() {
           <div className=" bg-[#c61d21] rounded-[30px] border-8 border-[#c61d21] relative">
             <img
               loading="lazy"
+              decoding="async"
               className="w-[100%] h-[100%] object-cover"
               src={yatraimg}
               alt=""
@@ -344,6 +345,7 @@ function Home() {
                 <div className=" bg-[#f9eadb]/90 rounded-[10px] border-2 border-[#c61d21] flex gap-4 items-center p-4 hover:scale-105 hover:bg-[#fbd3ab] transition">
                   <img
                     loading="lazy"
+                    decoding="async"
                     src={data.img}
                     alt=""
                     className="w-[50px] h-[50px] "
@@ -393,6 +395,7 @@ function Home() {
                       <img
                         loading="lazy"
                         src={CircleImage}
+                        decoding="async"
                         alt="Circle Border"
                         className={`circle ${
                           rotatedIndex === index ? "rotate" : ""
