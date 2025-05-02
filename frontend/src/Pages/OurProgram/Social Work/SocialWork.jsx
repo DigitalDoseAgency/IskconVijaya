@@ -10,6 +10,7 @@ import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-
 import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 import diya from "./assets/Vector (10).webp";
 import { Helmet } from "react-helmet";
+import "./SocialWork.css";
 
 function SocialWork() {
   useEffect(() => {
@@ -19,7 +20,9 @@ function SocialWork() {
   return (
     <div>
       <Helmet>
-        <title>ISKCON Vijayawada Social Work – Serving Humanity with Heart</title>
+        <title>
+          ISKCON Vijayawada Social Work – Serving Humanity with Heart
+        </title>
         <meta
           name="description"
           content="Explore ISKCON Vijayawada’s social work initiatives—feeding the poor, educational programs, and outreach that blend compassion with Krishna consciousness."
@@ -80,10 +83,18 @@ function SocialWork() {
               Corporate Social Responsibility (CSR)
             </div>
           </div>
+          <div className="SocialWork-section-heading">
+            <h1 className="SocialWork-heading">
+              Social Work by ISKCON – Serving Humanity Through Bhakti
+            </h1>
+            <h2 className="SocialWork-subheading">
+              Join Our Mission to Help Communities with Compassion
+            </h2>
+          </div>
 
           {/* Main Title */}
           <div className="text-center mb-6">
-            <h2 className="text-4xl md:text-6xl font-semibold text-red mb-1">
+            <h2 className="text-4xl md:text-4xl font-semibold text-red mb-1">
               Partner with Us <span> for a</span> <span>Better Tomorrow</span>
             </h2>
           </div>

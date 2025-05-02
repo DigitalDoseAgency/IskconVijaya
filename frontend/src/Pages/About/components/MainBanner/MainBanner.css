@@ -52,6 +52,46 @@
   border-bottom-right-radius: 15px;
 }
 
+/* .content h1 {
+  font-size: 1.8rem !important;
+  font-family: "Source Sans Pro";
+  font-weight: 700;
+  color: white;
+  padding: 5px 40px;
+  background-color: #c61d21;
+  border: 3px solid white;
+  border-top: 0;
+  margin-bottom: 20px;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+} */
+
+.about-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+}
+
+.about-subheading {
+  font-size: 1.25rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .about-heading {
+    font-size: 1.4rem;
+  }
+
+  .about-subheading {
+    font-size: 1rem;
+  }
+}
+
 .text {
   display: flex;
   justify-content: center;

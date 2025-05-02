@@ -79,10 +79,18 @@ const CorporateProgram2 = () => {
               </div>
             </div>
 
-            {/* Main Title */}
+            <div className="CorporateProgrammes-section-heading">
+              <h1 className="CorporateProgrammes-heading">
+                Corporate Programs – Spiritual Wellness for Professionals
+              </h1>
+              <h2 className="CorporateProgrammes-subheading">
+                Stress Management, Leadership & Bhakti-Based Training
+              </h2>
+            </div>
 
+            {/* Main Title */}
             <div className="text-center mb-6">
-              <h2 className="text-2xl md:text-6xl font-semibold text-red mb-1">
+              <h2 className="text-2xl md:text-4xl font-semibold text-red mb-1">
                 Elevate Workplace Culture with Spiritual Values
               </h2>
             </div>

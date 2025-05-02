@@ -16,6 +16,12 @@ const MainBanner = () => {
         <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" />
         <div className="text-center content">
           <span>OUR PHILOSOPHY</span>
+          <h1 className="philosophy-heading">
+            The Philosophy of ISKCON – Path of Krishna Consciousness
+          </h1>
+          <h2 className="philosophy-subheading">
+            Explore Bhakti Yoga, the Bhagavad Gita, and Vedic Teachings
+          </h2>
           <div className="text">
             <div className={`text-box mt-2 pt-4 ${showMore ? "expanded" : ""}`}>
               <h5>

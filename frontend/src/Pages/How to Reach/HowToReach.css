@@ -1,0 +1,29 @@
+.HowToReach-section-heading {
+  text-align: center;
+}
+.HowToReach-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+.HowToReach-subheading {
+  font-size: 1.75rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .HowToReach-heading {
+    font-size: 1.4rem;
+  }
+
+  .HowToReachsubheading {
+    font-size: 1rem;
+  }
+}

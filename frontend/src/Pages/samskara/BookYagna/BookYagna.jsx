@@ -213,6 +213,14 @@ const BookYagna = () => {
       {/* Samskaras */}
       <div className=" sams">
         {/* samskaras */}
+        <div className="yagna-booking-section-heading">
+          <h1 className="yagna-booking-heading">
+            Book a Yagna – Sacred Fire Ceremonies by ISKCON Priests
+          </h1>
+          <h2 className="yagna-booking-subheading">
+            Invite Auspiciousness with Authentic Vedic Rituals
+          </h2>
+        </div>
         <div className="w-[90%] bg-transparent md:bg-[#fff1df]/40 mx-auto rounded-md md:rounded-t-[20px] md:rounded-bl-[50px] border-2 border-[#c61d21] my-[5%] md:rounded-br-[20px]">
           <div className="flex justify-center items-center  md:p-3 bg-[#c61d21] rounded-t-md md:rounded-t-[20px] ">
             <h3 className="text-white test-3xl md:text-5xl font-semibold font-['Source Serif Pro'] capitalize ">

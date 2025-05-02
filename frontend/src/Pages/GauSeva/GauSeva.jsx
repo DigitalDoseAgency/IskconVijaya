@@ -115,6 +115,14 @@ const GauSeva = () => {
         </div>
       </div>
       <div className="page w-[100%] pb-[5%] pt-[5%]">
+        <div className="GauSeva-section-heading">
+          <h1 className="GauSeva-heading">
+            Gau Seva – Cow Protection and Service at ISKCON
+          </h1>
+          <h2 className="GauSeva-subheading">
+            Serve Sacred Cows and Uphold Vedic Traditions
+          </h2>
+        </div>
         <div className="hidden md:flex w-[90%] mx-auto gap-2 border-2 border-[#c61d21] bg-[#fff2e2] px-10 rounded-lg">
           <img
             loading="lazy"

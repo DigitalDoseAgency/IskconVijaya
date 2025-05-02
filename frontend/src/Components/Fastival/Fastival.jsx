@@ -74,10 +74,20 @@ function Fastival() {
                 FESTIVAL
               </h1>
             </div>
-            <h2 className="text-center text-xl md:text-5xl font-semibold font-['Source Serif Pro'] capitalize design">
+
+            <div className="festival-section-heading">
+              <h1 className="festival-heading">
+                ISKCON Festivals – Celebrate Spiritual Joy and Devotion
+              </h1>
+              <h2 className="festival-subheading">
+                Join Us for Janmashtami, Gaura Purnima & Other Events
+              </h2>
+            </div>
+
+            <h2 className="text-center text-xl md:text-4xl font-semibold font-['Source Serif Pro'] capitalize design">
               Join us in the celebration
             </h2>
-            <p className="text-center text-black text-xs md:text-3xl font-semibold font-['Open Sans'] capitalize">
+            <p className="text-center text-black text-xs md:text-2xl font-semibold font-['Open Sans'] capitalize">
               Every breath in Krishna Consciousness is celebratory, and yet
               there are a few occasions that further elevate the unceasing joy
               of Bhakti, of servitude, and love. Srila Prabhupada described

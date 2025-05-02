@@ -16,6 +16,36 @@
   background-color: #fff0de;
 }
 
+.srilankaRamayanaYatraSectionHeading {
+  text-align: center;
+}
+.srilankaRamayanaYatraHeading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+.srilankaRamayanaYatraSubheading {
+  font-size: 2rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .srilankaRamayanaYatraHeading {
+    font-size: 1.4rem;
+  }
+
+  .srilankaRamayanaYatraSubheading {
+    font-size: 1rem;
+  }
+}
+
 .borderedText {
   font-family: "Poppins", sans-serif;
   font-size: 3rem;

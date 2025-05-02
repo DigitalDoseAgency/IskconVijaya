@@ -187,6 +187,14 @@ const JointheFamily = () => {
         className=" inset-0 bg-cover bg-no-repeat bg-center -z-30"
         style={{ backgroundImage: `url(${background})` }}
       >
+        <div className="JointheFamily-section-heading">
+          <h1 className="JointheFamily-heading">
+            Join the ISKCON Family – Connect, Serve, and Grow
+          </h1>
+          <h2 className="JointheFamily-subheading">
+            Become a Part of Our Loving Krishna Conscious Community
+          </h2>
+        </div>
         <h4 className="text-center fw-bold text-danger py-7">
           JOIN THE FAMILY OF LORD KRISHNA
         </h4>

@@ -16,6 +16,12 @@ const MainBanner = () => {
         <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" />
         <div className="text-center content">
           <span>FOUNDER ARCHARYA</span>
+          <h1 className="founder-heading">
+            Srila Prabhupada – Founder of ISKCON
+          </h1>
+          <h2 className="founder-subheading">
+            His Legacy, Teachings, and Global Spiritual Movement
+          </h2>
           <div className="text">
             <div className={`text-box mt-2 pt-4 ${showMore ? "expanded" : ""}`}>
               <h5>

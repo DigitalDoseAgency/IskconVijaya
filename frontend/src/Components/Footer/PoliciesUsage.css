@@ -1,0 +1,29 @@
+.policies-usage-section-heading {
+  text-align: center;
+}
+.policies-usage-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+.policies-usage-subheading {
+  font-size: 1.75rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .policies-usage-heading {
+    font-size: 1.4rem;
+  }
+
+  .policies-usage-subheading {
+    font-size: 1rem;
+  }
+}

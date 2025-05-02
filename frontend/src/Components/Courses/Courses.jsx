@@ -82,12 +82,21 @@ function Courses() {
           backgroundSize: "cover",
         }}
       >
+        <div className="courses-section-heading">
+          <h1 className="courses-heading">
+            Spiritual Courses – Learn Krishna Consciousness Step-by-Step
+          </h1>
+          <h2 className="courses-subheading">
+            Enroll in Gita Classes, Bhakti Sastri & More
+          </h2>
+        </div>
+
         <div className="w-[85%] mx-auto text-center relative flex flex-col justify-center items-center subheading">
-          <h3 className="text-black text-xl md:text-[82px] md:font-normal font-['DM Serif Display'] font-bold ">
+          <h3 className="text-black text-xl md:text-[42px] md:font-normal font-['DM Serif Display'] font-bold ">
             PROGRESS ON THE PATH
             <br />
           </h3>
-          <p className="text-center md:text-center text-black text-base md:text-4xl font-normal font-['Open Sans'] md:leading-[44px] m-0">
+          <p className="text-center md:text-center text-black text-base md:text-3xl font-normal font-['Open Sans'] md:leading-[44px] m-0">
             No matter where you are on your spiritual journey we offer a wide
             cross-section of seminars and courses to help you progress on the
             path of Bhakti and Krishna Consciousness. Our courses are all free

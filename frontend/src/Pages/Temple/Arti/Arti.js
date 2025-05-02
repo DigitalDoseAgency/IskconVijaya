@@ -81,6 +81,14 @@ const Flame = () => {
         {/* mangal Arti  */}
         <div className=" w-full m-0  ">
           <div className="max-w-[1570px] mx-auto mangal-arti bg-cover bg-center bg-no-repeat px-5">
+            <div className="Arti-section-heading leading-snug lg:leading-10  lg:pt-5 pt-3">
+              <h1 className="Arti-heading">
+                Arti Ceremony – Offerings to the Supreme Lord
+              </h1>
+              <h2 className="Arti-subheading">
+                Daily Worship, Kirtans, and Devotional Celebrations
+              </h2>
+            </div>
             <p className="text-justify text-black text-sm lg:text-3xl font-normal font-['Open Sans'] capitalize leading-snug lg:leading-10  lg:pt-5 pt-3">
               The beautiful temple day is filled with various activities,
               especially the worship of the Deity in the temple, sankirtana,

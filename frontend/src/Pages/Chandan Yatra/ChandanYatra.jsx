@@ -337,7 +337,9 @@ function ChandanYatra() {
   return (
     <>
       <Helmet>
-        <title>Chandan Yatra Festival Iskcon Vijayawada – Cool Devotion for the Lord</title>
+        <title>
+          Chandan Yatra Festival Iskcon Vijayawada – Cool Devotion for the Lord
+        </title>
         <meta
           name="description"
           content="Celebrate Chandan Yatra at ISKCON Vijayawada, where deities are lovingly adorned with sandalwood paste, kirtans, and rituals to please Lord Krishna."
@@ -394,6 +396,14 @@ function ChandanYatra() {
           className="ramnavami-content-bg "
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
+          <div className="ChandanYatra-section-heading">
+            <h1 className="ChandanYatra-heading">
+              Chandan Yatra – A Cooling Festival for Lord Krishna
+            </h1>
+            <h2 className="ChandanYatra-subheading">
+              Participate in the Joyful Tradition of Sandalwood Worship
+            </h2>
+          </div>
           <div className="ramnavami-content">
             <h2 className="ramnavami-headline">Chandan Yatra 2025</h2>
             <h2 className="ramnavami-subheadline">

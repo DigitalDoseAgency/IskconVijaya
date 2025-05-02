@@ -16,6 +16,13 @@ const MainBanner = () => {
         <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" />
         <div className="text-center content">
           <span>ABOUT ISKCON</span>
+          {/* <span>About ISKCON Vijayawada – Our Purpose and Vision</span> */}
+          <h1 className="about-heading">
+            About ISKCON Vijayawada – Our Purpose and Vision
+          </h1>
+          <h2 className="about-subheading">
+            Learn About Our Devotees, Values, and Global Krishna Mission
+          </h2>
           <h2 className="headline mt-4 mb-4">
             The International Society for Krishna Consciousness
           </h2>

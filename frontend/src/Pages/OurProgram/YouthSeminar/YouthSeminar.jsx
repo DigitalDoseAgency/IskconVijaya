@@ -6,6 +6,7 @@ import Krishna from "./assets/krishna.webp";
 import background from "./assets/background.webp";
 import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
 import { Helmet } from "react-helmet";
+import "./styles.css";
 
 function YouthSeminar() {
   const [formData, setFormData] = useState({
@@ -70,7 +71,10 @@ function YouthSeminar() {
         />
         <meta property="og:image" content={Krishna} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="ISKCON Youth Seminars – Empowering the Next Spiritual Generation" />
+        <meta
+          name="twitter:title"
+          content="ISKCON Youth Seminars – Empowering the Next Spiritual Generation"
+        />
         <meta
           name="twitter:description"
           content="Attend youth seminars by ISKCON Vijayawada focused on values, leadership, and Krishna consciousness for inspired, empowered, and spiritually strong youth."
@@ -198,13 +202,20 @@ function YouthSeminar() {
               YOUTH SEMINAR
             </div>
           </div>
-
+          <div className="YouthSeminar-section-heading">
+            <h1 className="YouthSeminar-heading">
+              Youth Seminars – Empowering Tomorrow’s Devotees
+            </h1>
+            <h2 className="YouthSeminar-subheading">
+              Krishna Conscious Leadership & Self-Development for Youth
+            </h2>
+          </div>
           {/* Main Title */}
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-6xl font-semibold text-red mb-1">
+            <h2 className="text-3xl md:text-4xl font-semibold text-red mb-1">
               ISKCON Vijayawada Youth Forum:
             </h2>
-            <h1 className="text-3xl md:text-6xl font-bold text-red">
+            <h1 className="text-3xl md:text-3xl font-bold text-red">
               Nurturing Leaders Of Tomorrow
             </h1>
           </div>

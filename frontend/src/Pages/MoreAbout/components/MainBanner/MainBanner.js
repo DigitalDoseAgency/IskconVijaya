@@ -16,6 +16,12 @@ const MainBanner = () => {
         <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" />
         <div className="text-center content">
           <span>LEARN MORE ABOUT THE ISKCON</span>
+          <h1 className="more-about-iskcon-heading">
+            More About ISKCON – Origins, Growth & Spiritual Impact
+          </h1>
+          <h2 className="more-about-iskcon-subheading">
+            Dive Deeper into the Teachings and Global Expansion of ISKCON
+          </h2>
           <div className="text">
             <div className={`text-box mt-2 pt-4 ${showMore ? "expanded" : ""}`}>
               <h5>

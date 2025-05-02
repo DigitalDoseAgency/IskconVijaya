@@ -104,22 +104,22 @@
   .ramnavami-content {
     padding: 0 3%;
   }
-  
+
   .ramnavami-headline {
     font-size: 2.2rem;
     padding-top: 1rem;
   }
-  
+
   .ramnavami-subheadline {
     font-size: 1.2rem;
     padding: 5px 20px;
   }
-  
+
   .ramnavami-text-content {
     width: 98%; /* This remains as it was */
     padding: 0;
   }
-  
+
   .ramnavami-text-content p {
     font-size: 1.1rem; /* This remains as it was */
   }
@@ -134,18 +134,18 @@
     padding-top: 2rem;
     margin-top: -1rem;
   }
-  
+
   .ramnavami-headline {
     font-size: 1.8rem;
     padding-top: 0.5rem;
   }
-  
+
   .ramnavami-subheadline {
     font-size: 1rem;
     padding: 4px 15px;
     margin: 1.5rem auto;
   }
-  
+
   .ramnavami-text-content p {
     font-size: 1rem; /* This remains as it was */
   }
@@ -159,8 +159,38 @@
   .ramnavami-headline {
     font-size: 1.6rem;
   }
-  
+
   .ramnavami-subheadline {
     font-size: 0.9rem;
+  }
+}
+
+.ChandanYatra-section-heading {
+  text-align: center;
+}
+.ChandanYatra-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 50px;
+  letter-spacing: 3px;
+}
+
+.ChandanYatra-subheading {
+  font-size: 1.75rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .ChandanYatra-heading {
+    font-size: 1.4rem;
+  }
+
+  .ChandanYatra-subheading {
+    font-size: 1rem;
   }
 }

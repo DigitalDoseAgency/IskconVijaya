@@ -525,6 +525,14 @@ function MahaKumbhMela() {
             </p>
             <div className="infoBox mx-20 mt-20">
               <div className="innerInfoBox">
+                <div className="MahaKumbhMela-section-heading">
+                  <h1 className="MahaKumbhMela-heading">
+                    Maha Kumbh Mela Pilgrimage with ISKCON Vijayawada
+                  </h1>
+                  <h2 className="MahaKumbhMela-subheading">
+                    Join a Holy Journey of Devotion, Kirtan & Sacred Bathing
+                  </h2>
+                </div>
                 <h3 className="">Maha Kumbh Mela</h3>
                 <p>
                   The Kumbh Mela, the world’s largest spiritual gathering, is a
@@ -997,6 +1005,14 @@ function MahaKumbhMela() {
               >
                 <div className="infoBox mx-4">
                   <div className="innerInfoBox">
+                    <div className="MahaKumbhMela-section-heading">
+                      <h1 className="MahaKumbhMela-heading">
+                        Maha Kumbh Mela Pilgrimage with ISKCON Vijayawada
+                      </h1>
+                      <h2 className="MahaKumbhMela-subheading">
+                        Join a Holy Journey of Devotion, Kirtan & Sacred Bathing
+                      </h2>
+                    </div>
                     <h3 className="">Maha Kumbh Mela</h3>
                     <p>
                       The Kumbh Mela, the world’s largest spiritual gathering,

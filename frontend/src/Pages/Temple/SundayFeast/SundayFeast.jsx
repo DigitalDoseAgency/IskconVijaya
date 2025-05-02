@@ -104,6 +104,14 @@ function SundayFeast() {
               SUNDAY FEAST
             </div>
           </div>
+          <div className="SundayFeast-section-heading">
+            <h1 className="SundayFeast-heading">
+              Sunday Feast – A Celebration of Bhakti & Prasadam
+            </h1>
+            <h2 className="SundayFeast-subheading">
+              Join Us for Kirtan, Krishna Talks, and Sumptuous Prasadam
+            </h2>
+          </div>
           {/* <h1 className="text-center text-[#c61d21] text-2xl lg:text-8xl font-bold font-['Open Sans'] sunday">
           Sunday Feast
         </h1> */}

@@ -5,6 +5,14 @@ const NityaContent = () => {
   return (
     <div className="nitya-content d-flex justify-content-center">
       <div className="content-box">
+        <div className="nitya-seva-section-heading">
+          <h1 className="nitya-seva-heading">
+            Nitya Seva – Daily Worship Service Opportunities
+          </h1>
+          <h2 className="nitya-seva-subheading">
+            Sponsor Daily Offerings and Participate in Eternal Seva
+          </h2>
+        </div>
         <h3>
           In festivals, when we visit temples there are lots of activities
           performed, whether it is deities personal service, temple decoration,

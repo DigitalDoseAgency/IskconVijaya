@@ -16,6 +16,7 @@ import whiteFlowerImg from "./assets/whiteFlower.webp";
 import lilyImg from "./assets/lily.webp";
 import axios from "axios";
 import { Helmet } from "react-helmet";
+import "./anniversary.css";
 
 const AnvIskcon = () => {
   useEffect(() => {
@@ -410,7 +411,9 @@ const AnvIskcon = () => {
   return (
     <>
       <Helmet>
-        <title>ISKCON Vijayawada Anniversary – Celebrating Devotion & Service</title>
+        <title>
+          ISKCON Vijayawada Anniversary – Celebrating Devotion & Service
+        </title>
         <meta
           name="description"
           content="Celebrate the ISKCON Vijayawada temple anniversary with us—special events, kirtans, prasadam, and reflections on years of devotion and seva."
@@ -466,7 +469,15 @@ const AnvIskcon = () => {
 
         {/* Second Section */}
         <div className="p-2 text-center">
-          <p className="text-black text-base lg:text-4xl font-semibold lg:font-bold">
+          <div className="anniversary-section-heading">
+            <h1 className="anniversary-heading">
+              ISKCON Vijayawada Anniversary – Years of Devotion
+            </h1>
+            <h2 className="anniversary-subheading">
+              Celebrate Our Spiritual Journey with Special Events & Seva
+            </h2>
+          </div>
+          <p className="text-black text-base lg:text-2xl font-semibold lg:font-bold">
             ISKCON Vijayawada Celebrates 23rd Anniversary  on Vasantha Panchami!
           </p>
           <p className="text-black lg:text-lg">

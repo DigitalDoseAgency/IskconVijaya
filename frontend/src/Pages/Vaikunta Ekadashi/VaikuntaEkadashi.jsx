@@ -33,7 +33,10 @@ const VaikuntaEkadashi = () => {
   return (
     <>
       <Helmet>
-        <title>Vaikunta Ekadashi with Iskcon Vijayawada – A Divine Day of Fasting & Devotion</title>
+        <title>
+          Vaikunta Ekadashi with Iskcon Vijayawada – A Divine Day of Fasting &
+          Devotion
+        </title>
         <meta
           name="description"
           content="Observe Vaikunta Ekadashi with ISKCON Vijayawada—fasting, temple rituals, and special darshan to seek blessings and enter the divine Vaikuntha realm."
@@ -118,6 +121,14 @@ const VaikuntaEkadashi = () => {
           className="vaikunta-intro bg-cover bg-center"
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
+          <div className="VaikuntaEkadashi-section-heading">
+            <h1 className="VaikuntaEkadashi-heading">
+              Vaikunta Ekadashi – A Day of Divine Opportunity
+            </h1>
+            <h2 className="VaikuntaEkadashi-subheading">
+              Fast, Pray, and Walk the Spiritual Path with Lord Vishnu
+            </h2>
+          </div>
           <p>
             Vaikunta Ekadashi is a divine opportunity to attain spiritual
             elevation and experience the boundless grace of Lord Vishnu, the

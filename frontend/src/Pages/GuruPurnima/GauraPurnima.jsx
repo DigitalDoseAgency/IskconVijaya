@@ -531,7 +531,9 @@ const GauraPurnima = () => {
   return (
     <>
       <Helmet>
-        <title>Gaura Purnima Festival – Celebrate Lord Chaitanya’s Appearance</title>
+        <title>
+          Gaura Purnima Festival – Celebrate Lord Chaitanya’s Appearance
+        </title>
         <meta
           name="description"
           content="Celebrate Gaura Purnima at ISKCON Vijayawada with kirtans, abhishekam, and spiritual joy honoring the divine appearance of Lord Chaitanya Mahaprabhu."
@@ -581,6 +583,14 @@ const GauraPurnima = () => {
       >
         <img src={heroImg} alt="heroImg" className="w-full" />
         <div className="font-josefin text-center space-y-3 lg:space-y-5 text-xs lg:text-xl lg:p-4 p-1">
+          <div className="GauraPurnima-section-heading">
+            <h1 className="GauraPurnima-heading">
+              Gaura Purnima – Celebrate Lord Chaitanya’s Appearance Day
+            </h1>
+            <h2 className="GauraPurnima-subheading">
+              Join Our Kirtans, Abhisheka, and Festivities in His Honor
+            </h2>
+          </div>
           <p className="lg:p-2 gauraP">
             Sri Gaura Purnima is the most auspicious appearance day of Sri
             Chaitanya Mahaprabhu, the golden avatar of Lord Krishna, who
