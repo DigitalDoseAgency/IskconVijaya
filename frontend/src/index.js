@@ -52,7 +52,7 @@ import RamNavami from "./Pages/RamNavami/Ramnavami";
 import Gallery from "./Pages/Gallery/Gallery.jsx";
 import StepsToBhakti from "./Pages/StepsToBhakti/stepstoBhakti.jsx";
 import BottomNavigation from "./Components/BottomNavigation/BottomNavigation"
-import BackgroundMusic from './Components/Bgmusic/backgroundMusic.jsx'
+// import BackgroundMusic from './Components/Bgmusic/backgroundMusic.jsx'
 import ChandanYatra from "./Pages/Chandan Yatra/ChandanYatra.jsx";
 import Narasimha from "./Pages/NarasimhaChaturdashi/Narasimha.jsx";
 // import VisiterCounter from './Components/visiterCounter/visiterCounter'
@@ -64,7 +64,7 @@ root.render(
   <React.StrictMode>
     <Router>
       <div>
-      <BackgroundMusic />
+     {/* { <BackgroundMusic />} */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
