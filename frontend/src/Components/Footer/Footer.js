@@ -250,15 +250,29 @@ function Footer() {
               </h5>
             </div>
             <h6 className="footer-sub-text">
-              Main Temple - Amaravathi Karakatta Road, Undavalli, Vijayawada,
-              522 501
+              <a
+                href="https://maps.app.goo.gl/viF4YDydn2SDzRi28"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: "none", color: "inherit" }} // Optional: Keep h6 styles
+              >
+                Main Temple - Amaravathi Karakatta Road, Undavalli, Vijayawada,
+                522 501
+              </a>
             </h6>
             <div className="d-flex justify-content-center">
               <img loading="lazy" src={pin} alt="Location pin icon" />
               <h5 className="footer-text">ISKCON SRI JAGANNATH MANDIR</h5>
             </div>
             <h6 className="footer-sub-text">
-              City Temple - Skew Bridge, Krishna Lanka, Vijayawada - 520013
+              <a
+                href="https://maps.app.goo.gl/c3hFWvqTRbtSXtW8A"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: "none", color: "inherit" }} // Optional: Keep h6 styles
+              >
+                City Temple - Skew Bridge, Krishna Lanka, Vijayawada - 520013
+              </a>
             </h6>
           </div>
         </div>
