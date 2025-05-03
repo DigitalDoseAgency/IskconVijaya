@@ -459,7 +459,7 @@ export default function BhaktiStepsPage() {
                             congregation, that is, I will visit the temple as
                             often as possible participate and associate with
                             Krishna Conscious programs & festivals in the
-                            IBC/temple.
+                            temple.
                           </p>
                         </td>
                       </tr>
@@ -684,7 +684,7 @@ export default function BhaktiStepsPage() {
                             congregation, that is, I will visit the temple as
                             often as possible participate and associate with
                             Krishna Conscious programs & festivals in the
-                            IBC/temple.
+                            temple.
                           </p>
 
                           <p>
@@ -1253,7 +1253,7 @@ export default function BhaktiStepsPage() {
                             * I will be an active devotee in the temple’s
                             congregation, that is, I will visit the temple as
                             often as possible participate and associate with
-                            Krishna Conscious programs in the IBC/temple.
+                            Krishna Conscious programs in the temple.
                           </p>
                           <p className="mb-2">
                             * Refraining from non-vegetarian food (meat, fish
@@ -1368,7 +1368,7 @@ export default function BhaktiStepsPage() {
                 <p className="mb-4">
                   Downloadable version of{" "}
                   <a href="#"
-                    onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1oW1CQ1plibOviIrO9WnaO7thJSA1482U/view?usp=drive_link', 'questionnaire.pdf')}
+                    onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/12zKZBDzeFNFkXQExphdfJwosmp9eR10x/view?usp=drive_link', 'shrila_prabhupad_questionnaire.pdf')}
                     className="text-rose-600 hover:underline">
                     Questionnaire
                   </a>{" "}
@@ -1602,7 +1602,7 @@ export default function BhaktiStepsPage() {
                             * I will be an active devotee in the temple’s
                             congregation, that is, I will visit the temple as
                             often as possible participate and associate with
-                            Krishna Conscious programs in the IBC/temple.
+                            Krishna Conscious programs in the temple.
                           </p>
                           <p className="mb-2">
                             Refraining from non-vegetarian food (meat, fish and
@@ -1675,12 +1675,12 @@ export default function BhaktiStepsPage() {
                           Paper
                         </td>
                         <td className="py-3 pl-4">
-                          <p>A closed book IBC level</p>
+                          <p>A closed book level</p>
                           <p>
                             (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1oW1CQ1plibOviIrO9WnaO7thJSA1482U/view?usp=drive_link', 'questionnaire.pdf')}
+                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/12zKZBDzeFNFkXQExphdfJwosmp9eR10x/view?usp=drive_link', 'shrila_prabhupad_questionnaire.pdf')}
                               className="text-rose-500 hover:underline"
                             >
                               questionnaire
@@ -1703,7 +1703,7 @@ export default function BhaktiStepsPage() {
                         <td className="w-1/3 py-3 pr-4 align-top text-gray-700 border-r border-gray-300 pl-2">
                           Interview
                         </td>
-                        <td className="py-3 pl-4">Yes, IBC</td>
+                        <td className="py-3 pl-4">Yes</td>
                       </tr>
 
                       <tr className="border-b border-gray-300">
@@ -2022,7 +2022,7 @@ export default function BhaktiStepsPage() {
                             * I will be an active devotee in the temple’s
                             congregation, that is, I will visit the temple as
                             often as possible participate and associate with
-                            Krishna Conscious programs in the IBC/temple.
+                            Krishna Conscious programs in the temple.
                           </p>
                           <p className="mb-2">
                             * Refraining from non-vegetarian food (meat, fish
@@ -2096,7 +2096,7 @@ export default function BhaktiStepsPage() {
                         </td>
                         <td className="py-3 pl-4">
                           <p>
-                            A closed book test at IBC level (15 questions from
+                            A closed book test at level (15 questions from
                             GBC)
                           </p>
                           <p>
@@ -2128,7 +2128,7 @@ export default function BhaktiStepsPage() {
                         <td className="w-1/3 py-3 pr-4 align-top text-gray-700 border-r border-gray-300 pl-2">
                           Interview
                         </td>
-                        <td className="py-3 pl-4">Yes, IBC</td>
+                        <td className="py-3 pl-4">Yes</td>
                       </tr>
 
                       <tr className="border-b border-gray-300">
@@ -2364,7 +2364,7 @@ export default function BhaktiStepsPage() {
                             * I will be an active devotee in the temple’s
                             congregation, that is, I will visit the temple as
                             often as possible participate and associate with
-                            Krishna Conscious programs in the IBC/temple.
+                            Krishna Conscious programs in the temple.
                           </p>
                           <p className="mb-2">
                             * Refraining from non-vegetarian food (meat, fish
@@ -2438,7 +2438,7 @@ export default function BhaktiStepsPage() {
                         </td>
                         <td className="py-3 pl-4">
                           <p>
-                            A closed book test at IBC (1st Initiation – Writing
+                            A closed book test at (1st Initiation – Writing
                             Shiksha paper). Refer to the document:{" "}
                             <a
                               href="#"
@@ -2498,10 +2498,10 @@ export default function BhaktiStepsPage() {
               </div>
               <div>
                 <p>
-                  When recommendation letter for initiation is issued from IBC,
-                  it meant IBC vouch for applicant’s stability in terms of
+                  When recommendation letter for initiation is issued from,
+                  it meant vouch for applicant’s stability in terms of
                   Sadhana and leading moral life. To get fair evaluation,
-                  devotee must be connected to IBC at least 6 months
+                  devotee must be connected to at least 6 months
                 </p>
               </div>
             </div>
