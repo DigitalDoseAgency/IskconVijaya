@@ -3,6 +3,7 @@ import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet";
+import "./PoliciesUsage.css";
 
 const PoliciesUsage = () => {
   useEffect(() => {
@@ -83,6 +84,15 @@ const PoliciesUsage = () => {
           </Link>{" "}
           &gt; Policies of Usage
         </nav>
+
+        <div className="policies-usage-section-heading">
+          <h1 className="policies-usage-heading">
+            Website Policies & Terms of Use – ISKCON Vijayawada
+          </h1>
+          <h2 className="policies-usage-subheading">
+            Learn About Privacy, Usage Rules, and Data Handling
+          </h2>
+        </div>
         <h1 className="text-2xl font-bold text-[#c61d21] mb-4">
           Policies of Usage
         </h1>

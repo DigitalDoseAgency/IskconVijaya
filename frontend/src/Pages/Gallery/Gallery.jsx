@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import { Helmet } from "react-helmet";
+import "./Gallery.css";
 
 // Sample data - replace with your actual data
 const imageData = [
@@ -141,7 +142,15 @@ export default function Gallery() {
       </Helmet>
 
       <Header />
-      <div className="container mx-auto px-4 py-8 ">
+      <div className="Gallery-section-heading">
+        <h1 className="Gallery-heading">
+          Photo & Video Gallery – ISKCON Vijayawada Moments
+        </h1>
+        <h2 className="Gallery-subheading">
+          Watch Festivals, Kirtans & Deity Darshans in HD Quality
+        </h2>
+      </div>
+      <div className="container mx-auto px-4 py-8 mt-4">
         <h1 className="mb-8 text-center text-3xl font-bold text-gray-900">
           Media Gallery
         </h1>

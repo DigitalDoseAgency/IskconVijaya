@@ -207,7 +207,14 @@ function Home() {
         {/* <HomeSlider /> */}
         <ImageSlider />
         <div className="mainSection text-center">
-          <h1>Hare Krishna</h1>
+          <h1 className="main-heading-home">
+            Welcome to ISKCON Vijayawada – A Temple of Devotion and Peace
+          </h1>
+          <h2 className="sub-heading-home">
+            Explore Krishna Consciousness, Festivals, Seva Opportunities & More
+          </h2>
+          <h1 className="hare-krishna-heading">Hare Krishna</h1>
+          {/* <h1>Hare Krishna</h1> */}
           <div className="d-flex justify-content-center">
             <h4>
               Welcome to the adobe of Sri Sri Radha Shyamsundar and Sri Sri

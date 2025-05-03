@@ -345,6 +345,14 @@ const FoodForLife = () => {
       />
       <div className="food-life-page">
         <div className="content-section">
+          <div className="food-for-life-section-heading">
+            <h1 className="food-for-life-heading">
+              Food for Life – Feeding the Hungry with Love & Prasadam
+            </h1>
+            <h2 className="food-for-life-subheading">
+              Support ISKCON Vijayawada’s Free Meal Distribution
+            </h2>
+          </div>
           <h1 className="food-life-head">HELP CREATE A HUNGER-FREE WORLD</h1>
           <h5 className="food-life-text">
             At ISKCON Vijayawada, our Food for Life program began as a heartfelt

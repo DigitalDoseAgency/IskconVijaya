@@ -128,9 +128,7 @@ function DonationTemp() {
       description: "Narasimha Chaturdashi - ISKCON Vijayawada.",
       link: "/NarasimhaChaturdashi",
       image: Narasimha,
-    }
-    
-
+    },
   ];
 
   return (
@@ -190,7 +188,15 @@ function DonationTemp() {
           />
         </div>
         <div className="text-center p-4">
-          <p className="text-xl text-black lg:text-5xl font-serif font-bold">
+          <div className="donation-temp-section-heading">
+            <h1 className="donation-temp-heading">
+              Donate to ISKCON Vijayawada – Offer for a Higher Cause
+            </h1>
+            <h2 className="donation-temp-subheading">
+              Support Our Temple, Food Programs & Bhakti Education
+            </h2>
+          </div>
+          <p className="text-xl text-black lg:text-3xl font-serif font-bold">
             Turn Your Money Into Prasad
           </p>
           <p className="lg:text-xl lg:p-6 text-black">

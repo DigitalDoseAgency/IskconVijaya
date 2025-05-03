@@ -27,14 +27,14 @@ export default function BhaktiStepsPage() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const options = [
-    { value: '', label: 'Select Bhakti Step' },
-    { value: 'shraddhavan', label: 'Shraddhavan' },
-    { value: 'krishna-sevaka', label: 'Krishna Sevaka' },
-    { value: 'krishna-sadhaka', label: 'Krishna Sadhaka' },
-    { value: 'krishna-upasaka', label: 'Krishna Upasaka' },
-    { value: 'srila-prabhupada-asrya', label: 'Srila Prabhupada Asraya' },
-    { value: 'guru-padaasrya', label: 'Guru Padaasrya' },
-    { value: 'first-initiation', label: 'Recommendation for 1st Initiation' },
+    { value: "", label: "Select Bhakti Step" },
+    { value: "shraddhavan", label: "Shraddhavan" },
+    { value: "krishna-sevaka", label: "Krishna Sevaka" },
+    { value: "krishna-sadhaka", label: "Krishna Sadhaka" },
+    { value: "krishna-upasaka", label: "Krishna Upasaka" },
+    { value: "srila-prabhupada-asrya", label: "Srila Prabhupada Asraya" },
+    { value: "guru-padaasrya", label: "Guru Padaasrya" },
+    { value: "first-initiation", label: "Recommendation for 1st Initiation" },
   ];
 
   const [errors, setErrors] = useState({
@@ -72,7 +72,8 @@ export default function BhaktiStepsPage() {
   };
 
   const selectedLabel =
-    options.find((o) => o.value === formData.bhaktiStep)?.label || 'Select Bhakti Step';
+    options.find((o) => o.value === formData.bhaktiStep)?.label ||
+    "Select Bhakti Step";
 
   // Ref for the dropdown to detect clicks outside of it
   const dropdownRef = useRef(null);
@@ -86,14 +87,13 @@ export default function BhaktiStepsPage() {
     };
 
     // Bind the event listener
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
 
     // Cleanup the event listener
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -110,7 +110,6 @@ export default function BhaktiStepsPage() {
     try {
       // Convert formData to URL-encoded string
       const formBody = new URLSearchParams(formData).toString();
-
 
       const response = await fetch(
         "https://script.google.com/macros/s/AKfycbxaAFVoUBhtVQ0SYYOkF06xlFMcn6TDA54we0xj0-bQ0C-au_6ZyQ-bC6lmhKN_42K2/exec",
@@ -164,8 +163,9 @@ export default function BhaktiStepsPage() {
         // Only apply effects when banner is in view
         if (scrollPosition < bannerHeight) {
           // Parallax effect for background
-          bannerRef.current.style.transform = `translateY(${scrollPosition * 0.5
-            }px)`;
+          bannerRef.current.style.transform = `translateY(${
+            scrollPosition * 0.5
+          }px)`;
 
           // 3D effect for content
           const progress = Math.min(scrollPosition / bannerHeight, 1);
@@ -182,7 +182,6 @@ export default function BhaktiStepsPage() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-
   const openAndDownloadDrivePdf = (driveLink, fileName) => {
     // Extract file ID from full Google Drive link
     const match = driveLink.match(/\/d\/([a-zA-Z0-9_-]+)\//);
@@ -196,17 +195,16 @@ export default function BhaktiStepsPage() {
     const downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
 
     // Open in new tab
-    window.open(viewUrl, '_blank');
+    window.open(viewUrl, "_blank");
 
     // Download
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = downloadUrl;
     link.download = fileName;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
-
 
   return (
     <>
@@ -296,15 +294,30 @@ export default function BhaktiStepsPage() {
         </div>
         {/* Main Content */}
         <main className="container mx-auto px-4 py-12">
+          <div className="StepsToBhakti-section-heading">
+            <h1 className="StepsToBhakti-heading">
+              Steps to Bhakti – Your Journey to Krishna Begins Here
+            </h1>
+            <h2 className="StepsToBhakti-subheading">
+              Discover Bhakti Yoga and Take Your First Spiritual Step
+            </h2>
+          </div>
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Left Content */}
             <div className="lg:w-2/3">
               <p className="mb-4">
                 For the ease of devotees, the summary of this page is available
                 in downloadable form -{" "}
-                <a href="#"
-                  onClick={() => openAndDownloadDrivePdf('https://docs.google.com/spreadsheets/d/1_zMkIhUZqBz0hQUTBA3cU7kLhKyvcFE6/edit?usp=drive_link&ouid=108405986133896703014&rtpof=true&sd=true', 'questionnaire.pdf')}
-                  className="text-rose-600 hover:underline">
+                <a
+                  href="#"
+                  onClick={() =>
+                    openAndDownloadDrivePdf(
+                      "https://docs.google.com/spreadsheets/d/1_zMkIhUZqBz0hQUTBA3cU7kLhKyvcFE6/edit?usp=drive_link&ouid=108405986133896703014&rtpof=true&sd=true",
+                      "questionnaire.pdf"
+                    )
+                  }
+                  className="text-rose-600 hover:underline"
+                >
                   Bhakti Steps Requirements
                 </a>
               </p>
@@ -326,7 +339,6 @@ export default function BhaktiStepsPage() {
                     className="text-rose-600 hover:underline">
                     questionnaire
                   </a>{" "}
-
                 </p>
 
                 {/* Table */}
@@ -345,9 +357,16 @@ export default function BhaktiStepsPage() {
                       <tr className="border-b border-gray-300">
                         <td className="w-1/3 py-3 pr-4 align-top text-gray-700 border-r border-gray-300 pl-2">
                           Reading (Refer <br />
-                          <a href="#"
-                            onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1LNBe94H2a_R8T2DKUpDR65RqJranhalQ/view?usp=sharing', 'questionnaire.pdf')}
-                            className="text-rose-600 hover:underline">
+                          <a
+                            href="#"
+                            onClick={() =>
+                              openAndDownloadDrivePdf(
+                                "https://drive.google.com/file/d/1LNBe94H2a_R8T2DKUpDR65RqJranhalQ/view?usp=sharing",
+                                "questionnaire.pdf"
+                              )
+                            }
+                            className="text-rose-600 hover:underline"
+                          >
                             reading material
                           </a>{" "}
                           for
@@ -359,9 +378,12 @@ export default function BhaktiStepsPage() {
                             Pancha tattva mantra (
                             <a
                               href="#"
-
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1y8TwWMnvpStKAPsxu2ZBaHJ0UZWyTiZf/view?usp=drive_link', 'Pancha tattva mantra.pdf')}
-
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1y8TwWMnvpStKAPsxu2ZBaHJ0UZWyTiZf/view?usp=drive_link",
+                                  "Pancha tattva mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -372,7 +394,12 @@ export default function BhaktiStepsPage() {
                             Prabhupada pranam mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1IiBWgkNWNn8k34L_iMDQqfIPa71H9TG7/view?usp=drive_link', 'Srila prabhupada pranama mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1IiBWgkNWNn8k34L_iMDQqfIPa71H9TG7/view?usp=drive_link",
+                                  "Srila prabhupada pranama mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -382,7 +409,12 @@ export default function BhaktiStepsPage() {
                           <p className="mb-2">
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1iGD8gjbOdWiko4LOA9jsrrvMhlEborxE/view?usp=drive_link', 'Sikshastakam.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1iGD8gjbOdWiko4LOA9jsrrvMhlEborxE/view?usp=drive_link",
+                                  "Sikshastakam.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               Sikshastakam
@@ -392,7 +424,12 @@ export default function BhaktiStepsPage() {
                             Ten offenses to be avoided (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/19iiEken2dZIsRyY85_aFRVeyNmreqwtG/view?usp=drive_link', 'Ten offenses to be avoided.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/19iiEken2dZIsRyY85_aFRVeyNmreqwtG/view?usp=drive_link",
+                                  "Ten offenses to be avoided.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -403,7 +440,12 @@ export default function BhaktiStepsPage() {
                             Prayers for offering Bhoga (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1qK7iqtFbox7TfmdyI1uRoVrSFLQ07o0Z/view?usp=drive_link', 'Prayers for offering Bhoga.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1qK7iqtFbox7TfmdyI1uRoVrSFLQ07o0Z/view?usp=drive_link",
+                                  "Prayers for offering Bhoga.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -414,8 +456,12 @@ export default function BhaktiStepsPage() {
                             Prasadam honoring mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1fvjniWpC7s_CNx_nz69CUF7BOzaCFHKx/view?usp=drive_link', 'Prasadam honoring mantra.pdf')}
-
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1fvjniWpC7s_CNx_nz69CUF7BOzaCFHKx/view?usp=drive_link",
+                                  "Prasadam honoring mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -556,7 +602,12 @@ export default function BhaktiStepsPage() {
                             Pancha tattva mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1AiyUDZb5bliFr31I22377PZDKrT_2JEh/view?usp=drive_link', 'Pancha tattva mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1AiyUDZb5bliFr31I22377PZDKrT_2JEh/view?usp=drive_link",
+                                  "Pancha tattva mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -567,7 +618,12 @@ export default function BhaktiStepsPage() {
                             Prabhupada pranam mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1Rp0da9R1VoT-dBd1eGIJHjTTUTyXZaSA/view?usp=drive_link', 'Srila prabhupada pranama mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1Rp0da9R1VoT-dBd1eGIJHjTTUTyXZaSA/view?usp=drive_link",
+                                  "Srila prabhupada pranama mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -577,7 +633,9 @@ export default function BhaktiStepsPage() {
                           <p className="mb-2">
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('', 'Sikshastakam.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf("", "Sikshastakam.pdf")
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               Sikshastakam
@@ -587,7 +645,12 @@ export default function BhaktiStepsPage() {
                             Ten offenses to be avoided (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1YO2dBAFxP-8912moWqExso85eiTCOXeD/view?usp=drive_link', 'Ten offenses to be avoided.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1YO2dBAFxP-8912moWqExso85eiTCOXeD/view?usp=drive_link",
+                                  "Ten offenses to be avoided.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -598,7 +661,12 @@ export default function BhaktiStepsPage() {
                             Prayers for offering Bhoga (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/13t475ZAKAPnzUHFgoNRqadQ_7L9eRH-M/view?usp=drive_link', 'Prayers for offering Bhoga.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/13t475ZAKAPnzUHFgoNRqadQ_7L9eRH-M/view?usp=drive_link",
+                                  "Prayers for offering Bhoga.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -609,7 +677,12 @@ export default function BhaktiStepsPage() {
                             Prasadam honoring mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1In4ShpmB2aLgCbcsLyKcAVEYL6XAq8nW/view?usp=drive_link', 'Prasadam honoring mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1In4ShpmB2aLgCbcsLyKcAVEYL6XAq8nW/view?usp=drive_link",
+                                  "Prasadam honoring mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -787,9 +860,16 @@ export default function BhaktiStepsPage() {
                       <tr className="border-b border-gray-300">
                         <td className="w-1/3 py-3 pr-4 align-top text-gray-700 border-r border-gray-300 pl-2">
                           Reading (Refer <br />
-                          <a href="#"
-                            onClick={() => openAndDownloadDrivePdf('', 'reading material.pdf')}
-                            className="text-rose-500 hover:underline">
+                          <a
+                            href="#"
+                            onClick={() =>
+                              openAndDownloadDrivePdf(
+                                "",
+                                "reading material.pdf"
+                              )
+                            }
+                            className="text-rose-500 hover:underline"
+                          >
                             reading material
                           </a>{" "}
                           for
@@ -801,7 +881,12 @@ export default function BhaktiStepsPage() {
                             Pancha tattva mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/16DgojkisQCQu_pLfrqnv2-Bg5QBvjW4s/view?usp=drive_link', 'Pancha tattva mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/16DgojkisQCQu_pLfrqnv2-Bg5QBvjW4s/view?usp=drive_link",
+                                  "Pancha tattva mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -812,7 +897,12 @@ export default function BhaktiStepsPage() {
                             Prabhupada pranam mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/12PtMvcWA6sbfffwm3uC6IG98OymGx8bq/view?usp=drive_link', 'Srila prabhupada pranama mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/12PtMvcWA6sbfffwm3uC6IG98OymGx8bq/view?usp=drive_link",
+                                  "Srila prabhupada pranama mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -831,7 +921,12 @@ export default function BhaktiStepsPage() {
                             Ten offenses to be avoided (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1ybzuvuIi8IYOo78jYnBvY4Cjd_W0Eoh4/view?usp=drive_link', 'Ten offenses to be avoided.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1ybzuvuIi8IYOo78jYnBvY4Cjd_W0Eoh4/view?usp=drive_link",
+                                  "Ten offenses to be avoided.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -842,7 +937,12 @@ export default function BhaktiStepsPage() {
                             Prayers for offering Bhoga (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/10DTVIJvfa8VCwX7gxo2ZzPaLo3e8z7bd/view?usp=drive_link', 'Prayers for offering Bhoga.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/10DTVIJvfa8VCwX7gxo2ZzPaLo3e8z7bd/view?usp=drive_link",
+                                  "Prayers for offering Bhoga.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -853,7 +953,12 @@ export default function BhaktiStepsPage() {
                             Prasadam honoring mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1gJct5cctSez-1QarM1iScRCj5WWUywfP/view?usp=drive_link', 'Prasadam honoring mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1gJct5cctSez-1QarM1iScRCj5WWUywfP/view?usp=drive_link",
+                                  "Prasadam honoring mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -873,7 +978,6 @@ export default function BhaktiStepsPage() {
                             <a
                               href="https://vedabase.io/en/library/ssr/"
                               target="_blank"
-
                               className="text-rose-500 hover:underline"
                             >
                               Science of Self Realization
@@ -884,7 +988,6 @@ export default function BhaktiStepsPage() {
                             <a
                               href=" https://vedabase.io/en/library/bg/"
                               target="_blank"
-
                               className="text-rose-500 hover:underline"
                             >
                               Bhagavat Gita As It Is{" "}
@@ -895,7 +998,6 @@ export default function BhaktiStepsPage() {
                             <a
                               href="https://vedabase.io/en/library/rv/"
                               target="_blank"
-
                               className="text-rose-500 hover:underline"
                             >
                               Raja vidya
@@ -908,7 +1010,6 @@ export default function BhaktiStepsPage() {
                             <a
                               href="https://vedabase.io/en/library/kb/"
                               target="_blank"
-
                               className="text-rose-500 hover:underline mx-1"
                             >
                               Krishna{" "}
@@ -925,30 +1026,36 @@ export default function BhaktiStepsPage() {
                         <td className="py-3 pl-4">
                           <p className="mb-2">Must- SP’s BG classes</p>
 
-
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_2" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 2 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_2"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 2 –click here)</p>
                           </a>
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_3" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 3 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_4" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 4 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_5" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 5 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_6" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 6 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_3"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 3 –click here)</p>
                           </a>
-
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_4"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 4 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_5"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 5 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_6"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 6 –click here)</p>
+                          </a>
                         </td>
                       </tr>
 
@@ -994,7 +1101,6 @@ export default function BhaktiStepsPage() {
                             festival days as indicated in the Vaishnava
                             Calendar.Bhoga Offering Procedure
                           </p>
-
                         </td>
                       </tr>
 
@@ -1089,7 +1195,12 @@ export default function BhaktiStepsPage() {
                             Pancha tattva mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1yk4IdMbZ0BaORArOJbzkVsOQuYRR3Y5Q/view?usp=drive_link', 'Pancha tattva mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1yk4IdMbZ0BaORArOJbzkVsOQuYRR3Y5Q/view?usp=drive_link",
+                                  "Pancha tattva mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1100,7 +1211,12 @@ export default function BhaktiStepsPage() {
                             Prabhupada pranam mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1hpY8fwnhSk5CU5UMFDlwVWnf_faSnJ7B/view?usp=drive_link', 'Srila prabhupada pranama mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1hpY8fwnhSk5CU5UMFDlwVWnf_faSnJ7B/view?usp=drive_link",
+                                  "Srila prabhupada pranama mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1119,7 +1235,12 @@ export default function BhaktiStepsPage() {
                             Ten offenses to be avoided (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/16mqbl7FQDO7lfZlhCwC2qQbRI2N2U4wC/view?usp=drive_link', 'Ten offenses to be avoided.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/16mqbl7FQDO7lfZlhCwC2qQbRI2N2U4wC/view?usp=drive_link",
+                                  "Ten offenses to be avoided.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1130,7 +1251,12 @@ export default function BhaktiStepsPage() {
                             Prayers for offering Bhoga (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1o_DG-fWeITOThXrKBoNa5guxVxeFojkk/view?usp=drive_link', 'Prayers for offering Bhoga.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1o_DG-fWeITOThXrKBoNa5guxVxeFojkk/view?usp=drive_link",
+                                  "Prayers for offering Bhoga.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1141,7 +1267,12 @@ export default function BhaktiStepsPage() {
                             Prasadam honoring mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1-C7u4FwHKjTZNH0JLdlgkg8c50sVbl29/view?usp=drive_link', 'Prasadam honoring mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1-C7u4FwHKjTZNH0JLdlgkg8c50sVbl29/view?usp=drive_link",
+                                  "Prasadam honoring mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1171,7 +1302,6 @@ export default function BhaktiStepsPage() {
                             <a
                               href="https://vedabase.io/en/library/bg/"
                               target="_blank"
-
                               className="text-rose-500 hover:underline"
                             >
                               Bhagavat Gita As It Is{" "}
@@ -1184,7 +1314,6 @@ export default function BhaktiStepsPage() {
                             <a
                               href="https://vedabase.io/en/library/rv/"
                               target="_blank"
-
                               className="text-rose-500 hover:underline"
                             >
                               Raja vidya
@@ -1213,34 +1342,42 @@ export default function BhaktiStepsPage() {
                         <td className="py-3 pl-4">
                           <p className="mb-2">Must- SP’s BG classes</p>
 
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_7" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 7 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_7"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 7 –click here)</p>
                           </a>
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_8" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 8 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_9" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 9 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_10" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 10 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_11" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 11 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_8"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 8 –click here)</p>
                           </a>
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_12" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 12 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_9"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 9 –click here)</p>
                           </a>
-
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_10"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 10 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_11"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 11 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_12"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 12 –click here)</p>
+                          </a>
                         </td>
                       </tr>
 
@@ -1395,7 +1532,12 @@ export default function BhaktiStepsPage() {
                             Pancha tattva mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1V27SGCgIY_sAvirAbS3H8EN6wqu5UIpD/view?usp=drive_link', 'Pancha tattva mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1V27SGCgIY_sAvirAbS3H8EN6wqu5UIpD/view?usp=drive_link",
+                                  "Pancha tattva mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1406,7 +1548,12 @@ export default function BhaktiStepsPage() {
                             Prabhupada pranam mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1nqrWK6H5WQE4xQcl6ib0okTuP7GwycFu/view?usp=drive_link', 'Srila prabhupada pranama mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1nqrWK6H5WQE4xQcl6ib0okTuP7GwycFu/view?usp=drive_link",
+                                  "Srila prabhupada pranama mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1425,7 +1572,12 @@ export default function BhaktiStepsPage() {
                             Ten offenses to be avoided (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('httpshttps://drive.google.com/file/d/1Y-iM1msr8JrHC-Dmv4TBeNB8UJhhGD64/view?usp=drive_link', 'Ten offenses to be avoided.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "httpshttps://drive.google.com/file/d/1Y-iM1msr8JrHC-Dmv4TBeNB8UJhhGD64/view?usp=drive_link",
+                                  "Ten offenses to be avoided.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1436,7 +1588,12 @@ export default function BhaktiStepsPage() {
                             Prayers for offering Bhoga (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1MKUfA4ZheTRBTG33bUuSkFeVCPsCSG6f/view?usp=drive_link', 'Prayers for offering Bhoga.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1MKUfA4ZheTRBTG33bUuSkFeVCPsCSG6f/view?usp=drive_link",
+                                  "Prayers for offering Bhoga.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1447,7 +1604,12 @@ export default function BhaktiStepsPage() {
                             Prasadam honoring mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1_ezRVJY9JW1H_rkssiQyYqBWFXY7ElEC/view?usp=drive_link', 'Prasadam honoring mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1_ezRVJY9JW1H_rkssiQyYqBWFXY7ElEC/view?usp=drive_link",
+                                  "Prasadam honoring mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1511,7 +1673,12 @@ export default function BhaktiStepsPage() {
                             Srila Prabhupada book (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1cwsIz8nTkeYL58uU2feHzJe-2GbX-WS-/view?usp=drive_link', 'Your ever well wisher.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1cwsIz8nTkeYL58uU2feHzJe-2GbX-WS-/view?usp=drive_link",
+                                  "Your ever well wisher.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               Your ever well wisher{" "}
@@ -1543,9 +1710,16 @@ export default function BhaktiStepsPage() {
                             </a>
                           </p>
                           <p className="mb-2"></p>
-                          <a href="#"
-                            onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1vIyapCIeRkyd-r_RdQLBUnrmtCR9jWKK/view?usp=drive_link', 'Optional- Scriptural Evidence that Lord Chaitanya.pdf')}
-                            className="text-rose-500 hover:underline">
+                          <a
+                            href="#"
+                            onClick={() =>
+                              openAndDownloadDrivePdf(
+                                "https://drive.google.com/file/d/1vIyapCIeRkyd-r_RdQLBUnrmtCR9jWKK/view?usp=drive_link",
+                                "Optional- Scriptural Evidence that Lord Chaitanya.pdf"
+                              )
+                            }
+                            className="text-rose-500 hover:underline"
+                          >
                             Optional- Scriptural Evidence that Lord Chaitanya is
                             Lord Krishna Himself{" "}
                           </a>
@@ -1561,34 +1735,43 @@ export default function BhaktiStepsPage() {
                             Must- SP’s BG classes. Optional – SP’s SB Classes
                           </p>
 
-
-                          <a href="https://vanisource.org/wiki/Category:SB_Lectures_-_Canto_01 " target="_blank" className="text-rose-500 hover:underline">
-                            <p>
-                              (SB Canto 1 – click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:SB_Lectures_-_Canto_01 "
+                            target="_blank"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(SB Canto 1 – click here)</p>
                           </a>
 
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_13" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 13 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_13"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 13 –click here)</p>
                           </a>
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_15" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 15 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_16" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 16 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_17" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 17 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_18" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 18 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_15"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 15 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_16"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 16 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_17"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 17 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_18"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 18 –click here)</p>
                           </a>
                         </td>
                       </tr>
@@ -1759,7 +1942,12 @@ export default function BhaktiStepsPage() {
                             Pancha tattva mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/13I2GA_E-XXeCIs_F10uan23XGsB4bHaF/view?usp=drive_link', 'Pancha tattva mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/13I2GA_E-XXeCIs_F10uan23XGsB4bHaF/view?usp=drive_link",
+                                  "Pancha tattva mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1770,7 +1958,12 @@ export default function BhaktiStepsPage() {
                             Prabhupada pranam mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1AetlR1BmLryEM-9060IO2WOUX0FLWSIo/view?usp=drive_link', 'Srila prabhupada pranama mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1AetlR1BmLryEM-9060IO2WOUX0FLWSIo/view?usp=drive_link",
+                                  "Srila prabhupada pranama mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1782,14 +1975,18 @@ export default function BhaktiStepsPage() {
                             Guru pranam mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('', 'Guru pranam mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "",
+                                  "Guru pranam mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
                             </a>
                             )
                           </p>
-
 
                           <p className="mb-2">
                             <a
@@ -1803,7 +2000,12 @@ export default function BhaktiStepsPage() {
                             Ten offenses to be avoided (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1hhl4mGzKCHAyOegNOj9BZzNFiFLhKV0N/view?usp=drive_link', 'Ten offenses to be avoided.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1hhl4mGzKCHAyOegNOj9BZzNFiFLhKV0N/view?usp=drive_link",
+                                  "Ten offenses to be avoided.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1814,7 +2016,12 @@ export default function BhaktiStepsPage() {
                             Prayers for offering Bhoga (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1CZDcZ0m6jh9Xsb6zSSMxmJAhhBnlGkx_/view?usp=drive_link', 'Prayers for offering Bhoga.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1CZDcZ0m6jh9Xsb6zSSMxmJAhhBnlGkx_/view?usp=drive_link",
+                                  "Prayers for offering Bhoga.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1825,7 +2032,12 @@ export default function BhaktiStepsPage() {
                             Prasadam honoring mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1w24ceS7ZX66dTuA1klexO-xR7MbCKEK7/view?usp=drive_link', 'Prasadam honoring mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1w24ceS7ZX66dTuA1klexO-xR7MbCKEK7/view?usp=drive_link",
+                                  "Prasadam honoring mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -1889,7 +2101,12 @@ export default function BhaktiStepsPage() {
                             Srila Prabhupada book (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1VbxZvvldPtgJ4ReNbHFkNxlMR8eLcD7w/view?usp=drive_link', 'Your ever well wisher.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1VbxZvvldPtgJ4ReNbHFkNxlMR8eLcD7w/view?usp=drive_link",
+                                  "Your ever well wisher.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               Your ever well wisher{" "}
@@ -1904,7 +2121,6 @@ export default function BhaktiStepsPage() {
                             <a
                               href=": https://vedabase.io/en/library/bg/"
                               target="_blank"
-
                               className="text-rose-500 hover:underline"
                             >
                               {" "}
@@ -1944,7 +2160,12 @@ export default function BhaktiStepsPage() {
                           <p className="mb-2">
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1eylkRDjwqaEWMjbGYSjja239YFigw55X/view?usp=drive_link', 'Optional- Scriptural Evidence that Lord Chaitanya is Lord Krishna Himself.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1eylkRDjwqaEWMjbGYSjja239YFigw55X/view?usp=drive_link",
+                                  "Optional- Scriptural Evidence that Lord Chaitanya is Lord Krishna Himself.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               Optional- Scriptural Evidence that Lord Chaitanya
@@ -1981,35 +2202,44 @@ export default function BhaktiStepsPage() {
                             Must- SP’s BG classes. Optional – SP’s SB Classes
                           </p>
 
-                          <a href="https://vanisource.org/wiki/Category:SB_Lectures_-_Canto_01 " target="_blank" className="text-rose-500 hover:underline">
-                            <p>
-                              (SB Canto 1 – click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:SB_Lectures_-_Canto_01 "
+                            target="_blank"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(SB Canto 1 – click here)</p>
                           </a>
 
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_13" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 13 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_13"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 13 –click here)</p>
                           </a>
-                          <a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_15" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 15 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_16" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 16 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_17" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 17 –click here)
-                            </p>
-                          </a><a href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_18" className="text-rose-500 hover:underline">
-                            <p>
-                              (BG chapters 18 –click here)
-                            </p>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_15"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 15 –click here)</p>
                           </a>
-
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_16"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 16 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_17"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 17 –click here)</p>
+                          </a>
+                          <a
+                            href="https://vanisource.org/wiki/Category:BG_Lectures_-_Chapter_18"
+                            className="text-rose-500 hover:underline"
+                          >
+                            <p>(BG chapters 18 –click here)</p>
+                          </a>
                         </td>
                       </tr>
 
@@ -2176,7 +2406,12 @@ export default function BhaktiStepsPage() {
                             Pancha tattva mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1H7QQp0rg1U7_oy6VpR71PfItkzX0nFg0/view?usp=drive_link', ' Pancha tattva mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1H7QQp0rg1U7_oy6VpR71PfItkzX0nFg0/view?usp=drive_link",
+                                  " Pancha tattva mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -2187,7 +2422,12 @@ export default function BhaktiStepsPage() {
                             Prabhupada pranam mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1Yjzfzz0jhEzQGgO7Fm1_k1aKdiujuXVL/view?usp=drive_link', 'Srila prabhupada pranama mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1Yjzfzz0jhEzQGgO7Fm1_k1aKdiujuXVL/view?usp=drive_link",
+                                  "Srila prabhupada pranama mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -2207,7 +2447,12 @@ export default function BhaktiStepsPage() {
                             Ten offenses to be avoided (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1G8Pl4Qk1l8J8ofBacoV7sLC8SIUI2Vru/view?usp=drive_link', 'Ten offenses to be avoided.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1G8Pl4Qk1l8J8ofBacoV7sLC8SIUI2Vru/view?usp=drive_link",
+                                  "Ten offenses to be avoided.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -2218,7 +2463,12 @@ export default function BhaktiStepsPage() {
                             Prayers for offering Bhoga (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1XQ-7gTXnfyiUIJ5Dc0ppZ9TzY8DactKc/view?usp=drive_link', 'Prayers for offering Bhoga.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1XQ-7gTXnfyiUIJ5Dc0ppZ9TzY8DactKc/view?usp=drive_link",
+                                  "Prayers for offering Bhoga.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -2229,7 +2479,12 @@ export default function BhaktiStepsPage() {
                             Prasadam honoring mantra (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1zFzRNaFeqTMNd5Cpe1I-4knII1QwQ20o/view?usp=drive_link', 'Prasadam honoring mantra.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1zFzRNaFeqTMNd5Cpe1I-4knII1QwQ20o/view?usp=drive_link",
+                                  "Prasadam honoring mantra.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               click here
@@ -2282,7 +2537,12 @@ export default function BhaktiStepsPage() {
                             Srila Prabhupada book (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1yQkp8YhyGqCF6D81tTpWw-NtS3C7rskl/view?usp=drive_link', 'Your ever well wisher.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1yQkp8YhyGqCF6D81tTpWw-NtS3C7rskl/view?usp=drive_link",
+                                  "Your ever well wisher.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               Your ever well wisher{" "}
@@ -2347,9 +2607,11 @@ export default function BhaktiStepsPage() {
                         <td className="py-3 pl-4">
                           <p className="mb-2">Must- SP’s BG classes</p>
 
-                          <a href="https://vanisource.org/wiki/Category:SB_Lectures_-_Canto_02"
+                          <a
+                            href="https://vanisource.org/wiki/Category:SB_Lectures_-_Canto_02"
                             target="_blank"
-                            className="text-rose-500 hover:underline">
+                            className="text-rose-500 hover:underline"
+                          >
                             <p>(SB Canto 2 – click here)</p>
                           </a>
                         </td>
@@ -2442,7 +2704,12 @@ export default function BhaktiStepsPage() {
                             Shiksha paper). Refer to the document:{" "}
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/13bP5XbaVN_lmZq2l4WWrRngFFAznvAOI/view?usp=drive_link', 'First Initiation Candidate Pre-requisites.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/13bP5XbaVN_lmZq2l4WWrRngFFAznvAOI/view?usp=drive_link",
+                                  "First Initiation Candidate Pre-requisites.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               First Initiation Candidate Pre-requisites
@@ -2513,8 +2780,6 @@ export default function BhaktiStepsPage() {
                   Register With Us
                 </h3>
                 <form onSubmit={handleSubmit}>
-
-
                   <div className="mb-4 relative">
                     <div
                       className="w-full px-4 py-2 border border-gray-300 rounded-md bg-white cursor-pointer"
@@ -2530,8 +2795,11 @@ export default function BhaktiStepsPage() {
                           <div
                             key={option.value}
                             onClick={() => handleSelect(option.value)}
-                            className={`px-4 py-2 cursor-pointer hover:bg-red hover:text-white ${formData.bhaktiStep === option.value ? 'bg-red-100' : ''
-                              }`}
+                            className={`px-4 py-2 cursor-pointer hover:bg-red hover:text-white ${
+                              formData.bhaktiStep === option.value
+                                ? "bg-red-100"
+                                : ""
+                            }`}
                           >
                             {option.label}
                           </div>
@@ -2539,8 +2807,6 @@ export default function BhaktiStepsPage() {
                       </div>
                     )}
                   </div>
-
-
 
                   <div className="mb-4">
                     <input
@@ -2594,10 +2860,11 @@ export default function BhaktiStepsPage() {
                         value={formData.contactNumber}
                         onChange={handleChange}
                         placeholder="Contact Number"
-                        className={`w-full px-2 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 ${errors.contactNumber
-                          ? "border-red-500"
-                          : "border-gray-300"
-                          }`}
+                        className={`w-full px-2 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 ${
+                          errors.contactNumber
+                            ? "border-red-500"
+                            : "border-gray-300"
+                        }`}
                         required
                       />
                       {errors.contactNumber && (

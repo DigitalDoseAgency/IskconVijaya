@@ -5,3 +5,33 @@
 .text-shadow-downward {
   text-shadow: 0 1.2px 2px rgba(0, 0, 0, 0.4);
 }
+
+.gita4You-section-heading {
+  text-align: center;
+}
+.gita4You-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+.gita4You-subheading {
+  font-size: 1.75rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .gita4You-heading {
+    font-size: 1.4rem;
+  }
+
+  .gita4You-subheading {
+    font-size: 1rem;
+  }
+}

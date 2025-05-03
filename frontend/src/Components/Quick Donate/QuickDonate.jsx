@@ -20,7 +20,6 @@ import cow from "./assests/cow.webp";
 import bhojan from "./assests/bhojan.webp";
 import { Helmet } from "react-helmet";
 
-
 const SpinnerButton = ({ isLoading, onClick, children }) => {
   return (
     <button
@@ -509,7 +508,9 @@ const DonationForm = () => {
   return (
     <>
       <Helmet>
-        <title>Quick Donate – Support ISKCON Vijayawada’s Spiritual Mission</title>
+        <title>
+          Quick Donate – Support ISKCON Vijayawada’s Spiritual Mission
+        </title>
         <meta
           name="description"
           content="Support ISKCON Vijayawada through a quick and secure donation. Help us serve prasadam, maintain the temple, and spread Krishna consciousness."
@@ -568,9 +569,10 @@ const DonationForm = () => {
         </div>
 
         <div className="w-[90%] mx-auto">
-          <h2 className="text-center text-[#DE7D0D] pt-14 pb-4">
-            QUICK DONATE
-          </h2>
+          <h1 className="text-center text-[#DE7D0D] pt-14 pb-2">
+            Quick Donate – Support ISKCON Vijayawada’s Mission
+          </h1>
+          <h2 className="text-center text-[#DE7D0D] pb-4">Make a Fast & Secure Online Donation for Seva Activities</h2>
           <p className="text-black text-lg md:text-2xl font-normal text-justify md:text-center pb-6">
             If you would like to make a donation towards a particular area of
             activity, please select an option from below. ISKCON relies entirely

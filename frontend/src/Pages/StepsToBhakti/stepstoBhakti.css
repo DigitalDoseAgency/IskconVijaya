@@ -1,5 +1,34 @@
-select option:hover{
-    background-color: #ef4444; /* Tailwind's red-500 */
-    color: white;
+select option:hover {
+  background-color: #ef4444; /* Tailwind's red-500 */
+  color: white;
+}
+
+.StepsToBhakti-section-heading {
+  text-align: center;
+}
+.StepsToBhakti-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+.StepsToBhakti-subheading {
+  font-size: 1.75rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .StepsToBhakti-heading {
+    font-size: 1.4rem;
   }
 
+  .StepsToBhakti-subheading {
+    font-size: 1rem;
+  }
+}

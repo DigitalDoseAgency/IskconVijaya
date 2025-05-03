@@ -23,7 +23,6 @@ import styles from "./SriLanka.module.css";
 import Phone from "./assets/image/phone.webp";
 import { Helmet } from "react-helmet";
 
-
 const SriLanka = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,7 +30,7 @@ const SriLanka = () => {
 
   return (
     <>
-     <Helmet>
+      <Helmet>
         <title>Sri Lanka Ramayana Yatra – ISKCON’s Divine Spiritual Tour</title>
         <meta
           name="description"
@@ -78,6 +77,14 @@ const SriLanka = () => {
       <img loading="lazy" src={RamayanBanner} alt="" className="w-full" />
       <div className={styles.ramayanPage}>
         <div className={styles.ramayanDiv}>
+          <div className={styles.srilankaRamayanaYatraSectionHeading}>
+            <h1 className={styles.srilankaRamayanaYatraHeading}>
+              Sri Lanka Ramayana Yatra – A Pilgrimage with Purpose
+            </h1>
+            <h2 className={styles.srilankaRamayanaYatraSubheading}>
+              Walk the Path of Lord Rama and Relive the Ramayana
+            </h2>
+          </div>
           <div className={styles.ramayanSection}>
             <h1 className={styles.borderedText}>
               ISKCON Vijayawada’s Sri Lanka Ramayana Yatra

@@ -16,6 +16,12 @@ const MainBanner = () => {
         <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" />
         <div className="text-center content">
           <span>OUR MISSION</span>
+          <h1 className="mission-heading">
+            Our Mission – Spreading Krishna Consciousness Worldwide
+          </h1>
+          <h2 className="mission-subheading">
+            ISKCON Vijayawada’s Vision, Purpose, and Global Outreach
+          </h2>
           <div className="text">
             <div className={`text-box pt-4 mb-2 ${showMore ? "expanded" : ""}`}>
               <h5>

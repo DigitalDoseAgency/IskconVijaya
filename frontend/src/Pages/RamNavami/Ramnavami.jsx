@@ -14,7 +14,6 @@ import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
 import { Helmet } from "react-helmet";
 
-
 function RamNavami() {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -437,7 +436,10 @@ function RamNavami() {
   return (
     <>
       <Helmet>
-        <title>Ram Navami Celebrations at iskcon vijayawada – Honor the Birth of Lord Rama</title>
+        <title>
+          Ram Navami Celebrations at iskcon vijayawada – Honor the Birth of Lord
+          Rama
+        </title>
         <meta
           name="description"
           content="Celebrate the divine appearance of Lord Rama during Ram Navami at ISKCON Vijayawada with bhajans, abhishekam, drama, and spiritual celebrations."
@@ -494,6 +496,14 @@ function RamNavami() {
           className="ramnavami-content-bg"
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
+          <div className="RamNavami-section-heading">
+            <h1 className="RamNavami-heading">
+              Ram Navami – The Appearance Day of Lord Rama
+            </h1>
+            <h2 className="RamNavami-subheading">
+              Celebrate with Devotion, Drama, and Glorious Kirtan
+            </h2>
+          </div>
           <div className="ramnavami-content">
             <h2 className="ramnavami-headline">
               Sri Rama Navami Mahotsavam 2025

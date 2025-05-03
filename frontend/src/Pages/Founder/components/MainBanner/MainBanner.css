@@ -52,6 +52,33 @@
   border-bottom-right-radius: 15px;
 }
 
+.founder-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+.founder-subheading {
+  font-size: 1.75rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .founder-heading {
+    font-size: 1.4rem;
+  }
+
+  .founder-subheading {
+    font-size: 1rem;
+  }
+}
+
 .text {
   display: flex;
   justify-content: center;

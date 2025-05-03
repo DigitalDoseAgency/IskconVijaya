@@ -10,7 +10,6 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import { Helmet } from "react-helmet";
 
-
 function Gita4YouRegistration() {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -115,6 +114,15 @@ function Gita4YouRegistration() {
             <h1 className="text-sm md:text-4xl font-semibold">
               Understand Bhagavat Gita From Home in 18 Days Online
             </h1>
+          </div>
+
+          <div className="gita4You-section-heading">
+            <h1 className="gita4You-heading">
+              Gita4You – Easy Bhagavad Gita Learning by ISKCON
+            </h1>
+            <h2 className="gita4You-subheading">
+              Understand Krishna’s Teachings in a Clear, Practical Format
+            </h2>
           </div>
 
           {/* Main Title */}

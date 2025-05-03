@@ -27,7 +27,8 @@
   color: #c61d21;
   font-family: "Source Serif Pro";
   font-weight: 700;
-  font-size: 3.4rem;
+  /* font-size: 3.4rem; */
+  font-size: 2.4rem !important;
   word-spacing: 4px;
   letter-spacing: 2px;
   margin: 1.25rem 0;
@@ -104,22 +105,22 @@
   .ramnavami-content {
     padding: 0 3%;
   }
-  
+
   .ramnavami-headline {
     font-size: 2.2rem;
     padding-top: 1rem;
   }
-  
+
   .ramnavami-subheadline {
     font-size: 1.2rem;
     padding: 5px 20px;
   }
-  
+
   .ramnavami-text-content {
     width: 98%; /* This remains as it was */
     padding: 0;
   }
-  
+
   .ramnavami-text-content p {
     font-size: 1.1rem; /* This remains as it was */
   }
@@ -134,18 +135,18 @@
     padding-top: 2rem;
     margin-top: -1rem;
   }
-  
+
   .ramnavami-headline {
     font-size: 1.8rem;
     padding-top: 0.5rem;
   }
-  
+
   .ramnavami-subheadline {
     font-size: 1rem;
     padding: 4px 15px;
     margin: 1.5rem auto;
   }
-  
+
   .ramnavami-text-content p {
     font-size: 1rem; /* This remains as it was */
   }
@@ -159,8 +160,39 @@
   .ramnavami-headline {
     font-size: 1.6rem;
   }
-  
+
   .ramnavami-subheadline {
     font-size: 0.9rem;
+  }
+}
+
+.RamNavami-section-heading {
+  text-align: center;
+}
+.RamNavami-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+  padding-top: 20px;
+  letter-spacing: 3px;
+}
+
+.RamNavami-subheading {
+  font-size: 1.75rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .RamNavami-heading {
+    font-size: 1.4rem;
+  }
+
+  .RamNavami-subheading {
+    font-size: 1rem;
   }
 }

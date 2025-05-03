@@ -87,9 +87,13 @@ const LifeMembershipPage = () => {
           style={{ backgroundImage: `url(${UpperImageBG})` }}
         >
           <div className="firstPart text-center flex flex-column items-center justify-center pt-2 px-4 ">
-            <h1 className="text-[50px] text-orange font-bold pt-2 pb-3">
-              Welcome to ISKCON Vijayawada
+            <h1 className="text-[42px] text-orange font-bold pt-2 pb-3">
+              {/* Welcome to ISKCON Vijayawada */}
+              Become an ISKCON Life Member – Join Our Spiritual Family
             </h1>
+            <h2 className="text-[30px] text-orange font-bold pt-2 pb-3">
+              Enjoy Global Benefits, Spiritual Guidance, and Support
+            </h2>
             <p className="md:text-[26px] text-[16px] w-full text-justify font-semibold md:max-w-[90%]  md:leading-9 md:text-center text-red tracking-none ">
               ISKCON is a non-profit organization that works for social welfare.
               ISKCON has only one aim and that is spreading the values and

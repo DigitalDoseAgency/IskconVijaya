@@ -43,7 +43,9 @@ function Counselling() {
   return (
     <div>
       <Helmet>
-        <title>Spiritual Counselling – ISKCON Vijayawada’s Devotee Support</title>
+        <title>
+          Spiritual Counselling – ISKCON Vijayawada’s Devotee Support
+        </title>
         <meta
           name="description"
           content="Receive personal guidance with ISKCON Vijayawada’s spiritual counselling—helping you navigate life’s challenges through Krishna-centered wisdom."
@@ -98,10 +100,20 @@ function Counselling() {
           >
             COUNSELLING
           </h1>
-          <h1 className="items-center md:text-[68px] text-[20px] mt-3 text-red font-semibold">
+
+          <div className="Counselling-section-heading">
+            <h1 className="Counselling-heading">
+              Spiritual Counselling – Guidance from Krishna’s Teachings
+            </h1>
+            <h2 className="Counselling-subheading">
+              Find Peace, Clarity, and Strength Through Devotee Support
+            </h2>
+          </div>
+
+          <h1 className="items-center md:text-[48px] text-[20px] mt-3 text-red font-semibold">
             ISKCON Vijayawada Youth Counseling:
           </h1>
-          <h1 className="md:text-[68px] text-[20px] text-red font-bold">
+          <h1 className="md:text-[38px] text-[20px] text-red font-bold">
             Guiding You on Your Spiritual Journey
           </h1>
           <p className="pb-2 leading-tight md:text-4xl text-[14px] w-full mx-auto text-black md:pt-5 mt-3 text-justify max-w-[85%]">

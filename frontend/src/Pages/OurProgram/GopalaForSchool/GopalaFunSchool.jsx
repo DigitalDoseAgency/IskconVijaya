@@ -9,6 +9,7 @@ import Diya from "./assets/Vector (10).webp";
 import { Helmet } from "react-helmet";
 import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
 import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
+import "./styles.css";
 
 function GopalaFunSchool() {
   // form data Storing
@@ -47,7 +48,9 @@ function GopalaFunSchool() {
   return (
     <div>
       <Helmet>
-        <title>Gopala Fun School Vijayawada– Spiritual Learning for Kids by ISKCON</title>
+        <title>
+          Gopala Fun School Vijayawada– Spiritual Learning for Kids by ISKCON
+        </title>
         <meta
           name="description"
           content="Enroll your children in Gopala Fun School by ISKCON Vijayawada—a fun-filled, value-based education blending Krishna stories, bhajans, and activities."
@@ -108,10 +111,17 @@ function GopalaFunSchool() {
               GOPALA FUN SCHOOL
             </div>
           </div>
-
+          <div className="GopalaFunSchool-section-heading">
+            <h1 className="GopalaFunSchool-heading">
+              Gopala Fun School – Spiritual Education for Children
+            </h1>
+            <h2 className="GopalaFunSchool-subheading">
+              Teach Your Kids Krishna Values, Bhajans & Storytelling
+            </h2>
+          </div>
           {/* Main Title */}
           <div className="text-center mb-6">
-            <h2 className="text-4xl md:text-6xl font-bold text-red mb-1">
+            <h2 className="text-4xl md:text-4xl font-bold text-red mb-1">
               Welcome to Gopala Fun School!
             </h2>
           </div>

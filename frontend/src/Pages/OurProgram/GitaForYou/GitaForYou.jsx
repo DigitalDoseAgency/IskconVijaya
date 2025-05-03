@@ -81,10 +81,17 @@ function GitaForYou() {
               GITA4YOU
             </div>
           </div>
-
+          <div className="GitaForYou-section-heading">
+            <h1 className="GitaForYou-heading">
+              Gita for You – Learn the Bhagavad Gita in a Simple Way
+            </h1>
+            <h2 className="GitaForYou-subheading">
+              Discover Krishna’s Teachings for Modern Spiritual Life
+            </h2>
+          </div>
           {/* Main Title */}
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-6xl font-semibold text-red mb-1">
+            <h2 className="text-2xl md:text-3xl font-semibold text-red mb-1">
               Explore{" "}
               <span className="font-bold">
                 The Timeless Wisdom Of The Bhagavad Gita

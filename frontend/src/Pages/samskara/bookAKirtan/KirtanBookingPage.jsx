@@ -18,6 +18,7 @@ import dhol from "./assets/dhol.webp";
 import { RiArrowLeftWideLine, RiArrowRightWideLine } from "react-icons/ri";
 import BookKirtanForm from "../../Home/Components/formsection/BookKirtanForm";
 import { Helmet } from "react-helmet";
+import "./bookAKirtan.css";
 
 const KirtanBookingPage = () => {
   const [selectedDate, setSelectedDate] = useState("");
@@ -196,7 +197,16 @@ const KirtanBookingPage = () => {
             backgroundImage: `url(${bg1})`,
           }}
         >
-          <h2 className="w-[90%] md:w-[80%] text-center text-lg md:text-5xl font-bold text-[#c61d21]">
+          <div className="kirtan-booking-section-heading">
+            <h1 className="kirtan-booking-heading">
+              Book a Kirtan – Invite Soulful Bhajans & Devotional Music
+            </h1>
+            <h2 className="kirtan-booking-subheading">
+              Schedule a Live ISKCON Kirtan for Your Events & Gatherings
+            </h2>
+          </div>
+
+          <h2 className="w-[90%] md:w-[80%] text-center text-lg md:text-4xl font-bold text-[#c61d21]">
             Deepen Your Devotional Path
           </h2>
           <div className="w-[90%] md:w-[80%] bg-[#fff0de]/40 rounded-2xl border-2 border-[#bc3521] backdrop-blur-[80.60px] p-3">

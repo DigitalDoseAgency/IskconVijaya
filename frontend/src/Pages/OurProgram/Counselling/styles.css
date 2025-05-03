@@ -1,4 +1,3 @@
-
 .background-container {
   background-image: url("./assets/firstThreeCombinedDesktopBg.webp"); /* Default for desktop */
   background-size: cover;
@@ -20,10 +19,40 @@
 
 /* Mobile view styles using media query */
 @media (max-width: 768px) {
-  .my-auto{
+  .my-auto {
     overflow-x: hidden;
   }
   .image-container {
     border-radius: 0px; /* Set to zero for mobile */
+  }
+}
+
+.Counselling-section-heading {
+  text-align: center;
+}
+.Counselling-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  color: #c61d21;
+  text-transform: uppercase;
+  font-family: "DM Serif Display", serif;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+.Counselling-subheading {
+  font-size: 1.75rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .Counselling-heading {
+    font-size: 1.4rem;
+  }
+
+  .Counselling-subheading {
+    font-size: 1rem;
   }
 }

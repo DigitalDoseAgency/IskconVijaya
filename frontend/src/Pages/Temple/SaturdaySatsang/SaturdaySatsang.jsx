@@ -11,6 +11,7 @@ import img4 from "./assets/img4.webp";
 import { CgMail } from "react-icons/cg";
 import Slider2 from "./Slider2";
 import { Helmet } from "react-helmet";
+import "./SaturdaySatsang.css";
 
 function SaturdaySatsang() {
   // form data Storing
@@ -99,6 +100,14 @@ function SaturdaySatsang() {
             <div className="bg-red text-white px-8 py-3 rounded-b-xl text-2xl font-bold border-2 border-white">
               SATURDAY SATSANG
             </div>
+          </div>
+          <div className="SaturdaySatsang-section-heading">
+            <h1 className="SaturdaySatsang-heading">
+              Saturday Satsang – Weekly Bhakti and Spiritual Growth
+            </h1>
+            <h2 className="SaturdaySatsang-subheading">
+              Participate in Group Discussions, Kirtans & Krishna Katha
+            </h2>
           </div>
           <h1 className="text-center text-[#c61d21] text-2xl lg:text-6xl font-bold font-['Open Sans'] sunday lg:my-7">
             Saturday Satsang - ISKCON Sri Jagannath Mandir
