@@ -74,7 +74,6 @@ export default function BhaktiStepsPage() {
   const selectedLabel =
     options.find((o) => o.value === formData.bhaktiStep)?.label ||
     "Select Bhakti Step";
-
   // Ref for the dropdown to detect clicks outside of it
   const dropdownRef = useRef(null);
 
@@ -87,11 +86,11 @@ export default function BhaktiStepsPage() {
     };
 
     // Bind the event listener
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
 
     // Cleanup the event listener
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("click", handleClickOutside);
     };
   }, []);
 
@@ -396,7 +395,7 @@ export default function BhaktiStepsPage() {
                               href="#"
                               onClick={() =>
                                 openAndDownloadDrivePdf(
-                                  "https://drive.google.com/file/d/1IiBWgkNWNn8k34L_iMDQqfIPa71H9TG7/view?usp=drive_link",
+                                  "https://drive.google.com/file/d/1AcC61DPlCO0QxOogCF7T0Ghvwr2Pmiyz/view?usp=drive_link",
                                   "Srila prabhupada pranama mantra.pdf"
                                 )
                               }
@@ -620,7 +619,7 @@ export default function BhaktiStepsPage() {
                               href="#"
                               onClick={() =>
                                 openAndDownloadDrivePdf(
-                                  "https://drive.google.com/file/d/1Rp0da9R1VoT-dBd1eGIJHjTTUTyXZaSA/view?usp=drive_link",
+                                  "https://drive.google.com/file/d/1AcC61DPlCO0QxOogCF7T0Ghvwr2Pmiyz/view?usp=drive_link",
                                   "Srila prabhupada pranama mantra.pdf"
                                 )
                               }
@@ -899,7 +898,7 @@ export default function BhaktiStepsPage() {
                               href="#"
                               onClick={() =>
                                 openAndDownloadDrivePdf(
-                                  "https://drive.google.com/file/d/12PtMvcWA6sbfffwm3uC6IG98OymGx8bq/view?usp=drive_link",
+                                  "https://drive.google.com/file/d/1AcC61DPlCO0QxOogCF7T0Ghvwr2Pmiyz/view?usp=drive_link",
                                   "Srila prabhupada pranama mantra.pdf"
                                 )
                               }
@@ -1213,7 +1212,7 @@ export default function BhaktiStepsPage() {
                               href="#"
                               onClick={() =>
                                 openAndDownloadDrivePdf(
-                                  "https://drive.google.com/file/d/1hpY8fwnhSk5CU5UMFDlwVWnf_faSnJ7B/view?usp=drive_link",
+                                  "https://drive.google.com/file/d/1AcC61DPlCO0QxOogCF7T0Ghvwr2Pmiyz/view?usp=drive_link",
                                   "Srila prabhupada pranama mantra.pdf"
                                 )
                               }
@@ -1550,7 +1549,7 @@ export default function BhaktiStepsPage() {
                               href="#"
                               onClick={() =>
                                 openAndDownloadDrivePdf(
-                                  "https://drive.google.com/file/d/1nqrWK6H5WQE4xQcl6ib0okTuP7GwycFu/view?usp=drive_link",
+                                  "https://drive.google.com/file/d/1AcC61DPlCO0QxOogCF7T0Ghvwr2Pmiyz/view?usp=drive_link",
                                   "Srila prabhupada pranama mantra.pdf"
                                 )
                               }
@@ -1960,7 +1959,7 @@ export default function BhaktiStepsPage() {
                               href="#"
                               onClick={() =>
                                 openAndDownloadDrivePdf(
-                                  "https://drive.google.com/file/d/1AetlR1BmLryEM-9060IO2WOUX0FLWSIo/view?usp=drive_link",
+                                  "https://drive.google.com/file/d/1AcC61DPlCO0QxOogCF7T0Ghvwr2Pmiyz/view?usp=drive_link",
                                   "Srila prabhupada pranama mantra.pdf"
                                 )
                               }
@@ -2424,7 +2423,7 @@ export default function BhaktiStepsPage() {
                               href="#"
                               onClick={() =>
                                 openAndDownloadDrivePdf(
-                                  "https://drive.google.com/file/d/1Yjzfzz0jhEzQGgO7Fm1_k1aKdiujuXVL/view?usp=drive_link",
+                                  "https://drive.google.com/file/d/1AcC61DPlCO0QxOogCF7T0Ghvwr2Pmiyz/view?usp=drive_link",
                                   "Srila prabhupada pranama mantra.pdf"
                                 )
                               }
@@ -2773,7 +2772,8 @@ export default function BhaktiStepsPage() {
               </div>
             </div>
 
-            {/* Right Sidebar - Registration Form */}
+
+ {/* Right Sidebar - Registration Form */}
             <div className="lg:w-1/3">
               <div className="bg-red p-6 rounded-md shadow-md">
                 <h3 className="text-xl text-center text-white font-bold text-red-700 mb-6">
@@ -2825,7 +2825,7 @@ export default function BhaktiStepsPage() {
                       name="spiritualName"
                       value={formData.spiritualName}
                       onChange={handleChange}
-                      placeholder="Initiated Name"
+                      placeholder="Initiated Name (if any)"
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
                       required
                     />
@@ -2905,6 +2905,7 @@ export default function BhaktiStepsPage() {
                 </form>
               </div>
             </div>
+           
           </div>
         </main>
       </div>
