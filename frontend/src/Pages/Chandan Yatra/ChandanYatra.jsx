@@ -338,25 +338,26 @@ function ChandanYatra() {
     <>
       <Helmet>
         <title>
-          Chandan Yatra Festival Iskcon Vijayawada – Cool Devotion for the Lord
+          Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred
+          Festival
         </title>
         <meta
           name="description"
-          content="Celebrate Chandan Yatra at ISKCON Vijayawada, where deities are lovingly adorned with sandalwood paste, kirtans, and rituals to please Lord Krishna."
+          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
         />
         <meta
           name="keywords"
-          content="Chandan Yatra ISKCON Vijayawada, ISKCON Vijayawada sandalwood festival Krishna, ISKCON Vijayawada Krishna deity festival, Chandan seva celebration ISKCON Vijayawada"
+          content="Chandan Yatra 2025 iskcon,  ISKCON Vijayawada, Akshaya Tritiya 2025, Lord Jagannath, Krishna festival 2025, sandalwood festival 2025, Hindu festivals, temple events, devotional celebrations, Radha Shyamsundar, ISKCON festivals, spiritual events, Vijayawada temple, Chandan Yatra 2025, ISKCON India, sandalwood festival 2025 iskcon vijayawada"
         />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Chandan Yatra Festival Iskcon Vijayawada – Cool Devotion for the Lord"
+          content="Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival"
         />
         <meta
           property="og:description"
-          content="Celebrate Chandan Yatra at ISKCON Vijayawada, where deities are lovingly adorned with sandalwood paste, kirtans, and rituals to please Lord Krishna."
+          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
         />
         <meta property="og:type" content="website" />
         <meta
@@ -370,11 +371,11 @@ function ChandanYatra() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Chandan Yatra Festival Iskcon Vijayawada – Cool Devotion for the Lord"
+          content="Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival"
         />
         <meta
           name="twitter:description"
-          content="Celebrate Chandan Yatra at ISKCON Vijayawada, where deities are lovingly adorned with sandalwood paste, kirtans, and rituals to please Lord Krishna."
+          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
         />
         <meta
           name="twitter:image"
