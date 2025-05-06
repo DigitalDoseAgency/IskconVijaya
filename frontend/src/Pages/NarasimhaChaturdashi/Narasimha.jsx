@@ -501,24 +501,24 @@ function Narasimha() {
   return (
     <>
       <Helmet>
-        <title>Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival</title>
+        <title>Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada</title>
         <meta
           name="description"
-          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+          content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
         />
         <meta
           name="keywords"
-          content="Chandan Yatra 2025 iskcon,  ISKCON Vijayawada, Akshaya Tritiya 2025, Lord Jagannath, Krishna festival 2025, sandalwood festival 2025, Hindu festivals, temple events, devotional celebrations, Radha Shyamsundar, ISKCON festivals, spiritual events, Vijayawada temple, Chandan Yatra 2025, ISKCON India, sandalwood festival 2025 iskcon vijayawada"
+          content="ISKCON Vijayawada Narasimha Chaturdashi, Narasimha Chaturdashi ISKCON Vijayawada, Narasimha Jayanti ISKCON, Narasimha Chaturdashi celebrations at ISKCON Vijayawada, Narasimha Chaturdashi pooja ISKCON Vijayawada, ISKCON Vijayawada festivals, Lord Narasimha festival ISKCON, Narasimha Chaturdashi 2025 ISKCON, Narasimha Jayanti 2025 Vijayawada, Narasimha Chaturdashi puja ISKCON Vijayawada, Lord Narasimha appearance day ISKCON, Narasimha Chaturdashi ritual Vijayawada, ISKCON spiritual events Vijayawada, Narasimha Chaturdashi significance ISKCON, Narasimha avatar celebration ISKCON"
         />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival"
+          content="Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
         />
         <meta
           property="og:description"
-          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+          content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
         />
         <meta property="og:type" content="website" />
         <meta
@@ -532,11 +532,11 @@ function Narasimha() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival"
+          content="Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
         />
         <meta
           name="twitter:description"
-          content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+          content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
         />
         <meta
           name="twitter:image"
