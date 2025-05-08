@@ -57,6 +57,12 @@ import ChandanYatra from "./Pages/Chandan Yatra/ChandanYatra.jsx";
 import Narasimha from "./Pages/NarasimhaChaturdashi/Narasimha.jsx";
 // import VisiterCounter from './Components/visiterCounter/visiterCounter'
 
+//bogs
+import SignificanceOfNarasimha from  './Pages/Blogs/SignificanceOfNarasimha/SignificanceOfNarasimha.jsx'
+import NityaSevaBlog from  './Pages/Blogs/NityaSevaBlog/NityaSevaBlog.jsx'
+import EkadashiImportance from  './Pages/Blogs/EkadashiImportance/EkadashiImportance.jsx'
+import Blogs from "./Pages/Blogs/Blogs.jsx";
+
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -102,6 +108,17 @@ root.render(
           />
           <Route path="/policies-usage" element={<PoliciesUsage />} />
           <Route path="/policies-usage/:slug" element={<PolicyDetail />} />
+
+
+
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/significance-of-narasimha" element={<SignificanceOfNarasimha />} />
+          <Route path="/nitya-seva-blog" element={<NityaSevaBlog />} />
+          <Route path="/ekadashi-importance" element={<EkadashiImportance />} />
+
+
+
+
           <Route path="/kirtan-booking" element={<KirtanBookingPage />} />
           <Route path="/yagna-booking" element={<BookYagna />} />
           <Route path="/festival" element={<Fastival />} />

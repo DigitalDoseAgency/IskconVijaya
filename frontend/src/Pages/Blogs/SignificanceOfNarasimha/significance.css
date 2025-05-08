@@ -1,0 +1,84 @@
+.heading-sign {
+  margin-top: 45px;
+  width: 100%;
+  color: white;
+  text-align: center;
+
+}
+
+#blog-heading{
+  margin-top: 20px;
+  padding-bottom: 20px;
+  font-size: 30px;
+}
+
+.significance-blog {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+.main-section {
+  width: 80%;
+}
+#side-bar-section {
+  margin-top: 50px;
+  width: 20%;
+}
+
+#text-content {
+  width: 80%;
+}
+.banner-img {
+  width: 100%;
+}
+
+.banner-img img {
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .heading-sign {
+    margin-top: 0px !important;
+    width: 100%;
+    color: white;
+    text-align: center;
+    height:  150px !important;
+  }
+  .banner-img img {
+    width: 300px;
+  }
+
+  .significance-blog {
+    flex-direction: column;
+  }
+  .main-section {
+    width: 100% !important;
+  }
+  
+  #text-content {
+    width: 100%;
+  }
+
+  #side-bar-section {
+    width: 100%;
+   margin-left: 180px;
+  }
+  #blog-heading{
+    margin-top: 30px;
+    padding-bottom: 0px;
+    font-size: 20px;
+  }
+  
+}
+
+@media (max-width: 400px) {
+  #text-content {
+    width: 100%;
+  }
+  .heading-sign {
+    margin-top: 0px;
+    width: 100%;
+    color: white;
+  }
+}

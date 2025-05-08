@@ -1,0 +1,33 @@
+.heading-sign{
+    margin-top: 45px;
+    width: 100%;
+    color: white;
+}
+
+.significance-blog{
+    width: 100%;
+    height: 100%;
+    display: flex;
+
+}
+.main-section{
+    width: 80%;
+
+}
+#side-bar-section{
+    width: 20%;
+  
+}
+
+#text-content{
+    width: 80%;
+}
+.banner-img{
+    width: 100%;
+}
+
+.banner-img img{
+    width: 100%;
+    object-fit: cover;
+}
+

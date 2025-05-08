@@ -326,8 +326,8 @@ function Narasimha() {
     formDataToSend.append(
       "mahaNivedanaAmount",
       formData.selectedMahaNivedanaAmount ||
-        formData.customMahaNivedanaAmount ||
-        0
+      formData.customMahaNivedanaAmount ||
+      0
     );
     formDataToSend.append(
       "garlandSingharaSeva",
@@ -336,8 +336,8 @@ function Narasimha() {
     formDataToSend.append(
       "garlandSingharaAmount",
       formData.selectedGarlandSingharaAmount ||
-        formData.customGarlandSingharaAmount ||
-        0
+      formData.customGarlandSingharaAmount ||
+      0
     );
     formDataToSend.append(
       "mahaSankhabhisekhamSeva",
@@ -346,8 +346,8 @@ function Narasimha() {
     formDataToSend.append(
       "mahaSankhabhisekhamAmount",
       formData.selectedMahaSankhabhisekhamAmount ||
-        formData.customMahaSankhabhisekhamAmount ||
-        0
+      formData.customMahaSankhabhisekhamAmount ||
+      0
     );
     formDataToSend.append(
       "mandirAlnkarnaSeva",
@@ -356,8 +356,8 @@ function Narasimha() {
     formDataToSend.append(
       "mandirAlnkarnaAmount",
       formData.selectedMandirAlnkarnaAmount ||
-        formData.customMandirAlnkarnaAmount ||
-        0
+      formData.customMandirAlnkarnaAmount ||
+      0
     );
 
     formDataToSend.append("totalDonationAmount", totalDonationAmount);
@@ -429,9 +429,8 @@ function Narasimha() {
   };
   const EventCard = ({ Image, title, fullWidth = false }) => (
     <div
-      className={`bg-white  rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 ${
-        fullWidth ? "md:col-span-2" : ""
-      }`}
+      className={`bg-white  rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 ${fullWidth ? "md:col-span-2" : ""
+        }`}
     >
       {/* Image container - full width with increased height */}
       <div className="w-full h-64 overflow-hidden">
@@ -562,20 +561,74 @@ function Narasimha() {
             <h2 className="ramnavami-headline">
               Sri Narasimha Chaturdashi, 2025
             </h2>
-            <h2 className="ramnavami-subheadline">
-              A Grand Celebration at ISKCON Vijayawada
-            </h2>
-            <div className="ramnavami-text-container">
+
+
+            <h2 className="ramnavami-subheadline text-center">Celebrate Narasimha Chaturdashi 2025 at ISKCON Vijayawada</h2>
+            <div className="ramnavami-text-container mb-[60px]">
               <div className="ramnavami-text-content">
                 <p>
-                  Join us on Sunday,<strong> 11th May 2025</strong>, for the
-                  grand celebration of{" "}
-                  <strong> Sri Narasimha Chaturdashi</strong>, commemorating the
-                  auspicious appearance of Lord Narasimhadeva, the half-man,
-                  half-lion incarnation of Lord Vishnu. This sacred day marks
-                  the Lord's descent to protect His devotee Prahlada and
-                  annihilate the demon Hiranyakashipu, exemplifying the triumph
-                  of devotion over tyranny
+                  Experience the divine blessings of Lord Narasimha during Narasimha Chaturdashi 2025, a spiritually significant festival celebrated with devotion, vibrant rituals, and cultural richness at ISKCON Vijayawada <br /><br />
+
+                  <h3 className="text-[#c61d21]"><b>What is Narasimha Chaturdashi?</b></h3>
+                  Narasimha Chaturdashi, also known as Narasimha Jayanti, commemorates the appearance of Lord Narasimha, the fierce half-man, half-lion incarnation of Lord Vishnu. On this sacred day, Lord Narasimha protected the young devotee Prahlada and vanquished the demon Hiranyakashipu, symbolizing the victory of faith and righteousness over arrogance and evil. <br /><br />
+
+                  <h3 className="text-[#c61d21]"><b>Spiritual Significance of Narasimha Chaturdashi</b></h3>
+                  This day is highly revered by Vaishnavas worldwide. Devotees fast, chant Lord Narasimha’s holy names, engage in special pujas, and seek His divine protection and blessings. It is a powerful occasion for spiritual rejuvenation and devotion. <br /><br />
+
+                  <h3 className="text-[#c61d21]"><b>At ISKCON Vijayawada, the celebration is filled with:</b> </h3>
+                  Inspiring kirtans and bhajans <br />
+                  Special discourses on the pastimes of Lord Narasimha <br />
+                  A devotional environment that uplifts the heart and soul <br /><br />
+
+                  <h3 className="text-[#c61d21]"><b>Event Highlights – Narasimha Chaturdashi 2025 at ISKCON Vijayawada</b></h3>
+                  <b>  Be part of a spiritually uplifting day filled with devotional activities: <br />
+
+                    ✅ Abhishekam – Divine bathing of Lord Narasimha <br />
+                    ✅ Special Narasimha Puja & Homa <br />
+                    ✅ Kirtans and Bhajans by expert devotees <br />
+                    ✅ Dramas & Storytelling of Lord Narasimha’s pastimes <br />
+                    ✅ Free Prasadam Feast for all attendees <br />
+                    ✅ Spiritual Talks on Prahlada Maharaj and divine protection <br /><br />
+
+                    🕉️ Date: Join Us on 11th May 2025 <br /><br /></b>
+
+                  <h3 className="text-[#c61d21]"><b>How to Participate in Narasimha Chaturdashi 2025</b></h3>
+
+                  Everyone is welcome! You can: <br />
+                  Attend in person at ISKCON Vijayawada, Sri Jagganath Mandir <br />
+                  Volunteer and be part of the divine service <br />
+                  Sponsor pujas, homas, or prasadam in honor of Lord Narasimha <br /><br />
+
+                  <b>                  📞 Contact us at: 80068 80038 <br />
+                    🔗 Register or Sponsor Now <br /><br /></b>
+
+                  <h3 className="text-[#c61d21]"> <b>About ISKCON Vijayawada</b></h3>
+                  ISKCON Vijayawada is a thriving spiritual hub committed to spreading the message of Bhagavad-gita and Lord Krishna’s teachings. We host year-round festivals, educational programs, kirtans, and community outreach to help individuals grow in devotional life. <br /><br />
+
+                  <h3 className="text-[#c61d21]"><b>Frequently Asked Questions (FAQs)</b></h3>
+
+                  <b>Q1: What is the spiritual significance of donating for Sri Sudarshana Narasimha Maha Yajna?</b><br />
+                  A: Donating for the Maha Yajna invites divine blessings for protection, purification, and spiritual elevation. It's believed to remove obstacles and bestow peace, prosperity, and well-being to the donor and their family. <br />
+                  <b>Q2: How can I contribute to the Maha Annadaan (mass prasadam distribution)?</b><br />
+                  A: You can sponsor meals for devotees and visitors by choosing an Annadaan sponsorship package. Each contribution helps us serve sanctified food (prasadam) to thousands on this auspicious day. <br />
+                  <b>Q3: Will I receive any spiritual benefits or acknowledgment for my donation?</b><br />
+                  A: Yes, all donors will receive blessings in the yajna sankalpa (offering), along with a personalized seva certificate. Special pujas and prayers will be offered on behalf of major sponsors. <br />
+                  <b>Q4: Can I sponsor the events on behalf of someone else or for a special intention?</b><br />
+                  A: Absolutely. You may dedicate your donation in memory of a loved one, for a special wish (like health, success, or marriage), or on behalf of your family. Just mention the intention while making your donation. <br />
+                  <b>Q5: What are the different donation options and how do I make the payment?</b><br />
+                  A: We offer various seva options such as Yajna Sponsorship, Shankha Abhishekam Seva, Kirtan Seva, and Annadaan Seva. Payments can be made online via UPI, bank transfer, or credit/debit card through our secure donation portal. <br /><br />
+
+                  <h3 className="text-[#c61d21]"><b>Visit ISKCON Vijayawada This Narasimha Chaturdashi</b></h3>
+                  Celebrate Narasimha Jayanti 2025 with love, devotion, and community at ISKCON Vijayawada. Immerse yourself in the divine atmosphere and receive the powerful blessings of Lord Narasimha. <br /><br />
+                  <b>
+                    📍 Temple Address: ISKCON SRI JAGANNATH MANDIR SKEW BRIDGE, Ramalingeswara Nagar, Vijayawada, Andhra Pradesh - 520013 [insert     link to text : https://g.co/kgs/9UBEf4U] <br />
+                    📞 Phone: 80068 80038
+                  </b>
+
+
+
+
+
                 </p>
               </div>
             </div>
@@ -757,7 +810,7 @@ function Narasimha() {
                             style={{
                               backgroundColor:
                                 formData.selectedGarlandSingharaAmount ===
-                                amount
+                                  amount
                                   ? "#fac785"
                                   : "",
                               margin: "5px",
@@ -800,7 +853,7 @@ function Narasimha() {
                             style={{
                               backgroundColor:
                                 formData.selectedMahaSankhabhisekhamAmount ===
-                                amount
+                                  amount
                                   ? "#fac785"
                                   : "",
                               margin: "5px",

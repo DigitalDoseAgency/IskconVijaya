@@ -416,7 +416,7 @@ const Header = () => {
                   <span className="dropdown-item">CHANDAN YATRA</span>
                 </li>
               </NavLink>
-              
+
               <NavLink
                 to="/NarasimhaChaturdashi"
                 className="nav-link"
@@ -429,11 +429,19 @@ const Header = () => {
 
             </ul>
 
-            <NavLink to="#" className="nav-link" activeClassName="active">
-              BlOG
-            </NavLink>
 
-            {/* SAMSKARA */}
+
+            <div className="nav-item"> {/* Keep nav-item for consistent styling if it's part of a navbar */}
+            <NavLink
+              to="/blogs"
+              className="nav-link"
+              activeClassName="active" 
+            >
+              FESTIVALS {/* Or "BLOG" - Corrected the text and made it more direct */}
+            </NavLink>
+          </div>
+
+
             <button
               className="nav-link"
               type="button"
@@ -809,10 +817,32 @@ const Header = () => {
               </NavLink>
             </ul>
           </div>
-
+          {/* 
           <NavLink to="#" className="nav-link" activeClassName="active">
-            BlOG
-          </NavLink>
+            
+          </NavLink> */}
+
+
+
+          {/* {blogs} */}
+          <div className="nav-item"> {/* Keep nav-item for consistent styling if it's part of a navbar */}
+            <NavLink
+              to="/blogs"
+              className="nav-link"
+              activeClassName="active" 
+            >
+              FESTIVALS {/* Or "BLOG" - Corrected the text and made it more direct */}
+            </NavLink>
+          </div>
+
+
+
+
+
+
+
+
+
           <div className="nav-item dropdown">
             <div
               className="nav-link dropdown-toggle"
