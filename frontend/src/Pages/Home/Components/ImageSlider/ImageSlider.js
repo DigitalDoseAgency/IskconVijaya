@@ -5,6 +5,7 @@ import { NavLink } from "react-router-dom";
 import Ramnavami from "./assets/images/ramnavami.webp";
 import ChandanYatra from "./assets/images/ChandanYatraBG.webp";
 import Narasimha from "./assets/images/NARASHIMA.jpg";
+import rathYatra from "./assets/images/rathYatra.jpg";
 import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -14,10 +15,10 @@ const ImageSlider = () => {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   const slides = [
-    {
-      img: CultureCamp,
-      link: 0,
-    },
+    // {
+    //   img: CultureCamp,
+    //   link: 0,
+    // },
     {
       img: ChandanYatra,
       link: "/ChandanYatra",
@@ -25,7 +26,11 @@ const ImageSlider = () => {
     {
       img: Narasimha,
       link: "/NarasimhaChaturdashi",
-    }
+    },
+    // {
+    //   img: rathYatra,
+    //   link: "/rathyatra",
+    // }
   
     // {
     //   img: Ramnavami,

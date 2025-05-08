@@ -62,6 +62,7 @@ import SignificanceOfNarasimha from  './Pages/Blogs/SignificanceOfNarasimha/Sign
 import NityaSevaBlog from  './Pages/Blogs/NityaSevaBlog/NityaSevaBlog.jsx'
 import EkadashiImportance from  './Pages/Blogs/EkadashiImportance/EkadashiImportance.jsx'
 import Blogs from "./Pages/Blogs/Blogs.jsx";
+import RathYatra from "./Pages/Rath Yatra/RathYatra.jsx";
 
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -138,6 +139,7 @@ root.render(
           <Route path="/RamNavami" element={<RamNavami />} />
           <Route path="/ChandanYatra" element={<ChandanYatra />} />
           <Route path="/NarasimhaChaturdashi" element={<Narasimha />} />
+          <Route path="/rathyatra" element={<RathYatra />} />
 
 
 
