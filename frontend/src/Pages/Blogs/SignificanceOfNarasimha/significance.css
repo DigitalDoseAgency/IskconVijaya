@@ -3,10 +3,9 @@
   width: 100%;
   color: white;
   text-align: center;
-
 }
 
-#blog-heading{
+#blog-heading {
   margin-top: 20px;
   padding-bottom: 20px;
   font-size: 30px;
@@ -34,7 +33,9 @@
 
 .banner-img img {
   width: 100%;
-  object-fit: cover;
+  /* height: 650px; */
+  aspect-ratio: 2/3;
+  /* object-fit: cover; */
 }
 
 @media (max-width: 768px) {
@@ -43,7 +44,7 @@
     width: 100%;
     color: white;
     text-align: center;
-    height:  150px !important;
+    height: 150px !important;
   }
   .banner-img img {
     width: 300px;
@@ -55,21 +56,20 @@
   .main-section {
     width: 100% !important;
   }
-  
+
   #text-content {
     width: 100%;
   }
 
   #side-bar-section {
     width: 100%;
-   margin-left: 180px;
+    margin-left: 180px;
   }
-  #blog-heading{
+  #blog-heading {
     margin-top: 30px;
     padding-bottom: 0px;
     font-size: 20px;
   }
-  
 }
 
 @media (max-width: 400px) {
