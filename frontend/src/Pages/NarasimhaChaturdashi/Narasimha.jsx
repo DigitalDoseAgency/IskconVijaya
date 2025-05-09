@@ -618,17 +618,12 @@ function Narasimha() {
                   <b>Q5: What are the different donation options and how do I make the payment?</b><br />
                   A: We offer various seva options such as Yajna Sponsorship, Shankha Abhishekam Seva, Kirtan Seva, and Annadaan Seva. Payments can be made online via UPI, bank transfer, or credit/debit card through our secure donation portal. <br /><br />
 
-                  <h3 className="text-[#c61d21]"><b>Visit ISKCON Vijayawada This Narasimha Chaturdashi</b></h3>
+                  <h3 className="text-[#c61d21]"><br /></h3>
                   Celebrate Narasimha Jayanti 2025 with love, devotion, and community at ISKCON Vijayawada. Immerse yourself in the divine atmosphere and receive the powerful blessings of Lord Narasimha. <br /><br />
-                  <b>
-                    📍 Temple Address: ISKCON SRI JAGANNATH MANDIR SKEW BRIDGE, Ramalingeswara Nagar, Vijayawada, Andhra Pradesh - 520013 [insert     link to text : https://g.co/kgs/9UBEf4U] <br />
-                    📞 Phone: 80068 80038
-                  </b>
 
-
-
-
-
+                  📍 Temple Address: ISKCON SRI JAGANNATH MANDIR SKEW BRIDGE, Ramalingeswara Nagar, Vijayawada, Andhra Pradesh - 520013 [insert     link to text : https://g.co/kgs/9UBEf4U] <br />
+                  📞 Phone: 80068 80038
+<br /><br />
                 </p>
               </div>
             </div>

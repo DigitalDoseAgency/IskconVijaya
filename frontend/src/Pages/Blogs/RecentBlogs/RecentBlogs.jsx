@@ -35,6 +35,22 @@ const RecentBlogs = () => {
                         <button className="read-more-btn">READ MORE</button>
                     </NavLink>
                 </div>
+                <div className="recent-card">
+                    <img src={dummy1} alt="Ekadashi Importance Festival" />
+                    <h3>Ekadashi Importance</h3>
+                    <p>Every month, there is a special day known as Ekadashi that holds great importance for devotees of Lord Vishnu. Ekadashi, the 11th lunar day (both of the waxing Amavasya and waning Pournami moon phases......</p>
+                    <NavLink to="/ekadashi-importance" className="no-underline">
+                        <button className="read-more-btn">READ MORE</button>
+                    </NavLink>
+                </div>
+                <div className="recent-card">
+                    <img src={dummy1} alt="Ekadashi Importance Festival" />
+                    <h3>Ekadashi Importance</h3>
+                    <p>Every month, there is a special day known as Ekadashi that holds great importance for devotees of Lord Vishnu. Ekadashi, the 11th lunar day (both of the waxing Amavasya and waning Pournami moon phases......</p>
+                    <NavLink to="/ekadashi-importance" className="no-underline">
+                        <button className="read-more-btn">READ MORE</button>
+                    </NavLink>
+                </div>
             </div>
         </div>
     );

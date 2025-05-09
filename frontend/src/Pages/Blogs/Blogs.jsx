@@ -57,6 +57,30 @@
                                         <button id="read-more-btn">READ MORE</button>
                                     </NavLink>
                                 </div>
+                                <div id="card">
+                                    <img src={dummy1} alt="Festival" />
+                                    <h3>Ekadashi Importance</h3>
+                                    <p>Every month, there is a special day known as Ekadashi that holds great importance for devotees of Lord Vishnu...</p>
+                                    <NavLink to="/ekadashi-importance">
+                                        <button id="read-more-btn">READ MORE</button>
+                                    </NavLink>
+                                </div>
+                                <div id="card">
+                                    <img src={dummy1} alt="Festival" />
+                                    <h3>Ekadashi Importance</h3>
+                                    <p>Every month, there is a special day known as Ekadashi that holds great importance for devotees of Lord Vishnu...</p>
+                                    <NavLink to="/ekadashi-importance">
+                                        <button id="read-more-btn">READ MORE</button>
+                                    </NavLink>
+                                </div>
+                                <div id="card">
+                                    <img src={dummy1} alt="Festival" />
+                                    <h3>Ekadashi Importance</h3>
+                                    <p>Every month, there is a special day known as Ekadashi that holds great importance for devotees of Lord Vishnu...</p>
+                                    <NavLink to="/ekadashi-importance">
+                                        <button id="read-more-btn">READ MORE</button>
+                                    </NavLink>
+                                </div>
                             </div>
                         </div>
 

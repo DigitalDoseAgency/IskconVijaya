@@ -7,6 +7,12 @@ import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
 import rathYatraBanner from './assets/images/rathYatra.jpg'
 import { Helmet } from "react-helmet";
+import BannerImgDesk from "./assets/NARASHIMA.jpg";
+import img1 from "./assets/img1.jpg";
+import img2 from "./assets/img2.jpg";
+import img3 from "./assets/MahaKirtan.jpg";
+import img4 from "./assets/kathaimg3.jpg";
+import img5 from "./assets/img4.jpg";
 import './rathYatra.css'
 
 const RathYatra = () => {
@@ -15,8 +21,12 @@ const RathYatra = () => {
     }, []);
 
     const [formData, setFormData] = useState({
-        chandanSeva: false,
-        garlandSeva: false,
+        annadaanSeva: false,
+        mahaYaganSeva: false,
+        mahaNivedanaSeva: false,
+        garlandSingharaSeva: false,
+        mahaSankhabhisekhamSeva: false,
+        mandirAlnkarnaSeva: false,
 
         sevaDate: "",
         honoureeName: "",
@@ -29,11 +39,19 @@ const RathYatra = () => {
         panNumber: "",
         receiveMahaPrasadam: false,
 
-        selectedChandanSevaAmount: null,
-        selectedGarlandSevaAmount: null,
+        selectedAnnadaanAmount: false,
+        selectedMahaYaganAmount: false,
+        selectedMahaNivedanaAmount: false,
+        selectedGarlandSingharaAmount: false,
+        selectedMahaSankhabhisekhamAmount: false,
+        selectedMandirAlnkarnaAmount: false,
 
-        customChandanSevaAmount: "",
-        customGarlandSevaAmount: "",
+        customAnnadaanAmount: "",
+        customMahaYaganAmount: "",
+        customMahaNivedanaAmount: "",
+        customGarlandSingharaAmount: "",
+        customMahaSankhabhisekhamAmount: "",
+        customMandirAlnkarnaAmount: "",
 
         mahaPrasadamDetails: {
             doorNumber: "",
@@ -60,10 +78,18 @@ const RathYatra = () => {
                 [name]: type === "checkbox" ? checked : value,
             };
 
-            if (name === "customChandanSevaAmount" && value) {
-                updatedData.selectedChandanSevaAmount = parseFloat(value);
-            } else if (name === "customGarlandSevaAmount" && value) {
-                updatedData.selectedGarlandSevaAmount = parseFloat(value);
+            if (name === "customAnnadaanAmount" && value) {
+                updatedData.selectedAnnadaanAmount = parseFloat(value);
+            } else if (name === "customMahaYaganAmount" && value) {
+                updatedData.selectedMahaYaganAmount = parseFloat(value);
+            } else if (name === "customMahaNivedanaAmount" && value) {
+                updatedData.selectedMahaNivedanaAmount = parseFloat(value);
+            } else if (name === "customGarlandSingharaAmount" && value) {
+                updatedData.selectedGarlandSingharaAmount = parseFloat(value);
+            } else if (name === "customMahaSankhabhisekhamAmount" && value) {
+                updatedData.selectedMahaSankhabhisekhamAmount = parseFloat(value);
+            } else if (name === "customMandirAlnkarnaAmount" && value) {
+                updatedData.selectedMandirAlnkarnaAmount = parseFloat(value);
             }
 
             return updatedData;
@@ -83,20 +109,51 @@ const RathYatra = () => {
     const handleAmountSelect = (section, amount) => {
         setFormData((prevData) => {
             switch (section) {
-                case "chandanSeva":
+                case "annadaan":
                     return {
                         ...prevData,
-                        selectedChandanSevaAmount:
-                            prevData.selectedChandanSevaAmount === amount ? null : amount,
-                        customChandanSevaAmount: "",
+                        selectedAnnadaanAmount:
+                            prevData.selectedAnnadaanAmount === amount ? null : amount,
+                        customAnnadaanAmount: "",
                     };
-                case "garlandSeva":
+                case "MahaYagan":
                     return {
                         ...prevData,
-                        selectedGarlandSevaAmount:
-                            prevData.selectedGarlandSevaAmount === amount ? null : amount,
-                        customGarlandSevaAmount: "",
+                        selectedMahaYaganAmount:
+                            prevData.selectedMahaYaganAmount === amount ? null : amount,
+                        customMahaYaganAmount: "",
                     };
+                case "MahaNivedana":
+                    return {
+                        ...prevData,
+                        selectedMahaNivedanaAmount:
+                            prevData.selectedMahaNivedanaAmount === amount ? null : amount,
+                        customMahaNivedanaAmount: "",
+                    };
+                case "GarlandSinghara":
+                    return {
+                        ...prevData,
+                        selectedGarlandSingharaAmount:
+                            prevData.selectedGarlandSingharaAmount === amount ? null : amount,
+                        customGarlandSingharaAmount: "",
+                    };
+                case "MahaSankhabhisekham":
+                    return {
+                        ...prevData,
+                        selectedMahaSankhabhisekhamAmount:
+                            prevData.selectedMahaSankhabhisekhamAmount === amount
+                                ? null
+                                : amount,
+                        customMahaSankhabhisekhamAmount: "",
+                    };
+                case "MandirAlnkarna":
+                    return {
+                        ...prevData,
+                        selectedMandirAlnkarnaAmount:
+                            prevData.selectedMandirAlnkarnaAmount === amount ? null : amount,
+                        customMandirAlnkarnaAmount: "",
+                    };
+
                 default:
                     return prevData;
             }
@@ -118,15 +175,39 @@ const RathYatra = () => {
     };
 
     const getTotalAmount = () => {
-        const chandanSevaAmount =
-            formData.selectedChandanSevaAmount ||
-            parseFloat(formData.customChandanSevaAmount) ||
+        const annadaanAmount =
+            formData.selectedAnnadaanAmount ||
+            parseFloat(formData.customAnnadaanAmount) ||
             0;
-        const garlandSevaAmount =
-            formData.selectedGarlandSevaAmount ||
-            parseFloat(formData.customGarlandSevaAmount) ||
+        const mahaYaganAmount =
+            formData.selectedMahaYaganAmount ||
+            parseFloat(formData.customMahaYaganAmount) ||
             0;
-        return chandanSevaAmount + garlandSevaAmount;
+        const mahaNivedanaAmount =
+            formData.selectedMahaNivedanaAmount ||
+            parseFloat(formData.customMahaNivedanaAmount) ||
+            0;
+        const garlandSingharaAmount =
+            formData.selectedGarlandSingharaAmount ||
+            parseFloat(formData.customGarlandSingharaAmount) ||
+            0;
+        const mahaSankhabhisekhamAmount =
+            formData.selectedMahaSankhabhisekhamAmount ||
+            parseFloat(formData.customMahaSankhabhisekhamAmount) ||
+            0;
+        const mandirAlnkarnaAmount =
+            formData.selectedMandirAlnkarnaAmount ||
+            parseFloat(formData.customMandirAlnkarnaAmount) ||
+            0;
+
+        return (
+            annadaanAmount +
+            mahaYaganAmount +
+            mahaNivedanaAmount +
+            garlandSingharaAmount +
+            mahaSankhabhisekhamAmount +
+            mandirAlnkarnaAmount
+        );
     };
 
     const handleSubmit = async (e) => {
@@ -153,7 +234,7 @@ const RathYatra = () => {
                 key: process.env.REACT_APP_RAZORPAY_KEY_ID,
                 amount: totalAmount * 100,
                 currency: "INR",
-                name: "ISKCON Guru Purnima Donation",
+                name: "ISKCON Narasimha chaturdashi Donation",
                 description: sevaDescription,
                 order_id: order.id,
                 notes: {
@@ -226,18 +307,57 @@ const RathYatra = () => {
         // Add all fields to the form data
         formDataToSend.append("paymentStatus", paymentStatus);
 
-        formDataToSend.append("chandanSeva", formData.chandanSeva ? "Yes" : "No");
+        formDataToSend.append("annadaanSeva", formData.annadaanSeva ? "Yes" : "No");
         formDataToSend.append(
-            "chandanSevaAmount",
-            formData.selectedChandanSevaAmount ||
-            formData.customChandanSevaAmount ||
+            "annadaanAmount",
+            formData.selectedAnnadaanAmount || formData.customAnnadaanAmount || 0
+        );
+        formDataToSend.append(
+            "mahaYaganSeva",
+            formData.mahaYaganSeva ? "Yes" : "No"
+        );
+        formDataToSend.append(
+            "mahaYaganAmount",
+            formData.selectedMahaYaganAmount || formData.customMahaYaganAmount || 0
+        );
+        formDataToSend.append(
+            "mahaNivedanaSeva",
+            formData.mahaNivedanaSeva ? "Yes" : "No"
+        );
+        formDataToSend.append(
+            "mahaNivedanaAmount",
+            formData.selectedMahaNivedanaAmount ||
+            formData.customMahaNivedanaAmount ||
             0
         );
-        formDataToSend.append("garlandSeva", formData.garlandSeva ? "Yes" : "No");
         formDataToSend.append(
-            "garlandSevaAmount",
-            formData.selectedGarlandSevaAmount ||
-            formData.customGarlandSevaAmount ||
+            "garlandSingharaSeva",
+            formData.garlandSingharaSeva ? "Yes" : "No"
+        );
+        formDataToSend.append(
+            "garlandSingharaAmount",
+            formData.selectedGarlandSingharaAmount ||
+            formData.customGarlandSingharaAmount ||
+            0
+        );
+        formDataToSend.append(
+            "mahaSankhabhisekhamSeva",
+            formData.mahaSankhabhisekhamSeva ? "Yes" : "No"
+        );
+        formDataToSend.append(
+            "mahaSankhabhisekhamAmount",
+            formData.selectedMahaSankhabhisekhamAmount ||
+            formData.customMahaSankhabhisekhamAmount ||
+            0
+        );
+        formDataToSend.append(
+            "mandirAlnkarnaSeva",
+            formData.mandirAlnkarnaSeva ? "Yes" : "No"
+        );
+        formDataToSend.append(
+            "mandirAlnkarnaAmount",
+            formData.selectedMandirAlnkarnaAmount ||
+            formData.customMandirAlnkarnaAmount ||
             0
         );
 
@@ -284,7 +404,7 @@ const RathYatra = () => {
 
         try {
             const response = await fetch(
-                "https://script.google.com/macros/s/AKfycbxO7QUboSMhr3dWCv0k_gqMzBZcgP329r3Sxht_Ma19dIL8XRLtDy278bPUPi-qhw3JXQ/exec",
+                "https://script.google.com/macros/s/AKfycbzFoA7Dg-Igqgd9GqEEqK-YB4k76MTJ8nUw0HuDuEVFKyMRkrQqH03FiDVPbKetm53SJQ/exec",
                 {
                     method: "POST",
                     headers: {
@@ -308,6 +428,55 @@ const RathYatra = () => {
             return false;
         }
     };
+    const EventCard = ({ Image, title, fullWidth = false }) => (
+        <div
+            className={`bg-white  rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 ${fullWidth ? "md:col-span-2" : ""
+                }`}
+        >
+            {/* Image container - full width with increased height */}
+            <div className="w-full h-64 overflow-hidden">
+                {" "}
+                {/* Changed from h-48 to h-64 */}
+                <img src={Image} alt="" className="w-full h-full object-cover" />
+            </div>
+
+            {/* Title with red background - reduced padding */}
+            <div className="p-2 bg-[#C61D21] h-full">
+                {" "}
+                {/* Changed from p-4 to p-2 */}
+                <h3 className="text-lg font-bold text-center text-white">{title}</h3>
+            </div>
+        </div>
+    );
+
+    const eventHighlights = [
+        {
+            Image: img1,
+            title: "Puri Comes to Vijayawada",
+        },
+        {
+            Image: img2,
+            title: "Indian Book of Records Holder",
+        },
+        {
+            Image: img3,
+            title: " Global Kirtans",
+        },
+        {
+            Image: img4,
+            title: "6 km Spiritual Procession",
+        },
+        {
+            Image: img5,
+            title: "Pull the Rath",
+            fullWidth: false,
+        },
+        {
+            Image: img5,
+            title: "Authentic Jagannath Festival",
+            fullWidth: false,
+        }
+    ];
 
     useEffect(() => {
         const script = document.createElement("script");
@@ -337,32 +506,29 @@ const RathYatra = () => {
     return (
         <>
             <Helmet>
-                <title>
-                    Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred
-                    Festival
-                </title>
+                <title>Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada</title>
                 <meta
                     name="description"
-                    content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+                    content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
                 />
                 <meta
                     name="keywords"
-                    content="Chandan Yatra 2025 iskcon,  ISKCON Vijayawada, Akshaya Tritiya 2025, Lord Jagannath, Krishna festival 2025, sandalwood festival 2025, Hindu festivals, temple events, devotional celebrations, Radha Shyamsundar, ISKCON festivals, spiritual events, Vijayawada temple, Chandan Yatra 2025, ISKCON India, sandalwood festival 2025 iskcon vijayawada"
+                    content="ISKCON Vijayawada Narasimha Chaturdashi, Narasimha Chaturdashi ISKCON Vijayawada, Narasimha Jayanti ISKCON, Narasimha Chaturdashi celebrations at ISKCON Vijayawada, Narasimha Chaturdashi pooja ISKCON Vijayawada, ISKCON Vijayawada festivals, Lord Narasimha festival ISKCON, Narasimha Chaturdashi 2025 ISKCON, Narasimha Jayanti 2025 Vijayawada, Narasimha Chaturdashi puja ISKCON Vijayawada, Lord Narasimha appearance day ISKCON, Narasimha Chaturdashi ritual Vijayawada, ISKCON spiritual events Vijayawada, Narasimha Chaturdashi significance ISKCON, Narasimha avatar celebration ISKCON"
                 />
                 <meta name="robots" content="index, follow" />
                 <meta name="author" content="ISKCON Vijayawada" />
                 <meta
                     property="og:title"
-                    content="Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival"
+                    content="Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
                 />
                 <meta
                     property="og:description"
-                    content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+                    content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
                 />
                 <meta property="og:type" content="website" />
                 <meta
                     property="og:url"
-                    content="https://www.iskconvijayawada.org/ChandanYatra"
+                    content=" https://www.iskconvijayawada.org/NarasimhaChaturdashi "
                 />
                 <meta
                     property="og:image"
@@ -371,11 +537,11 @@ const RathYatra = () => {
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta
                     name="twitter:title"
-                    content="Chandan Yatra 2025 at ISKCON Vijayawada | Participate in the Sacred Festival"
+                    content="Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
                 />
                 <meta
                     name="twitter:description"
-                    content="Join ISKCON Vijayawada’s Chandan Yatra 2025 – a divine celebration where Lord Krishna is adorned with sandalwood paste. Experience bhajans, prasadam, and spiritual bliss."
+                    content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
                 />
                 <meta
                     name="twitter:image"
@@ -390,36 +556,29 @@ const RathYatra = () => {
                         loading="lazy"
                         src={rathYatraBanner}
                         alt="main Img"
-                        className="md:mt-[45px] chandanyatra-banner-img"
+                        className="ramnavami-banner-img md:mt-[45px]"
                     />
                 </div>
                 <div
-                    className="ramnavami-content-bg "
+                    className="ramnavami-content-bg"
                     style={{ backgroundImage: `url(${thirdbg})` }}
                 >
-                    <div className="ChandanYatra-section-heading">
-                        <h1 className="ChandanYatra-heading">
-                            Ratha Yatra – Soute India's Largest Cart Festival
-                        </h1>
-                        <h2 className="ChandanYatra-subheading">
-                            Join the most auspicious and spiritually uplifting celebration of the year — South India’s largest  <br /> Sri Jagannath Ratha  Yatra, brought to you by ISKCON Vijayawada this June 2025. With hearts <br />  full of devotion, we warmly invite all  the devotees and well-wishers of Lord Jagannath to  <br />participate in this grand annual festival, which will take place from  27TH  to  29TH,June, 2025.
-
-                        </h2>
-                    </div>
                     <div className="ramnavami-content">
-                        <h2 className="ramnavami-headline">Ratha Yatra 2025</h2>
-                        <h2 className="ramnavami-subheadline">
-                            A Grand Celebration at ISKCON Vijayawada
+                        <h2 className="ramnavami-headline">
+                            Ratha Yatra 2025
                         </h2>
-                        <div className="ramnavami-text-container">
-                            <div className="ramnavami-text-content ">
-                                <h3><b>Inauguration Ceremony</b></h3>
+
+
+                        <h2 className="ramnavami-subheadline text-center">A Grand Celebration at ISKCON Vijayawada</h2>
+                        <div className="ramnavami-text-container mb-[60px]">
+                            <div className="ramnavami-text-content">
+                                <h3 className="text-[#c61d21]"><b>Inauguration Ceremony</b></h3>
                                 <p>
                                     The grand event begins with <b>Ratha Puja at 11:00 AM</b> on <b>June 27, 2025</b>, at the <b>SITARA Grounds, Bhavanipuram</b>.
-                                    The Honourable <b>Chief Minister of Andhra Pradesh, Sri Nara Chandrababu Naidu</b>, will serve as the <b>Chief Guest</b>, offering ceremonial respects and inaugurating the divine procession. The opening ceremony includes <b>devotional addresses</b> and <b>cultural performances</b> by renowned artists.
+                                    The Honourable <b>Chief Minister of Andhra Pradesh, Sri Nara Chandrababu Naidu</b>, will serve as the <b>Chief Guest</b>, offering ceremonial respects and inaugurating the divine procession. The opening ceremony includes <b>devotional addresses</b> and <b>cultural performances</b> by renowned artists. <br /><br />
 
 
-                                    <h3><b>The Divine Ratha Yatra Procession</b></h3>
+                                    <h3 className="text-[#c61d21]"><b>The Divine Ratha Yatra Procession</b></h3>
                                     <p>
                                         Join in the spiritually charged <b>6 km Ratha Yatra</b> as thousands pull the magnificent chariot of Lord Jagannath through the streets of Vijayawada. <br />
                                         The grand journey will move from <b>SITARA Grounds, Bhavanipuram</b> to <b>Seethamavari Padalu, One Town</b>, accompanied by: <br /><br />
@@ -428,7 +587,7 @@ const RathYatra = () => {
                                         •  Colorful groups performing traditional dances, plays, and bhakti dramas in motion. <br />
                                     </p><br />
 
-                                    <h3><b>Rath Yatra Mela (June 27–29, 2025)</b></h3>
+                                    <h3 className="text-[#c61d21]"><b>Rath Yatra Mela (June 27–29, 2025)</b></h3>
                                     <p>
                                         📍 <b>Seethamavari Padalu, One Town, Vijayawada</b><br />
                                         Three-day devotional fair packed with spiritual experiences, cultural flavor, and family activities: <br />
@@ -439,45 +598,45 @@ const RathYatra = () => {
                                         •  <b>Vedic Science Gallery</b>: Discover ancient knowledge through modern displays. <br />
                                         •  <b>Satvic Food Court</b>: Relish Krishna prasadam from various regions of India. <br />
                                         •  <b>Photo & Experience Zones</b>: Capture memories with Jagannath-themed backdrops and devotee interaction booths.
-                                    </p>
+                                    </p><br />
 
 
-                                    <h2><b>Prasadam Distribution
-                                    </b></h2><br />
-                                    Over <b>1.2 lakh visitors</b> will receive <b>free, blessed Krishna prasadam</b> throughout the event — lovingly cooked and served by dedicated volunteers. <br />
+                                    <h3 className="text-[#c61d21]"><b>Prasadam Distribution
+                                    </b></h3><br />
+                                    Over <b>1.2 lakh visitors</b> will receive <b>free, blessed Krishna prasadam</b> throughout the event — lovingly cooked and served by dedicated volunteers. <br /><br />
 
-                                    <h3>Festival Highlights</h3>
+                                    <h3 className="text-[#c61d21]"><b>Festival Highlights</b></h3>
 
-                                    <b>🌍 Puri Comes to Vijayawada: </b>The glory of the world-famous Puri Rath Yatra recreated in South India <br />
-
-
-                                    <b>    🏆 Indian Book of Records Holder:</b> Officially certified as South India’s largest Cart Festival  <br />
+                                    •  <b>🌍 Puri Comes to Vijayawada: </b>The glory of the world-famous Puri Rath Yatra recreated in South India <br />
 
 
-
-                                    <b>🌐 Global Kirtans:</b> Musical bhakti performances from artists across 7 countries <br />
-
-
-                                    <b>🚶 6 km Spiritual Procession:</b> With an additional 1 km of cultural tableaux <br />
+                                    •  <b>    🏆 Indian Book of Records Holder:</b> Officially certified as South India’s largest Cart Festival  <br />
 
 
-                                    <b>    🧎 Pull the Rath:</b> Thousands come together to pull the Lord’s chariot and chant His names <br />
+
+                                    •  <b>🌐 Global Kirtans:</b> Musical bhakti performances from artists across 7 countries <br />
 
 
-                                   <b> 🛕 Authentic Jagannath Festival:</b> Featuring a replica Gundica Temple and complete traditional rituals <br /><br />
-                                    br
+                                    <b>•🚶 6 km Spiritual Procession:</b> With an additional 1 km of cultural tableaux <br />
+
+
+                                    <b>•    🧎 Pull the Rath:</b> Thousands come together to pull the Lord’s chariot and chant His names <br />
+
+
+                                    <b>• 🛕 Authentic Jagannath Festival:</b> Featuring a replica Gundica Temple and complete traditional rituals <br /><br />
+
 
 
 
                                     Rath Yatra Anndaan Seva <br />
-                                    Rath yatra seva opportuinaities <br /><br />
+                                    Rath yatra seva opportunities <br />
 
-                                    Bank details qr all the things <br /><br /><br />
-
-
+                                    Bank details qr all the things <br />
 
 
-                                    Rath Yatra Registrations <br /><br />
+
+
+                                    Rath Yatra Registrations <br />
 
 
                                     Be A volunteer <br />
@@ -489,126 +648,290 @@ const RathYatra = () => {
                                     Rath Pulling Registration <br />
 
                                 </p>
-
-
-
-
-                                {/* <div className="ramnavami-event-details">
-                      <p><strong>📅 Date:</strong> 6th April 2025</p>
-                      <p><strong>⏰ Time:</strong> From 9:00 AM onwards</p>
-                      <p><strong>📍 Venue:</strong> ISKCON SRI RADHA SHYAMSUNDAR MANDIR</p>
-                    </div> */}
-
-                                <h1 className="text-2xl text-center font-bold my-4">
-                                    Choose Your Special Seva & Receive Personalized Blessings!
-                                </h1>
                             </div>
                         </div>
                     </div>
 
-                    <div className="flex justify-center pb-4 px-4">
-                        <div className="justify-center md:w-[60%]">
-                            <div className="donationDetail bg-[#C61D21] py-10 px-2 rounded-3xl xl:h-full xl:p-8  xl:max-w-[1400px] w-full">
+                    <div className="xl:flex justify-between pb-4 px-4">
+                        {/* Event Highlights Cards - Left Side */}
+                        <div className="xl:w-[55%] mb-8 xl:mb-0">
+                            <h2 className="text-3xl font-bold text-center text-[#C61D21] mb-6">
+                                Festival Highlights
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {eventHighlights.map((event, index) => (
+                                    <EventCard
+                                        key={index}
+                                        Image={event.Image}
+                                        title={event.title}
+                                        fullWidth={event.fullWidth}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Donation Form - Right Side */}
+                        <div className="xl:w-[42%] xl:flex xl:justify-center xl:pt-[3.5rem] ">
+                            <div className="donationDetail bg-[#C61D21] py-10 px-2 rounded-3xl xl:h-full xl:p-8 xl:max-w-[1400px] w-full">
                                 <form onSubmit={handleSubmit} className="text-white">
                                     <h2 className="text-center text-2xl xl:text-4xl">
                                         Donation Details
                                     </h2>
 
                                     <div className="innerForm sevaContainer">
-                                        {/* Chandan Seva */}
                                         <label>
                                             <input
                                                 type="checkbox"
-                                                name="chandanSeva"
-                                                checked={formData.chandanSeva}
+                                                name="annadaanSeva"
+                                                checked={formData.annadaanSeva}
                                                 onChange={handleInputChange}
                                                 style={{ accentColor: "blue" }}
                                             />
-                                            Chandan Seva
+                                            Annadaan Seva
                                         </label>
-                                        {formData.chandanSeva && (
-                                            <>
-                                                <div className="grid grid-cols-2 -mt-4">
-                                                    {[
-                                                        { money: 501, text: "One Bowl, One Blessing" },
-                                                        { money: 11000, text: "Complete Chandan Seva" },
-                                                    ].map((amount) => (
-                                                        <button
-                                                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
-                                                            type="button"
-                                                            key={amount.money}
-                                                            onClick={() =>
-                                                                handleAmountSelect("chandanSeva", amount.money)
-                                                            }
-                                                            style={{
-                                                                backgroundColor:
-                                                                    formData.selectedChandanSevaAmount ===
-                                                                        amount.money
-                                                                        ? "#fac785"
-                                                                        : "",
-                                                                margin: "5px",
-                                                            }}
-                                                        >
-                                                            ₹ {amount.money.toLocaleString("en-IN")}/-{" "}
-                                                            {amount.text}
-                                                        </button>
-                                                    ))}
-                                                    <input
-                                                        type="number"
-                                                        name="customChandanSevaAmount"
-                                                        placeholder="₹ Enter Amount"
-                                                        value={formData.customChandanSevaAmount || ""}
-                                                        onChange={handleInputChange}
-                                                        className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
-                                                    />
-                                                </div>
-                                            </>
+                                        {formData.annadaanSeva && (
+                                            <div className="grid grid-cols-2 -mt-4">
+                                                {[5000, 3500, 2000, 1000].map((amount) => (
+                                                    <button
+                                                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                                                        type="button"
+                                                        key={amount}
+                                                        onClick={() =>
+                                                            handleAmountSelect("annadaan", amount)
+                                                        }
+                                                        style={{
+                                                            backgroundColor:
+                                                                formData.selectedAnnadaanAmount === amount
+                                                                    ? "#fac785"
+                                                                    : "",
+                                                            margin: "5px",
+                                                        }}
+                                                    >
+                                                        ₹ {amount.toLocaleString("en-IN")}
+                                                    </button>
+                                                ))}
+                                                <input
+                                                    type="number"
+                                                    name="customAnnadaanAmount"
+                                                    placeholder="₹ Enter Amount"
+                                                    value={formData.customAnnadaanAmount || ""}
+                                                    onChange={handleInputChange}
+                                                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                                                />
+                                            </div>
                                         )}
 
-                                        {/* Garland Seva */}
                                         <label>
                                             <input
                                                 type="checkbox"
-                                                name="garlandSeva"
-                                                checked={formData.garlandSeva}
+                                                name="mahaYaganSeva"
+                                                checked={formData.mahaYaganSeva}
                                                 onChange={handleInputChange}
                                                 style={{ accentColor: "blue" }}
                                             />
-                                            Garland Seva
+                                            Maha Yagan Seva
                                         </label>
-                                        {formData.garlandSeva && (
-                                            <>
-                                                <div className="grid grid-cols-2 -mt-4">
-                                                    {[2000].map((amount) => (
-                                                        <button
-                                                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
-                                                            type="button"
-                                                            key={amount}
-                                                            onClick={() =>
-                                                                handleAmountSelect("garlandSeva", amount)
-                                                            }
-                                                            style={{
-                                                                backgroundColor:
-                                                                    formData.selectedGarlandSevaAmount === amount
-                                                                        ? "#fac785"
-                                                                        : "",
-                                                                margin: "5px",
-                                                            }}
-                                                        >
-                                                            ₹ {amount.toLocaleString("en-IN")}/- "Garland of
-                                                            Grace"
-                                                        </button>
-                                                    ))}
-                                                    <input
-                                                        type="number"
-                                                        name="customGarlandSevaAmount"
-                                                        placeholder="₹ Enter Amount"
-                                                        value={formData.customGarlandSevaAmount || ""}
-                                                        onChange={handleInputChange}
-                                                        className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
-                                                    />
-                                                </div>
-                                            </>
+                                        {formData.mahaYaganSeva && (
+                                            <div className="grid grid-cols-2 -mt-4">
+                                                {[15000, 10000, 5000, 2116].map((amount) => (
+                                                    <button
+                                                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                                                        type="button"
+                                                        key={amount}
+                                                        onClick={() =>
+                                                            handleAmountSelect("MahaYagan", amount)
+                                                        }
+                                                        style={{
+                                                            backgroundColor:
+                                                                formData.selectedMahaYaganAmount === amount
+                                                                    ? "#fac785"
+                                                                    : "",
+                                                            margin: "5px",
+                                                        }}
+                                                    >
+                                                        ₹ {amount.toLocaleString("en-IN")}
+                                                    </button>
+                                                ))}
+                                                <input
+                                                    type="number"
+                                                    name="customMahaYaganAmount"
+                                                    placeholder="₹ Enter Amount"
+                                                    value={formData.customMahaYaganAmount || ""}
+                                                    onChange={handleInputChange}
+                                                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                                                />
+                                            </div>
+                                        )}
+
+                                        <label>
+                                            <input
+                                                type="checkbox"
+                                                name="mahaNivedanaSeva"
+                                                checked={formData.mahaNivedanaSeva}
+                                                onChange={handleInputChange}
+                                                style={{ accentColor: "blue" }}
+                                            />
+                                            Maha Nivedana Seva
+                                        </label>
+                                        {formData.mahaNivedanaSeva && (
+                                            <div className="grid grid-cols-2 -mt-4">
+                                                {[8000, 4000, 2000, 1000].map((amount) => (
+                                                    <button
+                                                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                                                        type="button"
+                                                        key={amount}
+                                                        onClick={() =>
+                                                            handleAmountSelect("MahaNivedana", amount)
+                                                        }
+                                                        style={{
+                                                            backgroundColor:
+                                                                formData.selectedMahaNivedanaAmount === amount
+                                                                    ? "#fac785"
+                                                                    : "",
+                                                            margin: "5px",
+                                                        }}
+                                                    >
+                                                        ₹ {amount.toLocaleString("en-IN")}
+                                                    </button>
+                                                ))}
+                                                <input
+                                                    type="number"
+                                                    name="customMahaNivedanaAmount"
+                                                    placeholder="₹ Enter Amount"
+                                                    value={formData.customMahaNivedanaAmount || ""}
+                                                    onChange={handleInputChange}
+                                                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                                                />
+                                            </div>
+                                        )}
+
+                                        <label>
+                                            <input
+                                                type="checkbox"
+                                                name="garlandSingharaSeva"
+                                                checked={formData.garlandSingharaSeva}
+                                                onChange={handleInputChange}
+                                                style={{ accentColor: "blue" }}
+                                            />
+                                            Garland Singhara Seva
+                                        </label>
+                                        {formData.garlandSingharaSeva && (
+                                            <div className="grid grid-cols-2 -mt-4">
+                                                {[5000, 3000, 2000, 1000].map((amount) => (
+                                                    <button
+                                                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                                                        type="button"
+                                                        key={amount}
+                                                        onClick={() =>
+                                                            handleAmountSelect("GarlandSinghara", amount)
+                                                        }
+                                                        style={{
+                                                            backgroundColor:
+                                                                formData.selectedGarlandSingharaAmount ===
+                                                                    amount
+                                                                    ? "#fac785"
+                                                                    : "",
+                                                            margin: "5px",
+                                                        }}
+                                                    >
+                                                        ₹ {amount.toLocaleString("en-IN")}
+                                                    </button>
+                                                ))}
+                                                <input
+                                                    type="number"
+                                                    name="customGarlandSingharaAmount"
+                                                    placeholder="₹ Enter Amount"
+                                                    value={formData.customGarlandSingharaAmount || ""}
+                                                    onChange={handleInputChange}
+                                                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                                                />
+                                            </div>
+                                        )}
+
+                                        <label>
+                                            <input
+                                                type="checkbox"
+                                                name="mahaSankhabhisekhamSeva"
+                                                checked={formData.mahaSankhabhisekhamSeva}
+                                                onChange={handleInputChange}
+                                                style={{ accentColor: "blue" }}
+                                            />
+                                            Maha Sankhabhisekham Seva
+                                        </label>
+                                        {formData.mahaSankhabhisekhamSeva && (
+                                            <div className="grid grid-cols-2 -mt-4">
+                                                {[8000, 4000, 2000, 1000].map((amount) => (
+                                                    <button
+                                                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                                                        type="button"
+                                                        key={amount}
+                                                        onClick={() =>
+                                                            handleAmountSelect("MahaSankhabhisekham", amount)
+                                                        }
+                                                        style={{
+                                                            backgroundColor:
+                                                                formData.selectedMahaSankhabhisekhamAmount ===
+                                                                    amount
+                                                                    ? "#fac785"
+                                                                    : "",
+                                                            margin: "5px",
+                                                        }}
+                                                    >
+                                                        ₹ {amount.toLocaleString("en-IN")}
+                                                    </button>
+                                                ))}
+                                                <input
+                                                    type="number"
+                                                    name="customMahaSankhabhisekhamAmount"
+                                                    placeholder="₹ Enter Amount"
+                                                    value={formData.customMahaSankhabhisekhamAmount || ""}
+                                                    onChange={handleInputChange}
+                                                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                                                />
+                                            </div>
+                                        )}
+
+                                        <label>
+                                            <input
+                                                type="checkbox"
+                                                name="mandirAlnkarnaSeva"
+                                                checked={formData.mandirAlnkarnaSeva}
+                                                onChange={handleInputChange}
+                                                style={{ accentColor: "blue" }}
+                                            />
+                                            Mandir Alnkarna Seva
+                                        </label>
+
+                                        {formData.mandirAlnkarnaSeva && (
+                                            <div className="grid grid-cols-2 -mt-4">
+                                                {[5000, 3000, 2000, 1000].map((amount) => (
+                                                    <button
+                                                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                                                        type="button"
+                                                        key={amount}
+                                                        onClick={() =>
+                                                            handleAmountSelect("MandirAlnkarna", amount)
+                                                        }
+                                                        style={{
+                                                            backgroundColor:
+                                                                formData.selectedMandirAlnkarnaAmount === amount
+                                                                    ? "#fac785"
+                                                                    : "",
+                                                            margin: "5px",
+                                                        }}
+                                                    >
+                                                        ₹ {amount.toLocaleString("en-IN")}
+                                                    </button>
+                                                ))}
+                                                <input
+                                                    type="number"
+                                                    name="customMandirAlnkarnaAmount"
+                                                    placeholder="₹ Enter Amount"
+                                                    value={formData.customMandirAlnkarnaAmount || ""}
+                                                    onChange={handleInputChange}
+                                                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                                                />
+                                            </div>
                                         )}
                                     </div>
 
@@ -1003,9 +1326,24 @@ const RathYatra = () => {
                             </div>
                         </div>
                     </div>
+
+                    <div className="mx-2 mt-4 md:mt-0">
+                        <div className="text-left md:mx-44 pb-10">
+                            <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
+                                Note:
+                            </h2>
+                            <p className="md:text-2xl  text-base text-black w-full text-justify font-semibold">
+                                Donors contributing <span className="text-red"> ₹2,116 </span>
+                                or more will be specially invited to sit in the sacred Sri
+                                Sudarshana Narasimha Maha Yajna — with options to participate
+                                both onsite at the temple or virtually from home
+                            </p>
+                        </div>
+                    </div>
+
                     {/* donation Through Bank */}
                     <div className="mx-2">
-                        <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
+                        <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-1 justify-center items-center  overflow-hidden">
                             <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                                 Donation Through Bank (NEFT/RTGS){" "}
                             </h2>
@@ -1079,7 +1417,7 @@ const RathYatra = () => {
                     </div>
 
                     {/* UPI Payment */}
-                    <div className="mx-2">
+                    <div className="mx-2 ">
                         <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
                             <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                                 Donate Through UPI
@@ -1135,4 +1473,3 @@ const RathYatra = () => {
 }
 
 export default RathYatra;
-
