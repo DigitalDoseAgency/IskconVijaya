@@ -4,167 +4,257 @@
   xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://www.iskconvijayawada.org/</loc>
-    <lastmod>2025-04-09T10:53:47.665Z</lastmod>
-    <priority>1.00</priority>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
-
-
   <url>
     <loc>https://www.iskconvijayawada.org/about</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/founder</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/philosophy</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/mission</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/more-about-iskcon</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/api/payment/create-order</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/api/payment/verify-payment</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/nitya-seva</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/GauSeva</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/MahaKumbhMela</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/Arti</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/SaturdaySatsang</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/SundayFeast</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/srilanka-ramayana-yatra</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/LifeMembership</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/GauSeva</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/food-for-life</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/BhaktiSastri</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/BhaktiVriksha</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/YouthSeminar</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/live</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/youth</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/YouthSeminar/register</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/events</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/GitaForYou</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/GopalaFunSchool</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/Counselling</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/SocialWork</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/CorporateProgrammes</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/policies-usage</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/kirtan-booking</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/yagna-booking</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/festival</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/courses</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/HowToReach</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/QuickDonate</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/donation-temp</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/gita4You</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/anniversary</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/GauraPurnima</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/VaikuntaEkadashi</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/MahaKumbhMela</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/donation-temp</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/anniversary</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/BhaktiSastri</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/gita4You</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/GauraPurnima</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/JointheFamily</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/CorporateProgrammes</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/RamNavami</loc>
-
-  </url>
-  <url>
-    <loc>https://www.iskconvijayawada.org/StepsToBhakti</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/HD-Photos-Videos</loc>
-
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/StepsToBhakti</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/ChandanYatra</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.iskconvijayawada.org/NarasimhaChaturdashi</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/blogs</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/significance-of-narasimha</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/nitya-seva-blog</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iskconvijayawada.org/ekadashi-importance</loc>
+    <lastmod>2025-05-09T13:37:40+01:00</lastmod>
+    <priority>1.0</priority>
   </url>
 </urlset>
