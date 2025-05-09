@@ -2918,7 +2918,7 @@ export default function BhaktiStepsPage() {
                     disabled={isSubmitting}
 
                   >
-                   {isSubmitting ? "Submitting..." : "Submit"}
+                   {isSubmitting ? "Submitting....." : "Submit"}
                   </button>
                 </form>
               </div>
