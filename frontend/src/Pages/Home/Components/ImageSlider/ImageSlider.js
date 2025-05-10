@@ -27,10 +27,10 @@ const ImageSlider = () => {
       img: Narasimha,
       link: "/NarasimhaChaturdashi",
     },
-    {
-      img: rathYatra,
-      link: "/rathyatra",
-    }
+    // {
+    //   img: rathYatra,
+    //   link: "/rathyatra",
+    // },
   
     // {
     //   img: Ramnavami,
