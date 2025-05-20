@@ -1,4 +1,4 @@
-.slider-container {
+  .slider-container {
   width: 100%;
   overflow: hidden;
   margin: 0;
@@ -29,5 +29,6 @@
 @media (max-width: 768px) {
   .slider-image-1 {
     width: 95%;
-  }
+  } 
 }
+     
