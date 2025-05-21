@@ -8,17 +8,19 @@ import barcode2 from "./assets/barcode2.webp";
 import rathYatraBanner from './assets/images/RathY.jpeg'
 import { Helmet } from "react-helmet";
 import BannerImgDesk from "./assets/NARASHIMA.jpg";
-import img1 from "./assets/img1.jpg";
-import img2 from "./assets/img2.jpg";
-import img3 from "./assets/MahaKirtan.jpg";
-import img4 from "./assets/kathaimg3.jpg";
-import img5 from "./assets/img4.jpg";
+import img1 from "./assets/images/festival1.png";
+import img2 from "./assets/images/festival2.png";
+import img3 from "./assets/images/festival3.png";
+import img4 from "./assets/images/festival4.png";
+import img5 from "./assets/images/festival5.png";
+import img6 from "./assets/images/festival6.png";
+
 import './rathYatra.css'
 
 const RathYatra = () => {
-    // useEffect(() => {
-    //     window.scrollTo(0, 0);
-    // }, []);
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
     const [formData, setFormData] = useState({
         annadaanSeva: false,
@@ -508,7 +510,7 @@ const RathYatra = () => {
             fullWidth: false,
         },
         {
-            Image: img5,
+            Image: img6,
             title: "Authentic Jagannath Festival",
             fullWidth: false,
         }
@@ -646,28 +648,6 @@ const RathYatra = () => {
                                     <h3 className="text-[#c61d21]"><b>Prasadam Distribution
                                     </b></h3>
                                     Over <b>1.2 lakh visitors</b> will receive <b>free, blessed Krishna prasadam</b> throughout the event — lovingly cooked and served by dedicated volunteers. <br /><br />
-
-                                    <h3 className="text-[#c61d21]"><b>Festival Highlights</b></h3>
-
-                                    •  <b>🌍 Puri Comes to Vijayawada: </b>The glory of the world-famous Puri Rath Yatra recreated in South India <br />
-
-
-                                    •  <b>    🏆 Indian Book of Records Holder:</b> Officially certified as South India’s largest Cart Festival  <br />
-
-
-
-                                    •  <b>🌐 Global Kirtans:</b> Musical bhakti performances from artists across 7 countries <br />
-
-
-                                    <b>•🚶 6 km Spiritual Procession:</b> With an additional 1 km of cultural tableaux <br />
-
-
-                                    <b>•    🧎 Pull the Rath:</b> Thousands come together to pull the Lord’s chariot and chant His names <br />
-
-
-                                    <b>• 🛕 Authentic Jagannath Festival:</b> Featuring a replica Gundica Temple and complete traditional rituals <br /><br />
-
-
 
                                     <h3 className="text-[#c61d21]"><b>Rath Yatra Mela (June 27–29, 2025)</b></h3>
                                     <p>
