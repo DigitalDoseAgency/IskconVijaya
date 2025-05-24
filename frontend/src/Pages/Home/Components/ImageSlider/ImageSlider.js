@@ -19,14 +19,14 @@ const ImageSlider = () => {
     //   img: CultureCamp,
     //   link: 0,
     // },
-    {
-      img: ChandanYatra,
-      link: "/ChandanYatra",
-    },
-    {
-      img: Narasimha,
-      link: "/NarasimhaChaturdashi",
-    },
+    // {
+    //   img: ChandanYatra,
+    //   link: "/ChandanYatra",
+    // },
+    // {
+    //   img: Narasimha,
+    //   link: "/NarasimhaChaturdashi",
+    // },
     {
       img: rathYatra,
       link: "/rathyatra",
@@ -66,7 +66,7 @@ const ImageSlider = () => {
   };
 
   return (
-    <div className="relative w-full mx-auto overflow-hidden max-h-full">
+    <div className="relative w-full mx-auto overflow-hidden md:h-[900px]">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -75,8 +75,9 @@ const ImageSlider = () => {
               : "opacity-0 absolute inset-0 -z-10"
             }`}
         >
-          <Link to={slide.link} className="block w-full">
-            <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/8]">
+          <Link to={slide.link} className="block w-full md:h-[900px]">
+            <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] md:h-[900px]"> 
+             {/* {lg:aspect-[16/8] } */}
               <img
                 loading="lazy"
                 decoding="async"
@@ -89,7 +90,7 @@ const ImageSlider = () => {
           </Link>
         </div>
       ))}
-      <button
+      {/* <button
         onClick={prevSlide}
         className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
                  hover:bg-black/70 transition-colors duration-300 z-20"
@@ -131,7 +132,7 @@ const ImageSlider = () => {
             d="M9 5l7 7-7 7"
           />
         </svg>
-      </button>
+      </button> */}
       {/* Slide Indicators */}
       <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
         {slides.map((_, index) => (

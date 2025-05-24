@@ -14,13 +14,25 @@ import img3 from "./assets/images/festival3.png";
 import img4 from "./assets/images/festival4.png";
 import img5 from "./assets/images/festival5.png";
 import img6 from "./assets/images/festival6.png";
+import RYMainHeading from "./assets/images/RYMainHeading.png";
+import mainheading from "./assets/images/rathYatraHeading.png";
+import Ecstatic from "./assets/images/Ecstatic.jpeg";
+import beAvolenter from "./assets/images/beAvolenter.jpeg";
+import performance from "./assets/images/Traditional Performances.jpeg";
+import Parade from "./assets/images/Parade.jpeg";
+import chappanBhog from "./assets/images/chappanBhog.jpeg";
+import AithenticFestival from "./assets/images/authantic jagnanth faestival.jpeg";
+import marchandise from "./assets/images/marchandise.jpeg";
+import pullRath from "./assets/images/pull-the-rath.jpeg";
+import { PiFlowerLotus } from "react-icons/pi";
+
 
 import './rathYatra.css'
 
 const RathYatra = () => {
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, []);
+    // useEffect(() => {
+    //     window.scrollTo(0, 0);
+    // }, []);
 
     const [formData, setFormData] = useState({
         annadaanSeva: false,
@@ -272,7 +284,7 @@ const RathYatra = () => {
                 key: process.env.REACT_APP_RAZORPAY_KEY_ID,
                 amount: totalAmount * 100,
                 currency: "INR",
-                name: "ISKCON Narasimha chaturdashi Donation",
+                name: "ISKCON Amaravati Rath Yatra Donation",
                 description: sevaDescription,
                 order_id: order.id,
                 notes: {
@@ -497,7 +509,7 @@ const RathYatra = () => {
             title: "Indian Book of Records Holder",
         },
         {
-            Image: img3,
+            Image: Ecstatic,
             title: " Global Kirtans",
         },
         {
@@ -505,12 +517,12 @@ const RathYatra = () => {
             title: "6 km Spiritual Procession",
         },
         {
-            Image: img5,
+            Image: pullRath,
             title: "Pull the Rath",
             fullWidth: false,
         },
         {
-            Image: img6,
+            Image: AithenticFestival,
             title: "Authentic Jagannath Festival",
             fullWidth: false,
         }
@@ -598,24 +610,23 @@ const RathYatra = () => {
                     />
                 </div>
                 <div
-                    className="ramnavami-content-bg pb-[60px]"
-                    style={{ backgroundImage: `url(${thirdbg})` }}
+                    className="ramnavami-content-bg pb-[60px] flex justify-center flex-col items-center"
+                // style={{ backgroundImage: `url(${thirdbg})` }}
                 >
-                    <div className="ramnavami-content">
-                        <h2 className="ramnavami-headline">
-                            Ratha Yatra 2025
-                        </h2>
-
-
-                        <h2 className="ramnavami-subheadline text-center">A Grand Celebration at ISKCON Vijayawada</h2>
+                           <img src={RYMainHeading} alt="RYMainHeading" className="mt-5 md:w-[35%] w-[200px] "/>
+                    <div className="ramnavami-content mt-16   ">
+                        <span className="flex justify-center items-center gap-4">
+                        </span>
+                        {/* <h2 className="ramnavami-subheadline text-center">A Grand Celebration at ISKCON Vijayawada</h2> */}
                         <div className="ramnavami-text-container mb-[60px]">
                             <div className="ramnavami-text-content">
+                                <h2 className=" font-bold text-[#c61d21] "><i>A Grand Celebration at ISKCON Vijayawada</i></h2>
                                 <h3 className="text-[#c61d21]"><b>Jagannath Rath Yatra 2025 in Vijayawada – Organized by ISKCON</b></h3>
 
 
-                                <p>Join the most auspicious and spiritually uplifting celebration of the year — <b>South India’s largest Jagannath Rath Yatra 2025</b>, brought to you by <a href="https://www.iskconvijayawada.org/"> <b>ISKCON Vijayawada</b></a> this June. Recognized as a grand <b>chariot festival of Lord Jagannath</b>, this annual event invites devotees to immerse themselves in deep devotion and celebration. <br /><br />
+                                <p>Join the most auspicious and spiritually uplifting celebration of the year — <b>South India’s largest Jagannath Rath Yatra 2025</b>, brought to you by <a className="no-underline" href="https://www.iskconvijayawada.org/"> <b>ISKCON Vijayawada</b></a> this June. Recognized as a grand <b>chariot festival of Lord Jagannath</b>, this annual event invites devotees to immerse themselves in deep devotion and celebration. <br />
 
-                                    With hearts full of love for the Lord, we warmly invite all devotees and well-wishers to <b>participate in Rath Yatra Vijayawada</b>, a highlight among <b>devotional festivals in Vijayawada</b>. The <b>Jagannath Rath Yatra ISKCON temple</b> event will be celebrated with traditional splendor and spiritual enthusiasm from <b>27th to 29th June, 2025</b>
+                                    <p className="mt-2">With hearts full of love for the Lord, we warmly invite all devotees and well-wishers to <b>participate in Rath Yatra Vijayawada</b>, a highlight among <b>devotional festivals in Vijayawada</b>. The <b>Jagannath Rath Yatra ISKCON temple</b> event will be celebrated with traditional splendor and spiritual enthusiasm from <b>27th to 29th June, 2025</b></p>
 
                                 </p>
 
@@ -624,9 +635,9 @@ const RathYatra = () => {
                                 <h3 className="text-[#c61d21]"><b>Inauguration Ceremony of Jagannath Rath Yatra by Hon’ble Chief Minister</b></h3>
                                 <p>
                                     The grand event begins with <b>Ratha Puja at 11:00 AM</b> on <b>June 27, 2025</b>, at the <b>SITARA Grounds, Bhavanipuram</b>.as part of the <b>ISKCON Rath Yatra procession Vijayawada</b>.
-                                    The Honourable <b>Chief Minister of Andhra Pradesh, Sri Nara Chandrababu Naidu</b>, will serve as the <b>Chief Guest</b>, offering ceremonial respects and inaugurating the <b>divine Lord Jagannath Yatra</b>. <br /><br />
+                                    The Honourable <b>Chief Minister of Andhra Pradesh, Sri Nara Chandrababu Naidu</b>, will serve as the <b>Chief Guest</b>, offering ceremonial respects and inaugurating the <b>divine Lord Jagannath Yatra</b>. <br />
 
-                                    <b>The Jagannath Rath Yatra Vijayawada</b> opening ceremony will also include <b>devotional addresses, cultural performances by renowned artists</b>, and <b>spiritual discourses</b> that emphasize the <b>significance of Jagannath Rath Yatra</b> in the Vaishnava tradition. Join thousands of devotees in celebrating this sacred journey and receive the mercy of <b>Lord Jagannath</b>. <br /><br />
+                                    <p className="mt-2">  <b>The Jagannath Rath Yatra Vijayawada</b> opening ceremony will also include <b>devotional addresses, cultural performances by renowned artists</b>, and <b>spiritual discourses</b> that emphasize the <b>significance of Jagannath Rath Yatra</b> in the Vaishnava tradition. Join thousands of devotees in celebrating this sacred journey and receive the mercy of <b>Lord Jagannath</b>. <br /></p>
 
 
 
@@ -638,29 +649,75 @@ const RathYatra = () => {
                                     <p>
                                         Join in the spiritually charged <b>6 km Ratha Yatra</b> as thousands pull the magnificent chariot of Lord Jagannath through the streets of Vijayawada. <br />
                                         The grand journey will move from <b>SITARA Grounds, Bhavanipuram</b> to <b>Seethamavari Padalu, One Town</b>, accompanied by: <br /><br />
-                                        •  <b>Ecstatic kirtans</b>, traditional drumming, and Vedic chants. <br /><br />
+                                        {/*                                        
+cards */}
+                                        {/* •  <b>Ecstatic kirtans</b>, traditional drumming, and Vedic chants. <br /><br />
                                         •  A stunning <b>1 km-long cultural tableau parade</b> showcasing Vedic epics, regional  <br />traditions, and devotional themes. <br /><br />
-                                        •  Colorful groups performing traditional dances, plays, and bhakti dramas in motion. <br />
+                                        •  Colorful groups performing traditional dances, plays, and bhakti dramas in motion. <br /> */}
+
+                                        <div className="card-grid">
+                                            <div className="card">
+                                                <div className="card-image">
+                                                    <img src={Ecstatic} alt="Ecstatic Kirtans" />
+                                                </div>
+                                                <div className="card-content" style={{color:"white"}}>
+                                                    <h3>Ecstatic Kirtans & Chants</h3>
+                                                    <p >
+                                                        Experience the bliss of ecstatic kirtans, traditional drumming, and
+                                                        Vedic chants.
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div className="card">
+                                                <div className="card-image">
+                                                    <img src={Parade} alt="Cultural Tableau Parade" />
+                                                </div>
+                                                <div className="card-content">
+                                                    <h3>Cultural Tableau Parade</h3>
+                                                    <p>
+                                                        Witness a stunning cultural tableau parade showcasing Vedic epics
+                                                        and regional traditions.
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div className="card">
+                                                <div className="card-image">
+                                                    <img src={performance} alt="Traditional Performances" />
+                                                </div>
+                                                <div className="card-content">
+                                                    <h3>Traditional Performances</h3>
+                                                    <p>
+                                                        Enjoy colorful groups performing traditional dances, plays, and
+                                                        bhakti dramas.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
                                     </p><br />
 
 
 
-                                    <h3 className="text-[#c61d21]"><b>Prasadam Distribution
-                                    </b></h3>
-                                    Over <b>1.2 lakh visitors</b> will receive <b>free, blessed Krishna prasadam</b> throughout the event — lovingly cooked and served by dedicated volunteers. <br /><br />
+
 
                                     <h3 className="text-[#c61d21]"><b>Rath Yatra Mela (June 27–29, 2025)</b></h3>
                                     <p>
                                         📍 <b>Seethamavari Padalu, One Town, Vijayawada</b><br />
                                         Three-day devotional fair packed with spiritual experiences, cultural flavor, and family activities: <br />
-                                        •  <b>20+ Stalls</b>: Devotional books, Jagannath souvenirs, traditional crafts.  <br />
-                                        •  <b>Main Stage Performances</b>: Classical music & dance, dramas, international kirtans. <br />
-                                        •  <b>Bhagavad Gita Pavilion</b>: Spiritual exhibitions, meditation booths, and Gita teachings. <br />
-                                        •  <b>Kids' Zone</b>: Art contests, storytelling, fun games, and puppet shows. <br />
-                                        •  <b>Vedic Science Gallery</b>: Discover ancient knowledge through modern displays. <br />
-                                        •  <b>Satvic Food Court</b>: Relish Krishna prasadam from various regions of India. <br />
-                                        •  <b>Photo & Experience Zones</b>: Capture memories with Jagannath-themed backdrops and devotee interaction booths.
+                                        <b>20+ Stalls</b>: Devotional books, Jagannath souvenirs, traditional crafts.  <br />
+                                        <b>Main Stage Performances</b>: Classical music & dance, dramas, international kirtans. <br />
+                                        <b>Bhagavad Gita Pavilion</b>: Spiritual exhibitions, meditation booths, and Gita teachings. <br />
+                                        <b>Kids' Zone</b>: Art contests, storytelling, fun games, and puppet shows. <br />
+                                        <b>Vedic Science Gallery</b>: Discover ancient knowledge through modern displays. <br />
+                                        <b>Satvic Food Court</b>: Relish Krishna prasadam from various regions of India. <br />
+                                        <b>Photo & Experience Zones</b>: Capture memories with Jagannath-themed backdrops and devotee interaction booths.
                                     </p><br />
+                                    <h3 className="text-[#c61d21]"><b>Prasadam Distribution
+                                    </b></h3>
+                                    Over <b>1.2 lakh visitors</b> will receive <b>free, blessed Krishna prasadam</b> throughout the event — lovingly cooked and served by dedicated volunteers.
                                 </p>
                             </div>
                         </div>
@@ -688,7 +745,7 @@ const RathYatra = () => {
                                 </p>
                             </div>
                         </div>
-                        <h2 className="ramnavami-subheadline text-center">DAY 2 AND DAY 3 (28th - 29th JUNE)</h2>
+                        {/* <h2 className="ramnavami-subheadline text-center">DAY 2 AND DAY 3 (28th - 29th JUNE)</h2>
                         <div className="ramnavami-text-container mb-[60px]">
                             <div className="ramnavami-text-content">
                                 <h3 className="text-[#c61d21]"><b>RATH YATRA MELA EXHIBITION</b></h3>
@@ -703,7 +760,7 @@ const RathYatra = () => {
                                 </p>
                                 <h3 className="text-[#c61d21]"><b>Special Attraction: Musical Fest by devotees from 7 different countries.</b></h3>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
 
 
@@ -744,129 +801,129 @@ const RathYatra = () => {
 
 
                                     <div className="innerForm sevaContainer">
-<div>
-    <label className="block">
-        <input
-            type="checkbox"
-            name="annadaanSeva"
-            checked={formData.annadaanSeva}
-            onChange={handleInputChange}
-            style={{ accentColor: "blue" }}
-        />
-        RATH YATRA ANNDAAN SEVA
-    </label>
-    {formData.annadaanSeva && (
-        <div className="flex flex-col gap-2 mt-3 ml-4">
-            <label className="flex items-center gap-2">
-                <input
-                    type="checkbox"
-                    name="isFullPlateChecked"
-                    checked={formData.isFullPlateChecked}
-                    onChange={handleInputChange}
-                    style={{ accentColor: "blue" }}
-                />
-                <button
-                    className="font-semibold py-0 px-3 bg-[#F9E7D0] rounded-md text-black text-left w-full "
-                    type="button"
-                    onClick={() => handleInputChange({ target: { name: 'isFullPlateChecked', value: !formData.isFullPlateChecked } })}
-                >
-                    FULL PLATE PRASADAM VITARANA SEVA
-                </button>
-            </label>
+                                        <div>
+                                            <label className="block">
+                                                <input
+                                                    type="checkbox"
+                                                    name="annadaanSeva"
+                                                    checked={formData.annadaanSeva}
+                                                    onChange={handleInputChange}
+                                                    style={{ accentColor: "blue" }}
+                                                />
+                                                RATH YATRA ANNDAAN SEVA
+                                            </label>
+                                            {formData.annadaanSeva && (
+                                                <div className="flex flex-col gap-2 mt-3 ml-4">
+                                                    <label className="flex items-center gap-2">
+                                                        <input
+                                                            type="checkbox"
+                                                            name="isFullPlateChecked"
+                                                            checked={formData.isFullPlateChecked}
+                                                            onChange={handleInputChange}
+                                                            style={{ accentColor: "blue" }}
+                                                        />
+                                                        <button
+                                                            className="font-semibold py-0 px-3 bg-[#F9E7D0] rounded-md text-black text-left w-full "
+                                                            type="button"
+                                                            onClick={() => handleInputChange({ target: { name: 'isFullPlateChecked', value: !formData.isFullPlateChecked } })}
+                                                        >
+                                                            FULL PLATE PRASADAM VITARANA SEVA
+                                                        </button>
+                                                    </label>
 
-            {formData.isFullPlateChecked && (
-                <div className="grid grid-cols-2 gap-2 mt-1">
-                    {[
-                        { text: '1000 plates ₹ 60,000/-', amount: 60000 },
-                        { text: '500 plates ₹ 30,000/-', amount: 30000 },
-                        { text: '250 plates ₹ 15,000/-', amount: 15000 },
-                        { text: '100 plates ₹ 6,000/-', amount: 6000 },
-                        { text: '50 plates ₹ 3,000/-', amount: 3000 },
-                    ].map((item) => (
-                        <button
-                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                            type="button"
-                            key={`full-plate-${item.amount}`}
-                            onClick={() =>
-                                handleAmountSelect("fullPlate", item.amount)
-                            }
-                            style={{
-                                backgroundColor:
-                                    formData.selectedFullPlateAmount === item.amount
-                                        ? "#fac785"
-                                        : "",
-                            }}
-                        >
-                            {item.text}
-                        </button>
-                    ))}
-                    <input
-                        type="number"
-                        name="customFullPlateAmount"
-                        placeholder="₹ Enter Amount"
-                        value={formData.customFullPlateAmount || ""}
-                        onChange={handleInputChange}
-                        className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                    />
-                </div>
-            )}
+                                                    {formData.isFullPlateChecked && (
+                                                        <div className="grid grid-cols-2 gap-2 mt-1">
+                                                            {[
+                                                                { text: '1000 plates ₹ 60,000/-', amount: 60000 },
+                                                                { text: '500 plates ₹ 30,000/-', amount: 30000 },
+                                                                { text: '250 plates ₹ 15,000/-', amount: 15000 },
+                                                                { text: '100 plates ₹ 6,000/-', amount: 6000 },
+                                                                { text: '50 plates ₹ 3,000/-', amount: 3000 },
+                                                            ].map((item) => (
+                                                                <button
+                                                                    className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
+                                                                    type="button"
+                                                                    key={`full-plate-${item.amount}`}
+                                                                    onClick={() =>
+                                                                        handleAmountSelect("fullPlate", item.amount)
+                                                                    }
+                                                                    style={{
+                                                                        backgroundColor:
+                                                                            formData.selectedFullPlateAmount === item.amount
+                                                                                ? "#fac785"
+                                                                                : "",
+                                                                    }}
+                                                                >
+                                                                    {item.text}
+                                                                </button>
+                                                            ))}
+                                                            <input
+                                                                type="number"
+                                                                name="customFullPlateAmount"
+                                                                placeholder="₹ Enter Amount"
+                                                                value={formData.customFullPlateAmount || ""}
+                                                                onChange={handleInputChange}
+                                                                className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
+                                                            />
+                                                        </div>
+                                                    )}
 
-            <label className="flex items-center gap-2">
-                <input
-                    type="checkbox"
-                    name="isDonneCupChecked"
-                    checked={formData.isDonneCupChecked}
-                    onChange={handleInputChange}
-                    style={{ accentColor: "blue" }}
-                />
-                <button
-                    className="font-semibold py-0 px-3 bg-[#F9E7D0] rounded-md text-black text-left w-full"
-                    type="button"
-                    onClick={() => handleInputChange({ target: { name: 'isDonneCupChecked', value: !formData.isDonneCupChecked } })}
-                >
-                    DONNE/CUP PRASADAM VITARANA SEVA
-                </button>
-            </label>
+                                                    <label className="flex items-center gap-2">
+                                                        <input
+                                                            type="checkbox"
+                                                            name="isDonneCupChecked"
+                                                            checked={formData.isDonneCupChecked}
+                                                            onChange={handleInputChange}
+                                                            style={{ accentColor: "blue" }}
+                                                        />
+                                                        <button
+                                                            className="font-semibold py-0 px-3 bg-[#F9E7D0] rounded-md text-black text-left w-full"
+                                                            type="button"
+                                                            onClick={() => handleInputChange({ target: { name: 'isDonneCupChecked', value: !formData.isDonneCupChecked } })}
+                                                        >
+                                                            DONNE/CUP PRASADAM VITARANA SEVA
+                                                        </button>
+                                                    </label>
 
-            {formData.isDonneCupChecked && (
-                <div className="grid grid-cols-2 gap-2 mt-1">
-                    {[
-                        { text: '2000 cups ₹ 40,000/-', amount: 40000 },
-                        { text: '1000 cups ₹ 20,000/-', amount: 20000 },
-                        { text: '500 cups ₹ 10,00/-', amount: 10000 },
-                        { text: '300 cups ₹ 6,000/-', amount: 6000 },
-                        { text: '100 cups ₹ 2,000/-', amount: 2000 },
-                    ].map((item) => (
-                        <button
-                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                            type="button"
-                            key={`donne-cup-${item.amount}`}
-                            onClick={() =>
-                                handleAmountSelect("donneCup", item.amount)
-                            }
-                            style={{
-                                backgroundColor:
-                                    formData.selectedDonneCupAmount === item.amount
-                                        ? "#fac785"
-                                        : "",
-                            }}
-                        >
-                            {item.text}
-                        </button>
-                    ))}
-                    <input
-                        type="number"
-                        name="customDonneCupAmount"
-                        placeholder="₹ Enter Amount"
-                        value={formData.customDonneCupAmount || ""}
-                        onChange={handleInputChange}
-                        className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                    />
-                </div>
-            )}
-        </div>
-    )}
-</div>
+                                                    {formData.isDonneCupChecked && (
+                                                        <div className="grid grid-cols-2 gap-2 mt-1">
+                                                            {[
+                                                                { text: '2000 cups ₹ 40,000/-', amount: 40000 },
+                                                                { text: '1000 cups ₹ 20,000/-', amount: 20000 },
+                                                                { text: '500 cups ₹ 10,00/-', amount: 10000 },
+                                                                { text: '300 cups ₹ 6,000/-', amount: 6000 },
+                                                                { text: '100 cups ₹ 2,000/-', amount: 2000 },
+                                                            ].map((item) => (
+                                                                <button
+                                                                    className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
+                                                                    type="button"
+                                                                    key={`donne-cup-${item.amount}`}
+                                                                    onClick={() =>
+                                                                        handleAmountSelect("donneCup", item.amount)
+                                                                    }
+                                                                    style={{
+                                                                        backgroundColor:
+                                                                            formData.selectedDonneCupAmount === item.amount
+                                                                                ? "#fac785"
+                                                                                : "",
+                                                                    }}
+                                                                >
+                                                                    {item.text}
+                                                                </button>
+                                                            ))}
+                                                            <input
+                                                                type="number"
+                                                                name="customDonneCupAmount"
+                                                                placeholder="₹ Enter Amount"
+                                                                value={formData.customDonneCupAmount || ""}
+                                                                onChange={handleInputChange}
+                                                                className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
+                                                            />
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
                                         <label>
                                             <input
                                                 type="checkbox"
@@ -1431,7 +1488,7 @@ const RathYatra = () => {
                         </div>
                     </div>
 
-                    <div className="mx-2 mt-4 md:mt-0">
+                    {/* <div className="mx-2 mt-4 md:mt-0">
                         <div className="text-left md:mx-44 pb-10">
                             <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
                                 Note:
@@ -1443,10 +1500,10 @@ const RathYatra = () => {
                                 both onsite at the temple or virtually from home
                             </p>
                         </div>
-                    </div>
+                    </div> */}
 
                     {/* donation Through Bank */}
-                    <div className="mx-2">
+                    <div className="mx-2 mt-20">
                         <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-1 justify-center items-center  overflow-hidden">
                             <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                                 Donation Through Bank (NEFT/RTGS){" "}
@@ -1566,6 +1623,50 @@ const RathYatra = () => {
                                 acknowledge your contribution and issue a receipt for tax
                                 exemption under Section 80G of the Income Tax Act.
                             </p>
+
+                            <h3 class="text-3xl font-bold mb-2 text-center  text-red mt-14">Rath Yatra Registrations</h3>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-16">
+                                <div class="bg-white border-3 border-orange rounded-lg shadow-md overflow-hidden hover:shadow-xl  transition-all duration-300">
+                                    <div class="overflow-hidden">
+                                        <img src={beAvolenter} alt="Volunteer" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105" />
+                                    </div>
+                                    <div class="p-4">
+                                        <p class="text-red-500 text-bold mb-4 text-center">Be A volunteer</p>
+                                        <div class="flex justify-center">
+                                            <a href="https://forms.gle/DhTV7XLFK4gXLT6y6" class="bg-red hover:bg-rose-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline no-underline" target="_blank" rel="noopener noreferrer">
+                                                Register Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white border-3 border-orange rounded-lg shadow-md overflow-hidden hover:shadow-xl  transition-all duration-300">
+                                    <div class="overflow-hidden">
+                                        <img src={chappanBhog} alt="Offer Bhoga" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105" />
+                                    </div>
+                                    <div class="p-4">
+                                        <p class="text-red-500 text-bold mb-4 text-center">Offer bhoga to jagganath</p>
+                                        <div class="flex justify-center">
+                                            <a href="https://forms.gle/bQPYgh2y1wo6UcW77" class="bg-red hover:bg-rose-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline no-underline" target="_blank" rel="noopener noreferrer">
+                                                Register Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white border-3 border-orange rounded-lg shadow-md overflow-hidden hover:shadow-xl  transition-all duration-300">
+                                    <div class="overflow-hidden">
+                                        <img src={marchandise} alt="Merchandise Request" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105" />
+                                    </div>
+                                    <div class="p-4 ">
+                                        <p class="text-red-500 text-bold mb-4 text-center ">Merchandise Request Registration</p>
+                                        <div class="flex justify-center">
+                                            <a href="http://forms.gle/bvKfR9EeD41Qn8Pi8" class="bg-red hover:bg-rose-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline no-underline" target="_blank" rel="noopener noreferrer">
+                                                Register Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
 
@@ -1576,27 +1677,6 @@ const RathYatra = () => {
                             </div>
                         </div> */}
 
-                        <div className="ramnavami-content">
-                            <h2 className="ramnavami-subheadline text-center">Rath Yatra Registrations</h2>
-                            <div className="ramnavami-text-container mb-[60px]">
-
-                                <div className="ramnavami-text-content flex flex-col items-start">
-                                    <span className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 ml-[4.5%] sm:ml-6 mb-2">
-                                        <h3 className="text-[#000000] text-lg sm:text-2xl"><b><span className="text-red">●</span> Be A volunteer -</b></h3>
-                                        <a href="https://forms.gle/DhTV7XLFK4gXLT6y6" className="text-base sm:text-xl font-bold pb-1 sm:pb-2 text-red" target="_blank" rel="noopener noreferrer">Register Now</a>
-                                    </span>
-                                    <span className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 ml-[4.5%] sm:ml-6 mb-2">
-                                        <h3 className="text-[#000000] text-lg sm:text-2xl"><b><span className="text-red">●</span> Offer bhoga to jagganath -</b></h3>
-                                        <a href="https://forms.gle/bQPYgh2y1wo6UcW77" className="text-base sm:text-xl font-bold pb-1 sm:pb-2 text-red" target="_blank" rel="noopener noreferrer">Register Now</a>
-                                    </span>
-                                    <span className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 ml-[4.5%] sm:ml-6 mb-2">
-                                        <h3 className="text-[#000000] text-lg sm:text-2xl"><b><span className="text-red">●</span> Merchandise Request Registration -</b></h3>
-                                        <a href="http://forms.gle/bvKfR9EeD41Qn8Pi8" className="text-base sm:text-xl font-bold pb-1 sm:pb-2 text-red" target="_blank" rel="noopener noreferrer">Register Now</a>
-                                    </span>
-                                </div>
-                            </div>
-
-                        </div>
                     </div>
                 </div>
             </div>
