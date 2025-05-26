@@ -5,10 +5,57 @@ import dummy1 from "../SignificanceOfNarasimha/assets/dummy1.jpg";
 import Radhayatra from "./assets/Radhayatra.png";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
+import { Helmet } from "react-helmet";
 
 const SriJagannathRathYatra = () => {
   return (
     <>
+      <Helmet>
+        <title>
+          Sri Jagannath Rath Yatra 2025 – ISKCON Vijayawada | Join the Grand
+          Chariot Festival
+        </title>
+        <meta
+          name="description"
+          content="Experience the divine Sri Jagannath Rath Yatra in Vijayawada with ISKCON. Join us for a spiritual procession, kirtans, prasadam & cultural celebrations on this auspicious occasion."
+        />
+        <meta
+          name="keywords"
+          content="How to join ISKCON Rath Yatra Vijayawada, Spiritual festivals in Vijayawada 2025, ISKCON Vijayawada temple events, Jagannath Rath Yatra cultural programs, Lord Jagannath chariot festival, ISKCON events Vijayawada, Rath Yatra celebrations Andhra Pradesh, Jagannath Puri Rath Yatra ISKCON, Jagannath Rath Yatra Vijayawada, ISKCON Vijayawada Rath Yatra, Rath Yatra 2025"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Sri Jagannath Rath Yatra 2025 – ISKCON Vijayawada | Join the Grand Chariot Festival"
+        />
+        <meta
+          property="og:description"
+          content="Experience the divine Sri Jagannath Rath Yatra in Vijayawada with ISKCON. Join us for a spiritual procession, kirtans, prasadam & cultural celebrations on this auspicious occasion."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/sri-jagannath-rath-yatra"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Sri Jagannath Rath Yatra 2025 – ISKCON Vijayawada | Join the Grand Chariot Festival"
+        />
+        <meta
+          name="twitter:description"
+          content="Experience the divine Sri Jagannath Rath Yatra in Vijayawada with ISKCON. Join us for a spiritual procession, kirtans, prasadam & cultural celebrations on this auspicious occasion."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
       <Header />
       <div className="  flex justify-center items-center flex-col w-full h-full bg-[#ffefdd] pb-14">
         <div className="heading-sign flex justify-center items-center  text-2xl md:text-4xl md:font-bold bg-[#c61d21]">
