@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import thirdbg from "./assets/bg3.webp"
@@ -24,15 +24,42 @@ import chappanBhog from "./assets/images/chappanBhog.jpeg";
 import AithenticFestival from "./assets/images/authantic jagnanth faestival.jpeg";
 import marchandise from "./assets/images/marchandise.jpeg";
 import pullRath from "./assets/images/pull-the-rath.jpeg";
+import globalKirtan from "./assets/images/globalKirtan.jpeg";
+import record from "./assets/images/record.png";
 import { PiFlowerLotus } from "react-icons/pi";
-
+import { FaOm } from "react-icons/fa";
+import { FaMusic } from "react-icons/fa";
+import { FaBookOpen } from "react-icons/fa6";
+import { GiBabyfootPlayers } from "react-icons/gi";
+import { FaFeatherAlt } from "react-icons/fa";
+import { FaPlateWheat } from "react-icons/fa6";
+import { FaRegImages } from "react-icons/fa6";
+import { PiFlowerLotusFill } from "react-icons/pi";
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 import './rathYatra.css'
+
+
+const SliderData = [
+    {
+        id: 1,
+        img: record,
+    },
+    {
+        id: 2,
+        img: img2,
+    },
+    {
+        id: 3,
+        img: img1,
+    },
+]
 
 const RathYatra = () => {
     // useEffect(() => {
     //     window.scrollTo(0, 0);
     // }, []);
+
 
     const [formData, setFormData] = useState({
         annadaanSeva: false,
@@ -509,7 +536,7 @@ const RathYatra = () => {
             title: "Indian Book of Records Holder",
         },
         {
-            Image: Ecstatic,
+            Image: globalKirtan,
             title: " Global Kirtans",
         },
         {
@@ -552,6 +579,43 @@ const RathYatra = () => {
             alert("Failed to copy. Please try again.");
         }
     };
+
+    const [current, setCurrent] = useState(0);
+    const length = SliderData.length;
+    const timeoutRef = useRef(null); // Ref to store the timeout
+
+    const nextSlide = () => {
+        setCurrent(current === length - 1 ? 0 : current + 1);
+    };
+
+    const prevSlide = () => {
+        setCurrent(current === 0 ? length - 1 : current - 1);
+    };
+
+    // Autoplay logic
+    useEffect(() => {
+        const resetTimeout = () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+        };
+
+        const next = () => {
+            nextSlide();
+            resetTimeout();
+            timeoutRef.current = setTimeout(next, 3000); // Change slide every 3 seconds (adjust as needed)
+        };
+
+        timeoutRef.current = setTimeout(next, 3000);
+
+        return () => {
+            clearTimeout(timeoutRef.current); // Clear timeout when the component unmounts
+        };
+    }, [current, length]);
+
+    if (!Array.isArray(SliderData) || SliderData.length <= 0) {
+        return null;
+    }
 
     return (
         <>
@@ -613,7 +677,7 @@ const RathYatra = () => {
                     className="ramnavami-content-bg pb-[60px] flex justify-center flex-col items-center"
                 // style={{ backgroundImage: `url(${thirdbg})` }}
                 >
-                           <img src={RYMainHeading} alt="RYMainHeading" className="mt-5 md:w-[35%] w-[200px] "/>
+                    <img src={RYMainHeading} alt="RYMainHeading" className="mt-5 md:w-[38%] w-[320px] " />
                     <div className="ramnavami-content mt-16   ">
                         <span className="flex justify-center items-center gap-4">
                         </span>
@@ -660,7 +724,7 @@ cards */}
                                                 <div className="card-image">
                                                     <img src={Ecstatic} alt="Ecstatic Kirtans" />
                                                 </div>
-                                                <div className="card-content" style={{color:"white"}}>
+                                                <div className="card-content" style={{ color: "white" }}>
                                                     <h3>Ecstatic Kirtans & Chants</h3>
                                                     <p >
                                                         Experience the bliss of ecstatic kirtans, traditional drumming, and
@@ -676,8 +740,7 @@ cards */}
                                                 <div className="card-content">
                                                     <h3>Cultural Tableau Parade</h3>
                                                     <p>
-                                                        Witness a stunning cultural tableau parade showcasing Vedic epics
-                                                        and regional traditions.
+                                                        Witness a stunning cultural tableau parade showcasing Vedic epics and regional traditions.
                                                     </p>
                                                 </div>
                                             </div>
@@ -703,8 +766,8 @@ cards */}
 
 
 
-                                    <h3 className="text-[#c61d21]"><b>Rath Yatra Mela (June 27–29, 2025)</b></h3>
-                                    <p>
+                                    <h3 className="text-[#c61d21] mt-5 mb-5 text-center md:text-3xl text-xl"><b>Rath Yatra Mela (June 27–29, 2025)</b></h3>
+                                    {/* <p>          
                                         📍 <b>Seethamavari Padalu, One Town, Vijayawada</b><br />
                                         Three-day devotional fair packed with spiritual experiences, cultural flavor, and family activities: <br />
                                         <b>20+ Stalls</b>: Devotional books, Jagannath souvenirs, traditional crafts.  <br />
@@ -717,13 +780,33 @@ cards */}
                                     </p><br />
                                     <h3 className="text-[#c61d21]"><b>Prasadam Distribution
                                     </b></h3>
-                                    Over <b>1.2 lakh visitors</b> will receive <b>free, blessed Krishna prasadam</b> throughout the event — lovingly cooked and served by dedicated volunteers.
+                                    Over <b>1.2 lakh visitors</b> will receive <b>free, blessed Krishna prasadam</b> throughout the event — lovingly cooked and served by dedicated volunteers.   
+                                    import { PiFlowerLotus } from "react-icons/pi";
+import { FaOm } from "react-icons/fa";
+import { FaMusic } from "react-icons/fa";
+import { FaBookOpen } from "react-icons/fa6";
+import { GiBabyfootPlayers } from "react-icons/gi";
+import { FaFeatherAlt } from "react-icons/fa";
+import { FaPlateWheat } from "react-icons/fa6";
+import { FaRegImages } from "react-icons/fa6";*/}
+
+                                    <div className="mela-boxes">
+                                        <div><span><FaOm className="mela-icons" /></span><span>20+ Stalls: Devotional books, Jagannath souvenirs, traditional crafts.  <br /></span></div>
+                                        <div><span><FaMusic className="mela-icons" /></span><span> Main Stage Performances: Classical music & dance, dramas, international kirtans. <br /></span></div>
+                                        <div><span><FaBookOpen className="mela-icons" /></span><span> Bhagavad Gita Pavilion: Spiritual exhibitions, meditation booths, and Gita teachings. <br /></span></div>
+                                        <div><span><GiBabyfootPlayers className="mela-icons" /></span><span>  Kids' Zone: Art contests, storytelling, fun games, and puppet shows.</span></div>
+                                    </div>
+                                    <div className="mela-boxes">
+                                        <div><span><PiFlowerLotusFill className="mela-icons" /></span><span>  Vedic Science Gallery: Discover ancient knowledge through modern displays.</span></div>
+                                        <div><span><FaPlateWheat className="mela-icons" /></span><span>  Satvic Food Court : Relish Krishna prasadam from various regions of India. </span></div>
+                                        <div><span><FaRegImages className="mela-icons" /></span><span>Photo & Experience Zones: Capture memories with Jagannath-themed backdrops and devotee interaction booths.</span></div>
+                                    </div>
                                 </p>
                             </div>
                         </div>
                         <h2 className="ramnavami-subheadline text-center">SCHEDULE ON RATH YATRA DAY (27TH JUNE)</h2>
-                        <div className="ramnavami-text-container mb-[60px]">
-                            <div className="ramnavami-text-content">
+                        <div className="ramnavami-text-container mb-[60px] slider-SCHEDULE ">
+                            <div className="ramnavami-text-content rath-yatra-text-content">
                                 <h3 className="text-[#c61d21]"><b>INAUGURATION</b></h3>
                                 <p>
                                     <b>Venue</b>: Sitara Grounds, Bhavanipuram <br />
@@ -744,8 +827,34 @@ cards */}
                                     <b>Events</b>: Deities entering the Pandal (Gundicha Mandir) Chappan Bhog, Cutural Programs, Address by guests. <br />
                                 </p>
                             </div>
+                            <div className="slider-rath-yatra">
+
+                                <div className="with-arrows">
+
+                                    <button className="prev-button" onClick={prevSlide}>
+                                        <FaChevronLeft size={20} />
+                                    </button>
+                                    {SliderData.map((slide, index) => (
+                                        <div
+                                            className={`slide ${index === current ? 'active' : ''}`}
+                                            key={index}
+                                        >
+                                            {index === current && (
+                                                <img src={slide.img} alt={`Rath Yatra slide ${index + 1}`} className="slider-image" />
+                                            )}
+                                        </div>
+                                    ))}
+
+                                    <button className="next-button" onClick={nextSlide}>
+                                        <FaChevronRight size={20} />
+                                    </button>
+                                </div>
+
+
+                            </div>
+
                         </div>
-                        {/* <h2 className="ramnavami-subheadline text-center">DAY 2 AND DAY 3 (28th - 29th JUNE)</h2>
+                        {/*     <h2 className="ramnavami-subheadline text-center">DAY 2 AND DAY 3 (28th - 29th JUNE)</h2>
                         <div className="ramnavami-text-container mb-[60px]">
                             <div className="ramnavami-text-content">
                                 <h3 className="text-[#c61d21]"><b>RATH YATRA MELA EXHIBITION</b></h3>
@@ -1503,7 +1612,7 @@ cards */}
                     </div> */}
 
                     {/* donation Through Bank */}
-                    <div className="mx-2 mt-20">
+                    <div className="mx-2 mt-20 md:w-[99%] w-[96%]">
                         <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-1 justify-center items-center  overflow-hidden">
                             <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                                 Donation Through Bank (NEFT/RTGS){" "}
