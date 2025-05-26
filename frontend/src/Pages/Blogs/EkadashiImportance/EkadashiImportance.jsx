@@ -5,10 +5,57 @@ import dummy1 from "../SignificanceOfNarasimha/assets/dummy1.jpg";
 import Ekadashi from "./assets/Ekadashi.png";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
+import { Helmet } from "react-helmet";
 
 const EkadashiImportance = () => {
   return (
     <>
+      <Helmet>
+        <title>
+          Importance of Ekadashi – ISKCON Vijayawada | Fasting for Spiritual
+          Growth
+        </title>
+        <meta
+          name="description"
+          content="Explore the significance of Ekadashi fasting in Vaishnavism. Learn why ISKCON devotees observe Ekadashi and how it promotes purity, devotion, and spiritual advancement."
+        />
+        <meta
+          name="keywords"
+          content="Importance of Ekadashi,Ekadashi fasting benefits,ISKCON Ekadashi observance,Secondary Keywords,vaishnava fasting days,Spiritual benefits of Ekadashi,ISKCON Vijayawada Ekadashi blog,Long-Tail Keywords,why do ISKCON devotees observe Ekadashi fasting,Rules and significance of Ekadashi in ISKCON,How Ekadashi helps in spiritual purification"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Importance of Ekadashi – ISKCON Vijayawada | Fasting for Spiritual Growth"
+        />
+        <meta
+          property="og:description"
+          content="Explore the significance of Ekadashi fasting in Vaishnavism. Learn why ISKCON devotees observe Ekadashi and how it promotes purity, devotion, and spiritual advancement."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/ekadashi-importance"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Importance of Ekadashi – ISKCON Vijayawada | Fasting for Spiritual Growth"
+        />
+        <meta
+          name="twitter:description"
+          content="Explore the significance of Ekadashi fasting in Vaishnavism. Learn why ISKCON devotees observe Ekadashi and how it promotes purity, devotion, and spiritual advancement."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
       <Header />
       <div className="  flex justify-center items-center flex-col w-full h-full bg-[#ffefdd] pb-14">
         <div className="heading-sign flex justify-center items-center  text-2xl md:text-4xl md:font-bold bg-[#c61d21]">

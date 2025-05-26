@@ -5,10 +5,57 @@ import NityaSeva from "./assets/Nitya Seva.png";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
 import "./nityaSevaBlog.css";
+import { Helmet } from "react-helmet";
 
 const NityaSevaBlog = () => {
   return (
     <>
+      <Helmet>
+        <title>
+          Nitya Seva – Daily Seva Opportunities at ISKCON Vijayawada | Support
+          Temple Services
+        </title>
+        <meta
+          name="description"
+          content="Contribute to Nitya Seva at ISKCON Vijayawada and be part of daily temple services. Learn how your offerings help maintain daily worship and spiritual activities."
+        />
+        <meta
+          name="keywords"
+          content="Nitya Seva ISKCON Vijayawada,Daily seva offerings ISKCON,ISKCON Vijayawada donations,Temple seva opportunities,Support ISKCON temple services,Daily pooja contributions,How to contribute to Nitya Seva at ISKCON Vijayawada,Benefits of Nitya Seva in ISKCON temples Daily temple service donations Vijayawada"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Nitya Seva – Daily Seva Opportunities at ISKCON Vijayawada | Support Temple Services"
+        />
+        <meta
+          property="og:description"
+          content="Contribute to Nitya Seva at ISKCON Vijayawada and be part of daily temple services. Learn how your offerings help maintain daily worship and spiritual activities."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/nitya-seva-blog"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Nitya Seva – Daily Seva Opportunities at ISKCON Vijayawada | Support Temple Services"
+        />
+        <meta
+          name="twitter:description"
+          content="Contribute to Nitya Seva at ISKCON Vijayawada and be part of daily temple services. Learn how your offerings help maintain daily worship and spiritual activities."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
       <Header />
       <div className="  flex justify-center items-center flex-col w-full h-full bg-[#ffefdd] pb-14">
         <div className="heading-sign flex justify-center items-center text-2xl md:text-4xl md:font-bold bg-[#c61d21]">
@@ -151,15 +198,13 @@ const NityaSevaBlog = () => {
                 - Vaishnav Bhojan Seva – Help provide prasadam to devotees and
                 visitors. <br />
                 - Maha Aarthi Seva – Be part of the grand daily aarthi for the
-                Lord. <br />
-                - Andaan Seva – Support the free prasadam distribution for all.{" "}
-                <br />
+                Lord. <br />- Andaan Seva – Support the free prasadam
+                distribution for all. <br />
                 - Gau Seva – Serve and protect the holy cows, loved dearly by
                 Lord Krishna. <br />
                 - Nivedana Seva – A humble and regular offering to the Lord’s
-                daily services. <br />
-                - Pushpa Seva – Offer beautiful flowers for the Lord’s pleasure.{" "}
-                <br />
+                daily services. <br />- Pushpa Seva – Offer beautiful flowers
+                for the Lord’s pleasure. <br />
                 - MahaRaja Bhog Seva – Sponsor a royal offering of food to the
                 Lord. <br />
                 - Jaya Vijaya Seva – Support the overall functioning and upkeep

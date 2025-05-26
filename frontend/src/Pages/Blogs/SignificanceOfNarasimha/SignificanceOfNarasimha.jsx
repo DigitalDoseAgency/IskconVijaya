@@ -5,10 +5,57 @@ import dummy1 from "./assets/dummy1.jpg";
 import NarasimhaChaturdhashi from "./assets/Narasimha Chaturdhashi.png";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
 import "./significance.css";
+import { Helmet } from "react-helmet";
 
 const SignificanceOfNarasimha = () => {
   return (
     <>
+      <Helmet>
+        <title>
+          Significance of Lord Narasimha – ISKCON Vijayawada | Narasimha Jayanti
+          Insights
+        </title>
+        <meta
+          name="description"
+          content="Discover the spiritual significance of Lord Narasimha, His divine pastimes, and protection of devotees. Learn more from ISKCON Vijayawada's teachings and events,Significance of Lord Narasimha."
+        />
+        <meta
+          name="keywords"
+          content="Narasimha Jayanti ISKCON,ISKCON Vijayawada Narasimha,Secondary Keywords,Narasimha avatar story,Narasimha and Prahlada,Lord Narasimha protection,Narasimha puja importance,Long-Tail Keywords,Why Lord Narasimha is worshipped in ISKCON,Significance of Narasimha Jayanti in Hinduism,How Lord Narasimha protects His devotees,ISKCON perspective on Narasimha avatar"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Significance of Lord Narasimha – ISKCON Vijayawada | Narasimha Jayanti Insights"
+        />
+        <meta
+          property="og:description"
+          content="Discover the spiritual significance of Lord Narasimha, His divine pastimes, and protection of devotees. Learn more from ISKCON Vijayawada's teachings and events,Significance of Lord Narasimha."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/significance-of-narasimha"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Significance of Lord Narasimha – ISKCON Vijayawada | Narasimha Jayanti Insights"
+        />
+        <meta
+          name="twitter:description"
+          content="Discover the spiritual significance of Lord Narasimha, His divine pastimes, and protection of devotees. Learn more from ISKCON Vijayawada's teachings and events,Significance of Lord Narasimha."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+      </Helmet>
       <Header />
       <div className="flex justify-center items-center flex-col w-full h-full bg-[#ffefdd] pb-14">
         <div className="heading-sign flex justify-center items-center text-2xl md:text-4xl md:font-bold bg-[#c61d21]">
