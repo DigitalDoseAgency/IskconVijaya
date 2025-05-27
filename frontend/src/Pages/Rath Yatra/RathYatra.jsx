@@ -676,7 +676,7 @@ const RathYatra = () => {
     return (
         <>
             <Helmet>
-                <title>Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada</title>
+                <title>Amaravati Rath Yatra 2025 | ISKCON Vijayawada</title>
                 <meta
                     name="description"
                     content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
@@ -754,7 +754,7 @@ const RathYatra = () => {
 
                                 <h3 className="text-[#c61d21]"><b>Inauguration Ceremony of Jagannath Rath Yatra by Hon’ble Chief Minister</b></h3>
                                 <p>
-                                    The grand event begins with <b>Ratha Puja at 11:00 AM</b> on <b>June 27, 2025</b>, at the <b>SITARA Grounds, Bhavanipuram</b>.as part of the <b>ISKCON Rath Yatra procession Vijayawada</b>.
+                                    The grand event begins with <b>Rath Puja at 11:00 AM</b> on <b>June 27, 2025</b>, at the <b>SITARA Grounds, Bhavanipuram</b>.as part of the <b>ISKCON Rath Yatra procession Vijayawada</b>.
                                     The Honourable <b>Chief Minister of Andhra Pradesh, Sri Nara Chandrababu Naidu</b>, will serve as the <b>Chief Guest</b>, offering ceremonial respects and inaugurating the <b>divine Lord Jagannath Yatra</b>. <br />
 
                                     <p className="mt-2">  <b>The Jagannath Rath Yatra Vijayawada</b> opening ceremony will also include <b>devotional addresses, cultural performances by renowned artists</b>, and <b>spiritual discourses</b> that emphasize the <b>significance of Jagannath Rath Yatra</b> in the Vaishnava tradition. Join thousands of devotees in celebrating this sacred journey and receive the mercy of <b>Lord Jagannath</b>. <br /></p>
@@ -765,9 +765,9 @@ const RathYatra = () => {
 
 
 
-                                    <h3 className="text-[#c61d21]"><b>The Divine Ratha Yatra Procession</b></h3>
+                                    <h3 className="text-[#c61d21]"><b>The Divine Rath Yatra Procession</b></h3>
                                     <p>
-                                        Join in the spiritually charged <b>6 km Ratha Yatra</b> as thousands pull the magnificent chariot of Lord Jagannath through the streets of Vijayawada. <br />
+                                        Join in the spiritually charged <b>6 km Rath Yatra</b> as thousands pull the magnificent chariot of Lord Jagannath through the streets of Vijayawada. <br />
                                         The grand journey will move from <b>SITARA Grounds, Bhavanipuram</b> to <b>Seethamavari Padalu, One Town</b>, accompanied by: <br /><br />
                                         {/*                                        
 cards */}
