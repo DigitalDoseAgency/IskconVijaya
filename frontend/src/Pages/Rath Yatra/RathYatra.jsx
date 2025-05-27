@@ -730,7 +730,7 @@ const RathYatra = () => {
                     />
                 </div>
                 <div
-                    className="ramnavami-content-bg pb-[60px] flex justify-center flex-col items-center"
+                    className="ramnavami-content-bg md:pb-[20px] pb-1 flex justify-center flex-col items-center"
                 // style={{ backgroundImage: `url(${thirdbg})` }}
                 >
                     <img src={RYMainHeading} alt="RYMainHeading" className="mt-5 md:w-[38%] w-[320px] " />
@@ -796,7 +796,7 @@ cards */}
 
 
 
-                                    <h3 className="text-[#c61d21] mt-5 mb-5 text-center md:text-3xl text-xl"><b>Rath Yatra Mela (June 27–29, 2025)</b></h3>
+                                    <h3 className="text-[#c61d21] md:mt-5 -mt-2 mb-5 text-center md:text-3xl text-xl"><b>Rath Yatra Mela (June 27–29, 2025)</b></h3>
                                     {/* <p>          
                                         📍 <b>Seethamavari Padalu, One Town, Vijayawada</b><br />
                                         Three-day devotional fair packed with spiritual experiences, cultural flavor, and family activities: <br />
@@ -826,7 +826,7 @@ import { FaRegImages } from "react-icons/fa6";*/}
                                         <div><span><FaBookOpen className="mela-icons" /></span><span> Bhagavad Gita Pavilion: Spiritual exhibitions, meditation booths, and Gita teachings. <br /></span></div>
                                         <div><span><GiBabyfootPlayers className="mela-icons" /></span><span>  Kids' Zone: Art contests, storytelling, fun games, and puppet shows.</span></div>
                                     </div>
-                                    <div className="mela-boxes">
+                                    <div className="mela-boxes melaboxes-2">
                                         <div><span><PiFlowerLotusFill className="mela-icons" /></span><span>  Vedic Science Gallery: Discover ancient knowledge through modern displays.</span></div>
                                         <div><span><FaPlateWheat className="mela-icons" /></span><span>  Satvic Food Court : Relish Krishna prasadam from various regions of India. </span></div>
                                         <div><span><FaRegImages className="mela-icons" /></span><span>Photo & Experience Zones: Capture memories with Jagannath-themed backdrops and devotee interaction booths.</span></div>
@@ -1642,7 +1642,7 @@ import { FaRegImages } from "react-icons/fa6";*/}
                     </div> */}
 
                     {/* donation Through Bank */}
-                    <div className="mx-2 mt-20 md:w-[99%] w-[96%]">
+                    <div className="mx-2 md:mt-20 -mt-2 md:w-[99%] w-[96%]">
                         <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-1 justify-center items-center  overflow-hidden">
                             <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                                 Donation Through Bank (NEFT/RTGS){" "}
