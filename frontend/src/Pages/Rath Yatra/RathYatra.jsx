@@ -8,12 +8,18 @@ import barcode2 from "./assets/barcode2.webp";
 import rathYatraBanner from './assets/images/RathY.jpeg'
 import { Helmet } from "react-helmet";
 import BannerImgDesk from "./assets/NARASHIMA.jpg";
-import img1 from "./assets/images/festival1.png";
+import puriComes from "./assets/images/puriComes.jpeg";
 import img2 from "./assets/images/festival2.png";
 import img3 from "./assets/images/festival3.png";
 import img4 from "./assets/images/festival4.png";
 import img5 from "./assets/images/festival5.png";
 import img6 from "./assets/images/festival6.png";
+import sixKm from "./assets/images/sixKm.jpeg";
+import slider1 from "./assets/images/slider1.jpeg";
+import slider2 from "./assets/images/slider2.jpeg";
+import slider3 from "./assets/images/slider3.jpeg";
+import slider4 from "./assets/images/slider4.jpeg";
+import bookRecord from "./assets/images/bookRecord.jpeg";
 import RYMainHeading from "./assets/images/RYMainHeading.png";
 import mainheading from "./assets/images/rathYatraHeading.png";
 import Ecstatic from "./assets/images/Ecstatic.jpeg";
@@ -47,18 +53,49 @@ const SliderData = [
     },
     {
         id: 2,
-        img: img2,
+        img: slider1,
     },
     {
         id: 3,
-        img: img1,
+        img: slider2,
+    },
+    {
+        id: 4,
+        img: slider3,
+    },
+    {
+        id: 5,
+        img: slider4,
     },
 ]
 
+const cardData = [
+    {
+        imgSrc: Ecstatic,
+        imgAlt: "Ecstatic Kirtans",
+        title: "Ecstatic Kirtans & Chants",
+        description: "Experience the bliss of ecstatic kirtans, traditional drumming, and Vedic chants.",
+        contentStyle: { color: "white" },
+    },
+    {
+        imgSrc: Parade,
+        imgAlt: "Cultural Tableau Parade",
+        title: "Cultural Tableau Parade",
+        description: "Witness a stunning cultural tableau parade showcasing Vedic epics and regional traditions.",
+    },
+    {
+        imgSrc: performance,
+        imgAlt: "Traditional Performances",
+        title: "Traditional Performances",
+        description: "Enjoy colorful groups performing traditional dances, plays, and bhakti dramas.",
+        contentStyle: {},
+    },
+];
+
 const RathYatra = () => {
-    // useEffect(() => {
-    //     window.scrollTo(0, 0);
-    // }, []);
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
 
     const [formData, setFormData] = useState({
@@ -528,11 +565,11 @@ const RathYatra = () => {
 
     const eventHighlights = [
         {
-            Image: img1,
+            Image: puriComes,
             title: "Puri Comes to Vijayawada",
         },
         {
-            Image: img2,
+            Image: bookRecord,
             title: "Indian Book of Records Holder",
         },
         {
@@ -540,7 +577,7 @@ const RathYatra = () => {
             title: " Global Kirtans",
         },
         {
-            Image: img4,
+            Image: sixKm,
             title: "6 km Spiritual Procession",
         },
         {
@@ -579,43 +616,62 @@ const RathYatra = () => {
             alert("Failed to copy. Please try again.");
         }
     };
+  const [current, setCurrent] = useState(0);
+  const length = SliderData.length;
+  const timeoutRef = useRef(null);
+  const sliderRef = useRef(null);
 
-    const [current, setCurrent] = useState(0);
-    const length = SliderData.length;
-    const timeoutRef = useRef(null); // Ref to store the timeout
+  const nextSlide = () => {
+    setCurrent(current === length - 1 ? 0 : current + 1);
+  };
 
-    const nextSlide = () => {
-        setCurrent(current === length - 1 ? 0 : current + 1);
-    };
+  const prevSlide = () => {
+    setCurrent(current === 0 ? length - 1 : current - 1);
+  };
 
-    const prevSlide = () => {
-        setCurrent(current === 0 ? length - 1 : current - 1);
-    };
-
-    // Autoplay logic
-    useEffect(() => {
-        const resetTimeout = () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-        };
-
-        const next = () => {
-            nextSlide();
-            resetTimeout();
-            timeoutRef.current = setTimeout(next, 3000); // Change slide every 3 seconds (adjust as needed)
-        };
-
-        timeoutRef.current = setTimeout(next, 3000);
-
-        return () => {
-            clearTimeout(timeoutRef.current); // Clear timeout when the component unmounts
-        };
-    }, [current, length]);
-
-    if (!Array.isArray(SliderData) || SliderData.length <= 0) {
-        return null;
+  const resetTimeout = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
     }
+  };
+
+  const startAutoplay = () => {
+    timeoutRef.current = setTimeout(() => {
+      nextSlide();
+    }, 4000);
+  };
+
+  // Autoplay logic
+  useEffect(() => {
+    startAutoplay();
+
+    const slider = sliderRef.current;
+
+    const handleMouseEnter = () => {
+      resetTimeout();
+    };
+
+    const handleMouseLeave = () => {
+      startAutoplay();
+    };
+
+    if (slider) {
+      slider.addEventListener('mouseenter', handleMouseEnter);
+      slider.addEventListener('mouseleave', handleMouseLeave);
+    }
+
+    return () => {
+      resetTimeout();
+      if (slider) {
+        slider.removeEventListener('mouseenter', handleMouseEnter);
+        slider.removeEventListener('mouseleave', handleMouseLeave);
+      }
+    };
+  }, [current, length]);
+
+  if (!Array.isArray(SliderData) || SliderData.length <= 0) {
+    return null;
+  }
 
     return (
         <>
@@ -720,43 +776,17 @@ cards */}
                                         •  Colorful groups performing traditional dances, plays, and bhakti dramas in motion. <br /> */}
 
                                         <div className="card-grid">
-                                            <div className="card">
-                                                <div className="card-image">
-                                                    <img src={Ecstatic} alt="Ecstatic Kirtans" />
+                                            {cardData.map((card, index) => (
+                                                <div className="card" key={index}>
+                                                    <div className="card-image">
+                                                        <img src={card.imgSrc} alt={card.imgAlt} />
+                                                    </div>
+                                                    <div className="card-content" style={card.contentStyle}>
+                                                        <h3>{card.title}</h3>
+                                                        <p>{card.description}</p>
+                                                    </div>
                                                 </div>
-                                                <div className="card-content" style={{ color: "white" }}>
-                                                    <h3>Ecstatic Kirtans & Chants</h3>
-                                                    <p >
-                                                        Experience the bliss of ecstatic kirtans, traditional drumming, and
-                                                        Vedic chants.
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <div className="card">
-                                                <div className="card-image">
-                                                    <img src={Parade} alt="Cultural Tableau Parade" />
-                                                </div>
-                                                <div className="card-content">
-                                                    <h3>Cultural Tableau Parade</h3>
-                                                    <p>
-                                                        Witness a stunning cultural tableau parade showcasing Vedic epics and regional traditions.
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <div className="card">
-                                                <div className="card-image">
-                                                    <img src={performance} alt="Traditional Performances" />
-                                                </div>
-                                                <div className="card-content">
-                                                    <h3>Traditional Performances</h3>
-                                                    <p>
-                                                        Enjoy colorful groups performing traditional dances, plays, and
-                                                        bhakti dramas.
-                                                    </p>
-                                                </div>
-                                            </div>
+                                            ))}
                                         </div>
 
 
@@ -804,30 +834,30 @@ import { FaRegImages } from "react-icons/fa6";*/}
                                 </p>
                             </div>
                         </div>
-                        <h2 className="ramnavami-subheadline text-center">SCHEDULE ON RATH YATRA DAY (27TH JUNE)</h2>
+                        <h2 className="ramnavami-subheadline text-center text-4xl md:text-3xl">SCHEDULE ON RATH YATRA DAY (27TH JUNE)</h2>
                         <div className="ramnavami-text-container mb-[60px] slider-SCHEDULE ">
                             <div className="ramnavami-text-content rath-yatra-text-content">
-                                <h3 className="text-[#c61d21]"><b>INAUGURATION</b></h3>
-                                <p>
+                                <h3 className="text-[#c61d21] text-2xl"><b>INAUGURATION</b></h3>
+                                <p className="text-xl">
                                     <b>Venue</b>: Sitara Grounds, Bhavanipuram <br />
                                     <b>Timings</b>: 1:00 PM to 3:00 PM <br />
                                     <b>Events</b>: Cultural Programs, Pooja by Guests, Inauguration of Rath Yatra by Hon CM. <br />
 
                                 </p>
-                                <h3 className="text-[#c61d21]"><b>RATH PROCESSION</b></h3>
-                                <p>
+                                <h3 className="text-[#c61d21] text-2xl"><b>RATH PROCESSION</b></h3>
+                                <p className="text-xl">
                                     <b>Timings</b>: 3:00 PM to 6:30 PM <br />
                                     <b>Total Procession</b>:6 KM <br />
                                     <b>Procession Route</b>: Sitara Grounds, Swathi Theatre Road, Durga Temple Road, Rathm center, Seetamma vaari Paadalu. <br />
                                 </p>
-                                <h3 className="text-[#c61d21]"><b>RATH YATRA ENDING (GUNDICHA)</b></h3>
-                                <p>
+                                <h3 className="text-[#c61d21] text-2xl"><b>RATH YATRA ENDING (GUNDICHA)</b></h3>
+                                <p className="text-xl">
                                     <b>Venue</b>: Sitamma vaari Paadaalu Grounds, Opp Municipal Corporation <br />
                                     <b>Timings</b>: 6.00 PM to 9.00 PM <br />
                                     <b>Events</b>: Deities entering the Pandal (Gundicha Mandir) Chappan Bhog, Cutural Programs, Address by guests. <br />
                                 </p>
                             </div>
-                            <div className="slider-rath-yatra">
+                            <div className="slider-rath-yatra cursor-pointer" ref={sliderRef}>
 
                                 <div className="with-arrows">
 
