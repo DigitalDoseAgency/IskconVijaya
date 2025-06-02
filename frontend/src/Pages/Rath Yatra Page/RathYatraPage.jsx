@@ -1662,7 +1662,7 @@ const RathYatraPage = () => {
                     </div> */}
 
                 {/* donation Through Bank */}
-                <div className="mx-2 md:mt-20 -mt-2 md:w-[99%] w-[96%]">
+                <div className="mx-2 md:mt-20 mt-12 md:w-[99%] w-[96%]">
                     <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-1 justify-center items-center  overflow-hidden">
                         <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                             Donation Through Bank (NEFT/RTGS){" "}
