@@ -43,7 +43,7 @@ import { FaRegImages } from "react-icons/fa6";
 import { PiFlowerLotusFill } from "react-icons/pi";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import RathNavbar from "./RathNavbar";
-
+import './yatraPage.css'
 // import "./rathYatra.css";
 
 const SliderData = [
@@ -796,7 +796,7 @@ const RathYatraPage = () => {
                                     </b>
                                 </h3>
 
-                                <p>
+                                <p className="spacing-issue">
                                     Experience the divine celebration of <b> Jagannath Rath Yatra 2025</b> with  <a
                                         className="no-underline"
                                         href="https://www.iskconvijayawada.org/"
@@ -1783,11 +1783,11 @@ const RathYatraPage = () => {
                             exemption under Section 80G of the Income Tax Act.
                         </p>
 
-                        <h3 class="text-3xl font-bold mb-2 text-center  text-red mt-14">
+                        <h3 class="text-3xl font-bold mb-0 text-center  text-red mt-8">
                             Rath Yatra Registrations
                         </h3>
 
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-16">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10">
                             <div class="bg-white border-3 border-orange rounded-lg shadow-md overflow-hidden hover:shadow-xl  transition-all duration-300">
                                 <div class="overflow-hidden">
                                     <img
