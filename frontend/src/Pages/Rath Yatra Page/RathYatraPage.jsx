@@ -785,7 +785,7 @@ const RathYatraPage = () => {
                         {/* <h2 className="ramnavami-subheadline text-center">A Grand Celebration at ISKCON Vijayawada</h2> */}
                         <div className="ramnavami-text-container mb-[60px]">
                             <div className="ramnavami-text-content">
-                                <h2 className="text-center font-bold text-[#c61d21] text-5xl  bg-gradient-to-br from-orange via-red via-orange-500 to-orange text-transparent bg-clip-text ">
+                                <h2 className="text-center font-bold text-[#c61d21] md:text-5xl text-3xl  bg-gradient-to-br from-orange via-red via-orange-500 to-orange text-transparent bg-clip-text ">
                                     <i>A Grand Celebration at ISKCON Vijayawada</i>
                                 </h2>
                                 <br />
