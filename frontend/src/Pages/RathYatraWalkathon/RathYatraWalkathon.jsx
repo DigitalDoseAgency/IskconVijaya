@@ -3,13 +3,18 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import { Helmet } from "react-helmet";
 import rathYatraBanner from "./assets/WEB POSTER.png";
+import img1 from "./assets/img1.jpeg";
+import img2 from "./assets/img2.jpeg";
+import img3 from "./assets/img3.jpeg";
+import img4 from "./assets/img4.jpeg";
+import img5 from "./assets/img5.jpeg";
 import { MdDateRange } from "react-icons/md";
 import { MdAccessTimeFilled } from "react-icons/md";
 import { FaMapPin } from "react-icons/fa";
 import { MdAppRegistration } from "react-icons/md";
 import { FaTrophy } from "react-icons/fa6";
 import { FaSpinner } from "react-icons/fa";
-
+import { motion } from "framer-motion"; 
 
 import { useForm } from "react-hook-form";
 
@@ -30,52 +35,65 @@ const RathYatraWalkathon = () => {
     register,
     handleSubmit,
     watch,
-    reset,  
+    reset,
     formState: { errors },
   } = useForm();
 
-const storeWalkathonFormData = async (data) => {
-  const formDataToSend = new URLSearchParams();
-  formDataToSend.append("fullName", data.fullName || "");
-  formDataToSend.append("gender", data.gender || "");
-  formDataToSend.append("contactNumber", data.contactNumber || "");
-  formDataToSend.append("instagramId", data.instagramId || "");
-  formDataToSend.append("emailId", data.emailId || "");
-  formDataToSend.append("tshirtSize", data.tshirtSize || "");
-  formDataToSend.append("participationType", data.participationType || "");
-  formDataToSend.append("groupName", data.groupName || "");
+  const storeWalkathonFormData = async (data) => {
+    const formDataToSend = new URLSearchParams();
+    formDataToSend.append("fullName", data.fullName || "");
+    formDataToSend.append("gender", data.gender || "");
+    formDataToSend.append("contactNumber", data.contactNumber || "");
+    formDataToSend.append("instagramId", data.instagramId || "");
+    formDataToSend.append("emailId", data.emailId || "");
+    formDataToSend.append("tshirtSize", data.tshirtSize || "");
+    formDataToSend.append("participationType", data.participationType || "");
+    formDataToSend.append("groupName", data.groupName || "");
 
-  try {
-    await fetch("https://script.google.com/macros/s/AKfycbwFYdghCGOeO6CjlKbNqZLXLDKpCzFvr_6zWv9_zdXsnIRt8mEsJG7-073TBIJ3QsNTyw/exec", {
-      method: "POST",
-      // mode: "no-cors", // ✅ Needed to bypass CORS block
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: formDataToSend.toString(),
-    });
+    try {
+      await fetch("https://script.google.com/macros/s/AKfycbwFYdghCGOeO6CjlKbNqZLXLDKpCzFvr_6zWv9_zdXsnIRt8mEsJG7-073TBIJ3QsNTyw/exec", {
+        method: "POST",
+        // mode: "no-cors", // ✅ Needed to bypass CORS block
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: formDataToSend.toString(),
+      });
 
-    alert("Walkathon registration successful!");
-    return true;
+      alert("Walkathon registration successful!");
+      return true;
 
-  } catch (err) {
-    console.error("Fetch error:", err);
-    alert("An error occurred. Please try again.");
-    return false;
-  }
-};
+    } catch (err) {
+      console.error("Fetch error:", err);
+      alert("An error occurred. Please try again.");
+      return false;
+    }
+  };
 
 
   const onSubmit = async (data) => {
-     setIsSubmitting(true); 
-  const success = await storeWalkathonFormData(data);
-  if (success) {
-    // Optional: Reset form or show a message
-    reset(); // If using react-hook-form
-  }
-   setIsSubmitting(false);
-};
+    setIsSubmitting(true);
+    const success = await storeWalkathonFormData(data);
+    if (success) {
+      // Optional: Reset form or show a message
+      reset(); // If using react-hook-form
+    }
+    setIsSubmitting(false);
+  };
 
+ const [currentIndex, setCurrentIndex] = useState(0);
+  const carouselRef = useRef();
+
+  const images = [img1, img2, img3, img4, img5];
+  const numImages = images.length;
+
+  const next = () => {
+    setCurrentIndex((prev) => (prev + 1) % numImages);
+  };
+
+  const prev = () => {
+    setCurrentIndex((prev) => (prev - 1 + numImages) % numImages);
+  };
 
   return (
     <>
@@ -211,15 +229,16 @@ const storeWalkathonFormData = async (data) => {
                 <h3 className="text-[#c61d21]">
                   <b>
                     Join us for a vibrant and purposeful Walkathon on June 15, 2025, being organized as part of the Amaravati Rathayatra in Vijayawada
-                  </b>
+                  </b> <br /><br />
                 </h3>
 
                 <p className="spacing-issue text-sm md:text-xl ">
-                  <br />
+
+
+                  <h2 className="text-center font-bold text-[#c61d21] md:text-3xl text-xl">   Walk With Purpose. Rise Against Addiction.</h2> <br />
                   <b className="text-2xl">This year, the Walkathon carries the theme:{" "}</b>
                   <b className="text-[#c61d21] text-2xl "> Unite Against Addiction</b>{" "} <br />
                   <br />
-               <h2 className="text-center font-bold text-[#c61d21] md:text-3xl text-xl">   Walk With Purpose. Rise Against Addiction.</h2> <br />
                   <b>EarthHeroes Foundation</b>, in collaboration with<a
                     className="no-underline"
                     href="https://www.iskconvijayawada.org/"
@@ -280,147 +299,170 @@ const storeWalkathonFormData = async (data) => {
           </div>
         </div>
 
-        <div className="unioye-form-wrapper">
 
-        <div className="unioye-form-container">
-          <h2 className="unioye-form-title">Walkathon Registration</h2>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="unioye-form unioye-form-background">
-            {/* Full Name */}
-            <div className="unioye-form-group">
-              <label className="unioye-form-label">Full Name *</label>
-              <input
-                {...register("fullName", { required: true })}
-                className="unioye-form-input"
-                placeholder="Enter your full name"
+
+        <div className="walkathon-layout-container"> {/* NEW CONTAINER */}
+          <div className="walkathon-image-grid"> {/* NEW DIV FOR IMAGES */}
+            {images.map((img, index) => (
+              <div className="img-box-styling">
+
+              <img
+                key={index}
+                src={img}
+                alt={"img"}
+                className="walkathon-grid-item" // Add a class for styling
               />
-              {errors.fullName && <p className="unioye-error-message">This field is required</p>}
-            </div>
-
-            {/* Gender */}
-            <div className="unioye-form-group">
-              <label className="unioye-form-label">Gender *</label>
-              <div className="unioye-form-radio-group">
-                <label className="unioye-form-radio-label">
-                  <input type="radio" value="Male" {...register("gender", { required: true })} className="unioye-form-radio-input" />
-                  Male
-                </label>
-                <label className="unioye-form-radio-label">
-                  <input type="radio" value="Female" {...register("gender", { required: true })} className="unioye-form-radio-input" />
-                  Female
-                </label>
-                <label className="unioye-form-radio-label">
-                  <input type="radio" value="Prefer not to say" {...register("gender", { required: true })} className="unioye-form-radio-input" />
-                  Prefer not to say
-                </label>
-                <label className="unioye-form-radio-label">
-                  <input type="radio" value="Other" {...register("gender", { required: true })} className="unioye-form-radio-input" />
-                  Other
-                </label>
               </div>
-              {errors.gender && <p className="unioye-error-message">This field is required</p>}
-            </div>
+            ))}
+          </div>
 
-            {/* Contact Number */}
-            <div className="unioye-form-group">
-              <label className="unioye-form-label">Contact Number *</label>
-              <input
-                type="tel"
-                {...register("contactNumber", {
-                  required: true,
-                  pattern: /^[0-9]{10}$/,
-                })}
-                className="unioye-form-input"
-                placeholder="Enter 10-digit number"
-              />
-              {errors.contactNumber && <p className="unioye-error-message">Valid number is required</p>}
-            </div>
 
-            {/* Instagram ID */}
-            <div className="unioye-form-group">
-              <label className="unioye-form-label">Instagram ID *</label>
-              <input
-                {...register("instagramId", { required: true })}
-                className="unioye-form-input"
-                placeholder="@yourusername"
-              />
-              {errors.instagramId && <p className="unioye-error-message">This field is required</p>}
-            </div>
+          <div className="unioye-form-wrapper">
 
-            {/* Email ID */}
-            <div className="unioye-form-group">
-              <label className="unioye-form-label">Email ID *</label>
-              <input
-                type="email"
-                {...register("emailId", {
-                  required: true,
-                  pattern: /^\S+@\S+$/i,
-                })}
-                className="unioye-form-input"
-                placeholder="Enter your email"
-              />
-              {errors.emailId && <p className="unioye-error-message">Valid email is required</p>}
-            </div>
+            <div className="unioye-form-container">
+              <h2 className="unioye-form-title">Walkathon Registration</h2>
 
-            {/* T-shirt Size */}
-            <div className="unioye-form-group">
-              <label className="unioye-form-label">T-shirt Size *</label>
-              <select {...register("tshirtSize", { required: true })} className="unioye-form-select">
-                <option value="">Select size</option>
-                <option>S</option>
-                <option>M</option>
-                <option>L</option>
-                <option>XL</option>
-                <option>XXL</option>
-              </select>
-              {errors.tshirtSize && <p className="unioye-error-message">This field is required</p>}
-            </div>
+              <form onSubmit={handleSubmit(onSubmit)} className="unioye-form unioye-form-background">
+                {/* Full Name */}
+                <div className="unioye-form-group">
+                  <label className="unioye-form-label">Full Name *</label>
+                  <input
+                    {...register("fullName", { required: true })}
+                    className="unioye-form-input"
+                    placeholder="Enter your full name"
+                  />
+                  {errors.fullName && <p className="unioye-error-message">This field is required</p>}
+                </div>
 
-            {/* Participation Type */}
-            <div className="unioye-form-group">
-              <label className="unioye-form-label">Are you participating as an individual or part of a group? *</label>
-              <div className="unioye-form-radio-group">
-                <label className="unioye-form-radio-label">
-                  <input type="radio" value="Individual" {...register("participationType", { required: true })} className="unioye-form-radio-input" />
-                  Individual
-                </label>
-                <label className="unioye-form-radio-label">
-                  <input type="radio" value="Group" {...register("participationType", { required: true })} className="unioye-form-radio-input" />
-                  Group
-                </label>
-              </div>
-              {errors.participationType && <p className="unioye-error-message">This field is required</p>}
-            </div>
+                {/* Gender */}
+                <div className="unioye-form-group">
+                  <label className="unioye-form-label">Gender *</label>
+                  <div className="unioye-form-radio-group">
+                    <label className="unioye-form-radio-label">
+                      <input type="radio" value="Male" {...register("gender", { required: true })} className="unioye-form-radio-input" />
+                      Male
+                    </label>
+                    <label className="unioye-form-radio-label">
+                      <input type="radio" value="Female" {...register("gender", { required: true })} className="unioye-form-radio-input" />
+                      Female
+                    </label>
+                    <label className="unioye-form-radio-label">
+                      <input type="radio" value="Prefer not to say" {...register("gender", { required: true })} className="unioye-form-radio-input" />
+                      Prefer not to say
+                    </label>
+                    <label className="unioye-form-radio-label">
+                      <input type="radio" value="Other" {...register("gender", { required: true })} className="unioye-form-radio-input" />
+                      Other
+                    </label>
+                  </div>
+                  {errors.gender && <p className="unioye-error-message">This field is required</p>}
+                </div>
 
-            {/* Group Name (only if Group is selected) */}
-            <div className="unioye-form-group">
-              <label className="unioye-form-label">If Group, mention the name of the group or organisation *</label>
-              <input
-                {...register("groupName", {
-                  validate: (value) => {
-                    if (watch("participationType") === "Group" && !value) {
-                      return "Group name is required if you selected Group";
-                    }
-                    return true;
-                  },
-                })}
-                className="unioye-form-input"
-                placeholder="Group or organisation name"
-              />
-              {errors.groupName && <p className="unioye-error-message">{errors.groupName.message}</p>}
-            </div>
+                {/* Contact Number */}
+                <div className="unioye-form-group">
+                  <label className="unioye-form-label">Contact Number *</label>
+                  <input
+                    type="tel"
+                    {...register("contactNumber", {
+                      required: true,
+                      pattern: /^[0-9]{10}$/,
+                    })}
+                    className="unioye-form-input"
+                    placeholder="Enter 10-digit number"
+                  />
+                  {errors.contactNumber && <p className="unioye-error-message">Valid number is required</p>}
+                </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="unioye-form-submit"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? <FaSpinner className="unioye-spinner" /> : "Submit"}
-            </button>
-          </form>
+                {/* Instagram ID */}
+                <div className="unioye-form-group">
+                  <label className="unioye-form-label">Instagram ID *</label>
+                  <input
+                    {...register("instagramId", { required: true })}
+                    className="unioye-form-input"
+                    placeholder="@yourusername"
+                  />
+                  {errors.instagramId && <p className="unioye-error-message">This field is required</p>}
+                </div>
+
+                {/* Email ID */}
+                <div className="unioye-form-group">
+                  <label className="unioye-form-label">Email ID *</label>
+                  <input
+                    type="email"
+                    {...register("emailId", {
+                      required: true,
+                      pattern: /^\S+@\S+$/i,
+                    })}
+                    className="unioye-form-input"
+                    placeholder="Enter your email"
+                  />
+                  {errors.emailId && <p className="unioye-error-message">Valid email is required</p>}
+                </div>
+
+                {/* T-shirt Size */}
+                <div className="unioye-form-group">
+                  <label className="unioye-form-label">T-shirt Size *</label>
+                  <select {...register("tshirtSize", { required: true })} className="unioye-form-select">
+                    <option value="">Select size</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                  </select>
+                  {errors.tshirtSize && <p className="unioye-error-message">This field is required</p>}
+                </div>
+
+                {/* Participation Type */}
+                <div className="unioye-form-group">
+                  <label className="unioye-form-label">Are you participating as an individual or part of a group? *</label>
+                  <div className="unioye-form-radio-group">
+                    <label className="unioye-form-radio-label">
+                      <input type="radio" value="Individual" {...register("participationType", { required: true })} className="unioye-form-radio-input" />
+                      Individual
+                    </label>
+                    <label className="unioye-form-radio-label">
+                      <input type="radio" value="Group" {...register("participationType", { required: true })} className="unioye-form-radio-input" />
+                      Group
+                    </label>
+                  </div>
+                  {errors.participationType && <p className="unioye-error-message">This field is required</p>}
+                </div>
+
+                {/* Group Name (only if Group is selected) */}
+                <div className="unioye-form-group">
+                  <label className="unioye-form-label">If Group, mention the name of the group or organisation *</label>
+                  <input
+                    {...register("groupName", {
+                      validate: (value) => {
+                        if (watch("participationType") === "Group" && !value) {
+                          return "Group name is required if you selected Group";
+                        }
+                        return true;
+                      },
+                    })}
+                    className="unioye-form-input"
+                    placeholder="Group or organisation name"
+                  />
+                  {errors.groupName && <p className="unioye-error-message">{errors.groupName.message}</p>}
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  className="unioye-form-submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? <FaSpinner className="unioye-spinner" /> : "Submit"}
+                </button>
+              </form>
+            </div>
+          </div>
+
+
         </div>
-        </div>
+
 
       </div>
       <Footer />

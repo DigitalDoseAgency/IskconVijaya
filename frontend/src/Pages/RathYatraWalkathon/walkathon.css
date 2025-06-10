@@ -24,11 +24,11 @@
 
 .unioye-form-title {
   color: white;
-  text-align: center;   
+  text-align: center;
   margin-bottom: 24px;
   font-size: 30px;
   font-weight: 600;
-   /* background-image: linear-gradient(to right, #c61d21, orange , gray , bl);
+  /* background-image: linear-gradient(to right, #c61d21, orange , gray , bl);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent; */
@@ -54,7 +54,12 @@
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 16px;
-  background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent white for input fields */
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.8
+  ); /* Slightly transparent white for input fields */
   transition: border-color 0.3s ease;
 }
 
@@ -82,7 +87,7 @@
 }
 
 .unioye-error-message {
-  color:orange;
+  color: orange;
   font-size: 14px;
   margin-top: 4px;
 }
@@ -133,9 +138,58 @@
   }
 }
 
+.walkathon-image-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 20px;
+  border-radius: 8px;
+  padding: 10px;
+  overflow-x: auto;
+  margin-bottom: 2%;
+}
+
+.walkathon-grid-item {
+  width: 95%; /* Adjust as needed */
+  height: auto;
+  transition: transform 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  border-radius: 25px;
+  /* border: 1px solid transparent; */
+  padding: 3%;
+}
+
+
+
+.img-box-styling{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 16.5%;
+  background-color: rgba(255, 166, 0, 0.53);
+  border-radius: 15px;
+  transition: transform 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+}
+.img-box-styling:hover {
+  transform: scale(1.05);
+  border-color: #bbb;
+}
 /* Responsive */
-@media (max-width: 480px) {
+@media (max-width: 786px) {
   .unioye-form-container {
     padding: 16px;
   }
+  .walkathon-image-grid {
+    flex-direction: column;
+  }
+  .img-box-styling{
+ 
+  width: 90%;
+
+}
+  .walkathon-grid-item {
+  width: 90%; /* Adjust as needed */}
+ 
 }
