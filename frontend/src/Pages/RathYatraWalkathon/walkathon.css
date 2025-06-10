@@ -1,0 +1,141 @@
+/* Form.css */
+
+.unioye-form-wrapper {
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  /* padding: 40px 16px; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3%;
+}
+
+.unioye-form-container {
+  background-color: #c61d21; /* Semi-transparent white */
+  backdrop-filter: blur(10px); /* Apply glass blur effect */
+  padding: 32px;
+  border-radius: 12px;
+  max-width: 800px;
+  width: 100%;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Optional: Add a subtle border */
+}
+
+.unioye-form-title {
+  color: white;
+  text-align: center;   
+  margin-bottom: 24px;
+  font-size: 30px;
+  font-weight: 600;
+   /* background-image: linear-gradient(to right, #c61d21, orange , gray , bl);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; */
+}
+
+.unioye-form-group {
+  margin-bottom: 20px;
+}
+
+.unioye-form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 20px;
+  color: white;
+}
+
+.unioye-form-input,
+.unioye-form-select,
+.unioye-form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent white for input fields */
+  transition: border-color 0.3s ease;
+}
+
+.unioye-form-input:focus,
+.unioye-form-select:focus,
+.unioye-form-textarea:focus {
+  border-color: #c61d21;
+  outline: none;
+}
+
+.unioye-form-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.unioye-form-radio-label {
+  font-weight: 500;
+  color: white;
+}
+
+.unioye-form-radio-input {
+  margin-right: 8px;
+  accent-color: #c61d21;
+}
+
+.unioye-error-message {
+  color:orange;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.unioye-form-submit {
+  background-color: white;
+  color: black;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* ✅ center horizontally */
+  gap: 8px; /* spacing if you ever add text beside spinner */
+  transition: background 0.3s ease;
+}
+
+.unioye-form-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.unioye-spinner {
+  animation: unioye-spin 1s linear infinite;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+@keyframes unioye-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes unioye-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .unioye-form-container {
+    padding: 16px;
+  }
+}
