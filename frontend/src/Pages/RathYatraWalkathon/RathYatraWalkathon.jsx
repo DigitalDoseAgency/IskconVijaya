@@ -316,8 +316,7 @@ const RathYatraWalkathon = () => {
               </div>
             ))}
           </div>
-
-
+          
           <div className="unioye-form-wrapper">
 
             <div className="unioye-form-container">
