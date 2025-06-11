@@ -253,22 +253,22 @@ const RathYatraWalkathon = () => {
                         <tr>
                           <td><MdDateRange className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
                           <td className="label text-[#c61d21]"><b>Date:</b></td>
-                          <td><b>June 15, 2025</b></td>
+                          <td className="tablet-content"><b>June 15, 2025</b></td>
                         </tr>
                         <tr>
                           <td><MdAccessTimeFilled className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
                           <td className="label text-[#c61d21]"><b>Starting&nbsp;Point:</b></td>
-                          <td><b>Eatstreet, near Indira Gandhi Stadium</b></td>
+                          <td className="tablet-content"><b>Eatstreet, near Indira Gandhi Stadium</b></td>
                         </tr>
                         <tr>
                           <td><FaMapPin className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
                           <td className="label text-[#c61d21]"><b>Reporting&nbsp;Time:</b></td>
-                          <td><b>6:30 AM</b></td>
+                          <td className="tablet-content"><b>6:30 AM</b></td>
                         </tr>
                         <tr>
                           <td><FaTrophy className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
                           <td className="label text-[#c61d21]"><b>Participant&nbsp;Perks:</b></td>
-                          <td><b>Participation certificates, T-shirts, and refreshments will be provided.</b></td>
+                          <td  className="tablet-content"><b>Participation certificates, T-shirts, and refreshments will be provided.</b></td>
                         </tr>
                       </tbody>
                     </table>
