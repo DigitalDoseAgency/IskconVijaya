@@ -14,7 +14,7 @@ import { FaMapPin } from "react-icons/fa";
 import { MdAppRegistration } from "react-icons/md";
 import { FaTrophy } from "react-icons/fa6";
 import { FaSpinner } from "react-icons/fa";
-import { motion } from "framer-motion"; 
+import { motion } from "framer-motion";
 
 import { useForm } from "react-hook-form";
 
@@ -81,19 +81,10 @@ const RathYatraWalkathon = () => {
     setIsSubmitting(false);
   };
 
- const [currentIndex, setCurrentIndex] = useState(0);
-  const carouselRef = useRef();
+
 
   const images = [img1, img2, img3, img4, img5];
-  const numImages = images.length;
 
-  const next = () => {
-    setCurrentIndex((prev) => (prev + 1) % numImages);
-  };
-
-  const prev = () => {
-    setCurrentIndex((prev) => (prev - 1 + numImages) % numImages);
-  };
 
   return (
     <>
@@ -217,7 +208,7 @@ const RathYatraWalkathon = () => {
             alt="RYMainHeading"
             className="mt-5 md:w-[38%] w-[320px] "
           /> */}
-          <div className="ramnavami-content mt-16   ">
+          <div className="walkathon-content md:mt-16 mt-0  ">
             <span className="flex justify-center items-center gap-4"></span>
             {/* <h2 className="ramnavami-subheadline text-center">A Grand Celebration at ISKCON Vijayawada</h2> */}
             <div className="ramnavami-text-container mb-[60px]">
@@ -226,19 +217,21 @@ const RathYatraWalkathon = () => {
                   <i>WALKATHON - 2025</i>
                 </h2>
                 <br />
-                <h3 className="text-[#c61d21]">
-                  <b>
-                    Join us for a vibrant and purposeful Walkathon on June 15, 2025, being organized as part of the Amaravati Rathayatra in Vijayawada
-                  </b> <br /><br />
+                <h3 className="text-[#c61d21] tracking-normal walk-main-heading">
+                  {/* <b> */}
+                  Join us for a vibrant and purposeful Walkathon on June 15, 2025, being organized as part of the Amaravati Rathayatra in Vijayawada
+                  {/* </b> <br /><br /> */}
                 </h3>
+                <br />
 
-                <p className="spacing-issue text-sm md:text-xl ">
+                <p className="spacing-issue  md:text-xl ">
 
 
-                  <h2 className="text-center font-bold text-[#c61d21] md:text-3xl text-xl">   Walk With Purpose. Rise Against Addiction.</h2> <br />
-                  <b className="text-2xl">This year, the Walkathon carries the theme:{" "}</b>
-                  <b className="text-[#c61d21] text-2xl "> Unite Against Addiction</b>{" "} <br />
-                  <br />
+                  <h2 className=" text-center  font-bold text-[#c61d21] md:text-3xl text-xl">   Walk&nbsp;With&nbsp;Purpose.&nbsp;Rise&nbsp;Against&nbsp;Addiction.</h2>
+                  <span className="theam text-center flex justify-center items-center md:text-2xl">
+                    <b  >Theme&nbsp;for&nbsp;Walkathon:{" "}</b>
+                    <b className="text-[#c61d21]  "> Unite&nbsp;Against&nbsp;Addiction</b>{" "}
+                  </span><br />
                   <b>EarthHeroes Foundation</b>, in collaboration with<a
                     className="no-underline"
                     href="https://www.iskconvijayawada.org/"
@@ -249,36 +242,36 @@ const RathYatraWalkathon = () => {
 
                   Step forward. Speak out.
                   Together, let’s turn devotion into action and build a <b>drug-free</b>, conscious India. <br />
-                  <br />
 
                   {/* aligning with efforts to raise <b>awareness</b> ahead of the <b>International Day Against Drug Abuse (June 26).</b> <br />
                   Let’s walk together to promote a <b>healthy</b>,<b> addiction-free</b> lifestyle and inspire positive change in our communities. Your steps can help pave the way for a <b>Drug-Free Andhra Pradesh!</b> <br /><br /> */}
 
                   <br />
-                  <div className="space-y-2 text-sm md:text-xl ">
-                    <div className="flex  md:flex-row md:items-center gap-1">
-                      <MdDateRange className="text-[#c61d21]" />
-                      <b className="text-[#c61d21]">Date:</b>
-                      <b>June 15, 2025</b>
-                    </div>
-
-                    <div className="flex  md:flex-row md:items-center gap-1">
-                      <MdAccessTimeFilled className="text-[#c61d21]" />
-                      <b className="text-[#c61d21]">Starting Point:</b>
-                      <b>Eatstreet, near Indira Gandhi Stadium</b>
-                    </div>
-
-                    <div className="flex  md:flex-row md:items-center gap-1">
-                      <FaMapPin className="text-[#c61d21]" />
-                      <b className="text-[#c61d21]">Reporting Time:</b>
-                      <b>6:30 AM</b>
-                    </div>
-
-                    <div className="flex  md:flex-row md:items-center gap-1">
-                      <FaTrophy className="text-[#c61d21]" />
-                      <b className="text-[#c61d21]">Participant Perks:</b>
-                      <b>Participation certificates, T-shirts, and refreshments will be provided.</b>
-                    </div>
+                  <div className="space-y-2 text-sm md:text-xl tt">
+                    <table>
+                      <tbody>
+                        <tr>
+                          <td><MdDateRange className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
+                          <td className="label text-[#c61d21]"><b>Date:</b></td>
+                          <td><b>June 15, 2025</b></td>
+                        </tr>
+                        <tr>
+                          <td><MdAccessTimeFilled className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
+                          <td className="label text-[#c61d21]"><b>Starting&nbsp;Point:</b></td>
+                          <td><b>Eatstreet, near Indira Gandhi Stadium</b></td>
+                        </tr>
+                        <tr>
+                          <td><FaMapPin className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
+                          <td className="label text-[#c61d21]"><b>Reporting&nbsp;Time:</b></td>
+                          <td><b>6:30 AM</b></td>
+                        </tr>
+                        <tr>
+                          <td><FaTrophy className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
+                          <td className="label text-[#c61d21]"><b>Participant&nbsp;Perks:</b></td>
+                          <td><b>Participation certificates, T-shirts, and refreshments will be provided.</b></td>
+                        </tr>
+                      </tbody>
+                    </table>
 
                     {/* <div className="flex  md:flex-row md:items-center gap-1">
                       <MdAppRegistration className="text-[#c61d21]" />
@@ -307,16 +300,16 @@ const RathYatraWalkathon = () => {
             {images.map((img, index) => (
               <div className="img-box-styling">
 
-              <img
-                key={index}
-                src={img}
-                alt={"img"}
-                className="walkathon-grid-item" // Add a class for styling
-              />
+                <img
+                  key={index}
+                  src={img}
+                  alt={"img"}
+                  className="walkathon-grid-item" // Add a class for styling
+                />
               </div>
             ))}
           </div>
-          
+
           <div className="unioye-form-wrapper">
 
             <div className="unioye-form-container">

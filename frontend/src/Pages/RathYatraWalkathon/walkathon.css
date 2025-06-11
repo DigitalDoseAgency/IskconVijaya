@@ -176,8 +176,33 @@
   transform: scale(1.05);
   border-color: #bbb;
 }
+
+.walk-main-heading{
+  font-size: 32px;
+  font-weight: 600 !important;
+}
+
+.walkathon-content{
+  margin-top: 50px !important;
+}
 /* Responsive */
 @media (max-width: 786px) {
+  .walkathon-content{
+  margin-top: 5px !important;
+}
+
+  .walk-main-heading{
+    font-family: 'Poppins' , sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+     word-spacing: 1px;
+  }
+
+  .theam{
+    /* font-family: 'Poppins' , sans-serif; */
+    /* font-weight: 600; */
+    font-size: 18px;
+  }
   .unioye-form-container {
     padding: 16px;
   }
@@ -191,5 +216,17 @@
 }
   .walkathon-grid-item {
   width: 90%; /* Adjust as needed */}
- 
+  .unioye-form-wrapper{
+    margin-bottom: 13%;
+    margin-top: 8%;
+  }
+  .spacing-issue{
+    font-size: 18px !important;
+    font-weight: 500;
+
+  }
+ .tt{
+  font-size: 18px !important;
+ }
 }
+
