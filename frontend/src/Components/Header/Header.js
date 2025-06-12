@@ -427,7 +427,7 @@ const Header = () => {
                 </li>
               </NavLink>
               <NavLink
-                to="/rathyatra"
+                to="/rathyatraDonationPage"
                 className="nav-link"
                 activeClassName="active"
               >
@@ -825,7 +825,7 @@ const Header = () => {
                 </li>
               </NavLink>
                  <NavLink
-                to="/rathyatra"
+                to="/rathyatraDonationPage"
                 className="nav-link"
                 activeClassName="active"
               >
