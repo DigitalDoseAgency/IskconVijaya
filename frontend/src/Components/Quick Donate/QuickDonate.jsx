@@ -509,25 +509,26 @@ const DonationForm = () => {
     <>
       <Helmet>
         <title>
-          Quick Donate – Support ISKCON Vijayawada’s Spiritual Mission
+          Quick Donate | Support ISKCON Vijayawada's Spiritual & Charitable
+          Activities
         </title>
         <meta
           name="description"
-          content="Support ISKCON Vijayawada through a quick and secure donation. Help us serve prasadam, maintain the temple, and spread Krishna consciousness."
+          content="Make a quick and secure donation to ISKCON Vijayawada. Support temple services, food distribution, festivals, and spiritual programs. Your contribution makes a difference."
         />
         <meta
           name="keywords"
-          content="donate to ISKCON vijayawada , iskcon vijayawada quick Krishna donation, ISKCON vijayawada temple support, iskcon vijayawada online temple donation"
+          content="ISKCON Vijayawada donation, donate to ISKCON temple, quick donation ISKCON, Krishna temple donation, ISKCON charity, temple donations India, spiritual donations, support ISKCON programs, donate online ISKCON Vijayawada, religious donations India"
         />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Quick Donate – Support ISKCON Vijayawada’s Spiritual Mission"
+          content="Quick Donate | Support ISKCON Vijayawada's Spiritual & Charitable Activities"
         />
         <meta
           property="og:description"
-          content="Support ISKCON Vijayawada through a quick and secure donation. Help us serve prasadam, maintain the temple, and spread Krishna consciousness."
+          content="Make a quick and secure donation to ISKCON Vijayawada. Support temple services, food distribution, festivals, and spiritual programs. Your contribution makes a difference."
         />
         <meta property="og:type" content="website" />
         <meta
@@ -541,16 +542,38 @@ const DonationForm = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Quick Donate – Support ISKCON Vijayawada’s Spiritual Mission"
+          content="Quick Donate | Support ISKCON Vijayawada's Spiritual & Charitable Activities"
         />
         <meta
           name="twitter:description"
-          content="Support ISKCON Vijayawada through a quick and secure donation. Help us serve prasadam, maintain the temple, and spread Krishna consciousness."
+          content="Make a quick and secure donation to ISKCON Vijayawada. Support temple services, food distribution, festivals, and spiritual programs. Your contribution makes a difference."
         />
         <meta
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        <script type="application/ld+json">
+          {`
+            {
+              "@context": "https://schema.org",
+              "@type": "DonateAction",
+              "name": "Quick Donate to ISKCON Vijayawada",
+              "target": "https://www.iskconvijayawada.org/QuickDonate",
+              "recipient": {
+                "@type": "Organization",
+                "name": "ISKCON Vijayawada",
+                "url": "https://www.iskconvijayawada.org",
+                "sameAs": [
+                  "https://www.facebook.com/iskconvijayawada",
+                  "https://www.instagram.com/iskconvijayawada"
+                ],
+                "description": "ISKCON Vijayawada is dedicated to spreading Krishna consciousness and serving society through spiritual programs, food distribution, and temple services."
+              },
+              "description": "Support ISKCON Vijayawada's spiritual and charitable initiatives with a secure online donation."
+            }
+          `}
+        </script>
       </Helmet>
 
       <Header />
@@ -572,7 +595,9 @@ const DonationForm = () => {
           <h1 className="text-center text-[#DE7D0D] pt-14 pb-2">
             Quick Donate – Support ISKCON Vijayawada’s Mission
           </h1>
-          <h2 className="text-center text-[#DE7D0D] pb-4">Make a Fast & Secure Online Donation for Seva Activities</h2>
+          <h2 className="text-center text-[#DE7D0D] pb-4">
+            Make a Fast & Secure Online Donation for Seva Activities
+          </h2>
           <p className="text-black text-lg md:text-2xl font-normal text-justify md:text-center pb-6">
             If you would like to make a donation towards a particular area of
             activity, please select an option from below. ISKCON relies entirely
