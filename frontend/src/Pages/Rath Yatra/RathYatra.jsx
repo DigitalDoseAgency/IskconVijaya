@@ -1168,7 +1168,7 @@ import { FaRegImages } from "react-icons/fa6";*/}
                               <input
                                 type="number"
                                 name="customFullPlateAmount"
-                                placeholder="₹ Enter Amount"
+                                placeholder="₹ Donate as you wish"
                                 value={formData.customFullPlateAmount || ""}
                                 onChange={handleInputChange}
                                 className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
@@ -1230,7 +1230,7 @@ import { FaRegImages } from "react-icons/fa6";*/}
                               <input
                                 type="number"
                                 name="customDonneCupAmount"
-                                placeholder="₹ Enter Amount"
+                                placeholder="₹ Donate as you wish"
                                 value={formData.customDonneCupAmount || ""}
                                 onChange={handleInputChange}
                                 className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
@@ -1274,7 +1274,7 @@ import { FaRegImages } from "react-icons/fa6";*/}
                         <input
                           type="number"
                           name="customvastraAlankarAmount"
-                          placeholder="₹ Enter Amount"
+                          placeholder="₹ Donate as you wish"
                           value={formData.customvastraAlankarAmount || ""}
                           onChange={handleInputChange}
                           className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
@@ -1316,7 +1316,7 @@ import { FaRegImages } from "react-icons/fa6";*/}
                         <input
                           type="number"
                           name="customChappanBhogAmount"
-                          placeholder="₹ Enter Amount"
+                          placeholder="₹ Donate as you wish"
                           value={formData.customChappanBhogAmount || ""}
                           onChange={handleInputChange}
                           className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
@@ -1358,7 +1358,7 @@ import { FaRegImages } from "react-icons/fa6";*/}
                         <input
                           type="number"
                           name="customPushpaMalaAmount"
-                          placeholder="₹ Enter Amount"
+                          placeholder="₹ Donate as you wish"
                           value={formData.customPushpaMalaAmount || ""}
                           onChange={handleInputChange}
                           className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
@@ -1399,7 +1399,7 @@ import { FaRegImages } from "react-icons/fa6";*/}
                         <input
                           type="number"
                           name="customMandirAlnkarnaAmount"
-                          placeholder="₹ Enter Amount"
+                          placeholder="₹ Donate as you wish"
                           value={formData.customMandirAlnkarnaAmount || ""}
                           onChange={handleInputChange}
                           className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
