@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom";
 import Ramnavami from "./assets/images/ramnavami.webp";
 import ChandanYatra from "./assets/images/ChandanYatraBG.webp";
 import Narasimha from "./assets/images/NARASHIMA.jpg";
-import rathYatra from "./assets/images/RathY.jpeg";
+import NewBanner from "./NewBanner.jpg";
 import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -28,7 +28,7 @@ const ImageSlider = () => {
     //   link: "/NarasimhaChaturdashi",
     // },
     {
-      img: rathYatra,
+      img: NewBanner,
       link: "/rathyatra",
     },
   

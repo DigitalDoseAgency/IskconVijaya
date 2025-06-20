@@ -5,7 +5,7 @@ import thirdbg from "./assets/bg3.webp";
 import axios from "axios";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
-import rathYatraBanner from "./assets/images/RathY.webp";
+import NewBanner from "./NewBanner.jpg";
 import { Helmet } from "react-helmet";
 // import BannerImgDesk from "./assets/NARASHIMA.jpg";
 import puriComes from "./assets/images/puriComes.webp";
@@ -765,7 +765,7 @@ const RathYatra = () => {
         <div className="ramnavami-banner  ">
           <img
             loading="lazy"
-            src={rathYatraBanner}
+            src={NewBanner}
             alt="main Img"
             className="ramnavami-banner-img md:mt-[45px]"
           />
