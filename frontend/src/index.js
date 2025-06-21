@@ -77,7 +77,8 @@ root.render(
       <div>
      {/* { <BackgroundMusic />} */}
         <Routes>
-          <Route path="/" element={<Home />} />
+          {/* <Route path="/" element={<Home />} /> */}
+          <Route path="/" element={<RathYatra />} />
           <Route path="/about" element={<About />} />
           <Route path="/founder" element={<Founder />} />
           <Route path="/philosophy" element={<Philosophy />} />
