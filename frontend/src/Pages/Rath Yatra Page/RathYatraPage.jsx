@@ -692,7 +692,7 @@ const RathYatraPage = () => {
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
-          content=" https://www.iskconvijayawada.org/NarasimhaChaturdashi "
+          content="https://www.iskconvijayawada.org/NarasimhaChaturdashi"
         />
         <meta
           property="og:image"
@@ -712,60 +712,76 @@ const RathYatraPage = () => {
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
 
-        <script type="application/ld+json">
+        {/* Google Analytics tag */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-4KL8N9NL5C"
+        ></script>
+        <script>
           {`
-          {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "Sri Jagannath Rath Yatra 2025 | ISKCON Vijayawada",
-            "url": "https://www.iskconvijayawada.org/rathyatra",
-            "description": "Experience the divine journey of Lord Jagannath’s Rath Yatra 2025 in Vijayawada. Join ISKCON's spiritual celebration with kirtans, prasadam, and more.",
-            "publisher": {
-              "@type": "Organization",
-              "name": "ISKCON Vijayawada",
-              "url": "https://www.iskconvijayawada.org",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://www.iskconvijayawada.org/static/media/RathY.55f3f04ad28fba22c824.jpeg"
-              }
-            }
-          }
-        `}
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4KL8N9NL5C');
+    `}
         </script>
 
+        {/* JSON-LD for WebPage */}
         <script type="application/ld+json">
           {`
-          {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "Sri Jagannath Rath Yatra 2025",
-            "startDate": "2025-07-06T08:00:00+05:30",
-            "endDate": "2025-07-06T20:00:00+05:30",
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "Place",
-              "name": "ISKCON Vijayawada",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "ISKCON Temple, Governorpet",
-                "addressLocality": "Vijayawada",
-                "addressRegion": "AP",
-                "postalCode": "520002",
-                "addressCountry": "IN"
-              }
-            },
-            "image": [
-              "https://www.iskconvijayawada.org/static/media/RathY.55f3f04ad28fba22c824.jpeg"
-            ],
-            "description": "Join the grand celebration of Sri Jagannath Rath Yatra 2025 organized by ISKCON Vijayawada. Experience devotional kirtans, prasadam distribution, and the spiritual chariot procession.",
-            "organizer": {
-              "@type": "Organization",
-              "name": "ISKCON Vijayawada",
-              "url": "https://www.iskconvijayawada.org"
-            }
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Sri Jagannath Rath Yatra 2025 | ISKCON Vijayawada",
+        "url": "https://www.iskconvijayawada.org/rathyatra",
+        "description": "Experience the divine journey of Lord Jagannath’s Rath Yatra 2025 in Vijayawada. Join ISKCON's spiritual celebration with kirtans, prasadam, and more.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "ISKCON Vijayawada",
+          "url": "https://www.iskconvijayawada.org",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.iskconvijayawada.org/static/media/RathY.55f3f04ad28fba22c824.jpeg"
           }
-        `}
+        }
+      }
+    `}
+        </script>
+
+        {/* JSON-LD for Event */}
+        <script type="application/ld+json">
+          {`
+        {
+          "@context": "https://schema.org",
+          "@type": "Event",
+          "name": "Sri Jagannath Rath Yatra 2025",
+          "startDate": "2025-07-06T08:00:00+05:30",
+          "endDate": "2025-07-06T20:00:00+05:30",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "location": {
+            "@type": "Place",
+            "name": "ISKCON Vijayawada",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "ISKCON Temple, Governorpet",
+              "addressLocality": "Vijayawada",
+              "addressRegion": "AP",
+              "postalCode": "520002",
+              "addressCountry": "IN"
+            }
+          },
+          "image": [
+            "https://www.iskconvijayawada.org/static/media/RathY.55f3f04ad28fba22c824.jpeg"
+          ],
+          "description": "Join the grand celebration of Sri Jagannath Rath Yatra 2025 organized by ISKCON Vijayawada. Experience devotional kirtans, prasadam distribution, and the spiritual chariot procession.",
+          "organizer": {
+            "@type": "Organization",
+            "name": "ISKCON Vijayawada",
+            "url": "https://www.iskconvijayawada.org"
+          }
+        }
+      `}
         </script>
       </Helmet>
 
