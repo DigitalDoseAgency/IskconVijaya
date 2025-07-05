@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom";
 import Ramnavami from "./assets/images/ramnavami.webp";
 import ChandanYatra from "./assets/images/ChandanYatraBG.webp";
 import Narasimha from "./assets/images/NARASHIMA.jpg";
-import Krishna from "./assets/images/dac411dce443e6ab1a1d8dc807ba58ec.jpg";
+import Krishna from "./newWallpaper.jpg";
 import NewBanner from "./NewBanner.jpg";
 import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
