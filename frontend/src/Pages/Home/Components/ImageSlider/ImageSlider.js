@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom";
 import Ramnavami from "./assets/images/ramnavami.webp";
 import ChandanYatra from "./assets/images/ChandanYatraBG.webp";
 import Narasimha from "./assets/images/NARASHIMA.jpg";
-import Krishna from "./newWallpaper.jpg";
+import Krishna from "./0O4A64392.JPG";
 import NewBanner from "./NewBanner.jpg";
 import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
@@ -85,7 +85,7 @@ const ImageSlider = () => {
                 
                 src={slide.img}
                 alt={`Slide ${index + 1}`}
-                className="w-full h-full object-fill"
+                className="w-full h-full object-cover"
               />
             </div>
           </Link>
