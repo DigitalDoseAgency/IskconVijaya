@@ -43,8 +43,34 @@ import news41 from "./assets/images/newsArticle5.webp";
 import news42 from "./assets/images/news42.webp";
 import news43 from "./assets/images/news43.webp";
 import news44 from "./assets/images/news44.webp";
+import img001 from './assets/img001.jpeg'
+import img002 from './assets/img002.jpeg'
+import img003 from './assets/img003.jpeg'
+import img004 from './assets/img004.jpeg'
+import img005 from './assets/img005.jpeg'
+import img006 from './assets/img006.jpeg'
+import img007 from './assets/img007.jpeg'
+import img008 from './assets/img008.jpeg'
+import img009 from './assets/img009.jpeg'
+import img010 from './assets/img010.jpeg'
+import img011 from './assets/img011.jpeg'
+import img012 from './assets/img012.jpeg'
+import img013 from './assets/img013.jpeg'
 
 const videos = [
+  { image: img001 },
+  { image: img002 },
+  { image: img003 },
+  { image: img004 },
+  { image: img005 },
+  { image: img006 },
+  { image: img007 },
+  { image: img008 },
+  { image: img009 },
+  { image: img010 },
+  { image: img011 },
+  { image: img012 },
+  { image: img013 },
   { image: news42 },
   { image: news43 },
   { image: news44 },

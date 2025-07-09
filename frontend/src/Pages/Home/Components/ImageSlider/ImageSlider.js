@@ -10,6 +10,9 @@ import NewBanner from "./NewBanner.jpg";
 import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import banner from "../../../GauSeva/assets/banner.webp";
+import Ffl from "../../../FoodForLife/assets/images/MainBanner.webp";
+
 
 const ImageSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -32,6 +35,14 @@ const ImageSlider = () => {
       img: Krishna,
       // link: "/rathyatra",
     },
+    // {
+    //   img: banner,
+    //   link: "/GauSeva",
+    // },
+    // {
+    //   img: Ffl,
+    //   link: "/food-for-life",
+    // },
   
     // {
     //   img: Ramnavami,
@@ -67,7 +78,7 @@ const ImageSlider = () => {
   };
 
   return (
-    <div className="relative w-full mx-auto overflow-hidden md:h-[900px]">
+    <div className="relative w-full mx-auto overflow-hidden md:h-[100vh]">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -76,7 +87,7 @@ const ImageSlider = () => {
               : "opacity-0 absolute inset-0 -z-10"
             }`}
         >
-          <Link to={slide.link} className="block w-full md:h-[900px]">
+          <Link to={slide.link} className="block w-full md:h-[100vh]">
             <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] md:h-[900px]"> 
              {/* {lg:aspect-[16/8] } */}
               <img

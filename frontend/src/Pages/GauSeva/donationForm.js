@@ -13,7 +13,18 @@ const DonationForm = () => {
     want80G: false,
     receivePrasad: false,
     panNumber: "",
+    prasadAddress: {
+      doorNumber: "",
+      houseName: "",
+      streetName: "",
+      area: "",
+      country: "",
+      state: "",
+      city: "",
+      pincode: ""
+    }
   });
+
 
   const donationOptions = [
     { amount: 7500, description: "Feed a cow for a month" },
@@ -68,6 +79,18 @@ const DonationForm = () => {
       alert("Please enter all required fields");
       return;
     }
+
+    if (formData.receivePrasad) {
+      const addressFields = formData.prasadAddress;
+      const areFieldsEmpty = Object.values(addressFields).some(
+        (value) => value.trim() === ""
+      );
+      if (areFieldsEmpty) {
+        alert("Please fill in all address fields to receive Prasadam.");
+        return;
+      }
+    }
+
 
     const totalAmount = getTotalAmount();
     let isFormDataStored = false; // Flag to prevent duplicate storage
@@ -173,10 +196,12 @@ const DonationForm = () => {
   const storeFormData = async (paymentStatus) => {
     const modifiedFormData = {
       ...formData,
+      ...formData.prasadAddress, // <-- This flattens address fields
       want80G: formData.want80G ? "Yes" : "No",
       receivePrasad: formData.receivePrasad ? "Yes" : "No",
       paymentStatus: paymentStatus,
     };
+
 
     const formBody = new URLSearchParams(modifiedFormData).toString();
 
@@ -202,6 +227,17 @@ const DonationForm = () => {
         dob: "",
         want80G: false,
         receivePrasad: false,
+        panNumber: "",
+        prasadAddress: {
+          doorNumber: "",
+          houseName: "",
+          streetName: "",
+          area: "",
+          country: "",
+          state: "",
+          city: "",
+          pincode: ""
+        }
       });
     } catch (error) {
       // setMessage("An error occurred while submitting the form.");
@@ -235,11 +271,10 @@ const DonationForm = () => {
           {donationOptions.map((option, index) => (
             <div
               key={index}
-              className={`option cursor-pointer duration-200 ${
-                selectedOption === option.amount
-                  ? "bg-[#fac785] text-black"
-                  : "bg-red !border-orange-500"
-              }`}
+              className={`option cursor-pointer duration-200 ${selectedOption === option.amount
+                ? "bg-[#fac785] text-black"
+                : "bg-red !border-orange-500"
+                }`}
               onClick={() => handleOptionClick(option.amount)}
             >
               Rs {option.amount.toLocaleString()} <br /> ({option.description})
@@ -325,9 +360,9 @@ const DonationForm = () => {
             </div>
           </div>
           <p className="text-black mt-2 text-[10px]">
-                  (Sankalpa and Archana will be performed for you on your
-                  birthday)
-                </p>
+            (Sankalpa and Archana will be performed for you on your
+            birthday)
+          </p>
 
           <div className="checkbox-section">
             <label>
@@ -371,6 +406,33 @@ const DonationForm = () => {
                 India)
               </span>
             </label>
+
+            {formData.receivePrasad && (
+              <div className="mt-3 w-full">
+                {["doorNumber", "houseName", "streetName", "area", "country", "state", "city", "pincode"].map((field) => (
+                  <input
+                    key={field}
+                    type="text"
+                    name={field}
+                    placeholder={field
+                      .replace(/([A-Z])/g, " $1")
+                      .replace(/^./, (str) => str.toUpperCase())}
+                    className="text-black w-full my-1 px-4 py-2 rounded-sm outline-none bg-white"
+                    value={formData.prasadAddress[field]}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        prasadAddress: {
+                          ...prev.prasadAddress,
+                          [field]: e.target.value,
+                        },
+                      }))
+                    }
+                  />
+                ))}
+              </div>
+            )}
+
           </div>
 
           <button type="submit" className="donate-button">
