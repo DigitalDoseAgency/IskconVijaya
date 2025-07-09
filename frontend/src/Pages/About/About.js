@@ -5,6 +5,7 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import MainBanner from "./components/MainBanner/MainBanner";
 import img from "./assets/images/img.webp";
+import NewImg2 from "./assets/images/NewImg2.jpeg";
 import Banner from "./components/Banner/Banner";
 import List from "./components/List/List";
 import { Helmet } from "react-helmet";
@@ -121,8 +122,8 @@ const About = () => {
       <Header />
       <div className="about-page md:mt-8">
         <MainBanner />
-        <div className="d-flex justify-content-center p-4 ">
-          <img loading="lazy" src={img} alt="About" className="about" />
+        <div className="d-flex justify-content-center p-4 rounded-xl md:h-[100vh] md:m-9">
+          <img loading="lazy" src={NewImg2} alt="About" className="about rounded-xl" />
         </div>
         <Banner />
         <List />
