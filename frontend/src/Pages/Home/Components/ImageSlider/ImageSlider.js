@@ -10,7 +10,7 @@ import NewBanner from "./NewBanner.jpg";
 import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import banner from "../../../GauSeva/assets/banner.webp";
+import banner from "../../../GauSeva/assets/GauSevaNew.png";
 import Ffl from "../../../FoodForLife/assets/images/MainBanner.webp";
 
 
@@ -35,14 +35,14 @@ const ImageSlider = () => {
       img: Krishna,
       // link: "/rathyatra",
     },
-    // {
-    //   img: banner,
-    //   link: "/GauSeva",
-    // },
-    // {
-    //   img: Ffl,
-    //   link: "/food-for-life",
-    // },
+    {
+      img: banner,
+      link: "/GauSeva",
+    },
+    {
+      img: Ffl,
+      link: "/food-for-life",
+    },
   
     // {
     //   img: Ramnavami,
@@ -102,7 +102,7 @@ const ImageSlider = () => {
           </Link>
         </div>
       ))}
-      {/* <button
+      <button
         onClick={prevSlide}
         className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full 
                  hover:bg-black/70 transition-colors duration-300 z-20"
@@ -144,7 +144,7 @@ const ImageSlider = () => {
             d="M9 5l7 7-7 7"
           />
         </svg>
-      </button> */}
+      </button>
       {/* Slide Indicators */}
       <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
         {slides.map((_, index) => (
