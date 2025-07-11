@@ -17,7 +17,6 @@ import lilyImg from "./assets/lily.webp";
 import axios from "axios";
 import { Helmet } from "react-helmet";
 import "./anniversary.css";
-
 const AnvIskcon = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
