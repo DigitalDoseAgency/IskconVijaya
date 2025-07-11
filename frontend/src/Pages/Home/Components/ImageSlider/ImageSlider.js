@@ -31,10 +31,10 @@ const ImageSlider = () => {
     //   img: Narasimha,
     //   link: "/NarasimhaChaturdashi",
     // },
-    {
-      img: Krishna,
-      // link: "/rathyatra",
-    },
+    // {
+    //   img: Krishna,
+    //   // link: "/rathyatra",
+    // },
     {
       img: banner,
       link: "/GauSeva",
@@ -78,7 +78,7 @@ const ImageSlider = () => {
   };
 
   return (
-    <div className="relative w-full mx-auto overflow-hidden md:h-[100vh]">
+    <div className="relative w-full mx-auto overflow-hidden md:h-[900px]">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -87,7 +87,7 @@ const ImageSlider = () => {
               : "opacity-0 absolute inset-0 -z-10"
             }`}
         >
-          <Link to={slide.link} className="block w-full md:h-[100vh]">
+          <Link to={slide.link} className="block w-full md:h-[900px]">
             <div className="aspect-[16/9] sm:aspect-[16/10] md:aspect-[16/9] md:h-[900px]"> 
              {/* {lg:aspect-[16/8] } */}
               <img
@@ -96,7 +96,7 @@ const ImageSlider = () => {
                 
                 src={slide.img}
                 alt={`Slide ${index + 1}`}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-fill"
               />
             </div>
           </Link>

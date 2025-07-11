@@ -371,7 +371,7 @@ const GauSeva = () => {
           </div>
         </div>
 
-        <div className="text-left md:mx-44 pb-10 p-2 mb-5">
+        {/* <div className="text-left md:mx-44 pb-10 p-2 mb-5">
           <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
             After Donation:
           </h2>
@@ -382,7 +382,7 @@ const GauSeva = () => {
             acknowledge your contribution and issue a receipt for tax exemption
             under Section 80G of the Income Tax Act.
           </p>
-        </div>
+        </div> */}
       </div>
 
       <Footer />
