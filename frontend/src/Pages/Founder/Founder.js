@@ -4,7 +4,8 @@ import "@fontsource/source-sans-pro";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import MainBanner from "./components/MainBanner/MainBanner";
-import img from "./assets/images/img.webp";
+// import img from "./assets/images/img.webp";
+import img from "./assets/images/footer_img2.jpeg";
 import Banner from "./components/Banner/Banner";
 import { Helmet } from "react-helmet";
 
@@ -72,8 +73,8 @@ const Founder = () => {
               His Divine Grace <br />
               A.C. BHAKTIVEDANTA SWAMI PRABHUPADA
             </h5>
-            <div className="d-flex justify-content-center">
-              <img loading="lazy" src={img} alt="Founder" className="founder" />
+            <div className="d-flex justify-content-center rounded-2xl md:h-[70vh]">
+              <img loading="lazy" src={img} alt="Founder" className="founder rounded-2xl" />
             </div>
           </div>
         </div>

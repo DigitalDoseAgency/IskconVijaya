@@ -11,7 +11,7 @@ import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import banner from "../../../GauSeva/assets/GauSevaNew.png";
-import Ffl from "../../../FoodForLife/assets/images/MainBanner.webp";
+import Ffl from "../../../FoodForLife/assets/images/foodForLifeNew.jpg";
 
 
 const ImageSlider = () => {

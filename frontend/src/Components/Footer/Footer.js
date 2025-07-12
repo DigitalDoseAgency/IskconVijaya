@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
-// import footerImg from "./assets/image/footer_img.webp";
-import footerImg from "./assets/image/footer_img2.jpeg";
+import footerImg from "./assets/image/footer_img.webp";
+// import footerImg from "./assets/image/footer_img2.jpeg";
 import itemImg1 from "./assets/image/daily.webp";
 import itemImg2 from "./assets/image/temple.webp";
 import itemImg3 from "./assets/image/Vaishanava.webp";

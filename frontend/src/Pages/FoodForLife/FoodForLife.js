@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import Banner from "./assets/images/MainBanner.webp";
+// import Banner from "./assets/images/MainBanner.webp";
+import Banner from "./assets/images/foodForLifeNew.jpg";
 import FoodSlider from "./Components/FoodSlider/FoodSlider";
 import axios from "axios";
 import "./FoodForLife.css";
