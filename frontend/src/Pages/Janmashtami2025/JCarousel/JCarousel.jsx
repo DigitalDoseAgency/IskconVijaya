@@ -1,0 +1,65 @@
+import React from 'react';
+import img1 from './assets/img1.JPG';
+import img2 from './assets/Shankhabhishekam.jpeg';
+import img3 from './assets/SoulKirtan.jpeg';
+import img4 from './assets/SpiritualDiscourses.jpeg';
+import img5 from './assets/Pushpabhishekam.jpeg';
+import Kalash from './assets/Kalash.jpeg';
+
+import styles from './JCarousel.module.css';
+
+const cards = [
+  {
+    img: img1,
+    title: "Divine Darshan",
+    text: "Behold Lord Sri Radha Shyamsundar in His most exquisite and opulent form on this sacred day."
+  },
+  {
+    img: img3,
+    title: "Soul-Stirring Kirtans",
+    text: " Engage your soul in the uplifting waves of kirtans and bhajans led by senior Vaishnavas."
+  },
+  {
+    img: img2,
+    title: "Grand Maha Shankhabhishekam",
+    text: "Witness the ceremonial bathing of the Lord with sanctified conch water during the auspicious Maha Shankhabhishekam."
+  },
+  {
+    img: img4,
+    title: "Spiritual Discourses",
+    text: "Gain deep spiritual insights from renowned preachers narrating Krishna's pastimes."
+  },
+  {
+    img: img5,
+    title: "Maha Pushpabhishekam",
+    text: "Experience a breathtaking offering of fragrant flowers showered upon the Lord."
+  },
+  {
+    img: Kalash,
+    title: "Kalash Abhisheka Seva",
+    text: "Participate in the divine Kalash Abhishekam by offering sanctified waters with devotion."
+  },
+  {
+    img: img1,
+    title: "Utti Mahotsav Competitions",
+    text: " Celebrate Krishna's childhood mischief with thrilling Utti-breaking competitions that captivate devotees of all ages."
+  }
+];
+
+const JCarousel = () => {
+  return (
+    <div className={styles.carouselContainer}>
+      <div className={styles.carouselTrack}>
+        {[...cards, ...cards].map((card, i) => (
+          <div key={i} className={styles.card}>
+            <img src={card.img} alt={card.title} />
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default JCarousel;

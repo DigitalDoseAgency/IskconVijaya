@@ -66,6 +66,7 @@ import RathYatra from "./Pages/Rath Yatra/RathYatra.jsx";
 import SriJagannathRathYatra from "./Pages/Blogs/SriJagannathRathYatra/SriJagannathRathYatra.jsx"
 import RathYatraPage from "./Pages/Rath Yatra Page/RathYatraPage.jsx";
 import RathYatraWalkathon from "./Pages/RathYatraWalkathon/RathYatraWalkathon.jsx";
+import Janmashtami2025 from "./Pages/Janmashtami2025/Janmashtami2025.jsx";
 
 
 
@@ -148,6 +149,7 @@ root.render(
           <Route path="/rathyatra" element={<RathYatra />} />
           <Route path="/rathyatraDonationPage" element={<RathYatraPage />} />
           <Route path="/Walkathon2025" element={<RathYatraWalkathon />} />
+          <Route path="/janmashtami2025" element={<Janmashtami2025 />} />
 
 
 

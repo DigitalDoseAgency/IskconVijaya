@@ -43,6 +43,10 @@ const ImageSlider = () => {
       img: Ffl,
       link: "/food-for-life",
     },
+    {
+      img: Ffl,
+      link: "/janmashtami2025",
+    },
   
     // {
     //   img: Ramnavami,

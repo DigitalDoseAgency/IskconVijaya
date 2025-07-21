@@ -435,20 +435,29 @@ const Header = () => {
                   <span className="dropdown-item">Rath Yatra </span>
                 </li>
               </NavLink>
+              <NavLink
+                to="/janmashtami2025"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">Janmashtami</span>
+                </li>
+              </NavLink>
 
             </ul>
 
 
 
             <div className="nav-item"> {/* Keep nav-item for consistent styling if it's part of a navbar */}
-            <NavLink
-              to="/blogs"
-              className="nav-link"
-              activeClassName="active" 
-            >
-              FESTIVALS {/* Or "BLOG" - Corrected the text and made it more direct */}
-            </NavLink>
-          </div>
+              <NavLink
+                to="/blogs"
+                className="nav-link"
+                activeClassName="active"
+              >
+                FESTIVALS {/* Or "BLOG" - Corrected the text and made it more direct */}
+              </NavLink>
+            </div>
 
 
             <button
@@ -824,13 +833,23 @@ const Header = () => {
                   <span className="dropdown-item">NARASHIMHA CHATURDASHI </span>
                 </li>
               </NavLink>
-                 <NavLink
+              <NavLink
                 to="/rathyatraDonationPage"
                 className="nav-link"
                 activeClassName="active"
               >
                 <li>
                   <span className="dropdown-item">Rath Yatra </span>
+                </li>
+              </NavLink>
+
+              <NavLink
+                to="/janmashtami2025"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">Janmashtami</span>
                 </li>
               </NavLink>
 
@@ -848,7 +867,7 @@ const Header = () => {
             <NavLink
               to="/blogs"
               className="nav-link"
-              activeClassName="active" 
+              activeClassName="active"
             >
               FESTIVALS {/* Or "BLOG" - Corrected the text and made it more direct */}
             </NavLink>
