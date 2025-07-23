@@ -1,0 +1,218 @@
+/* Sidebar Container */
+#recent-sidebar-container {
+  width: 300px; /* Fixed width for the sidebar, adjust as needed */
+  min-width: 280px; /* Prevent it from getting too squished */
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  height: fit-content; /* Sidebar height adjusts to its content */
+}
+
+/* Heading in Sidebar */
+#recent-sidebar-container h1 {
+  width: 250px;
+  font-size: 2rem; /* Slightly reduced for better fit */
+  font-weight: bold;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #c61d21;
+  margin-left: 50px;
+}
+
+/* Cards grid inside sidebar */
+#recent-card-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Single column layout for cards */
+  gap: 20px;
+}
+
+/* Individual Card in Sidebar */
+.recent-card {
+  width: 350px;
+  height: 400px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.recent-card:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+}
+
+/* .recent-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+} */
+
+.image-wrapper-recent-blog {
+  width: 100%;
+  /* height: 250px; */
+  aspect-ratio: 2 / 2;
+  overflow: hidden;
+}
+.image-wrapper-recent-blog img {
+  width: 100%;
+  /* height: 100%; */
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .image-wrapper-recent-blog img {
+    width: 100%;
+    height: 400px !important;
+  }
+}
+
+.recent-card h3 {
+  font-size: 1rem; /* Adjusted for better readability in sidebar */
+  margin: 12px 15px 8px 15px;
+  font-weight: bold;
+  color: #222;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.recent-card p {
+  font-size: 0.875rem; /* 14px, adjusted for space */
+  margin: 0 15px 12px 15px;
+  color: #555;
+  flex-grow: 1; /* Allows paragraph to take available space */
+  line-height: 1.5;
+}
+
+/* Read More Button in Sidebar Card */
+.read-more-btn {
+  display: block; /* Make button a block element */
+  width: calc(
+    100% - 30px
+  ); /* Full width minus horizontal margins/paddings of card */
+  margin: auto 15px 15px 15px; /* Auto for horizontal centering if text-align not used */
+  padding: 10px 12px; /* Increased padding for better clickability */
+  background-color: #c61d21;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  text-align: center;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.read-more-btn:hover {
+  background-color: #dc1316;
+  transform: scale(1.03);
+}
+
+/* Responsive adjustments for the sidebar content */
+@media (max-width: 768px) {
+  #recent-sidebar-container {
+    /* display: none; */
+    padding: 15px;
+    width: 100%; /* When sidebar stacks, it can take full width of its parent */
+  }
+
+  #recent-sidebar-container {
+    display: none;
+  }
+
+  .recent-card {
+    width: 350px !important;
+    height: 400px;
+  }
+
+  .recent-card img {
+    height: 120px;
+  }
+
+  .recent-card h3 {
+    font-size: 0.95rem;
+    margin: 10px 10px 5px 10px;
+  }
+
+  .recent-card p {
+    font-size: 0.8rem;
+    margin: 0 10px 10px 10px;
+  }
+
+  .read-more-btn {
+    width: calc(100% - 20px); /* Adjust for new padding */
+    margin: auto 10px 10px 10px;
+    padding: 8px 10px;
+  }
+  #recent-sidebar-container h1 {
+    font-size: 2.5rem; /* Slightly reduced for better fit */
+    margin-left: -115px;
+    width: 300px;
+    margin-bottom: 40px;
+  }
+  #recent-card-grid {
+    margin-left: -140px;
+  }
+  .recent-card {
+    /* margin-left: -60px; */
+    width: 250px;
+  }
+}
+
+@media (max-width: 400px) {
+  #recent-card-grid {
+    margin-left: -110px;
+  }
+  #recent-sidebar-container {
+    /* display: none; */
+    padding: 15px;
+    width: 100%; /* When sidebar stacks, it can take full width of its parent */
+    margin-left: -60px;
+  }
+  #recent-sidebar-container h1 {
+    font-size: 2.5rem; /* Slightly reduced for better fit */
+    margin-left: -90px;
+    width: 300px;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 390px) {
+  #recent-card-grid {
+    grid-template-columns: 1fr; /* Stack cards on very small screens */
+  }
+
+  .recent-card {
+    width: 100%; /* Make cards full width */
+    height: auto; /* Adjust height based on content */
+  }
+
+  .recent-card img {
+    height: 150px; /* Maintain image height or adjust as needed */
+  }
+
+  /* You might need to further adjust font sizes and margins for very small screens */
+  .recent-card h3 {
+    font-size: 1rem;
+  }
+
+  .recent-card p {
+    font-size: 0.875rem;
+  }
+
+  .read-more-btn {
+    font-size: 0.875rem;
+  }
+
+  #recent-sidebar-container h1 {
+    font-size: 1.3rem;
+  }
+}
+@media (max-width: 1184px) {
+  #recent-sidebar-container {
+    display: none;
+  }
+}

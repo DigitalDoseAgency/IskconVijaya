@@ -1,7 +1,8 @@
 .mainPage {
-  background: url("./assets/images/pageBg.webp");
-  background-repeat: no-repeat !important;
-  background-size: cover;
+  /* background: url("./assets/images/pageBg.webp"); */
+  /* background-repeat: no-repeat !important;
+  background-size: cover; */
+  background-color: white;
 }
 
 .mainSection {
@@ -21,7 +22,14 @@
   text-align: center;
   color: #c61d21;
   text-transform: uppercase;
-  font-family: "DM Serif Display", serif;
+  font-family: "Playfair Display", serif;
+}
+
+.body-text {
+  font-family: "Inter", sans-serif;
+}
+.ibutton{
+  font-family: 'Poppins'  , serif;
 }
 
 .main-heading-home {
@@ -30,13 +38,14 @@
 }
 
 .sub-heading-home {
+  font-family: "Inter", sans-serif;
   font-size: 28px;
   font-weight: normal;
 }
 
 .hare-krishna-heading {
   font-size: 100px;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 /* Responsive styles */
@@ -118,7 +127,7 @@
 .discover-more h1 {
   color: #c61d21;
   font-size: 80px;
-  font-family: "DM Serif Display", serif;
+  font-family: "Playfair", sans-serif;
 }
 
 .discover-items {
@@ -271,7 +280,7 @@
 
   .newsSection {
     padding: 50px 20px;
-    background: url("./assets/images/newsBg.webp");
+    /* background: url("./assets/images/newsBg.webp"); */
     background-repeat: no-repeat !important;
     background-size: cover;
     background-position: center;

@@ -362,7 +362,7 @@ const Header = () => {
                   <span className="dropdown-item">Vaikunt Ekadashi</span>
                 </li>
               </NavLink> */}
-              <NavLink
+              {/* <NavLink
                 to="/MahaKumbhMela"
                 className="nav-link"
                 activeClassName="active"
@@ -370,7 +370,7 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">MAHA KUMBH MELA</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
               {/* <NavLink
                 to="/gita4You"
                 className="nav-link"
@@ -389,7 +389,7 @@ const Header = () => {
                   <span className="dropdown-item">23rd Anniversary</span>
                 </li>
               </NavLink> */}
-              <NavLink
+              {/* <NavLink
                 to="/GauraPurnima"
                 className="nav-link"
                 activeClassName="active"
@@ -397,8 +397,8 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">GAURA PURNIMA</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/RamNavami"
                 className="nav-link"
                 activeClassName="active"
@@ -406,8 +406,8 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">RAM NAVAMI</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/ChandanYatra"
                 className="nav-link"
                 activeClassName="active"
@@ -415,9 +415,9 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">CHANDAN YATRA</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
 
-              <NavLink
+              {/* <NavLink
                 to="/NarasimhaChaturdashi"
                 className="nav-link"
                 activeClassName="active"
@@ -425,8 +425,8 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">NARASHIMHA CHATURDASHI </span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/rathyatraDonationPage"
                 className="nav-link"
                 activeClassName="active"
@@ -434,7 +434,7 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">Rath Yatra </span>
                 </li>
-              </NavLink>
+              </NavLink> */}
               <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
@@ -761,7 +761,7 @@ const Header = () => {
                   <span className="dropdown-item">VIGRAH SEVA</span>
                 </li>
               </NavLink> */}
-              <NavLink
+              {/* <NavLink
                 to="/MahaKumbhMela"
                 className="nav-link"
                 activeClassName="active"
@@ -769,7 +769,7 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">MAHA KUMBH MELA</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
               {/* <NavLink
                 to="/VaikuntaEkadashi"
                 className="nav-Link"
@@ -797,7 +797,7 @@ const Header = () => {
                   <span className="dropdown-item">23rd Anniversary</span>
                 </li>
               </NavLink> */}
-              <NavLink
+              {/* <NavLink
                 to="/GauraPurnima"
                 className="nav-link"
                 activeClassName="active"
@@ -805,8 +805,8 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">GAURA PURNIMA</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/RamNavami"
                 className="nav-link"
                 activeClassName="active"
@@ -814,8 +814,8 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">RAM NAVAMI</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/ChandanYatra"
                 className="nav-link"
                 activeClassName="active"
@@ -823,8 +823,8 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">CHANDAN YATRA</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/NarasimhaChaturdashi"
                 className="nav-link"
                 activeClassName="active"
@@ -832,8 +832,8 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">NARASHIMHA CHATURDASHI </span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/rathyatraDonationPage"
                 className="nav-link"
                 activeClassName="active"
@@ -841,7 +841,7 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">Rath Yatra </span>
                 </li>
-              </NavLink>
+              </NavLink> */}
 
               <NavLink
                 to="/janmashtami2025"

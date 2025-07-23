@@ -59,6 +59,7 @@
   overflow: hidden;
   position: relative;
   top: 5px;
+  font-family: 'Playfair Display'  , serif;
 }
 
 .card p {
@@ -68,6 +69,7 @@
   height: 60px; 
   overflow: hidden;
   font-weight: 700;
+  font-family: 'Poppins' , sans-serif;
 }
 .card p {
   font-size: 14px;
@@ -78,4 +80,6 @@
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  font-family: 'Poppins' , sans-serif;
+
 }

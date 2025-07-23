@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
-
+import upiLogo from './assets/upiLogo.jpeg'
 
 
 
@@ -108,12 +108,27 @@ const Qrcodes = () => {
           </h2>
 
           <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
-            <div className="md:block flex gap-2 px-1">
-              <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
-              <p className="md:text-xl text-sm  text-black">
-                {" "}
-                ISCKONVIJAYAWADA@IDFCBANK
-              </p>
+            <div className="md:flex md:flex-col flex  flex-col text-center gap-2 px-1">
+              <span className='flex md:justify-start justify-center items-center gap-4 '><img src={upiLogo} alt="upiLogo" />(ISKCON)</span>
+              <span className='flex items-center md:justify-start justify-center gap-2'>
+                <h2 className="md:text-2xl text-sm text-[#C61D21] ">UPI ID:</h2>
+                <p className="md:text-xl text-sm  text-black relative top-1">
+                  {" "}
+                  ISCKONVIJAYAWADA@IDFCBANK
+                </p>
+                <button
+                  class="bg-gray-200 md:text-xs text-[10px]  text-black px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full font-bold"
+                  onClick={() =>
+                    copyToClipboard("ISCKONVIJAYAWADA@IDFCBANK", "upiId")
+                  }
+                >
+                  {copiedText === "upiId" ? "Copied!" : "Copy"}
+                </button>
+              </span>
+
+              <span>
+                (Use for Google Pay, BHIM, PhonePe, Paytem and other UPI Apps)
+              </span>
             </div>
             <img
               loading="lazy"
@@ -122,7 +137,7 @@ const Qrcodes = () => {
               width="200px"
               height="200px"
             />
-            <span className="font-bold">OR</span>
+            <span className="font-bold ">OR</span>
             <img
               loading="lazy"
               src={barcode2}

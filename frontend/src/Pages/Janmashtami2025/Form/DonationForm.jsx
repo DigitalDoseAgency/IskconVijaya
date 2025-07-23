@@ -7,12 +7,14 @@ const DonationForm = () => {
 
   const [formData, setFormData] = useState({
     annadaanSeva: false,
-    isFullPlateChecked: false,
-    isDonneCupChecked: false,
-    selectedFullPlateAmount: null,
-    customFullPlateAmount: "",
+    donneSeva: false,
+
+    selectedAnnadaanAmount: null,
+    customAnnadaanAmount: "",
+
     selectedDonneCupAmount: null,
     customDonneCupAmount: "",
+
     vastraAlankarSeva: false,
     chappanBhogSeva: false,
     pushpaMalaSeva: false,
@@ -474,6 +476,7 @@ const DonationForm = () => {
 
             <div className="innerForm sevaContainer">
               <div>
+                {/* ANNA DAAN SEVA */}
                 <label className="block">
                   <input
                     type="checkbox"
@@ -484,143 +487,90 @@ const DonationForm = () => {
                   />
                   ANNDAAN SEVA
                 </label>
+
                 {formData.annadaanSeva && (
-                  <div className="flex flex-col gap-2 mt-3 ml-4">
-                    <label className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        name="isFullPlateChecked"
-                        checked={formData.isFullPlateChecked}
-                        onChange={handleInputChange}
-                        style={{ accentColor: "blue" }}
-                      />
+                  <div className="grid grid-cols-2 gap-2 mt-0 ml-4">
+                    {[
+                      { text: "1000 plates ₹ 60,000/-", amount: 60000 },
+                      { text: "500 plates ₹ 30,000/-", amount: 30000 },
+                      { text: "250 plates ₹ 15,000/-", amount: 15000 },
+                      { text: "100 plates ₹ 6,000/-", amount: 6000 },
+                      { text: "50 plates ₹ 3,000/-", amount: 3000 },
+                    ].map((item) => (
                       <button
-                        className="font-semibold py-0 px-3 bg-[#F9E7D0] rounded-md text-black text-left w-full "
+                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
                         type="button"
-                        onClick={() =>
-                          handleInputChange({
-                            target: {
-                              name: "isFullPlateChecked",
-                              value: !formData.isFullPlateChecked,
-                            },
-                          })
-                        }
+                        key={`annadaan-${item.amount}`}
+                        onClick={() => handleAmountSelect("fullPlate", item.amount)}
+                        style={{
+                          backgroundColor:
+                            formData.selectedFullPlateAmount === item.amount
+                              ? "#fac785"
+                              : "",
+                        }}
                       >
-                        FULL PLATE PRASADAM VITARANA SEVA
+                        {item.text}
                       </button>
-                    </label>
+                    ))}
+                    <input
+                      type="number"
+                      name="customFullPlateAmount"
+                      placeholder="₹ Donate as you wish"
+                      value={formData.customFullPlateAmount || ""}
+                      onChange={handleInputChange}
+                      className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
+                    />
+                  </div>
+                )}
 
-                    {formData.isFullPlateChecked && (
-                      <div className="grid grid-cols-2 gap-2 mt-1">
-                        {[
-                          {
-                            text: "1000 plates ₹ 60,000/-",
-                            amount: 60000,
-                          },
-                          {
-                            text: "500 plates ₹ 30,000/-",
-                            amount: 30000,
-                          },
-                          {
-                            text: "250 plates ₹ 15,000/-",
-                            amount: 15000,
-                          },
-                          { text: "100 plates ₹ 6,000/-", amount: 6000 },
-                          { text: "50 plates ₹ 3,000/-", amount: 3000 },
-                        ].map((item) => (
-                          <button
-                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                            type="button"
-                            key={`full-plate-${item.amount}`}
-                            onClick={() =>
-                              handleAmountSelect("fullPlate", item.amount)
-                            }
-                            style={{
-                              backgroundColor:
-                                formData.selectedFullPlateAmount ===
-                                  item.amount
-                                  ? "#fac785"
-                                  : "",
-                            }}
-                          >
-                            {item.text}
-                          </button>
-                        ))}
-                        <input
-                          type="number"
-                          name="customFullPlateAmount"
-                          placeholder="₹ Donate as you wish"
-                          value={formData.customFullPlateAmount || ""}
-                          onChange={handleInputChange}
-                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                        />
-                      </div>
-                    )}
+                {/* DONNE/CUP SEVA */}
+                <label className="block mt-3">
+                  <input
+                    type="checkbox"
+                    name="donneSeva"
+                    checked={formData.donneSeva}
+                    onChange={handleInputChange}
+                    style={{ accentColor: "blue" }}
+                  />
+                  DONNE/CUP PRASADAM SEVA
+                </label>
 
-                    <label className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        name="isDonneCupChecked"
-                        checked={formData.isDonneCupChecked}
-                        onChange={handleInputChange}
-                        style={{ accentColor: "blue" }}
-                      />
+                {formData.donneSeva && (
+                  <div className="grid grid-cols-2 gap-2 mt-0 ml-4">
+                    {[
+                      { text: "2000 cups ₹ 40,000/-", amount: 40000 },
+                      { text: "1000 cups ₹ 20,000/-", amount: 20000 },
+                      { text: "500 cups ₹ 10,000/-", amount: 10000 },
+                      { text: "300 cups ₹ 6,000/-", amount: 6000 },
+                      { text: "100 cups ₹ 2,000/-", amount: 2000 },
+                    ].map((item) => (
                       <button
-                        className="font-semibold py-0 px-3 bg-[#F9E7D0] rounded-md text-black text-left w-full"
+                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
                         type="button"
-                        onClick={() =>
-                          handleInputChange({
-                            target: {
-                              name: "isDonneCupChecked",
-                              value: !formData.isDonneCupChecked,
-                            },
-                          })
-                        }
+                        key={`donne-${item.amount}`}
+                        onClick={() => handleAmountSelect("donneCup", item.amount)}
+                        style={{
+                          backgroundColor:
+                            formData.selectedDonneCupAmount === item.amount
+                              ? "#fac785"
+                              : "",
+                        }}
                       >
-                        DONNE/CUP PRASADAM VITARANA SEVA
+                        {item.text}
                       </button>
-                    </label>
-
-                    {formData.isDonneCupChecked && (
-                      <div className="grid grid-cols-2 gap-2 mt-1">
-                        {[
-                          { text: "2000 cups ₹ 40,000/-", amount: 40000 },
-                          { text: "1000 cups ₹ 20,000/-", amount: 20000 },
-                          { text: "500 cups ₹ 10,00/-", amount: 10000 },
-                          { text: "300 cups ₹ 6,000/-", amount: 6000 },
-                          { text: "100 cups ₹ 2,000/-", amount: 2000 },
-                        ].map((item) => (
-                          <button
-                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                            type="button"
-                            key={`donne-cup-${item.amount}`}
-                            onClick={() =>
-                              handleAmountSelect("donneCup", item.amount)
-                            }
-                            style={{
-                              backgroundColor:
-                                formData.selectedDonneCupAmount ===
-                                  item.amount
-                                  ? "#fac785"
-                                  : "",
-                            }}
-                          >
-                            {item.text}
-                          </button>
-                        ))}
-                        <input
-                          type="number"
-                          name="customDonneCupAmount"
-                          placeholder="₹ Donate as you wish"
-                          value={formData.customDonneCupAmount || ""}
-                          onChange={handleInputChange}
-                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                        />
-                      </div>
-                    )}
+                    ))}
+                    <input
+                      type="number"
+                      name="customDonneCupAmount"
+                      placeholder="₹ Donate as you wish"
+                      value={formData.customDonneCupAmount || ""}
+                      onChange={handleInputChange}
+                      className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
+                    />
                   </div>
                 )}
               </div>
+
               <label>
                 <input
                   type="checkbox"

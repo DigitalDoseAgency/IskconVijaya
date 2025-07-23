@@ -12,6 +12,7 @@
   color: #c61d21;
   font-size: 2.2rem;
   font-weight: 700;
+  font-family: "Playfair Display", serif;
 }
 
 .FHheading {
@@ -19,11 +20,13 @@
   font-size: 2.2rem;
   font-weight: 700;
   padding-bottom: 1.5%;
+  font-family: "Playfair Display", serif;
 }
 .patagContent {
   color: rgb(102, 100, 100);
   padding: 0 10%;
   text-align: start;
+  font-family: "Poppins" sans-serif;
 }
 
 @media (max-width: 786px) {

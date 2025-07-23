@@ -31,6 +31,7 @@ import StepsToBhakti from "./Components/formsection/StepsToBhakti";
 import { Popup } from "react-leaflet";
 
 import { Helmet } from "react-helmet";
+import Blogs from "./Components/Blogs/Blogs";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -215,7 +216,7 @@ function Home() {
           </h2>
           <h1 className="hare-krishna-heading">Hare Krishna</h1>
           {/* <h1>Hare Krishna</h1> */}
-          <div className="d-flex justify-content-center">
+          <div className="d-flex justify-content-center body-text">
             <h4>
               Welcome to the adobe of Sri Sri Radha Shyamsundar and Sri Sri
               Jagannath, where the most-benevolent lord has come to receive your
@@ -228,7 +229,7 @@ function Home() {
             to="/more-about-iskcon"
             onClick={() => window.scrollTo(0, 0)}
           >
-            <button className="btn mt-3 mb-2">
+            <button className="btn mt-3 mb-2 ibutton">
               Learn more about our Temples
             </button>
           </NavLink>
@@ -242,7 +243,7 @@ function Home() {
               <Link
                 to="/courses"
                 onClick={() => window.scrollTo(0, 0)}
-                className=" text-center text-white text-4xl font-semibold font-['Open Sans'] no-underline hover:underline "
+                className=" text-center text-white text-4xl font-semibold font-['Inter'] no-underline hover:underline "
               >
                 Courses
               </Link>
@@ -254,7 +255,7 @@ function Home() {
               <Link
                 to="/festival"
                 onClick={() => window.scrollTo(0, 0)}
-                className=" text-center text-white text-4xl font-semibold font-['Open Sans'] no-underline hover:underline "
+                className=" text-center text-white text-4xl font-semibold font-['Inter'] no-underline hover:underline "
               >
                 Festival
               </Link>
@@ -271,7 +272,7 @@ function Home() {
             <div className="w-full  absolute top-[40%] bg-[#b11a1fc3] py-4 flex items-center justify-center">
               <Link
                 onClick={() => window.scrollTo(0, 0)}
-                className=" text-center text-white text-4xl font-semibold font-['Open Sans'] no-underline hover:underline "
+                className=" text-center text-white text-4xl font-semibold font-['Inter'] no-underline hover:underline "
               >
                 Yatra
               </Link>
@@ -358,7 +359,7 @@ function Home() {
                     className="w-[50px] h-[50px] "
                   />
                   <Link
-                    className="text-[#600e10] text-base font-bold font-['Lato']  m-0 text-start uppercase no-underline hover:underline"
+                    className="text-[#600e10] text-base font-bold font-['Inter']  m-0 text-start uppercase no-underline hover:underline"
                     onClick={() =>
                       setIsOpen({
                         status: true,
@@ -471,6 +472,13 @@ function Home() {
             </div>
           </div>
         </div>
+
+
+ {/* blogs */}
+ <Blogs/>
+
+
+
 
         {/* YouTube Slider  */}
         <div className="mustWatch md:pt-4 pb-4">
