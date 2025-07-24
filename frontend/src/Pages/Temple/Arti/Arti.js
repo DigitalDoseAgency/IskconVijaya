@@ -144,7 +144,7 @@ const Flame = () => {
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
                   5.00 a.m. - 5.15 a.m. – Tulsi-Aarti
                 </h3>
-                <p className="text-white/75 text-sm font-semibold font-['Open Sans'] capitalize text-justify">
+                <p className=" text-[#770f32] text-sm font-semibold font-['Open Sans'] capitalize text-justify">
                   Right after the Mangal Aarti, the prayer to Tulsi Maharani
                   takes place. Tulsi is the most sacred plant and is known as
                   the favorite of Lord Krishna. The worship of Tulsi Maharani is
@@ -165,7 +165,7 @@ const Flame = () => {
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
                   7.15 a.m. - 7.30 a.m. – Darshan Aarti
                 </h3>
-                <p className="text-white/75 text-sm font-semibold font-['Open Sans'] capitalize text-justify">
+                <p className=" text-[#770f32] text-sm font-semibold font-['Open Sans'] capitalize text-justify">
                   Once the Deities are ornamented, dressed, and worshipped
                   privately, they give Darshan to all the devotees so that
                   people can offer prayers and worship. The chief priest offers
@@ -185,7 +185,7 @@ const Flame = () => {
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
                   7.30- 7:45 a.m. – Guru-Puja
                 </h3>
-                <p className="text-white/75 text-sm font-semibold font-['Open Sans'] capitalize text-justify">
+                <p className=" text-[#770f32]  text-sm font-semibold font-['Open Sans'] capitalize text-justify">
                   In this session, ISKCON members offer greetings to Srila
                   Prabhupada. They express gratitude to him and beg for his
                   mercy of him as, without the guru, one cannot reach the
@@ -205,7 +205,7 @@ const Flame = () => {
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
                   8:00- 9:00am – Srimad-Bhagavatam Class
                 </h3>
-                <p className="text-white/75 text-sm font-semibold font-['Open Sans'] capitalize text-justify">
+                <p className=" text-[#770f32] text-sm font-semibold font-['Open Sans'] capitalize text-justify">
                   After Guru Puja, all the devotees sit down together and hear
                   the auspicious Srimad-Bhagavatam. Keeping with an ancient
                   tradition of passing down spiritual knowledge, our well-versed
@@ -225,7 +225,7 @@ const Flame = () => {
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
                   12.30 p.m. - 12.55 p.m. – Raj Bhoga Aarti
                 </h3>
-                <p className="text-white/75 text-sm font-semibold font-['Open Sans'] capitalize text-justify">
+                <p className=" text-[#770f32] text-sm font-semibold font-['Open Sans'] capitalize text-justify">
                   This particular Aarti lasts up to 20 minutes. During the
                   Aarti, food is offered to all the Deities. The chief priest
                   also offers aromatic incense, fresh flowers, Chamara, and a
@@ -242,7 +242,7 @@ const Flame = () => {
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
                   4.20 p.m. - 4.30 p.m. – Dhupa Aarti
                 </h3>
-                <p className="text-white/75 text-sm font-semibold font-['Open Sans'] capitalize text-justify">
+                <p className="text-[#770f32] text-sm font-semibold font-['Open Sans'] capitalize text-justify">
                   This Dhupa Aarti lasts up to 10 minutes. The chief priest
                   offers Aarti with aromatic incense, fresh flowers, Chamara,
                   and a peacock fan as well. After that, bhog of fruits was
@@ -251,8 +251,8 @@ const Flame = () => {
               </div>
             </div>
 
-            <div class=" w-full h-[38px] lg:h-[100px] bg-gradient-to-t from-[#682D33] via-[#682D33]  via-[#FFDFBE] to-[#fce9d7] absolute -top-1 lg:-top-16 "></div>
-            <div class=" w-full h-[38px] lg:h-[100px] bg-gradient-to-b from-[#682D33] via-[#682D33]  via-[#FFDFBE] to-[#fce9d7] absolute -bottom-1 lg:-bottom-16"></div>
+            {/* <div class=" w-full h-[38px] lg:h-[100px] bg-gradient-to-t from-[#682D33] via-[#682D33]  via-[#FFDFBE] to-[#fce9d7] absolute -top-1 lg:-top-16 "></div> */}
+
           </div>
 
           {/* next card */}
@@ -285,7 +285,7 @@ const Flame = () => {
                 className="lg:w-[426px] lg:h-[323px] w-[300px] h-[200px]"
                 alt=""
               />
-              <div className="flex-col justify-start items-start gap-1 lg:gap-1.5 flex w-[300px] lg:w-auto">
+              <div  className="flex-col justify-start items-start gap-1 lg:gap-1.5 flex w-[300px] lg:w-auto">
                 <h3 className="self-stretch text-center text-black text-lg lg:text-2xl font-bold font-['Source Serif Pro'] capitalize text-center">
                   8:00 p.m. -9:00 p.m.
                 </h3>

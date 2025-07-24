@@ -8,16 +8,13 @@ import Mic2 from "../../assets/images/Vector (5).webp";
 import Leaf from "../../assets/images/Vector (7).webp";
 import UtensilsCrossed from "../../assets/images/Vector (8).webp";
 import Building from "../../assets/images/Vector (9).webp";
-import Background from "../../assets/images/background.webp";
+// import Background from "../../assets/images/background.webp";
 
 export default function List() {
   return (
     <div
       className="min-h-screen bg-cover bg-center bg-no-repeat p-6 md:p-12"
-      style={{
-        backgroundImage: `url(${Background})`,
-        backgroundColor: "#ffe4d6",
-      }}
+     
     >
       <div className="max-w-7xl mx-auto">
         <h1 className="text-[#cc2828] text-4xl md:text-5xl font-bold text-center mb-12">

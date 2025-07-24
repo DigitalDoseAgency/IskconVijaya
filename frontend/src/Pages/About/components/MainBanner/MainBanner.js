@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import "./MainBanner.css";
-import leftBg from "../../assets/images/leftBg.webp";
-import rightBg from "../../assets/images/rightBg.webp";
 
 const MainBanner = () => {
   const [showMore, setShowMore] = useState(false);
@@ -13,7 +11,7 @@ const MainBanner = () => {
   return (
     <>
       <div className="banner d-flex pb-4">
-        <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" />
+        {/* <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg" /> */}
         <div className="text-center content">
           <span>ABOUT ISKCON</span>
           {/* <span>About ISKCON Vijayawada – Our Purpose and Vision</span> */}
@@ -95,7 +93,7 @@ const MainBanner = () => {
             </div>
           </div>
         </div>
-        <img loading="lazy" src={rightBg} alt="Right bg" className="right-bg" />
+        {/* <img loading="lazy" src={rightBg} alt="Right bg" className="right-bg" /> */}
       </div>
     </>
   );

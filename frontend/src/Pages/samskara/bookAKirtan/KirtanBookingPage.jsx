@@ -7,9 +7,6 @@ import img2 from "./assets/img2.webp";
 import img3 from "./assets/img3.webp";
 import img4 from "./assets/img4.webp";
 import img5 from "./assets/img5.webp";
-import bg1 from "./assets/bg1.webp";
-import bg2 from "./assets/bg2.webp";
-import bg3 from "./assets/bg3.webp";
 import bg3a from "./assets/bg3a.webp";
 import bg3am from "./assets/bg3am.webp";
 import bg3b from "./assets/bg3b.webp";
@@ -193,9 +190,7 @@ const KirtanBookingPage = () => {
         {/*  Devotional path*/}
         <div
           className="w-[100%]  flex flex-col justify-start items-center gap-2.5 pt-[45%]  md:pt-[10%] pb-[5%] md:pb-0 object-cover bg-cover"
-          style={{
-            backgroundImage: `url(${bg1})`,
-          }}
+         
         >
           <div className="kirtan-booking-section-heading">
             <h1 className="kirtan-booking-heading">
@@ -228,7 +223,6 @@ const KirtanBookingPage = () => {
           <section
             className="w-[90%] md:w-[100%]  md:py-12 px-2 md:px-20 bg-gray-100 bg-cover mx-auto rounded-lg shadow-2xl"
             style={{
-              backgroundImage: `url(${bg2})`,
               boxShadow: isMobile ? "0 0 20px #F9C0AB" : " 0 0",
             }}
           >
@@ -327,7 +321,6 @@ const KirtanBookingPage = () => {
         <section
           className="w-[100%] py-10 pb-14 px-6 md:px-20 object-cover  bg-cover bg-center bg-[#FCD9B8] hidden md:block"
           style={{
-            backgroundImage: `url(${bg3})`,
           }}
         >
           <div className="w-[70%] mx-auto">

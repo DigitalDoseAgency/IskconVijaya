@@ -2,12 +2,10 @@ import "./style.css";
 import React, { useEffect } from "react";
 import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
-import background from "./assets/background.webp";
-import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
+// import background from "./assets/background.webp";
+// import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
 import gitaImg from "./assets/gita.webp";
 import vishnuImg from "./assets/vishnu.webp";
-import top from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 1.webp";
-import bottom from "./assets/floral-lotus-mandala-clipart-black-vector-art-600x600-removebg-preview 2.webp";
 import { Helmet } from "react-helmet";
 
 function GitaForYou() {
@@ -70,7 +68,6 @@ function GitaForYou() {
         {/* Background Pattern Container */}
         <div
           className="absolute inset-0 bg-cover bg-no-repeat bg-center -z-30"
-          style={{ backgroundImage: `url(${headingImg})` }}
         />
 
         {/* Content Container */}
@@ -128,7 +125,6 @@ function GitaForYou() {
       <div className="min-h-screen relative">
         <div
           className="absolute inset-0 bg-cover bg-no-repeat bg-center opacity-70 -z-30"
-          style={{ backgroundImage: `url(${background})` }}
         />
         <div className="overflow-hidden w-full box-border px-2 md:px-4 py-6">
           <div className="text-center">
@@ -236,20 +232,7 @@ function GitaForYou() {
             </div>
           </div>
           <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
-            <img
-              loading="lazy"
-              className="absolute top-[-25px] left-[-25px] w-[140px] h-auto opacity-100 sm:top-[-50px] sm:left-[-50px] sm:w-[280px] lg:top-[-75px] lg:left-[-75px] lg:w-[420px]"
-              src={top}
-              alt="Top Left Design"
-              loading="lazy"
-            />
-            <img
-              loading="lazy"
-              className="absolute bottom-[-28px] right-[-20px] w-[233px] h-auto opacity-100 sm:bottom-[-56px] sm:right-[-39px] sm:w-[466px] lg:bottom-[-84px] lg:right-[-58px] lg:w-[699px]"
-              src={bottom}
-              alt="Bottom Right Design"
-              loading="lazy"
-            />
+         
           </div>
         </div>
 

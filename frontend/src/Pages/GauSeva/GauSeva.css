@@ -8,22 +8,13 @@ body {
   font-family: Arial, sans-serif;
 }
 
-.page {
-  background: url(./assets/back.webp);
-  background-size: cover;
-}
 
 .gau {
-  background: url(./assets/gaushala.webp);
-  background-size: cover;
-  background-position: center;
   box-shadow: 10px 0 40px #f9c0ab;
   margin-bottom: 5%;
 }
 
 .donate {
-  background: url(./assets/donatebg.webp);
-  background-size: cover;
   box-shadow: 10px 0 40px #f9c0ab;
 }
 
@@ -34,9 +25,7 @@ body {
     box-shadow: 0 0 20px #b24922;
     border-radius: 20px 10px;
   }
-  .page {
-    background-image: url(./assets/back.webp);
-  }
+  
 }
 
 .GauSeva-section-heading {

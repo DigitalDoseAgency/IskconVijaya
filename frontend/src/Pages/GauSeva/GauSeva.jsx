@@ -10,7 +10,6 @@ import flower1 from "./assets/flower1.webp";
 import flower2 from "./assets/flower2.webp";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
-import gaumobbg from "./assets/mobile/gaumobbg.webp";
 import { Helmet } from "react-helmet";
 
 const GauSeva = () => {

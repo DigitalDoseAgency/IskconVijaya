@@ -95,7 +95,7 @@ function SaturdaySatsang() {
       <div className=" w-full">
         <Header />
 
-        <div className="flex flex-col justify-center items-center card1 bg-cover bg-center md:mt-8">
+        <div className="flex flex-col justify-center items-center  bg-cover bg-center md:mt-8">
           <div className="flex justify-center mb-8 md:mt-4">
             <div className="bg-red text-white px-8 py-3 rounded-b-xl text-2xl font-bold border-2 border-white">
               SATURDAY SATSANG
@@ -146,7 +146,7 @@ function SaturdaySatsang() {
         <Slider1 />
         <Slider2 />
 
-        <div className="w-full bg2 lg:bg-cover bg-center py-10 bg-contain">
+        <div className="w-full lg:bg-cover bg-center py-10 bg-contain">
           {/* Shehedule Of Event */}
           <div className="w-[382px] lg:w-[89.93rem] h-[317px] lg:h-[31.43rem] flex flex-col gap-2 lg:gap-12 items-center justify-center px-14 lg:py-10 bg-[#fff1df]/40 border-2 rounded-[5.19px] border-[#bc3521] backdrop-blur-[80.60px] mx-auto lg:mb-32 mb-10 lg:mt-20">
             <h2 className="text-3xl lg:text-6xl text-[#c61d21] font-bold lg:font-semibold font-['Source Serif'] lg:mt-10">

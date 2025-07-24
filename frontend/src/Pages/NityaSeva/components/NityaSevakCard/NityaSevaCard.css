@@ -6,11 +6,11 @@
     width: 100%;
     max-width: 100%; /* Changed from 1200px to 100% */
     margin: 0 auto;
-    min-height: 80vh; /* Ensure it's at least full viewport height */
+    min-height: 20vh; /* Ensure it's at least full viewport height */
 }
   
 .nitya-seva-image {
- padding: 120px;
+ padding: 40px;
   object-position: center;
 
 }

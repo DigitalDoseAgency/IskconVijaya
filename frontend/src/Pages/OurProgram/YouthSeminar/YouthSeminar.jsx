@@ -3,8 +3,8 @@ import "./styles.css";
 import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
 import Krishna from "./assets/krishna.webp";
-import background from "./assets/background.webp";
-import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
+// import background from "./assets/background.webp";
+// import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
 import { Helmet } from "react-helmet";
 import "./styles.css";
 
@@ -191,7 +191,7 @@ function YouthSeminar() {
         {/* Background Pattern Container */}
         <div
           className="absolute inset-0 bg-cover bg-no-repeat bg-center -z-30"
-          style={{ backgroundImage: `url(${headingImg})` }}
+          // style={{ backgroundImage: `url(${headingImg})` }}
         />
 
         {/* Content Container */}
@@ -253,7 +253,7 @@ function YouthSeminar() {
       <div className="min-h-screen p-4 relative">
         <div
           className="absolute inset-0 bg-cover bg-no-repeat bg-center opacity-70 -z-30"
-          style={{ backgroundImage: `url(${background})` }}
+          // style={{ backgroundImage: `url(${background})` }}
         />
 
         <div className="flex items-center justify-center py-4">

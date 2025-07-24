@@ -1,7 +1,6 @@
 import "./quickdonate.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import UpperImageBG from "./assests/lpm1bg.webp";
 import axios from "axios";
 import GeneralDonation from "./assests/ram.webp";
 import DeityWorship from "./assests/krishna.webp";
@@ -610,7 +609,6 @@ const DonationForm = () => {
 
       <div
         className="w-full bg-cover items-center p-6 md:pl-8 md:pr-8 md:pt-16"
-        style={{ backgroundImage: `url(${UpperImageBG})` }}
       >
         <div className=" mx-auto max-w-[90rem]">
           <div className="grid md:grid-cols-3 gap-8">

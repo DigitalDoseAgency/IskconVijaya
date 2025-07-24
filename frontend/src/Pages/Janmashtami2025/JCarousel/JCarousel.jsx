@@ -1,10 +1,11 @@
 import React from 'react';
-import img1 from './assets/img1.JPG';
-import img2 from './assets/Shankhabhishekam.jpeg';
-import img3 from './assets/SoulKirtan.jpeg';
-import img4 from './assets/SpiritualDiscourses.jpeg';
-import img5 from './assets/Pushpabhishekam.jpeg';
-import Kalash from './assets/Kalash.jpeg';
+import img1 from './assets/img1.webp';
+import img2 from './assets/Shankhabhishekam.webp';
+import img3 from './assets/SoulKirtan.webp';
+import img4 from './assets/SpiritualDiscourses.webp';
+import img5 from './assets/Pushpabhishekam.webp';
+import Kalash from './assets/Kalash.webp';
+import utti from './assets/utti.webp';
 
 import styles from './JCarousel.module.css';
 
@@ -40,7 +41,7 @@ const cards = [
     text: "Participate in the divine Kalash Abhishekam by offering sanctified waters with devotion."
   },
   {
-    img: img1,
+    img: utti,
     title: "Utti Mahotsav Competitions",
     text: " Celebrate Krishna's childhood mischief with thrilling Utti-breaking competitions that captivate devotees of all ages."
   }

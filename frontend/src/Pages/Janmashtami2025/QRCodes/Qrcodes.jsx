@@ -114,12 +114,12 @@ const Qrcodes = () => {
                 <h2 className="md:text-2xl text-sm text-[#C61D21] ">UPI ID:</h2>
                 <p className="md:text-xl text-sm  text-black relative top-1">
                   {" "}
-                  ISCKONVIJAYAWADA@IDFCBANK
+                  iskconvijayawada@idfcbank
                 </p>
                 <button
                   class="bg-gray-200 md:text-xs text-[10px]  text-black px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full font-bold"
                   onClick={() =>
-                    copyToClipboard("ISCKONVIJAYAWADA@IDFCBANK", "upiId")
+                    copyToClipboard("iskconvijayawada@idfcbank", "upiId")
                   }
                 >
                   {copiedText === "upiId" ? "Copied!" : "Copy"}

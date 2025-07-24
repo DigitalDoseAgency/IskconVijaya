@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Banner.css";
-import leftBg from "../../assets/images/leftBg.webp";
-import rightBg from "../../assets/images/rightBg.webp";
+// import leftBg from "../../assets/images/leftBg.webp";
+// import rightBg from "../../assets/images/rightBg.webp";
 
 const Banner = () => {
   const [showMore1, setShowMore1] = useState(false);
@@ -13,7 +13,7 @@ const Banner = () => {
   return (
     <>
       <div className="banner bannerNor d-flex pb-4">
-        <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg1" />
+        {/* <img loading="lazy" src={leftBg} alt="Left bg" className="left-bg1" /> */}
         <div className="text-center content">
           <h2 className="headline mt-4 mb-4">
             History of the Hare Krishna Movement
@@ -63,12 +63,7 @@ const Banner = () => {
             </div>
           </div>
         </div>
-        <img
-          loading="lazy"
-          src={rightBg}
-          alt="Right bg"
-          className="right-bg1"
-        />
+    
       </div>
     </>
   );

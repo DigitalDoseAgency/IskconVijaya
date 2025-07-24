@@ -3,12 +3,8 @@ import { NavLink } from "react-router-dom";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import bellicon from "./assests/bellicon.webp";
-import UpperImageBG from "./assests/lpm1bg.webp";
-import thirdbg from "./assests/bg3.webp";
 import barcode1 from "./assests/barcode1.webp";
 import barcode2 from "./assests/barcode2.webp";
-import mobileImage from "./assests/bgmobielescree2.webp";
-import DesktopImage from "./assests/threemerged.webp";
 import { Helmet } from "react-helmet";
 
 const LifeMembershipPage = () => {
@@ -80,11 +76,10 @@ const LifeMembershipPage = () => {
 
       <Header />
       {/* <img loading="lazy" className='w-full' src={upperPage} alt="" /> */}
-      <div className="bg-[#FEEEDC] z-1 md:mt-8">
+      <div className=" z-1 md:mt-8">
         {/* first part */}
         <div
           className="w-full bg-contain md:bg-cover"
-          style={{ backgroundImage: `url(${UpperImageBG})` }}
         >
           <div className="firstPart text-center flex flex-column items-center justify-center pt-2 px-4 ">
             <h1 className="text-[42px] text-orange font-bold pt-2 pb-3">
@@ -278,11 +273,7 @@ const LifeMembershipPage = () => {
         {/* second background part */}
         <div
           className=" w-full bg-cover items-center md:pl-44  pt-5 md:pt-10 md:b-[70px] overflow-hidden"
-          style={{
-            backgroundImage: `url(${
-              window.innerWidth >= 768 ? DesktopImage : mobileImage
-            })`,
-          }}
+         
         >
           <div className="flex flex-col items-start md:px-6 justify-center pl-10">
             <h2 className=" text-red font-bold md:text-[45px] text-[24px] text-left pt-2  ">
@@ -340,7 +331,6 @@ const LifeMembershipPage = () => {
         {/* third part */}
         <div
           className="w-full bg-cover items-center"
-          style={{ backgroundImage: `url(${thirdbg})` }}
         >
           <div className="gridFortwo grid md:grid-cols-2 grid-cols-1 gap-2  md:max-w-[80%] max-w-[90%] items-center mx-auto pt-10">
             <div className="flex items-start md:gap-3 gap-1">

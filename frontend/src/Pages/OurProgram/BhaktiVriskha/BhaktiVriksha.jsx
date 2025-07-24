@@ -4,7 +4,7 @@ import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
 import Page1 from "./page1/page1";
 import Page3 from "./page3/page3";
-import bgImg from "./assets/background.webp";
+// import bgImg from "./assets/background.webp";
 import { Helmet } from "react-helmet";
 
 function BhaktiVriksha() {
@@ -88,7 +88,7 @@ function BhaktiVriksha() {
       </Helmet>
 
       <div
-        style={{ backgroundImage: `url(${bgImg})` }}
+        // style={{ backgroundImage: `url(${bgImg})` }}
         className="w-full bg-cover bg-center bg-no-repeat"
       >
         <Header />

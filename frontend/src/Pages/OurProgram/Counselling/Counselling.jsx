@@ -3,8 +3,8 @@ import "./styles.css";
 import Header from "../../../Components/Header/Header";
 import Footer from "../../../Components/Footer/Footer";
 import swamiphoto from "./assets/swamiphoto.webp";
-import bgImg from "./assets/bgImg.webp";
-import background from "./assets/background1.webp";
+// import bgImg from "./assets/bgImg.webp";
+// import background from "./assets/background1.webp";
 import { Helmet } from "react-helmet";
 
 function Counselling() {
@@ -91,7 +91,7 @@ function Counselling() {
       <Header />
       <div
         className="flex-col bg-cover bg-no-repeat bg-center md:mt-12"
-        style={{ backgroundImage: `url(${background})` }}
+        // style={{ backgroundImage: `url(${background})` }}
       >
         <div className="md:rounded-b-2xl rounded-none text-center bg-cover bg-center bg-no-repeat w-full overflow-hidden mb-3 background-container">
           <h1

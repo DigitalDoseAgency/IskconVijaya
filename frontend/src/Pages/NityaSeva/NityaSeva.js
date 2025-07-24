@@ -6,7 +6,6 @@ import NityaSevak from "./components/NityaSevak/NityaSevak";
 import NityaContribution from "./components/NityaContribution/NityaContribution";
 import img from "./assets/images/img.webp";
 import mainBanner from "./assets/images/mainBanner1.webp";
-import becomeNityaSevak from "./assets/images/becomeNityaSevak.webp";
 import barcode1 from "./assets/images/barcode1.webp";
 import barcode2 from "./assets/images/barcode2.webp";
 // import becomeNityaSevakCard from "./assets/images/becomeNityaSevakCard.webp";
@@ -122,12 +121,12 @@ const NityaSeva = () => {
           className="d-flex justify-content-center"
           style={{ padding: "2em 0" }}
         >
-          <img
+          {/* <img
             loading="lazy"
             src={img}
             alt="nitya-seva"
             className="nitya-seva-img"
-          />
+          /> */}
         </div>
 
         <NityaSevaCard />

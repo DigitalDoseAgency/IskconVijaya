@@ -1,18 +1,13 @@
 import React from "react";
 import sevakimg from './assets/sevak-img.webp';
-import becomeNityaSevak from './assets/becomeNityaSevak.webp'
-
+  
 import './NityaSevaCard.css';
 
 const NityaSevaSection = () => {
   return (
     <div 
       className="nitya-seva-container  " 
-      style={{
-        backgroundImage: `url(${becomeNityaSevak})`,
-        backgroundSize: 'contain', 
-        backgroundRepeat: 'no-repeat'
-      }}
+     
     >
       <img 
         src={sevakimg} 

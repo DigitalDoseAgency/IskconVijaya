@@ -4,7 +4,6 @@ import "@fontsource/source-sans-pro";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import MainBanner from "./components/MainBanner/MainBanner";
-import img from "./assets/images/img.webp";
 import NewImg2 from "./assets/images/NewImg2.jpeg";
 import Banner from "./components/Banner/Banner";
 import List from "./components/List/List";

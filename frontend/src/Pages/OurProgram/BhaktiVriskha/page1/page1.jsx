@@ -3,15 +3,15 @@ import { Heading } from "./heading/heading";
 import "./page1.css";
 import MainSection from "./mainSection/mainSection";
 import shadow from "../img/Section [elementor-section].webp";
-import topLeft from "../img/image 21455.webp";
-import topRight from "../img/image 21456.webp";
+// import topLeft from "../img/image 21455.webp";
+// import topRight from "../img/image 21456.webp";
 
 const Page1 = () => {
   return (
     <>
       <div className="page-1 md:mt-10">
         <div className="background-image">
-          <img
+          {/* <img
             loading="lazy"
             className="top1-left-image"
             src={topLeft}
@@ -24,7 +24,7 @@ const Page1 = () => {
             src={topRight}
             alt="Top Right Design"
             loading="lazy"
-          />
+          /> */}
         </div>
         <Heading />
         <MainSection />

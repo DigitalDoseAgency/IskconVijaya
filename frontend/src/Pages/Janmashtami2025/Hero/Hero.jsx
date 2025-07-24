@@ -1,6 +1,6 @@
 import React from 'react'
 import Header from '../../../Components/Header/Header'
-import Banner from './assets/Sri_Krishna_Janmashtami_Web_Banner.jpg'
+import Banner from './assets/Banner.webp'
 import style from './JHero.module.css'
 
 
