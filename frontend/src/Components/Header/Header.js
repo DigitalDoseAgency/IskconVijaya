@@ -493,6 +493,10 @@ const Header = () => {
                 </li>
               </NavLink>
             </ul>
+
+            {/* <NavLink exact to="/" className="nav-link" activeClassName="active">
+              CONTACT US
+            </NavLink> */}
           </div>
         </div>
       </div>
@@ -876,11 +880,6 @@ const Header = () => {
 
 
 
-
-
-
-
-
           <div className="nav-item dropdown">
             <div
               className="nav-link dropdown-toggle"
@@ -911,7 +910,18 @@ const Header = () => {
                 </li>
               </NavLink>
             </ul>
+
+
           </div>
+
+          {/* <NavLink exact to="/contactUs" className="nav-link" activeClassName="active">
+            CONTACT US
+          </NavLink> */}
+
+
+
+
+
           {/* </div> */}
         </div>
       </div>
