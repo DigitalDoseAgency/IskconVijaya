@@ -9,6 +9,10 @@
   padding: 10px;
 }
 
+.ytCard{
+  border: 1px solid orange;
+  border-radius: 15px;
+}
 .ytCard:hover {
   border: 2px solid #c61d21;
   box-shadow: 0 3px 6px #c61d21;

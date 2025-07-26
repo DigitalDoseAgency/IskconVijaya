@@ -116,7 +116,8 @@
   text-align: center;
   color: #c61d21;
   font-size: 80px;
-  font-family: "DM Serif Display", serif;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
 }
 
 .discover-more {
@@ -127,7 +128,9 @@
 .discover-more h1 {
   color: #c61d21;
   font-size: 80px;
-  font-family: "Playfair", sans-serif;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+
 }
 
 .discover-items {
@@ -148,6 +151,7 @@
   height: 60%;
   cursor: pointer;
 }
+
 
 .circle {
   width: 100%;

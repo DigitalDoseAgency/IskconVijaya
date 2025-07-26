@@ -1,74 +1,109 @@
 import React from "react";
-import dummy1 from "./SignificanceOfNarasimha/assets/dummy1.jpg";
+import Slider from "react-slick";
+import { NavLink } from "react-router-dom";
+import "./blogs.css";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 import NarasimhaChaturdhashi from "./SignificanceOfNarasimha/assets/Narasimha Chaturdhashi.png";
 import NityaSeva from "./NityaSevaBlog/assets/Nitya Seva.png";
 import Ekadashi from "./EkadashiImportance/assets/Ekadashi.png";
 import Radhayatra from "./SriJagannathRathYatra/assets/Radhayatra.png";
-import { NavLink } from "react-router-dom";
-import "./blogs.css";
 
-const Blogs = () => {
+import ArrowRight from "./ArrowRight.svg";
+import ArrowLeft from "./ArrowLeft.svg";
+
+const blogsData = [
+  {
+    img: NarasimhaChaturdhashi,
+    title: "Significance of Narasimha Chaturdashi",
+    desc: "Each year, the Vaishnava community around the world reverently celebrates Narasimha Chaturdashi..",
+    link: "/significance-of-narasimha",
+  },
+  {
+    img: NityaSeva,
+    title: "Nitya Seva",
+    desc: "Have you ever wondered how beautifully everything is organized during ISKCON Vijayawada temple festivals...",
+    link: "/nitya-seva-blog",
+  },
+  {
+    img: Ekadashi,
+    title: "Ekadashi Importance",
+    desc: "Every month, there is a special day known as Ekadashi that holds great importance for devotees of Lord Vishnu...",
+    link: "/ekadashi-importance",
+  },
+  {
+    img: Radhayatra,
+    title: "Sri Jagannath Rath Yatra",
+    desc: "Vijayawada, located on the banks of the Krishna River, is a major cultural and commercial hub in Andhra Pradesh...",
+    link: "/sri-jagannath-rath-yatra",
+  },
+];
+
+const NextArrow = ({ onClick }) => {
   return (
-    <div className="blogs-wrapper">
-      <div className="blogs-header">
-        <h2>Events</h2>
-      </div>
+    <button
+      className="blogsCarousel-arrow blogsCarousel-next"
+      onClick={onClick}
+    >
+      <img src={ArrowRight} alt="Next" />
+    </button>
+  );
+};
 
-      <section className="blogs-grid">
-        <div className="blog-card">
-          <div className="blog-img-container">
-            <img src={NarasimhaChaturdhashi} alt="Narasimha Chaturdashi" />
-          </div>
-          <h3 className="blog-title">Significance of Narasimha Chaturdashi</h3>
-          <p className="blog-desc">
-            Each year, the Vaishnava community around the world reverently celebrates Narasimha Chaturdashi..
-          </p>
-          <NavLink to="/significance-of-narasimha">
-            <button className="blog-read-btn">READ MORE</button>
-          </NavLink>
-        </div>
+const PrevArrow = ({ onClick }) => {
+  return (
+    <button
+      className="blogsCarousel-arrow blogsCarousel-prev"
+      onClick={onClick}
+    >
+      <img src={ArrowLeft} alt="Previous" />
+    </button>
+  );
+};
 
-        <div className="blog-card">
-          <div className="blog-img-container">
-            <img src={NityaSeva} alt="Nitya Seva" />
-          </div>
-          <h3 className="blog-title">Nitya Seva</h3>
-          <p className="blog-desc">
-            Have you ever wondered how beautifully everything is organized during ISKCON Vijayawada temple festivals...
-          </p>
-          <NavLink to="/nitya-seva-blog">
-            <button className="blog-read-btn">READ MORE</button>
-          </NavLink>
-        </div>
 
-        <div className="blog-card">
-          <div className="blog-img-container">
-            <img src={Ekadashi} alt="Ekadashi" />
-          </div>
-          <h3 className="blog-title">Ekadashi Importance</h3>
-          <p className="blog-desc">
-            Every month, there is a special day known as Ekadashi that holds great importance for devotees of Lord Vishnu...
-          </p>
-          <NavLink to="/ekadashi-importance">
-            <button className="blog-read-btn">READ MORE</button>
-          </NavLink>
-        </div>
+const BlogsCarousel = () => {
+  const settings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    nextArrow: <NextArrow />,
+    prevArrow: <PrevArrow />,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+        },
+      },
+    ],
+  };
 
-        <div className="blog-card">
-          <div className="blog-img-container">
-            <img src={Radhayatra} alt="Rath Yatra" />
+  return (
+    <div className="blogsCarousel-wrapper">
+      <h2 className="blogsCarousel-title">Events</h2>
+
+      <Slider {...settings}>
+        {blogsData.map((blog, index) => (
+          <div key={index} className="blogsCarousel-slide">
+            <div className="blogsCarousel-card">
+              <div className="blogsCarousel-imgContainer">
+                <img src={blog.img} alt={blog.title} />
+              </div>
+              <h3 className="blogsCarousel-cardTitle">{blog.title}</h3>
+              <p className="blogsCarousel-desc">{blog.desc}</p>
+              <NavLink to={blog.link}>
+                <button className="blogsCarousel-readBtn">READ MORE</button>
+              </NavLink>
+            </div>
           </div>
-          <h3 className="blog-title">Sri Jagannath Rath Yatra</h3>
-          <p className="blog-desc">
-            Vijayawada, located on the banks of the Krishna River, is a major cultural and commercial hub in Andhra Pradesh. Known for...
-          </p>
-          <NavLink to="/sri-jagannath-rath-yatra">
-            <button className="blog-read-btn">READ MORE</button>
-          </NavLink>
-        </div>
-      </section>
+        ))}
+      </Slider>
     </div>
   );
 };
 
-export default Blogs;
+export default BlogsCarousel;

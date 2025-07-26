@@ -379,7 +379,7 @@ const BookYagna = () => {
                 alt=""
                 className="w-full md:w-[30%]  md:h-[400px]"
               />
-              <p className="text-sm md:text-4xl p-6 m-0 text-[#c61d21] md:text-[#c61d21]/40 font-semibold text-justify">
+              <p className="text-xs md:text-3xl p-6 m-0 text-[#c61d21] font-semibold text-justify">
                 Purifies one's ming, body , intellect, consciousness and one's
                 birth through scred ceremony and removes the contamination ,
                 brings auspiciousness and grace of Gods which helps one to grow
@@ -415,7 +415,7 @@ const BookYagna = () => {
                 alt=""
                 className="w-full md:w-[30%] md:h-[400px]"
               />
-              <p className="text-sm md:text-4xl p-6 m-0 text-[#c61d21] md:text-[#c61d21]/40 font-semibold text-justify">
+              <p className="text-xs md:text-3xl p-6 m-0 text-[#c61d21] font-semibold text-justify">
                 Forming newer and fresh spiritual positive imprints ro
                 impression on mind and consiciousness which helps impart value
                 systems and builds personality and character for successful
@@ -451,7 +451,7 @@ const BookYagna = () => {
                 className="w-full md:w-[30%] md:h-[400px]"
               />
               <div className="flex items-center justify-center p-6">
-                <p className="text-sm md:text-4xl  m-0 text-[#c61d21] md:text-[#c61d21]/40 font-semibold text-justify">
+                <p className="text-xs md:text-3xl m-0 text-[#c61d21] font-semibold text-justify">
                   Revive our Vedic culture , traditions, customs, rituals as
                   mentioned in out scriptures by reclaiming principles of
                   sanatan dharma for a happier, purposeful and contentful life.
@@ -469,7 +469,7 @@ const BookYagna = () => {
 
         {/* Quotes */}
         <div className=" p-2  md:p-6   text-center">
-          <p className="text-xl md:text-4xl font-semibold font-['Open Sans']  italic mb-4 quote">
+          <p className="text-xs md:text-3xl font-semibold font-['Open Sans']  italic mb-4 quote">
             “These performances of Samskaras will re-establish the flow of
             devotional service in every family and society at large by keeping
             the ignition of bhakti sukriti going on enclosed and embedded within

@@ -494,9 +494,9 @@ const Header = () => {
               </NavLink>
             </ul>
 
-            {/* <NavLink exact to="/" className="nav-link" activeClassName="active">
+            <NavLink exact to="/contactUs" className="nav-link" activeClassName="active">
               CONTACT US
-            </NavLink> */}
+            </NavLink>
           </div>
         </div>
       </div>
@@ -914,9 +914,9 @@ const Header = () => {
 
           </div>
 
-          {/* <NavLink exact to="/contactUs" className="nav-link" activeClassName="active">
+          <NavLink exact to="/contactUs" className="nav-link" activeClassName="active">
             CONTACT US
-          </NavLink> */}
+          </NavLink>
 
 
 

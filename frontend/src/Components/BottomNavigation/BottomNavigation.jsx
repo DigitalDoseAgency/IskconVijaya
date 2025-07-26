@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import "bootstrap/dist/css/bootstrap.min.css"
-import { House, Building, CreditCard, ChevronDown, ChevronUp } from "react-bootstrap-icons"
+import { House, Building, CreditCard, ChevronDown, ChevronUp , Telephone  } from "react-bootstrap-icons"
 
 const BottomNavigation = () => {
   const [activeTab, setActiveTab] = useState("home")
@@ -56,7 +56,12 @@ const BottomNavigation = () => {
       icon: CreditCard,
       path: "/donation-temp",
       hasSubmenu: false
-    }
+    },
+    contact: {
+      icon: Telephone,
+      path: "/contactUs",
+      hasSubmenu: false
+    },
   }
 
   const handleTabClick = (tabName) => {
