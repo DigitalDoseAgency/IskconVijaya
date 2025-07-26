@@ -1,17 +1,60 @@
-import React from 'react'
-import Hero from './Hero/Hero'
-import Footer from '../../Components/Footer/Footer'
-import TextContent from './TextContent/TextContent'
-import JCarousel from './JCarousel/JCarousel'
-import Form from './Form/DonationForm'
-import Qrcodes from './QRCodes/Qrcodes.jsx'
+import React from "react";
+import Hero from "./Hero/Hero";
+import Footer from "../../Components/Footer/Footer";
+import TextContent from "./TextContent/TextContent";
+import JCarousel from "./JCarousel/JCarousel";
+import Form from "./Form/DonationForm";
+import Qrcodes from "./QRCodes/Qrcodes.jsx";
 import { Helmet } from "react-helmet";
 
-
 const Janmashtami2025 = () => {
+  const eventSchema = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: "ISKCON Vijayawada Sri Krishna Janmashtami 2025",
+    startDate: "2025-08-16T23:49:00+05:30",
+    endDate: "2025-08-17T00:34:00+05:30",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: "ISKCON Vijayawada Temple",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "ISKCON Sri Jagannath Mandir, Skew Bridge, Ramalingeswara Nagar",
+        addressLocality: "Vijayawada",
+        addressRegion: "Andhra Pradesh",
+        postalCode: "520013",
+        addressCountry: "IN",
+      },
+    },
+    organizer: {
+      "@type": "Organization",
+      name: "ISKCON Vijayawada",
+      url: "https://www.iskconvijayawada.org/",
+    },
+    description:
+      "Celebration of Sri Krishna Janmashtami with Nishita Puja (midnight puja), kirtan & rituals at ISKCON Vijayawada.",
+    image: [
+      "https://www.iskconvijayawada.org/path-to-image1.jpg",
+      "https://www.iskconvijayawada.org/path-to-image2.jpg",
+    ],
+    offers: {
+      "@type": "Offer",
+      url: "https://www.iskconvijayawada.org/janmashtami2025",
+      availability: "https://schema.org/InStock",
+      price: "0",
+      priceCurrency: "INR",
+    },
+    performer: {
+      "@type": "Organization",
+      name: "ISKCON Vijayawada",
+    },
+  };
+
   return (
     <div>
-
       <Helmet>
         <title>Janmashtami 2025 | ISKCON Vijayawada</title>
         <meta
@@ -55,7 +98,7 @@ const Janmashtami2025 = () => {
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
 
-        <script type="application/ld+json">
+        {/* <script type="application/ld+json">
           {`
                     {
                         "@context": "https://schema.org",
@@ -101,7 +144,13 @@ const Janmashtami2025 = () => {
                         }
                     }
                     `}
+        </script> */}
+
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify(eventSchema)}
         </script>
+
       </Helmet>
       <Hero />
       <TextContent />
@@ -109,9 +158,8 @@ const Janmashtami2025 = () => {
       <Form />
       <Qrcodes />
       <Footer />
-
     </div>
-  )
-}
+  );
+};
 
-export default Janmashtami2025
+export default Janmashtami2025;
