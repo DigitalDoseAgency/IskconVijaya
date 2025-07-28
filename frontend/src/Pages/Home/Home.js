@@ -32,6 +32,7 @@ import { Popup } from "react-leaflet";
 
 import { Helmet } from "react-helmet";
 import Blogs from "./Components/Blogs/Blogs";
+import Indicator from "../../Components/Indicator/Indicator";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -207,6 +208,7 @@ function Home() {
       <div className="mainPage md:mt-8">
         {/* <HomeSlider /> */}
         <ImageSlider />
+        <Indicator/>
         <div className="mainSection text-center">
           <h1 className="main-heading-home">
             Welcome to ISKCON Vijayawada – A Temple of Devotion and Peace
