@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Hero from "./Hero/Hero";
 import Footer from "../../Components/Footer/Footer";
 import TextContent from "./TextContent/TextContent";
@@ -52,6 +52,11 @@ const Janmashtami2025 = () => {
       name: "ISKCON Vijayawada",
     },
   };
+
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div>
