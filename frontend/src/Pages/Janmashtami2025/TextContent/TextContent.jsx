@@ -8,7 +8,7 @@ const TextContent = () => {
             <h1 className={style.mainHeading}>Sri Krishna Janmashtami Celebrations 2025 | ISKCON Vijayawada</h1>
 
             <p className={style.patagContent}>
-                Experience the transcendental joy of Sri Krishna Janmashtami 2025 with ISKCON Vijayawada! From August 15-17, immerse yourself in the divine celebrations at ISKCON Sri Radha Shyamsundar and ISKCON Sri Jagannath Mandir. Witness vibrant kirtans, soulful bhajans, Utti Mahotsav, Maha Shankhabhishekam, and Kalash Abhishekam. Join thousands of devotees in celebrating the appearance of Lord Krishna with devotion, seva, and spiritual ecstasy!
+                Thank you for visiting us. We joyfully welcome you to the ISKCON Vijayawada devotional family. Feel free to connect with us for guidance, to offer your service to Sri Sri RadhaShyam Sundar or Sri Jagannath, Baldev, and Subhadra, or seek information about our spiritual programs, services, or courses, please reach out. We deeply value your suggestions and are always here to serve you. Hare Krishna!
             </p>
 
             <h2 className={style.FHheading}>Festival Highlights</h2>
