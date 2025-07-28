@@ -1,34 +1,38 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import Marquee from 'react-fast-marquee';
 import style from './indicator.module.css';
-import feather from './assets/feather.png'
+import feather from './assets/feather.png';
 
 const FeatherIcon = () => (
-  <img
-    src={feather}
-    alt="Peacock feather"
-    className={style.icon}
-  />
+  <img src={feather} alt="Peacock feather" className={style.icon} />
 );
 
 const Indicator = () => {
   const navigate = useNavigate();
-  const message = (
-    <>
-      <FeatherIcon />
-      <span className={style.text}>
-        Looking forward to our next major festival? Don’t miss Janmashtami 2025 celebrations!
-      </span>
-      <FeatherIcon />
-    </>
-  );
 
   return (
     <div className={style.wrapper} onClick={() => navigate('/janmashtami2025')}>
-      <div className={style.marquee}>
-        <div className={style.message}>{message}</div>
-        <div className={style.message}>{message}</div>
-      </div>
+      <Marquee gradient={false} speed={80}>
+        {/* First message group */}
+        <div className={style.messageGroup}>
+          <FeatherIcon />
+          <span className={style.text}>
+            Looking forward to our next major festival? Don’t miss Janmashtami 2025 celebrations!
+          </span>
+          <FeatherIcon />
+        </div>
+
+        {/* Second message group */}
+        <div className={style.messageGroup}>
+          <FeatherIcon />
+          <span className={style.text}>
+            Celebrate with us – bhajans, prasadam & divine energy await you!
+          </span>
+          <FeatherIcon />
+        </div>
+      </Marquee>
+
     </div>
   );
 };

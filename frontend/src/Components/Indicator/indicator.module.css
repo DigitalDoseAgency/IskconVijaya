@@ -6,50 +6,34 @@
   cursor: pointer;
 }
 
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: scrollText 15s linear infinite;
-}
-
-.message {
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  font-size: 1.8rem;
-  font-weight: bold;
-  padding-right: 50px;
-  font-family: "Playfair Display" , serif;
-}
-
 .icon {
   height: 50px;
   width: auto;
-  margin: 0 16px;
+  margin: 0 1px;
 }
 
 .text {
   display: inline-block;
   color: #c61d21;
-}
-/* .text {
-  background: linear-gradient(to bottom, red, orange);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 600;
-} */
-
-@keyframes scrollText {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  font-size: 1.8rem;
+  font-weight: bold;
+  font-family: "Playfair Display", serif;
+  white-space: nowrap;
 }
 
 @media (max-width: 786px) {
-  .message {
+  .text {
     font-size: 1.5rem;
   }
+}
+
+
+.messageGroup {
+  display: flex;
+  align-items: center;
+  margin-right: 8rem; /* spacing between messages */
+}
+
+.text {
+  white-space: nowrap;
 }
