@@ -1,7 +1,6 @@
 import React from 'react'
 import style from './TextContent.module.css'
 
-
 const TextContent = () => {
     return (
         <div className={style.TextContent}>
