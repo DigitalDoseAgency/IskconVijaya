@@ -19,6 +19,10 @@
   font-weight: bold;
   font-family: "Playfair Display", serif;
   white-space: nowrap;
+  transition: all 0.3s ease;
+}
+.text:hover{
+  text-decoration: underline;
 }
 
 @media (max-width: 786px) {
