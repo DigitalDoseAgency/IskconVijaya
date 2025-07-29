@@ -61,10 +61,10 @@ const Janmashtami2025 = () => {
   return (
     <div>
       <Helmet>
-        <title>Janmashtami 2025 | ISKCON Vijayawada</title>
+        <title>Janmashtami 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON Vijayawada</title>
         <meta
           name="description"
-          content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
+          content="Join ISKCON Vijayawada for the divine Janmashtami 2025 celebration with bhajans, pujas, prasadam, and cultural events."
         />
         <meta
           name="keywords"
@@ -74,16 +74,16 @@ const Janmashtami2025 = () => {
         <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Janmashtami 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
+          content="Janmashtami 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON Vijayawada"
         />
         <meta
           property="og:description"
-          content="Celebrate Janmashtami 2025 with ISKCON Vijayawada! Discover the significance of Lord Krishna appearance, puja rituals, and how to participate in the festival."
+          content="Join ISKCON Vijayawada for the divine Janmashtami 2025 celebration with bhajans, pujas, prasadam, and cultural events."
         />
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
-          content=" https://www.iskconvijayawada.org/NarasimhaChaturdashi "
+          content=" https://www.iskconvijayawada.org/janmashtami2025 "
         />
         <meta
           property="og:image"
@@ -92,11 +92,11 @@ const Janmashtami2025 = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Janmashtami 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
+          content="Janmashtami 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON Vijayawada"
         />
         <meta
           name="twitter:description"
-          content="Celebrate Janmashtami 2025 with ISKCON Vijayawada! Discover the significance of Lord Krishna appearance, puja rituals, and how to participate in the festival."
+          content="Join ISKCON Vijayawada for the divine Janmashtami 2025 celebration with bhajans, pujas, prasadam, and cultural events."
         />
         <meta
           name="twitter:image"
