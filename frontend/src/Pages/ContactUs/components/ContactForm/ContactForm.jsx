@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import style from "./contactForm.module.css";
 import dummyLogo from "./assets/logo.png";
+import pin from './assets/pin.svg';
+import phone from './assets/phone.svg';
+import whatsapp from './assets/whatsapp.svg';
+import mail from './assets/mail.svg';
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -24,10 +28,13 @@ const ContactForm = () => {
     setSuccess(false);
 
     try {
-      const res = await fetch("https://script.google.com/macros/s/AKfycbzoY2yoyMJYIuB1r6hvRJc0u-Xl6_mZwaqkhNzFoSp61tL2PEL5os_gCImcYz_Fok42/exec", {
-        method: "POST",
-        body: JSON.stringify(formData),
-      });
+      const res = await fetch(
+        "https://script.google.com/macros/s/AKfycbzoY2yoyMJYIuB1r6hvRJc0u-Xl6_mZwaqkhNzFoSp61tL2PEL5os_gCImcYz_Fok42/exec",
+        {
+          method: "POST",
+          body: JSON.stringify(formData),
+        }
+      );
 
       if (res.ok) {
         setSuccess(true);
@@ -56,33 +63,63 @@ const ContactForm = () => {
 
       <div className={style["contactForm-section"]}>
         <div className={style["contactForm-container"]}>
-          {/* Left Side */}
+          {/* Left Section */}
           <div className={style["contactForm-left"]}>
             <img
               src={dummyLogo}
               alt="Logo"
               className={style["contactForm-logo"]}
             />
-            <h3 className={style["contactForm-leftTitle"]}>
-              SRI RADHA SHYAM SUNDAR MANDIR
-            </h3>
-            <h3 className={style["contactForm-leftTitle"]}>
-              ISKCON SRI JAGANNATH MANDIR
-            </h3>
-            <p className={style["contactForm-leftText"]}>ISKCON Vijayawada</p>
-            <p className={style["contactForm-leftText"]}>
-              Phone: <b>+91-8006880038</b>
-            </p>
-            <p className={style["contactForm-leftText"]}>
-              Email: <b>seva@iskconvijayawada.org</b>
-            </p>
+
+            <div>
+              <div className={style["contactForm-location"]}>
+                <img src={pin} alt="pin" />
+                <h5>ISKCON SRI RADHA SHYAM SUNDAR MANDIR</h5>
+              </div>
+              <h6>
+                <a
+                  href="https://maps.app.goo.gl/viF4YDydn2SDzRi28"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Main Temple - Amaravathi Karakatta Road, Undavalli, Vijayawada,
+                  522 501
+                </a>
+              </h6>
+
+              <div className={style["contactForm-location"]}>
+                <img src={pin} alt="pin" />
+                <h5>ISKCON SRI JAGANNATH MANDIR</h5>
+              </div>
+              <h6>
+                <a
+                  href="https://maps.app.goo.gl/c3hFWvqTRbtSXtW8A"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  City Temple - Skew Bridge, Krishna Lanka, Vijayawada - 520013
+                </a>
+              </h6>
+            </div>
+
+            <div className={style["contactForm-contactDetails"]}>
+              <div className={style["contactForm-iconRow"]}>
+                <img src={phone} alt="phone" />
+                <span>Call: 8006880038</span>
+              </div>
+              <div className={style["contactForm-iconRow"]}>
+                <img src={whatsapp} alt="whatsapp" />
+                <span>Whatsapp: 9955685568</span>
+              </div>
+              <div className={style["contactForm-iconRow"]}>
+                <img src={mail} alt="mail" />
+                <span>Email: seva@iskconvijayawada.org</span>
+              </div>
+            </div>
           </div>
 
           {/* Right Side - Form */}
-          <form
-            className={style["contactForm-box"]}
-            onSubmit={handleSubmit}
-          >
+          <form className={style["contactForm-box"]} onSubmit={handleSubmit}>
             <h2 className={style["contactForm-title"]}>
               <span style={{ color: "orange" }}>CONTACT</span> FORM
             </h2>
@@ -138,10 +175,7 @@ const ContactForm = () => {
               required
             />
 
-            <button
-              className={style["contactForm-button"]}
-              type="submit"
-            >
+            <button className={style["contactForm-button"]} type="submit">
               SUBMIT
             </button>
 

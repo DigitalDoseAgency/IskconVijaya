@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Header from '../../Components/Header/Header'
 import Footer from '../../Components/Footer/Footer'
 import ContactFormSection from './components/ContactForm/ContactForm'
@@ -6,6 +6,11 @@ import ContactFormSection from './components/ContactForm/ContactForm'
 import style from './style.module.css'
 
 const ContactUs = () => {
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
+
     return (
         <>
 
