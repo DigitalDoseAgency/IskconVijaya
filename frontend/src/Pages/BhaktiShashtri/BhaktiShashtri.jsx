@@ -6,7 +6,6 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import bgImg from "./img/background.webp";
 import { Helmet } from "react-helmet";
-
 const BhaktiShashtri = () => {
   // form data Storing
   const [formData, setFormData] = useState({
