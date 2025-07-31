@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import  audioPath from './assets/BgMusic.mp3'
-
-
 const BackgroundMusic = () => {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
