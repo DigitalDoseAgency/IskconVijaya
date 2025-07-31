@@ -1,4 +1,3 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow: /wp-admin/
 Disallow: /wp-login.php
@@ -8,11 +7,10 @@ Disallow: /my-account/
 Disallow: /?s=
 Allow: /wp-admin/admin-ajax.php
 
-# Allow all important pages
 Allow: /janmashtami2025
 Allow: /rathyatra
 Allow: /donate
 Allow: /events
 Allow: /about
-Allow: /
 
+Sitemap: https://www.iskconvijayawada.org/sitemap.xml
