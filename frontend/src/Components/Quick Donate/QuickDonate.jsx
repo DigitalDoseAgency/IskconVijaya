@@ -552,6 +552,12 @@ const DonationForm = () => {
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
 
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/QuickDonate"
+        />
+
         <script type="application/ld+json">
           {`
             {
@@ -607,9 +613,7 @@ const DonationForm = () => {
         </div>
       </div>
 
-      <div
-        className="w-full bg-cover items-center p-6 md:pl-8 md:pr-8 md:pt-16"
-      >
+      <div className="w-full bg-cover items-center p-6 md:pl-8 md:pr-8 md:pt-16">
         <div className=" mx-auto max-w-[90rem]">
           <div className="grid md:grid-cols-3 gap-8">
             {/* Left Column with Fixed Size img */}

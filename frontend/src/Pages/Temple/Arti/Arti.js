@@ -67,6 +67,8 @@ const Flame = () => {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://www.iskconvijayawada.org/Arti" />
       </Helmet>
 
       <Header />
@@ -252,7 +254,6 @@ const Flame = () => {
             </div>
 
             {/* <div class=" w-full h-[38px] lg:h-[100px] bg-gradient-to-t from-[#682D33] via-[#682D33]  via-[#FFDFBE] to-[#fce9d7] absolute -top-1 lg:-top-16 "></div> */}
-
           </div>
 
           {/* next card */}
@@ -285,7 +286,7 @@ const Flame = () => {
                 className="lg:w-[426px] lg:h-[323px] w-[300px] h-[200px]"
                 alt=""
               />
-              <div  className="flex-col justify-start items-start gap-1 lg:gap-1.5 flex w-[300px] lg:w-auto">
+              <div className="flex-col justify-start items-start gap-1 lg:gap-1.5 flex w-[300px] lg:w-auto">
                 <h3 className="self-stretch text-center text-black text-lg lg:text-2xl font-bold font-['Source Serif Pro'] capitalize text-center">
                   8:00 p.m. -9:00 p.m.
                 </h3>

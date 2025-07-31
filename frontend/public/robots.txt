@@ -1,3 +1,18 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /my-account/
+Disallow: /?s=
+Allow: /wp-admin/admin-ajax.php
+
+# Allow all important pages
+Allow: /janmashtami2025
+Allow: /rathyatra
+Allow: /donate
+Allow: /events
+Allow: /about
+Allow: /
+

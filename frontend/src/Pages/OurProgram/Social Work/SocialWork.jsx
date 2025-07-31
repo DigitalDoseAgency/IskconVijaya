@@ -60,6 +60,12 @@ function SocialWork() {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/SocialWork"
+        />
       </Helmet>
 
       <Header />
@@ -67,9 +73,7 @@ function SocialWork() {
       <div className="w-full relative md:mt-12">
         {/* Background Pattern Container */}
 
-        <div
-          className="absolute inset-0 bg-cover bg-no-repeat bg-center -z-30"
-        />
+        <div className="absolute inset-0 bg-cover bg-no-repeat bg-center -z-30" />
 
         {/* Content Container */}
         <div className="relative z-10 max-w-[100%] md:max-w-[90%] mx-auto px-4 py-2">
@@ -135,9 +139,7 @@ function SocialWork() {
       ></div>
 
       <div className="relative pb-3 md:pb-10">
-        <div
-          className="absolute inset-0 bg-cover bg-no-repeat bg-center opacity-70 -z-30"
-        />
+        <div className="absolute inset-0 bg-cover bg-no-repeat bg-center opacity-70 -z-30" />
 
         <div className="max-w-[100%] md:max-w-[85%] mx-auto p-6">
           <div className="border-2 border-red rounded-lg p-6 bg-[#f4dec6] shadow-md">
@@ -395,9 +397,7 @@ function SocialWork() {
               </ul>
             </div>
           </div>
-          <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
-           
-          </div>
+          <div className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none"></div>
         </div>
 
         <div className="max-w-[100%] md:max-w-[85%] mx-auto p-6">

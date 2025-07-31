@@ -26,7 +26,6 @@ export default function BhaktiStepsPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const options = [
@@ -97,13 +96,12 @@ export default function BhaktiStepsPage() {
     };
   }, []);
 
-
-// {handleSubmit} 
+  // {handleSubmit}
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (isSubmitting) return;
-    
+
     setIsSubmitting(true);
 
     // Validate contact number before submission
@@ -112,7 +110,7 @@ export default function BhaktiStepsPage() {
         ...errors,
         contactNumber: "Please enter a valid phone number (at least 10 digits)",
       });
-      setIsSubmitting(false);     
+      setIsSubmitting(false);
       return;
     }
 
@@ -154,13 +152,10 @@ export default function BhaktiStepsPage() {
     } catch (error) {
       console.error("Submission error:", error);
       alert(`Error: ${error.message}`);
-    }finally{
+    } finally {
       setIsSubmitting(false);
     }
   };
-
-
-
 
   const bannerContainerRef = useRef(null);
   const bannerRef = useRef(null);
@@ -267,6 +262,12 @@ export default function BhaktiStepsPage() {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/StepsToBhakti"
+        />
       </Helmet>
 
       <Header />
@@ -349,9 +350,16 @@ export default function BhaktiStepsPage() {
 
                 <p className="mb-4">
                   Downloadable version of{" "}
-                  <a href="#"
-                    onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1BRCf0AgOdPgBUlPyD21VuJtkReIrCcr6/view?usp=drive_link', 'questionnaire.pdf')}
-                    className="text-rose-600 hover:underline">
+                  <a
+                    href="#"
+                    onClick={() =>
+                      openAndDownloadDrivePdf(
+                        "https://drive.google.com/file/d/1BRCf0AgOdPgBUlPyD21VuJtkReIrCcr6/view?usp=drive_link",
+                        "questionnaire.pdf"
+                      )
+                    }
+                    className="text-rose-600 hover:underline"
+                  >
                     questionnaire
                   </a>{" "}
                 </p>
@@ -537,8 +545,12 @@ export default function BhaktiStepsPage() {
                             (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1BRCf0AgOdPgBUlPyD21VuJtkReIrCcr6/view?usp=drive_link', 'questionnaire.pdf')}
-
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1BRCf0AgOdPgBUlPyD21VuJtkReIrCcr6/view?usp=drive_link",
+                                  "questionnaire.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               questionnaire
@@ -588,9 +600,16 @@ export default function BhaktiStepsPage() {
                 </h2>
                 <p className="mb-4">
                   Downloadable version of{" "}
-                  <a href="#"
-                    onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1fsGvVcYfxxwA6BoATSkW3jvFV26-91DE/view?usp=drive_link', 'questionnaire.pdf')}
-                    className="text-rose-600 hover:underline">
+                  <a
+                    href="#"
+                    onClick={() =>
+                      openAndDownloadDrivePdf(
+                        "https://drive.google.com/file/d/1fsGvVcYfxxwA6BoATSkW3jvFV26-91DE/view?usp=drive_link",
+                        "questionnaire.pdf"
+                      )
+                    }
+                    className="text-rose-600 hover:underline"
+                  >
                     questionnaire
                   </a>
                 </p>
@@ -804,7 +823,12 @@ export default function BhaktiStepsPage() {
                             (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1fsGvVcYfxxwA6BoATSkW3jvFV26-91DE/view?usp=drive_link', 'questionnaire.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1fsGvVcYfxxwA6BoATSkW3jvFV26-91DE/view?usp=drive_link",
+                                  "questionnaire.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               questionnaire
@@ -853,9 +877,16 @@ export default function BhaktiStepsPage() {
                 </h2>
                 <p className="mb-4">
                   Downloadable version of{" "}
-                  <a href="#"
-                    onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1f_ZoVxGhPhArNXh-xOqbtQ0PdYmB8AZx/view?usp=drive_link', 'questionnaire.pdf')}
-                    className="text-rose-600 hover:underline">
+                  <a
+                    href="#"
+                    onClick={() =>
+                      openAndDownloadDrivePdf(
+                        "https://drive.google.com/file/d/1f_ZoVxGhPhArNXh-xOqbtQ0PdYmB8AZx/view?usp=drive_link",
+                        "questionnaire.pdf"
+                      )
+                    }
+                    className="text-rose-600 hover:underline"
+                  >
                     questionnaire
                   </a>
                 </p>
@@ -1131,8 +1162,12 @@ export default function BhaktiStepsPage() {
                             (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1f_ZoVxGhPhArNXh-xOqbtQ0PdYmB8AZx/view?usp=drive_link', 'questionnaire.pdf')}
-
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1f_ZoVxGhPhArNXh-xOqbtQ0PdYmB8AZx/view?usp=drive_link",
+                                  "questionnaire.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               questionnaire
@@ -1182,9 +1217,16 @@ export default function BhaktiStepsPage() {
                 </h2>
                 <p className="mb-4">
                   Downloadable version of{" "}
-                  <a href="#"
-                    onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1Wh7rBJaDXgIZCIz0dV1l1m4clCujVKtS/view?usp=drive_link', 'questionnaire.pdf')}
-                    className="text-rose-600 hover:underline">
+                  <a
+                    href="#"
+                    onClick={() =>
+                      openAndDownloadDrivePdf(
+                        "https://drive.google.com/file/d/1Wh7rBJaDXgIZCIz0dV1l1m4clCujVKtS/view?usp=drive_link",
+                        "questionnaire.pdf"
+                      )
+                    }
+                    className="text-rose-600 hover:underline"
+                  >
                     questionnaire
                   </a>{" "}
                 </p>
@@ -1468,7 +1510,12 @@ export default function BhaktiStepsPage() {
                             (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1Wh7rBJaDXgIZCIz0dV1l1m4clCujVKtS/view?usp=drive_link', 'questionnaire.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1Wh7rBJaDXgIZCIz0dV1l1m4clCujVKtS/view?usp=drive_link",
+                                  "questionnaire.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               questionnaire
@@ -1519,9 +1566,16 @@ export default function BhaktiStepsPage() {
                 </h2>
                 <p className="mb-4">
                   Downloadable version of{" "}
-                  <a href="#"
-                    onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/12zKZBDzeFNFkXQExphdfJwosmp9eR10x/view?usp=drive_link', 'shrila_prabhupad_questionnaire.pdf')}
-                    className="text-rose-600 hover:underline">
+                  <a
+                    href="#"
+                    onClick={() =>
+                      openAndDownloadDrivePdf(
+                        "https://drive.google.com/file/d/12zKZBDzeFNFkXQExphdfJwosmp9eR10x/view?usp=drive_link",
+                        "shrila_prabhupad_questionnaire.pdf"
+                      )
+                    }
+                    className="text-rose-600 hover:underline"
+                  >
                     Questionnaire
                   </a>{" "}
                 </p>
@@ -1878,7 +1932,12 @@ export default function BhaktiStepsPage() {
                             (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/12zKZBDzeFNFkXQExphdfJwosmp9eR10x/view?usp=drive_link', 'shrila_prabhupad_questionnaire.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/12zKZBDzeFNFkXQExphdfJwosmp9eR10x/view?usp=drive_link",
+                                  "shrila_prabhupad_questionnaire.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               questionnaire
@@ -1929,9 +1988,16 @@ export default function BhaktiStepsPage() {
                 </h2>
                 <p className="mb-4">
                   Downloadable version of{" "}
-                  <a href="#"
-                    onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1load7fWj4lAxtJvKTfh6GbLTWWqNmOcq/view?usp=drive_link', 'questionnaire.pdf')}
-                    className="text-rose-600 hover:underline">
+                  <a
+                    href="#"
+                    onClick={() =>
+                      openAndDownloadDrivePdf(
+                        "https://drive.google.com/file/d/1load7fWj4lAxtJvKTfh6GbLTWWqNmOcq/view?usp=drive_link",
+                        "questionnaire.pdf"
+                      )
+                    }
+                    className="text-rose-600 hover:underline"
+                  >
                     Assessment Form & Questionnaire
                   </a>{" "}
                 </p>
@@ -2341,14 +2407,18 @@ export default function BhaktiStepsPage() {
                         </td>
                         <td className="py-3 pl-4">
                           <p>
-                            A closed book test at level (15 questions from
-                            GBC)
+                            A closed book test at level (15 questions from GBC)
                           </p>
                           <p>
                             (
                             <a
                               href="#"
-                              onClick={() => openAndDownloadDrivePdf('https://drive.google.com/file/d/1load7fWj4lAxtJvKTfh6GbLTWWqNmOcq/view?usp=drive_link', 'questionnaire.pdf')}
+                              onClick={() =>
+                                openAndDownloadDrivePdf(
+                                  "https://drive.google.com/file/d/1load7fWj4lAxtJvKTfh6GbLTWWqNmOcq/view?usp=drive_link",
+                                  "questionnaire.pdf"
+                                )
+                              }
                               className="text-rose-500 hover:underline"
                             >
                               questionnaire
@@ -2780,16 +2850,15 @@ export default function BhaktiStepsPage() {
               </div>
               <div>
                 <p>
-                  When recommendation letter for initiation is issued from,
-                  it meant vouch for applicant’s stability in terms of
-                  Sadhana and leading moral life. To get fair evaluation,
-                  devotee must be connected to at least 6 months
+                  When recommendation letter for initiation is issued from, it
+                  meant vouch for applicant’s stability in terms of Sadhana and
+                  leading moral life. To get fair evaluation, devotee must be
+                  connected to at least 6 months
                 </p>
               </div>
             </div>
 
-
- {/* Right Sidebar - Registration Form */}
+            {/* Right Sidebar - Registration Form */}
             <div className="lg:w-1/3">
               <div className="bg-red p-6 rounded-md shadow-md">
                 <h3 className="text-xl text-center text-white font-bold text-red-700 mb-6">
@@ -2843,7 +2912,6 @@ export default function BhaktiStepsPage() {
                       onChange={handleChange}
                       placeholder="Initiated Name (if any)"
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
-                      
                     />
                   </div>
                   <div className="mb-4">
@@ -2916,14 +2984,12 @@ export default function BhaktiStepsPage() {
                     type="submit"
                     className="w-full bg-yellow-500 text-white py-2 px-4 rounded-md hover:bg-red-800 transition duration-300"
                     disabled={isSubmitting}
-
                   >
-                   {isSubmitting ? "Submitting....." : "Submit"}
+                    {isSubmitting ? "Submitting....." : "Submit"}
                   </button>
                 </form>
               </div>
             </div>
-           
           </div>
         </main>
       </div>

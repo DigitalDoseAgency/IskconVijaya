@@ -81,6 +81,12 @@ function YouthSeminar() {
         />
         <meta name="twitter:image" content={Krishna} />
 
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/YouthSeminar"
+        />
+
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
           {JSON.stringify({

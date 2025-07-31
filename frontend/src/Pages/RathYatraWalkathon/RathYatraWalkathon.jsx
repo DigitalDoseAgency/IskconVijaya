@@ -18,17 +18,13 @@ import { motion } from "framer-motion";
 
 import { useForm } from "react-hook-form";
 
-import './walkathon.css'
+import "./walkathon.css";
 import RathNavbar from "../Rath Yatra Page/RathNavbar";
-
-
-
 
 const RathYatraWalkathon = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const {
@@ -51,25 +47,26 @@ const RathYatraWalkathon = () => {
     formDataToSend.append("groupName", data.groupName || "");
 
     try {
-      await fetch("https://script.google.com/macros/s/AKfycbwFYdghCGOeO6CjlKbNqZLXLDKpCzFvr_6zWv9_zdXsnIRt8mEsJG7-073TBIJ3QsNTyw/exec", {
-        method: "POST",
-        // mode: "no-cors", // ✅ Needed to bypass CORS block
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: formDataToSend.toString(),
-      });
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbwFYdghCGOeO6CjlKbNqZLXLDKpCzFvr_6zWv9_zdXsnIRt8mEsJG7-073TBIJ3QsNTyw/exec",
+        {
+          method: "POST",
+          // mode: "no-cors", // ✅ Needed to bypass CORS block
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: formDataToSend.toString(),
+        }
+      );
 
       alert("Walkathon registration successful!");
       return true;
-
     } catch (err) {
       console.error("Fetch error:", err);
       alert("An error occurred. Please try again.");
       return false;
     }
   };
-
 
   const onSubmit = async (data) => {
     setIsSubmitting(true);
@@ -81,10 +78,7 @@ const RathYatraWalkathon = () => {
     setIsSubmitting(false);
   };
 
-
-
   const images = [img1, img2, img3, img4, img5];
-
 
   return (
     <>
@@ -129,6 +123,12 @@ const RathYatraWalkathon = () => {
         <meta
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/Walkathon2025"
         />
 
         <script type="application/ld+json">
@@ -201,7 +201,7 @@ const RathYatraWalkathon = () => {
         </div>
         <div
           className="ramnavami-content-bg md:pb-[20px] pb-1 flex justify-center flex-col items-center"
-        // style={{ backgroundImage: `url(${thirdbg})` }}
+          // style={{ backgroundImage: `url(${thirdbg})` }}
         >
           {/* <img
             src={RYMainHeading}
@@ -219,56 +219,106 @@ const RathYatraWalkathon = () => {
                 <br />
                 <h3 className="text-[#c61d21] tracking-normal walk-main-heading">
                   {/* <b> */}
-                  Join us for a vibrant and purposeful Walkathon on June 15, 2025, being organized as part of the Amaravati Rathayatra in Vijayawada
+                  Join us for a vibrant and purposeful Walkathon on June 15,
+                  2025, being organized as part of the Amaravati Rathayatra in
+                  Vijayawada
                   {/* </b> <br /><br /> */}
                 </h3>
                 <br />
 
                 <p className="spacing-issue  md:text-xl ">
-
-
-                  <h2 className=" text-center  font-bold text-[#c61d21] md:text-3xl text-xl">   Walk&nbsp;With&nbsp;Purpose.&nbsp;Rise&nbsp;Against&nbsp;Addiction.</h2>
+                  <h2 className=" text-center  font-bold text-[#c61d21] md:text-3xl text-xl">
+                    {" "}
+                    Walk&nbsp;With&nbsp;Purpose.&nbsp;Rise&nbsp;Against&nbsp;Addiction.
+                  </h2>
                   <span className="theam text-center flex justify-center items-center md:text-2xl">
-                    <b  >Theme&nbsp;for&nbsp;Walkathon:{" "}</b>
-                    <b className="text-[#c61d21]  "> Unite&nbsp;Against&nbsp;Addiction</b>{" "}
-                  </span><br />
-                  <b>EarthHeroes Foundation</b>, in collaboration with<a
+                    <b>Theme&nbsp;for&nbsp;Walkathon: </b>
+                    <b className="text-[#c61d21]  ">
+                      {" "}
+                      Unite&nbsp;Against&nbsp;Addiction
+                    </b>{" "}
+                  </span>
+                  <br />
+                  <b>EarthHeroes Foundation</b>, in collaboration with
+                  <a
                     className="no-underline"
                     href="https://www.iskconvijayawada.org/"
                   >
                     {" "}
-                    <b>ISKCON Vijayawada</b></a>{" "}, proudly presents the Walkathon <b>Against Drug Addiction</b> as a key initiative of the Amaravati Rathyatra. <br />
-                  In an era where substance abuse threatens the spirit of our youth, let’s take a collective stand. This isn’t just a walk — it’s a <b>movement of awareness</b>, strength, and transformation. <br />
-
-                  Step forward. Speak out.
-                  Together, let’s turn devotion into action and build a <b>drug-free</b>, conscious India. <br />
-
+                    <b>ISKCON Vijayawada</b>
+                  </a>{" "}
+                  , proudly presents the Walkathon <b>Against Drug Addiction</b>{" "}
+                  as a key initiative of the Amaravati Rathyatra. <br />
+                  In an era where substance abuse threatens the spirit of our
+                  youth, let’s take a collective stand. This isn’t just a walk —
+                  it’s a <b>movement of awareness</b>, strength, and
+                  transformation. <br />
+                  Step forward. Speak out. Together, let’s turn devotion into
+                  action and build a <b>drug-free</b>, conscious India. <br />
                   {/* aligning with efforts to raise <b>awareness</b> ahead of the <b>International Day Against Drug Abuse (June 26).</b> <br />
                   Let’s walk together to promote a <b>healthy</b>,<b> addiction-free</b> lifestyle and inspire positive change in our communities. Your steps can help pave the way for a <b>Drug-Free Andhra Pradesh!</b> <br /><br /> */}
-
                   <br />
                   <div className="space-y-2 text-sm md:text-xl tt">
                     <table>
                       <tbody>
                         <tr>
-                          <td><MdDateRange className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
-                          <td className="label text-[#c61d21]"><b>Date:</b></td>
-                          <td className="tablet-content"><b>June 15, 2025</b></td>
+                          <td>
+                            <MdDateRange
+                              className="text-[#c61d21]"
+                              style={{ fontSize: "1.25rem" }}
+                            />
+                          </td>
+                          <td className="label text-[#c61d21]">
+                            <b>Date:</b>
+                          </td>
+                          <td className="tablet-content">
+                            <b>June 15, 2025</b>
+                          </td>
                         </tr>
                         <tr>
-                          <td><MdAccessTimeFilled className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
-                          <td className="label text-[#c61d21]"><b>Starting&nbsp;Point:</b></td>
-                          <td className="tablet-content"><b>Eatstreet, near Indira Gandhi Stadium</b></td>
+                          <td>
+                            <MdAccessTimeFilled
+                              className="text-[#c61d21]"
+                              style={{ fontSize: "1.25rem" }}
+                            />
+                          </td>
+                          <td className="label text-[#c61d21]">
+                            <b>Starting&nbsp;Point:</b>
+                          </td>
+                          <td className="tablet-content">
+                            <b>Eatstreet, near Indira Gandhi Stadium</b>
+                          </td>
                         </tr>
                         <tr>
-                          <td><FaMapPin className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
-                          <td className="label text-[#c61d21]"><b>Reporting&nbsp;Time:</b></td>
-                          <td className="tablet-content"><b>6:30 AM</b></td>
+                          <td>
+                            <FaMapPin
+                              className="text-[#c61d21]"
+                              style={{ fontSize: "1.25rem" }}
+                            />
+                          </td>
+                          <td className="label text-[#c61d21]">
+                            <b>Reporting&nbsp;Time:</b>
+                          </td>
+                          <td className="tablet-content">
+                            <b>6:30 AM</b>
+                          </td>
                         </tr>
                         <tr>
-                          <td><FaTrophy className="text-[#c61d21]" style={{ fontSize: '1.25rem' }} /></td>
-                          <td className="label text-[#c61d21]"><b>Participant&nbsp;Perks:</b></td>
-                          <td  className="tablet-content"><b>Participation certificates, T-shirts, and refreshments will be provided.</b></td>
+                          <td>
+                            <FaTrophy
+                              className="text-[#c61d21]"
+                              style={{ fontSize: "1.25rem" }}
+                            />
+                          </td>
+                          <td className="label text-[#c61d21]">
+                            <b>Participant&nbsp;Perks:</b>
+                          </td>
+                          <td className="tablet-content">
+                            <b>
+                              Participation certificates, T-shirts, and
+                              refreshments will be provided.
+                            </b>
+                          </td>
                         </tr>
                       </tbody>
                     </table>
@@ -281,8 +331,6 @@ const RathYatraWalkathon = () => {
                       </a>
                     </div> */}
                   </div>
-
-
                 </p>
               </div>
             </div>
@@ -292,14 +340,14 @@ const RathYatraWalkathon = () => {
           </div>
         </div>
 
-
-
-
-        <div className="walkathon-layout-container"> {/* NEW CONTAINER */}
-          <div className="walkathon-image-grid"> {/* NEW DIV FOR IMAGES */}
+        <div className="walkathon-layout-container">
+          {" "}
+          {/* NEW CONTAINER */}
+          <div className="walkathon-image-grid">
+            {" "}
+            {/* NEW DIV FOR IMAGES */}
             {images.map((img, index) => (
               <div className="img-box-styling">
-
                 <img
                   key={index}
                   src={img}
@@ -309,13 +357,14 @@ const RathYatraWalkathon = () => {
               </div>
             ))}
           </div>
-
           <div className="unioye-form-wrapper">
-
             <div className="unioye-form-container">
               <h2 className="unioye-form-title">Walkathon Registration</h2>
 
-              <form onSubmit={handleSubmit(onSubmit)} className="unioye-form unioye-form-background">
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="unioye-form unioye-form-background"
+              >
                 {/* Full Name */}
                 <div className="unioye-form-group">
                   <label className="unioye-form-label">Full Name *</label>
@@ -324,7 +373,11 @@ const RathYatraWalkathon = () => {
                     className="unioye-form-input"
                     placeholder="Enter your full name"
                   />
-                  {errors.fullName && <p className="unioye-error-message">This field is required</p>}
+                  {errors.fullName && (
+                    <p className="unioye-error-message">
+                      This field is required
+                    </p>
+                  )}
                 </div>
 
                 {/* Gender */}
@@ -332,23 +385,47 @@ const RathYatraWalkathon = () => {
                   <label className="unioye-form-label">Gender *</label>
                   <div className="unioye-form-radio-group">
                     <label className="unioye-form-radio-label">
-                      <input type="radio" value="Male" {...register("gender", { required: true })} className="unioye-form-radio-input" />
+                      <input
+                        type="radio"
+                        value="Male"
+                        {...register("gender", { required: true })}
+                        className="unioye-form-radio-input"
+                      />
                       Male
                     </label>
                     <label className="unioye-form-radio-label">
-                      <input type="radio" value="Female" {...register("gender", { required: true })} className="unioye-form-radio-input" />
+                      <input
+                        type="radio"
+                        value="Female"
+                        {...register("gender", { required: true })}
+                        className="unioye-form-radio-input"
+                      />
                       Female
                     </label>
                     <label className="unioye-form-radio-label">
-                      <input type="radio" value="Prefer not to say" {...register("gender", { required: true })} className="unioye-form-radio-input" />
+                      <input
+                        type="radio"
+                        value="Prefer not to say"
+                        {...register("gender", { required: true })}
+                        className="unioye-form-radio-input"
+                      />
                       Prefer not to say
                     </label>
                     <label className="unioye-form-radio-label">
-                      <input type="radio" value="Other" {...register("gender", { required: true })} className="unioye-form-radio-input" />
+                      <input
+                        type="radio"
+                        value="Other"
+                        {...register("gender", { required: true })}
+                        className="unioye-form-radio-input"
+                      />
                       Other
                     </label>
                   </div>
-                  {errors.gender && <p className="unioye-error-message">This field is required</p>}
+                  {errors.gender && (
+                    <p className="unioye-error-message">
+                      This field is required
+                    </p>
+                  )}
                 </div>
 
                 {/* Contact Number */}
@@ -363,7 +440,11 @@ const RathYatraWalkathon = () => {
                     className="unioye-form-input"
                     placeholder="Enter 10-digit number"
                   />
-                  {errors.contactNumber && <p className="unioye-error-message">Valid number is required</p>}
+                  {errors.contactNumber && (
+                    <p className="unioye-error-message">
+                      Valid number is required
+                    </p>
+                  )}
                 </div>
 
                 {/* Instagram ID */}
@@ -374,7 +455,11 @@ const RathYatraWalkathon = () => {
                     className="unioye-form-input"
                     placeholder="@yourusername"
                   />
-                  {errors.instagramId && <p className="unioye-error-message">This field is required</p>}
+                  {errors.instagramId && (
+                    <p className="unioye-error-message">
+                      This field is required
+                    </p>
+                  )}
                 </div>
 
                 {/* Email ID */}
@@ -389,13 +474,20 @@ const RathYatraWalkathon = () => {
                     className="unioye-form-input"
                     placeholder="Enter your email"
                   />
-                  {errors.emailId && <p className="unioye-error-message">Valid email is required</p>}
+                  {errors.emailId && (
+                    <p className="unioye-error-message">
+                      Valid email is required
+                    </p>
+                  )}
                 </div>
 
                 {/* T-shirt Size */}
                 <div className="unioye-form-group">
                   <label className="unioye-form-label">T-shirt Size *</label>
-                  <select {...register("tshirtSize", { required: true })} className="unioye-form-select">
+                  <select
+                    {...register("tshirtSize", { required: true })}
+                    className="unioye-form-select"
+                  >
                     <option value="">Select size</option>
                     <option>S</option>
                     <option>M</option>
@@ -403,28 +495,50 @@ const RathYatraWalkathon = () => {
                     <option>XL</option>
                     <option>XXL</option>
                   </select>
-                  {errors.tshirtSize && <p className="unioye-error-message">This field is required</p>}
+                  {errors.tshirtSize && (
+                    <p className="unioye-error-message">
+                      This field is required
+                    </p>
+                  )}
                 </div>
 
                 {/* Participation Type */}
                 <div className="unioye-form-group">
-                  <label className="unioye-form-label">Are you participating as an individual or part of a group? *</label>
+                  <label className="unioye-form-label">
+                    Are you participating as an individual or part of a group? *
+                  </label>
                   <div className="unioye-form-radio-group">
                     <label className="unioye-form-radio-label">
-                      <input type="radio" value="Individual" {...register("participationType", { required: true })} className="unioye-form-radio-input" />
+                      <input
+                        type="radio"
+                        value="Individual"
+                        {...register("participationType", { required: true })}
+                        className="unioye-form-radio-input"
+                      />
                       Individual
                     </label>
                     <label className="unioye-form-radio-label">
-                      <input type="radio" value="Group" {...register("participationType", { required: true })} className="unioye-form-radio-input" />
+                      <input
+                        type="radio"
+                        value="Group"
+                        {...register("participationType", { required: true })}
+                        className="unioye-form-radio-input"
+                      />
                       Group
                     </label>
                   </div>
-                  {errors.participationType && <p className="unioye-error-message">This field is required</p>}
+                  {errors.participationType && (
+                    <p className="unioye-error-message">
+                      This field is required
+                    </p>
+                  )}
                 </div>
 
                 {/* Group Name (only if Group is selected) */}
                 <div className="unioye-form-group">
-                  <label className="unioye-form-label">If Group, mention the name of the group or organisation *</label>
+                  <label className="unioye-form-label">
+                    If Group, mention the name of the group or organisation *
+                  </label>
                   <input
                     {...register("groupName", {
                       validate: (value) => {
@@ -437,7 +551,11 @@ const RathYatraWalkathon = () => {
                     className="unioye-form-input"
                     placeholder="Group or organisation name"
                   />
-                  {errors.groupName && <p className="unioye-error-message">{errors.groupName.message}</p>}
+                  {errors.groupName && (
+                    <p className="unioye-error-message">
+                      {errors.groupName.message}
+                    </p>
+                  )}
                 </div>
 
                 {/* Submit Button */}
@@ -446,16 +564,16 @@ const RathYatraWalkathon = () => {
                   className="unioye-form-submit"
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? <FaSpinner className="unioye-spinner" /> : "Submit"}
+                  {isSubmitting ? (
+                    <FaSpinner className="unioye-spinner" />
+                  ) : (
+                    "Submit"
+                  )}
                 </button>
               </form>
             </div>
           </div>
-
-
         </div>
-
-
       </div>
       <Footer />
     </>

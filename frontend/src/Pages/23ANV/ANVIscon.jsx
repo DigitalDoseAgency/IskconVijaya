@@ -453,6 +453,12 @@ const AnvIskcon = () => {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/anniversary"
+        />
       </Helmet>
       <Header />
       <div className="w-full gita-container flex flex-col justify-center items-center space-y-5 md:space-y-10">

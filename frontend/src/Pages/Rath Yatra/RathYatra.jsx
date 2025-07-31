@@ -99,441 +99,441 @@ const RathYatra = () => {
     window.scrollTo(0, 0);
   }, []);
 
-    const [formData, setFormData] = useState({
-      annadaanSeva: false,
-      isFullPlateChecked: false,
-      isDonneCupChecked: false,
-      selectedFullPlateAmount: null,
-      customFullPlateAmount: "",
-      selectedDonneCupAmount: null,
-      customDonneCupAmount: "",
-      vastraAlankarSeva: false,
-      chappanBhogSeva: false,
-      pushpaMalaSeva: false,
-      yejnaSeva: false,
-      // mandirAlnkarnaSeva: false,
-      donateByWish: false,
+  const [formData, setFormData] = useState({
+    annadaanSeva: false,
+    isFullPlateChecked: false,
+    isDonneCupChecked: false,
+    selectedFullPlateAmount: null,
+    customFullPlateAmount: "",
+    selectedDonneCupAmount: null,
+    customDonneCupAmount: "",
+    vastraAlankarSeva: false,
+    chappanBhogSeva: false,
+    pushpaMalaSeva: false,
+    yejnaSeva: false,
+    // mandirAlnkarnaSeva: false,
+    donateByWish: false,
 
-      sevaDate: "",
-      honoureeName: "",
-      relationship: "",
-      donorName: "",
-      email: "",
-      mobile: "",
-      dob: "",
-      receive80G: false,
-      panNumber: "",
-      receiveMahaPrasadam: false,
+    sevaDate: "",
+    honoureeName: "",
+    relationship: "",
+    donorName: "",
+    email: "",
+    mobile: "",
+    dob: "",
+    receive80G: false,
+    panNumber: "",
+    receiveMahaPrasadam: false,
 
-      selectedAnnadaanAmount: false,
-      selectedvastraAlankarAmount: false,
-      selectedChappanBhogAmount: false,
-      selectedPushpaMalaAmount: false,
-      selectedYejnaAmount: false,
-      // selectedMandirAlnkarnaAmount: false,
-      selectedDonationAmount: null,
+    selectedAnnadaanAmount: false,
+    selectedvastraAlankarAmount: false,
+    selectedChappanBhogAmount: false,
+    selectedPushpaMalaAmount: false,
+    selectedYejnaAmount: false,
+    // selectedMandirAlnkarnaAmount: false,
+    selectedDonationAmount: null,
 
-      customAnnadaanAmount: "",
-      customvastraAlankarAmount: "",
-      customChappanBhogAmount: "",
-      customPushpaMalaAmount: "",
-      customYejnaAmount: "",
-      // customMandirAlnkarnaAmount: "",
-      customDonationAmount: "",
+    customAnnadaanAmount: "",
+    customvastraAlankarAmount: "",
+    customChappanBhogAmount: "",
+    customPushpaMalaAmount: "",
+    customYejnaAmount: "",
+    // customMandirAlnkarnaAmount: "",
+    customDonationAmount: "",
 
-      mahaPrasadamDetails: {
-        doorNumber: "",
-        houseName: "",
-        streetName: "",
-        area: "",
-        country: "",
-        state: "",
-        city: "",
-        pincode: "",
-      },
+    mahaPrasadamDetails: {
+      doorNumber: "",
+      houseName: "",
+      streetName: "",
+      area: "",
+      country: "",
+      state: "",
+      city: "",
+      pincode: "",
+    },
+  });
+
+  const [errors, setErrors] = useState({});
+  const [show80GDetails, setShow80GDetails] = useState(false);
+  const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
+
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    setFormData((prevData) => {
+      const updatedData = {
+        ...prevData,
+        [name]: type === "checkbox" ? checked : value,
+      };
+
+      if (name === "customAnnadaanAmount" && value) {
+        updatedData.selectedAnnadaanAmount = parseFloat(value);
+      } else if (name === "customvastraAlankarAmount" && value) {
+        updatedData.selectedvastraAlankarAmount = parseFloat(value);
+      } else if (name === "customChappanBhogAmount" && value) {
+        updatedData.selectedChappanBhogAmount = parseFloat(value);
+      } else if (name === "customPushpaMalaAmount" && value) {
+        updatedData.selectedPushpaMalaAmount = parseFloat(value);
+      } else if (name === "customYejnaAmount" && value) {
+        updatedData.selectedYejnaAmount = parseFloat(value);
+      } else if (name === "customDonationAmount" && value) {
+        updatedData.selectedDonationAmount = parseFloat(value);
+      }
+
+      return updatedData;
     });
+  };
 
-    const [errors, setErrors] = useState({});
-    const [show80GDetails, setShow80GDetails] = useState(false);
-    const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
+  const handle80GCheckboxChange = (e) => {
+    setShow80GDetails(e.target.checked);
+    handleInputChange(e);
+  };
 
-    const handleInputChange = (e) => {
-      const { name, value, type, checked } = e.target;
+  const handleMahaPrasadamCheckboxChange = (e) => {
+    setShowMahaPrasadamDetails(e.target.checked);
+    handleInputChange(e);
+  };
+  const handleAmountSelect = (section, amount) => {
+    setFormData((prevData) => {
+      switch (section) {
+        case "annadaan":
+          return {
+            ...prevData,
+            selectedAnnadaanAmount:
+              prevData.selectedAnnadaanAmount === amount ? null : amount,
+            customAnnadaanAmount: "",
+            selectedFullPlateAmount: null,
+            customFullPlateAmount: "",
+            selectedDonneCupAmount: null,
+            customDonneCupAmount: "",
+          };
+        case "fullPlate":
+          return {
+            ...prevData,
+            selectedFullPlateAmount:
+              prevData.selectedFullPlateAmount === amount ? null : amount,
+            customFullPlateAmount: "",
+            selectedAnnadaanAmount: null,
+            customAnnadaanAmount: "",
+          };
+        case "donneCup":
+          return {
+            ...prevData,
+            selectedDonneCupAmount:
+              prevData.selectedDonneCupAmount === amount ? null : amount,
+            customDonneCupAmount: "",
+            selectedAnnadaanAmount: null,
+            customAnnadaanAmount: "",
+          };
+        case "vastraAlankar":
+          return {
+            ...prevData,
+            selectedvastraAlankarAmount:
+              prevData.selectedvastraAlankarAmount === amount ? null : amount,
+            customvastraAlankarAmount: "",
+          };
+        case "chappanBhog":
+          return {
+            ...prevData,
+            selectedChappanBhogAmount:
+              prevData.selectedChappanBhogAmount === amount ? null : amount,
+            customChappanBhogAmount: "",
+          };
+        case "pushpaMala":
+          return {
+            ...prevData,
+            selectedPushpaMalaAmount:
+              prevData.selectedPushpaMalaAmount === amount ? null : amount,
+            customPushpaMalaAmount: "",
+          };
+        case "yejna":
+          return {
+            ...prevData,
+            selectedYejnaAmount:
+              prevData.selectedYejnaAmount === amount ? null : amount,
+            customYejnaAmount: "",
+          };
 
-      setFormData((prevData) => {
-        const updatedData = {
-          ...prevData,
-          [name]: type === "checkbox" ? checked : value,
-        };
+        default:
+          return prevData;
+      }
+    });
+  };
 
-        if (name === "customAnnadaanAmount" && value) {
-          updatedData.selectedAnnadaanAmount = parseFloat(value);
-        } else if (name === "customvastraAlankarAmount" && value) {
-          updatedData.selectedvastraAlankarAmount = parseFloat(value);
-        } else if (name === "customChappanBhogAmount" && value) {
-          updatedData.selectedChappanBhogAmount = parseFloat(value);
-        } else if (name === "customPushpaMalaAmount" && value) {
-          updatedData.selectedPushpaMalaAmount = parseFloat(value);
-        } else if (name === "customYejnaAmount" && value) {
-          updatedData.selectedYejnaAmount = parseFloat(value);
-        } else if (name === "customDonationAmount" && value) {
-          updatedData.selectedDonationAmount = parseFloat(value);
-        }
+  const validateForm = () => {
+    const newErrors = {};
 
-        return updatedData;
-      });
-    };
+    if (!formData.donorName) newErrors.donorName = "Donor name is required";
+    if (!formData.email) newErrors.email = "Email is required";
+    if (!formData.mobile) newErrors.mobile = "Mobile number is required";
+    if (!formData.dob) newErrors.dob = "Date of birth is required";
+    if (formData.receive80G && !formData.panNumber)
+      newErrors.panNumber = "PAN number is required for 80G certificate";
 
-    const handle80GCheckboxChange = (e) => {
-      setShow80GDetails(e.target.checked);
-      handleInputChange(e);
-    };
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
-    const handleMahaPrasadamCheckboxChange = (e) => {
-      setShowMahaPrasadamDetails(e.target.checked);
-      handleInputChange(e);
-    };
-    const handleAmountSelect = (section, amount) => {
-      setFormData((prevData) => {
-        switch (section) {
-          case "annadaan":
-            return {
-              ...prevData,
-              selectedAnnadaanAmount:
-                prevData.selectedAnnadaanAmount === amount ? null : amount,
-              customAnnadaanAmount: "",
-              selectedFullPlateAmount: null,
-              customFullPlateAmount: "",
-              selectedDonneCupAmount: null,
-              customDonneCupAmount: "",
-            };
-          case "fullPlate":
-            return {
-              ...prevData,
-              selectedFullPlateAmount:
-                prevData.selectedFullPlateAmount === amount ? null : amount,
-              customFullPlateAmount: "",
-              selectedAnnadaanAmount: null,
-              customAnnadaanAmount: "",
-            };
-          case "donneCup":
-            return {
-              ...prevData,
-              selectedDonneCupAmount:
-                prevData.selectedDonneCupAmount === amount ? null : amount,
-              customDonneCupAmount: "",
-              selectedAnnadaanAmount: null,
-              customAnnadaanAmount: "",
-            };
-          case "vastraAlankar":
-            return {
-              ...prevData,
-              selectedvastraAlankarAmount:
-                prevData.selectedvastraAlankarAmount === amount ? null : amount,
-              customvastraAlankarAmount: "",
-            };
-          case "chappanBhog":
-            return {
-              ...prevData,
-              selectedChappanBhogAmount:
-                prevData.selectedChappanBhogAmount === amount ? null : amount,
-              customChappanBhogAmount: "",
-            };
-          case "pushpaMala":
-            return {
-              ...prevData,
-              selectedPushpaMalaAmount:
-                prevData.selectedPushpaMalaAmount === amount ? null : amount,
-              customPushpaMalaAmount: "",
-            };
-          case "yejna":
-            return {
-              ...prevData,
-              selectedYejnaAmount:
-                prevData.selectedYejnaAmount === amount ? null : amount,
-              customYejnaAmount: "",
-            };
+  const getTotalAmount = () => {
+    const annadaanAmount =
+      formData.selectedAnnadaanAmount ||
+      parseFloat(formData.customAnnadaanAmount) ||
+      0;
+    const fullPlateAmount =
+      formData.selectedFullPlateAmount ||
+      parseFloat(formData.customFullPlateAmount) ||
+      0;
+    const donneCupAmount =
+      formData.selectedDonneCupAmount ||
+      parseFloat(formData.customDonneCupAmount) ||
+      0;
+    const vastraAlankarAmount =
+      formData.selectedvastraAlankarAmount ||
+      parseFloat(formData.customvastraAlankarAmount) ||
+      0;
+    const chappanBhogAmount =
+      formData.selectedChappanBhogAmount ||
+      parseFloat(formData.customChappanBhogAmount) ||
+      0;
+    const pushpaMalaAmount =
+      formData.selectedPushpaMalaAmount ||
+      parseFloat(formData.customPushpaMalaAmount) ||
+      0;
+    const yejnaAmount =
+      formData.selectedYejnaAmount ||
+      parseFloat(formData.customYejnaAmount) ||
+      0;
 
-          default:
-            return prevData;
-        }
-      });
-    };
+    const donationByWishAmount =
+      formData.selectedDonationAmount ||
+      parseFloat(formData.customDonationAmount) ||
+      0;
 
-    const validateForm = () => {
-      const newErrors = {};
+    return (
+      annadaanAmount +
+      fullPlateAmount +
+      donneCupAmount +
+      vastraAlankarAmount +
+      chappanBhogAmount +
+      pushpaMalaAmount +
+      yejnaAmount +
+      donationByWishAmount
+    );
+  };
 
-      if (!formData.donorName) newErrors.donorName = "Donor name is required";
-      if (!formData.email) newErrors.email = "Email is required";
-      if (!formData.mobile) newErrors.mobile = "Mobile number is required";
-      if (!formData.dob) newErrors.dob = "Date of birth is required";
-      if (formData.receive80G && !formData.panNumber)
-        newErrors.panNumber = "PAN number is required for 80G certificate";
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-      setErrors(newErrors);
-      return Object.keys(newErrors).length === 0;
-    };
+    if (!validateForm()) return;
 
-    const getTotalAmount = () => {
-      const annadaanAmount =
-        formData.selectedAnnadaanAmount ||
-        parseFloat(formData.customAnnadaanAmount) ||
-        0;
-      const fullPlateAmount =
-        formData.selectedFullPlateAmount ||
-        parseFloat(formData.customFullPlateAmount) ||
-        0;
-      const donneCupAmount =
-        formData.selectedDonneCupAmount ||
-        parseFloat(formData.customDonneCupAmount) ||
-        0;
-      const vastraAlankarAmount =
-        formData.selectedvastraAlankarAmount ||
-        parseFloat(formData.customvastraAlankarAmount) ||
-        0;
-      const chappanBhogAmount =
-        formData.selectedChappanBhogAmount ||
-        parseFloat(formData.customChappanBhogAmount) ||
-        0;
-      const pushpaMalaAmount =
-        formData.selectedPushpaMalaAmount ||
-        parseFloat(formData.customPushpaMalaAmount) ||
-        0;
-      const yejnaAmount =
-        formData.selectedYejnaAmount ||
-        parseFloat(formData.customYejnaAmount) ||
-        0;
+    const totalAmount = getTotalAmount();
+    let isFormDataStored = false;
 
-      const donationByWishAmount =
-        formData.selectedDonationAmount ||
-        parseFloat(formData.customDonationAmount) ||
-        0;
-
-      return (
-        annadaanAmount +
-        fullPlateAmount +
-        donneCupAmount +
-        vastraAlankarAmount +
-        chappanBhogAmount +
-        pushpaMalaAmount +
-        yejnaAmount +
-        donationByWishAmount
-      );
-    };
-
-    const handleSubmit = async (e) => {
-      e.preventDefault();
-
-      if (!validateForm()) return;
-
-      const totalAmount = getTotalAmount();
-      let isFormDataStored = false;
-
-      try {
-        const response = await axios.post(
-          `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
-          {
-            amount: totalAmount,
-            currency: "INR",
-          }
-        );
-
-        const order = response.data;
-        let sevaDescription = "Donation Payment";
-
-        const options = {
-          key: process.env.REACT_APP_RAZORPAY_KEY_ID,
-          amount: totalAmount * 100,
+    try {
+      const response = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
+        {
+          amount: totalAmount,
           currency: "INR",
-          name: "ISKCON Amaravati Rath Yatra Donation",
-          description: sevaDescription,
-          order_id: order.id,
-          notes: {
-            donorName: formData.donorName,
-            donorPhoneNumber: formData.mobile,
-            donorEmail: formData.email,
-          },
-          handler: async function (response) {
-            try {
-              const verificationResponse = await axios.post(
-                `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
-                {
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                  donationDetails: { ...formData, amount: totalAmount },
-                }
-              );
+        }
+      );
 
-              if (verificationResponse.data.success) {
-                alert("Payment Successful!");
-                if (!isFormDataStored) {
-                  await storeFormData("Payment Successful");
-                  isFormDataStored = true;
-                }
+      const order = response.data;
+      let sevaDescription = "Donation Payment";
+
+      const options = {
+        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
+        amount: totalAmount * 100,
+        currency: "INR",
+        name: "ISKCON Amaravati Rath Yatra Donation",
+        description: sevaDescription,
+        order_id: order.id,
+        notes: {
+          donorName: formData.donorName,
+          donorPhoneNumber: formData.mobile,
+          donorEmail: formData.email,
+        },
+        handler: async function (response) {
+          try {
+            const verificationResponse = await axios.post(
+              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
+              {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                donationDetails: { ...formData, amount: totalAmount },
               }
-            } catch (err) {
-              console.error(err);
-              alert("Payment verification failed");
+            );
+
+            if (verificationResponse.data.success) {
+              alert("Payment Successful!");
               if (!isFormDataStored) {
-                await storeFormData("Payment Failed");
+                await storeFormData("Payment Successful");
                 isFormDataStored = true;
               }
             }
-          },
-          prefill: {
-            name: formData.donorName,
-            email: formData.email,
-            contact: formData.mobile,
-          },
-          theme: { color: "#C61D21" },
-        };
-
-        const paymentObject = new window.Razorpay(options);
-        paymentObject.open();
-
-        paymentObject.on("payment.failed", async function (response) {
-          alert("Payment Failed: " + response.error.description);
-          if (!isFormDataStored) {
-            await storeFormData("Payment Failed");
-            isFormDataStored = true;
+          } catch (err) {
+            console.error(err);
+            alert("Payment verification failed");
+            if (!isFormDataStored) {
+              await storeFormData("Payment Failed");
+              isFormDataStored = true;
+            }
           }
-        });
-      } catch (error) {
-        console.error("Error initiating payment:", error);
-        alert("Failed to initiate payment. Please try again.");
+        },
+        prefill: {
+          name: formData.donorName,
+          email: formData.email,
+          contact: formData.mobile,
+        },
+        theme: { color: "#C61D21" },
+      };
+
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.open();
+
+      paymentObject.on("payment.failed", async function (response) {
+        alert("Payment Failed: " + response.error.description);
         if (!isFormDataStored) {
           await storeFormData("Payment Failed");
           isFormDataStored = true;
         }
+      });
+    } catch (error) {
+      console.error("Error initiating payment:", error);
+      alert("Failed to initiate payment. Please try again.");
+      if (!isFormDataStored) {
+        await storeFormData("Payment Failed");
+        isFormDataStored = true;
       }
-    };
+    }
+  };
 
-    const storeFormData = async (paymentStatus) => {
-      const totalDonationAmount = getTotalAmount();
+  const storeFormData = async (paymentStatus) => {
+    const totalDonationAmount = getTotalAmount();
 
-      // Prepare data in the format expected by your Apps Script
-      const formDataToSend = new URLSearchParams();
+    // Prepare data in the format expected by your Apps Script
+    const formDataToSend = new URLSearchParams();
 
-      // Add all fields to the form data
-      formDataToSend.append("paymentStatus", paymentStatus);
+    // Add all fields to the form data
+    formDataToSend.append("paymentStatus", paymentStatus);
 
-      formDataToSend.append("annadaanSeva", formData.annadaanSeva ? "Yes" : "No");
-      formDataToSend.append(
-        "fullPlateAmount",
-        formData.selectedFullPlateAmount || formData.customFullPlateAmount || 0
-      );
-      formDataToSend.append(
-        "donneCupAmount",
-        formData.selectedDonneCupAmount || formData.customDonneCupAmount || 0
-      );
-      formDataToSend.append(
-        "vastraAlankarSeva",
-        formData.vastraAlankarSeva ? "Yes" : "No"
-      );
-      formDataToSend.append(
-        "vastraAlankarAmount",
-        formData.selectedvastraAlankarAmount ||
-          formData.customvastraAlankarAmount ||
-          0
-      );
-      formDataToSend.append(
-        "chappanBhogSeva",
-        formData.chappanBhogSeva ? "Yes" : "No"
-      );
-      formDataToSend.append(
-        "chappanBhogAmount",
-        formData.selectedChappanBhogAmount ||
-          formData.customChappanBhogAmount ||
-          0
-      );
-      formDataToSend.append(
-        "pushpaMalaSeva",
-        formData.pushpaMalaSeva ? "Yes" : "No"
-      );
-      formDataToSend.append(
-        "pushpaMalaAmount",
-        formData.selectedPushpaMalaAmount || formData.customPushpaMalaAmount || 0
-      );
-      formDataToSend.append("yejnaSeva", formData.yejnaSeva ? "Yes" : "No");
-      formDataToSend.append(
-        "yejnaAmount",
-        formData.selectedYejnaAmount || formData.customYejnaAmount || 0
-      );
+    formDataToSend.append("annadaanSeva", formData.annadaanSeva ? "Yes" : "No");
+    formDataToSend.append(
+      "fullPlateAmount",
+      formData.selectedFullPlateAmount || formData.customFullPlateAmount || 0
+    );
+    formDataToSend.append(
+      "donneCupAmount",
+      formData.selectedDonneCupAmount || formData.customDonneCupAmount || 0
+    );
+    formDataToSend.append(
+      "vastraAlankarSeva",
+      formData.vastraAlankarSeva ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "vastraAlankarAmount",
+      formData.selectedvastraAlankarAmount ||
+        formData.customvastraAlankarAmount ||
+        0
+    );
+    formDataToSend.append(
+      "chappanBhogSeva",
+      formData.chappanBhogSeva ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "chappanBhogAmount",
+      formData.selectedChappanBhogAmount ||
+        formData.customChappanBhogAmount ||
+        0
+    );
+    formDataToSend.append(
+      "pushpaMalaSeva",
+      formData.pushpaMalaSeva ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "pushpaMalaAmount",
+      formData.selectedPushpaMalaAmount || formData.customPushpaMalaAmount || 0
+    );
+    formDataToSend.append("yejnaSeva", formData.yejnaSeva ? "Yes" : "No");
+    formDataToSend.append(
+      "yejnaAmount",
+      formData.selectedYejnaAmount || formData.customYejnaAmount || 0
+    );
 
-      formDataToSend.append("donateByWish", formData.donateByWish ? "Yes" : "No");
-      formDataToSend.append(
-        "donationByWishAmount",
-        formData.selectedDonationAmount || formData.customDonationAmount || 0
-      );
+    formDataToSend.append("donateByWish", formData.donateByWish ? "Yes" : "No");
+    formDataToSend.append(
+      "donationByWishAmount",
+      formData.selectedDonationAmount || formData.customDonationAmount || 0
+    );
 
-      formDataToSend.append("totalDonationAmount", totalDonationAmount);
-      formDataToSend.append("sevaDate", formData.sevaDate || "");
-      formDataToSend.append("honoureeName", formData.honoureeName || "");
-      formDataToSend.append("relationship", formData.relationship || "");
-      formDataToSend.append("donorName", formData.donorName);
-      formDataToSend.append("email", formData.email);
-      formDataToSend.append("mobile", formData.mobile);
-      formDataToSend.append("dob", formData.dob);
-      formDataToSend.append("receive80G", formData.receive80G ? "Yes" : "No");
-      formDataToSend.append(
-        "panNumber",
-        formData.receive80G ? formData.panNumber : ""
-      );
-      formDataToSend.append(
-        "receiveMahaPrasadam",
-        formData.receiveMahaPrasadam ? "Yes" : "No"
-      );
-      formDataToSend.append(
-        "doorNumber",
-        formData.mahaPrasadamDetails.doorNumber || ""
-      );
-      formDataToSend.append(
-        "houseName",
-        formData.mahaPrasadamDetails.houseName || ""
-      );
-      formDataToSend.append(
-        "streetName",
-        formData.mahaPrasadamDetails.streetName || ""
-      );
-      formDataToSend.append("area", formData.mahaPrasadamDetails.area || "");
-      formDataToSend.append(
-        "country",
-        formData.mahaPrasadamDetails.country || ""
-      );
-      formDataToSend.append("state", formData.mahaPrasadamDetails.state || "");
-      formDataToSend.append("city", formData.mahaPrasadamDetails.city || "");
-      formDataToSend.append(
-        "pincode",
-        formData.mahaPrasadamDetails.pincode || ""
-      );
+    formDataToSend.append("totalDonationAmount", totalDonationAmount);
+    formDataToSend.append("sevaDate", formData.sevaDate || "");
+    formDataToSend.append("honoureeName", formData.honoureeName || "");
+    formDataToSend.append("relationship", formData.relationship || "");
+    formDataToSend.append("donorName", formData.donorName);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("mobile", formData.mobile);
+    formDataToSend.append("dob", formData.dob);
+    formDataToSend.append("receive80G", formData.receive80G ? "Yes" : "No");
+    formDataToSend.append(
+      "panNumber",
+      formData.receive80G ? formData.panNumber : ""
+    );
+    formDataToSend.append(
+      "receiveMahaPrasadam",
+      formData.receiveMahaPrasadam ? "Yes" : "No"
+    );
+    formDataToSend.append(
+      "doorNumber",
+      formData.mahaPrasadamDetails.doorNumber || ""
+    );
+    formDataToSend.append(
+      "houseName",
+      formData.mahaPrasadamDetails.houseName || ""
+    );
+    formDataToSend.append(
+      "streetName",
+      formData.mahaPrasadamDetails.streetName || ""
+    );
+    formDataToSend.append("area", formData.mahaPrasadamDetails.area || "");
+    formDataToSend.append(
+      "country",
+      formData.mahaPrasadamDetails.country || ""
+    );
+    formDataToSend.append("state", formData.mahaPrasadamDetails.state || "");
+    formDataToSend.append("city", formData.mahaPrasadamDetails.city || "");
+    formDataToSend.append(
+      "pincode",
+      formData.mahaPrasadamDetails.pincode || ""
+    );
 
-      try {
-        const response = await fetch(
-          "https://script.google.com/macros/s/AKfycbz4gmEOKEuQeVbSGEtR4HaB3lVUisx54xmPRLvQlF3grMHvzR9rt6SMY4vKHwQ8sXur/exec",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: formDataToSend.toString(),
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
+    try {
+      const response = await fetch(
+        "https://script.google.com/macros/s/AKfycbz4gmEOKEuQeVbSGEtR4HaB3lVUisx54xmPRLvQlF3grMHvzR9rt6SMY4vKHwQ8sXur/exec",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: formDataToSend.toString(),
         }
+      );
 
-        console.log("Data stored successfully in Google Sheets");
-        return true;
-      } catch (error) {
-        console.error("Error storing data:", error);
-        alert(
-          "An error occurred while storing your donation details. Please try again."
-        );
-        return false;
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
       }
-    };
+
+      console.log("Data stored successfully in Google Sheets");
+      return true;
+    } catch (error) {
+      console.error("Error storing data:", error);
+      alert(
+        "An error occurred while storing your donation details. Please try again."
+      );
+      return false;
+    }
+  };
   const EventCard = ({ Image, title, fullWidth = false }) => (
     <div
       className={`bg-white  rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 ${
@@ -709,6 +709,12 @@ const RathYatra = () => {
         <meta
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/rathyatra"
         />
 
         <script type="application/ld+json">

@@ -72,15 +72,19 @@ const LifeMembershipPage = () => {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/LifeMembership"
+        />
       </Helmet>
 
       <Header />
       {/* <img loading="lazy" className='w-full' src={upperPage} alt="" /> */}
       <div className=" z-1 md:mt-8">
         {/* first part */}
-        <div
-          className="w-full bg-contain md:bg-cover"
-        >
+        <div className="w-full bg-contain md:bg-cover">
           <div className="firstPart text-center flex flex-column items-center justify-center pt-2 px-4 ">
             <h1 className="text-[42px] text-orange font-bold pt-2 pb-3">
               {/* Welcome to ISKCON Vijayawada */}
@@ -271,10 +275,7 @@ const LifeMembershipPage = () => {
           </div>
         </div>
         {/* second background part */}
-        <div
-          className=" w-full bg-cover items-center md:pl-44  pt-5 md:pt-10 md:b-[70px] overflow-hidden"
-         
-        >
+        <div className=" w-full bg-cover items-center md:pl-44  pt-5 md:pt-10 md:b-[70px] overflow-hidden">
           <div className="flex flex-col items-start md:px-6 justify-center pl-10">
             <h2 className=" text-red font-bold md:text-[45px] text-[24px] text-left pt-2  ">
               ISKCON Lifetime Membership at Rs.
@@ -329,9 +330,7 @@ const LifeMembershipPage = () => {
         </div>
 
         {/* third part */}
-        <div
-          className="w-full bg-cover items-center"
-        >
+        <div className="w-full bg-cover items-center">
           <div className="gridFortwo grid md:grid-cols-2 grid-cols-1 gap-2  md:max-w-[80%] max-w-[90%] items-center mx-auto pt-10">
             <div className="flex items-start md:gap-3 gap-1">
               <img

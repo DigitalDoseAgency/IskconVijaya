@@ -15,7 +15,9 @@ const Mission = () => {
   return (
     <>
       <Helmet>
-        <title>ISKCON Vijayawada Mission – Spreading Krishna Consciousness</title>
+        <title>
+          ISKCON Vijayawada Mission – Spreading Krishna Consciousness
+        </title>
         <meta
           name="description"
           content="Discover the mission of ISKCON Vijayawada—to educate, uplift, and inspire through Krishna consciousness, devotional service, and spiritual education."
@@ -56,6 +58,9 @@ const Mission = () => {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://www.iskconvijayawada.org/mission" />
       </Helmet>
       <Header />
       <div className="mission-page md:mt-8">

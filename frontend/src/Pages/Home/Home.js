@@ -168,6 +168,9 @@ function Home() {
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
 
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://www.iskconvijayawada.org/" />
+
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "http://schema.org",
@@ -208,7 +211,7 @@ function Home() {
       <div className="mainPage md:mt-8">
         {/* <HomeSlider /> */}
         <ImageSlider />
-        <Indicator/>
+        <Indicator />
         <div className="mainSection text-center">
           <h1 className="main-heading-home">
             Welcome to ISKCON Vijayawada – A Temple of Devotion and Peace
@@ -475,12 +478,8 @@ function Home() {
           </div>
         </div>
 
-
- {/* blogs */}
- <Blogs/>
-
-
-
+        {/* blogs */}
+        <Blogs />
 
         {/* YouTube Slider  */}
         <div className="mustWatch md:pt-4 pb-4">

@@ -44,7 +44,10 @@ function BhaktiVriksha() {
   return (
     <>
       <Helmet>
-        <title>Bhakti Vriksha Program Iskcon Vijayawada– Grow Spiritually in Small Groups</title>
+        <title>
+          Bhakti Vriksha Program Iskcon Vijayawada– Grow Spiritually in Small
+          Groups
+        </title>
         <meta
           name="description"
           content="Join ISKCON Vijayawada’s Bhakti Vriksha program—weekly home-based gatherings for spiritual growth, Gita discussions, kirtans, and Krishna consciousness."
@@ -84,6 +87,12 @@ function BhaktiVriksha() {
         <meta
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/BhaktiVriksha"
         />
       </Helmet>
 

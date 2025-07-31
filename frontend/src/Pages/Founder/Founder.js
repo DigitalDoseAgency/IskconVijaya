@@ -59,6 +59,9 @@ const Founder = () => {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://www.iskconvijayawada.org/founder" />
       </Helmet>
 
       <Header />
@@ -74,7 +77,12 @@ const Founder = () => {
               A.C. BHAKTIVEDANTA SWAMI PRABHUPADA
             </h5>
             <div className="d-flex justify-content-center rounded-2xl md:h-[70vh]">
-              <img loading="lazy" src={img} alt="Founder" className="founder rounded-2xl" />
+              <img
+                loading="lazy"
+                src={img}
+                alt="Founder"
+                className="founder rounded-2xl"
+              />
             </div>
           </div>
         </div>

@@ -60,6 +60,9 @@ const About = () => {
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
 
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://www.iskconvijayawada.org/about" />
+
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
           {JSON.stringify({
@@ -122,7 +125,12 @@ const About = () => {
       <div className="about-page md:mt-8">
         <MainBanner />
         <div className="d-flex justify-content-center p-4 rounded-xl md:h-[100vh] md:m-9">
-          <img loading="lazy" src={NewImg2} alt="About" className="about rounded-xl" />
+          <img
+            loading="lazy"
+            src={NewImg2}
+            alt="About"
+            className="about rounded-xl"
+          />
         </div>
         <Banner />
         <List />

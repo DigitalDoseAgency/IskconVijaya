@@ -72,6 +72,12 @@ const SriLanka = () => {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/https://www.iskconvijayawada.org/srilanka-ramayana-yatra"
+        />
       </Helmet>
       <Header />
       <img loading="lazy" src={RamayanBanner} alt="" className="w-full" />

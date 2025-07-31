@@ -53,7 +53,6 @@ const Janmashtami2025 = () => {
     },
   };
 
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -61,7 +60,10 @@ const Janmashtami2025 = () => {
   return (
     <div>
       <Helmet>
-        <title>Janmashtami 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON Vijayawada</title>
+        <title>
+          Janmashtami 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON
+          Vijayawada
+        </title>
         <meta
           name="description"
           content="Join ISKCON Vijayawada for the divine Janmashtami 2025 celebration with bhajans, pujas, prasadam, and cultural events."
@@ -101,6 +103,12 @@ const Janmashtami2025 = () => {
         <meta
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/janmashtami2025"
         />
 
         {/* <script type="application/ld+json">
@@ -155,7 +163,6 @@ const Janmashtami2025 = () => {
         <script type="application/ld+json">
           {JSON.stringify(eventSchema)}
         </script>
-
       </Helmet>
       <Hero />
       <TextContent />

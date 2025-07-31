@@ -55,6 +55,12 @@ const SignificanceOfNarasimha = () => {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
+
+        {/* Canonical URL */}
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/significance-of-narasimha"
+        />
       </Helmet>
       <Header />
       <div className="flex justify-center items-center flex-col w-full h-full bg-[#ffefdd] pb-14">
