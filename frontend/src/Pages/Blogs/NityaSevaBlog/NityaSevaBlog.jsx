@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../../../Components/Header/Header";
 import dummy1 from "../SignificanceOfNarasimha/assets/dummy1.jpg";
 import NityaSeva from "./assets/Nitya Seva.png";
@@ -8,6 +8,10 @@ import "./nityaSevaBlog.css";
 import { Helmet } from "react-helmet";
 
 const NityaSevaBlog = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <Helmet>

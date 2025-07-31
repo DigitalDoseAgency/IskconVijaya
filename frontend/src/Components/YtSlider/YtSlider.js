@@ -17,71 +17,81 @@ const ytIdeas = [
   },
   {
     id: "OIa47XmcmsU",
-    title: `"Monks on Mission" -- A heart-touching documentary on Vijayawada flood relief activities by ISKCON"`,
+    title: "Monks on Mission -- A heart-touching documentary on Vijayawada flood relief activities by ISKCON",
     thumbnail: "https://i3.ytimg.com/vi/OIa47XmcmsU/maxresdefault.jpg",
   },
   {
-    id: "4Zpubwc6HOI",
-    title: `భగవద్గీత నిజంగా మనకి ఆనందాన్నిస్తుందా?? | Shastra Chakshu | HG Chakradhari Das`,
-    thumbnail: "https://i3.ytimg.com/vi/4Zpubwc6HOI/maxresdefault.jpg",
+    id: "HdgX4NnMOuA",
+    title: "Amaravati Rath Yatra 2025 Highlights | Organized by ISKCON Vijayawada",
+    thumbnail: "https://i3.ytimg.com/vi/HdgX4NnMOuA/maxresdefault.jpg",
   },
   {
-    id: "B6t5Dh_lIu4",
-    title: `Sri Krishna Lila Madhuri | Janmashtami Special | Day 1 | తెలుగు | HG Chakradhari Das`,
-    thumbnail: "https://i3.ytimg.com/vi/B6t5Dh_lIu4/maxresdefault.jpg",
+    id: "3Yo9zxgo4Nk",
+    title: "ISKCON Vijayawada Snana Yatra 2025 Highlights | ISKCON Vijayawada",
+    thumbnail: "https://i3.ytimg.com/vi/3Yo9zxgo4Nk/maxresdefault.jpg",
   },
   {
-    id: "BrswVWQZJ5A",
-    title: `శ్రీ జగన్నాథ లీలామృతం | RathYatra Spl | Day 1 | HG Chakradhari Das`,
-    thumbnail: "https://i3.ytimg.com/vi/BrswVWQZJ5A/maxresdefault.jpg",
-  },
-  {
-    id: "ca9fuZGbHaY",
-    title: `Book Marathan Warriors`,
-    thumbnail: "https://i3.ytimg.com/vi/ca9fuZGbHaY/maxresdefault.jpg",
-  },
-  {
-    id: "hULK6WEi_4M",
-    title: `PRERNA Youth Festival | Search For Happiness | తెలుగు | HG Chakradhari Das`,
-    thumbnail: "https://i3.ytimg.com/vi/hULK6WEi_4M/maxresdefault.jpg",
-  },
-  {
-    id: "ayBApn0SnS0",
-    title: "BHAKTI SHASTRI Upadeshamrtam Sloka 1 PART 1",
-    thumbnail: "https://img.youtube.com/vi/ayBApn0SnS0/maxresdefault.jpg",
-  },
-  {
-    id: "zLro71sgg6s",
-    title: "BHAKTI SHASTRI Upadeshamrtam Sloka 1 PART 2",
-    thumbnail: "https://img.youtube.com/vi/zLro71sgg6s/maxresdefault.jpg",
-  },
-  {
-    id: "R2kfRjYaHfw",
-    title: "BHAKTI SHASTRI Upadeshamrtam Sloka 1 PART 3",
-    thumbnail: "https://img.youtube.com/vi/R2kfRjYaHfw/maxresdefault.jpg",
-  },
-  {
-    id: "SeDxW8CLlC4",
-    title: "BHAKTI SHASTRI Upadeshamrtam Sloka 2",
-    thumbnail: "https://img.youtube.com/vi/SeDxW8CLlC4/maxresdefault.jpg",
-  },
-  {
-    id: "0RHUMLEgSb0",
-    title: "BHAKTI SHASTRI Upadeshamrtam Sloka 3",
-    thumbnail: "https://img.youtube.com/vi/0RHUMLEgSb0/maxresdefault.jpg",
-  },
-  {
-    id: "8v2HBz-amRA",
-    title: "BHAKTI SHASTRI Upadeshamrtam Sloka 4",
-    thumbnail: "https://img.youtube.com/vi/8v2HBz-amRA/maxresdefault.jpg",
+    id: "CfWvgfPpBoc",
+    title: "Gaura Purnima Promo 2025 || ISKCON Vijayawada || Sri Chaitanya Mahaprabhu",
+    thumbnail: "http://i3.ytimg.com/vi/CfWvgfPpBoc/hqdefault.jpg",
   },
   // {
-  //   id: "OIa47XmcmsU",
-  //   title:
-  //     '"Monks on Mission" -- A heart-touching documentary on Vijayawada flood relief activities by ISKCON',
-  //   thumbnail: "https://img.youtube.com/vi/OIa47XmcmsU/maxresdefault.jpg",
+  //   id: "4Zpubwc6HOI",
+  //   title: `భగవద్గీత నిజంగా మనకి ఆనందాన్నిస్తుందా?? | Shastra Chakshu | HG Chakradhari Das`,
+  //   thumbnail: "https://i3.ytimg.com/vi/4Zpubwc6HOI/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "B6t5Dh_lIu4",
+  //   title: `Sri Krishna Lila Madhuri | Janmashtami Special | Day 1 | తెలుగు | HG Chakradhari Das`,
+  //   thumbnail: "https://i3.ytimg.com/vi/B6t5Dh_lIu4/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "BrswVWQZJ5A",
+  //   title: `శ్రీ జగన్నాథ లీలామృతం | RathYatra Spl | Day 1 | HG Chakradhari Das`,
+  //   thumbnail: "https://i3.ytimg.com/vi/BrswVWQZJ5A/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "ca9fuZGbHaY",
+  //   title: `Book Marathan Warriors`,
+  //   thumbnail: "https://i3.ytimg.com/vi/ca9fuZGbHaY/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "hULK6WEi_4M",
+  //   title: `PRERNA Youth Festival | Search For Happiness | తెలుగు | HG Chakradhari Das`,
+  //   thumbnail: "https://i3.ytimg.com/vi/hULK6WEi_4M/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "ayBApn0SnS0",
+  //   title: "BHAKTI SHASTRI Upadeshamrtam Sloka 1 PART 1",
+  //   thumbnail: "https://img.youtube.com/vi/ayBApn0SnS0/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "zLro71sgg6s",
+  //   title: "BHAKTI SHASTRI Upadeshamrtam Sloka 1 PART 2",
+  //   thumbnail: "https://img.youtube.com/vi/zLro71sgg6s/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "R2kfRjYaHfw",
+  //   title: "BHAKTI SHASTRI Upadeshamrtam Sloka 1 PART 3",
+  //   thumbnail: "https://img.youtube.com/vi/R2kfRjYaHfw/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "SeDxW8CLlC4",
+  //   title: "BHAKTI SHASTRI Upadeshamrtam Sloka 2",
+  //   thumbnail: "https://img.youtube.com/vi/SeDxW8CLlC4/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "0RHUMLEgSb0",
+  //   title: "BHAKTI SHASTRI Upadeshamrtam Sloka 3",
+  //   thumbnail: "https://img.youtube.com/vi/0RHUMLEgSb0/maxresdefault.jpg",
+  // },
+  // {
+  //   id: "8v2HBz-amRA",
+  //   title: "BHAKTI SHASTRI Upadeshamrtam Sloka 4",
+  //   thumbnail: "https://img.youtube.com/vi/8v2HBz-amRA/maxresdefault.jpg",
   // },
 ];
+
 
 const NextArrow = (props) => {
   const { style, onClick } = props;

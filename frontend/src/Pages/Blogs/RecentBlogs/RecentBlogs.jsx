@@ -1,14 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
 // Make sure this path is correct based on your project structure
 import dummy1 from "../SignificanceOfNarasimha/assets/dummy1.jpg";
-import NarasimhaChaturdhashi from "../SignificanceOfNarasimha/assets/Narasimha Chaturdhashi.png";
-import NityaSeva from "../NityaSevaBlog/assets/Nitya Seva.png";
-import Ekadashi from "../EkadashiImportance/assets/Ekadashi.png";
-import Radhayatra from "../SriJagannathRathYatra/assets/Radhayatra.png";
+// import NarasimhaChaturdhashi from "../SignificanceOfNarasimha/assets/Narasimha Chaturdhashi.png";
+import NarasimhaChaturdhashi from "../assets/436265320_852c713bf8_c.webp";
+import NityaSeva from "../assets/0O4A6439.webp";
+import Ekadashi from "../assets/0bfb8607a675c43c16a216e05b7377e0.webp";
+import Radhayatra from "../assets/0P9A7515.webp";
 import { NavLink } from "react-router-dom";
 import "./recentBlogs.css";
 
 const RecentBlogs = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div id="recent-sidebar-container">
       {" "}

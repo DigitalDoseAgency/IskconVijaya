@@ -86,6 +86,12 @@ section {
   height: 57px;
   object-fit: cover;
 }
+.item-img5 {
+  width: 46px;
+  height: 46px;
+  object-fit: c.5over;
+  margin-left: 1.5%;
+}
 
 .item-text.updated-item .updated-img {
   width: 57px;
@@ -129,6 +135,9 @@ section {
 .footer-sub-text {
   color: white;
   font-weight: 400;
+}
+.DailyDarshanText{
+  margin-left: 5%;
 }
 
 .our-temple {

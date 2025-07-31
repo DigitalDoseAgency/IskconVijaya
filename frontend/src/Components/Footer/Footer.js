@@ -6,6 +6,7 @@ import itemImg1 from "./assets/image/daily.webp";
 import itemImg2 from "./assets/image/temple.webp";
 import itemImg3 from "./assets/image/Vaishanava.webp";
 import itemImg4 from "./assets/image/reach.webp";
+import itemImg5 from "./assets/image/balKrishna.jpeg";
 import phone from "./assets/image/phone.svg";
 import whatsapp from "./assets/image/whatsapp.svg";
 import mail from "./assets/image/mail.svg";
@@ -197,10 +198,11 @@ function Footer() {
               <a
                 href="https://chat.whatsapp.com/LLGNidlvgoCBc0jeiwFvQ5"
                 target="_blank"
+                rel="noreferrer"
                 className="text no-underline"
               >
                 {" "}
-                Daily Darshan
+                <h3 className="text DailyDarshanText">Daily&nbsp;Darshan</h3>
               </a>
             </div>
             <div className="item-text cursor-pointer">
@@ -235,6 +237,23 @@ function Footer() {
                 className="text"
               >
                 How to Reach
+              </h3>
+            </div>
+            <div className="item-text cursor-pointer">
+              <img
+                loading="lazy"
+                className="item-img5"
+                src={itemImg5}
+                alt="Item4"
+              />
+              <h3
+                onClick={() => {
+                  navigate("/janmashtami2025");
+                  window.scrollTo(0, 0);
+                }}
+                className="text"
+              >
+                Janmashtami 2025
               </h3>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./SriJagannathRathYatra.css";
 import Header from "../../../Components/Header/Header";
 import dummy1 from "../SignificanceOfNarasimha/assets/dummy1.jpg";
@@ -8,6 +8,10 @@ import RecentBlogs from "../RecentBlogs/RecentBlogs";
 import { Helmet } from "react-helmet";
 
 const SriJagannathRathYatra = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <Helmet>
