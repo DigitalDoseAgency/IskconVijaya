@@ -78,7 +78,7 @@ const RecentBlogs = () => {
             uniting devotees in a joyful procession of devotion, music, and
             spiritual festivity.
           </p>
-          <NavLink to="/ekadashi-importance" className="no-underline">
+          <NavLink to="/sri-jagannath-rath-yatra" className="no-underline">
             <button className="read-more-btn">READ MORE</button>
           </NavLink>
         </div>

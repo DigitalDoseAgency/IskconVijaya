@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import Header from "../../../Components/Header/Header";
 import dummy1 from "../SignificanceOfNarasimha/assets/dummy1.jpg";
-import NityaSeva from "./assets/Nitya Seva.png";
+// import NityaSeva from "./assets/Nitya Seva.png";
+import NityaSeva from "../assets/0O4A6439.webp";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
 import "./nityaSevaBlog.css";
