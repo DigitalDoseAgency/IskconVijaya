@@ -160,7 +160,7 @@
 #blogs-container {
   width: 100%;
   min-height: 100vh;
-  background-color: #ffefdd;
+  /* background-color: #ffefdd; */
   display: flex;
   flex-direction: column;
   align-items: center;

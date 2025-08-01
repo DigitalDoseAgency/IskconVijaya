@@ -68,7 +68,7 @@ const EkadashiImportance = () => {
         />
       </Helmet>
       <Header />
-      <div className="  flex justify-center items-center flex-col w-full h-full bg-[#ffefdd] pb-14">
+      <div className="  flex justify-center items-center flex-col w-full h-full  pb-14">
         <div className="heading-sign flex justify-center items-center  text-2xl md:text-4xl md:font-bold bg-[#c61d21]">
           <h1>Ekadashi – A Spiritual Opportunity to Please the Lord</h1>
         </div>
