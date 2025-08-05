@@ -128,7 +128,7 @@ const About = () => {
           <img
             loading="lazy"
             src={NewImg2}
-            alt="About"
+            alt="ISKCON origin & story"
             className="about rounded-xl"
           />
         </div>

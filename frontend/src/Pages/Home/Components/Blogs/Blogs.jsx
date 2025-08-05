@@ -25,24 +25,28 @@ const blogsData = [
     title: "Significance of Narasimha Chaturdashi",
     desc: "Each year, the Vaishnava community around the world reverently celebrates Narasimha Chaturdashi..",
     link: "/significance-of-narasimha",
+    alt: "Glories of Narasimha Chaturdashi "
   },
   {
     img: NityaSeva,
     title: "Nitya Seva",
     desc: "Have you ever wondered how beautifully everything is organized during ISKCON Vijayawada temple festivals...",
     link: "/nitya-seva-blog",
+    alt: "Nityasevak Seva Importance"
   },
   {
     img: Ekadashi,
     title: "Ekadashi Importance",
     desc: "Every month, there is a special day known as Ekadashi that holds great importance for devotees of Lord Vishnu...",
     link: "/ekadashi-importance",
+    alt: "Ekadashi Vrata Importance"
   },
   {
     img: Radhayatra,
     title: "Sri Jagannath Rath Yatra",
     desc: "Vijayawada, located on the banks of the Krishna River, is a major cultural and commercial hub in Andhra Pradesh...",
     link: "/sri-jagannath-rath-yatra",
+    alt: "Jagannath Rath Yatra Vijayawada"
   },
 ];
 
@@ -97,7 +101,7 @@ const BlogsCarousel = () => {
           <div key={index} className="blogsCarousel-slide">
             <div className="blogsCarousel-card">
               <div className="blogsCarousel-imgContainer">
-                <img src={blog.img} alt={blog.title} />
+                <img src={blog.img} alt= {blog.alt}/>
               </div>
               <h3 className="blogsCarousel-cardTitle">{blog.title}</h3>
               <p className="blogsCarousel-desc">{blog.desc}</p>

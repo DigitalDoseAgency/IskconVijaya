@@ -11,14 +11,17 @@ const Slider2 = () => {
     {
       images: img1,
       text: "Bhagavatam Class: Join us for an enlightening session on the Srimad Bhagavatam, where we explore the teachings and stories of Lord Krishna. Our knowledgeable speakers will share insights that inspire and guide us on our spiritual journey.",
+      alt:"leading bhakti centric lifestyle"
     },
     {
       images: img2,
       text: " Annadaan: Experience the joy of giving as we participate in Annadaan, the distribution of food to all attendees. Sharing prasadam is a beautiful way to practice compassion and serve the community.",
+      alt: "association of devotees"
     },
     {
       images: img3,
       text: "Kirtans: Immerse yourself in the joyful sounds of kirtan, where we sing the glories of Lord Krishna. This collective chanting is a powerful way to elevate your consciousness and experience divine joy.",
+      alt: "participate in services"
     },
   ];
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -53,7 +56,7 @@ const Slider2 = () => {
           <img
             loading="lazy"
             src={slides[currentSlide].images}
-            alt={`Slide ${currentSlide + 1}`}
+            alt={slides.alt}
             className="object-cover h-[231px] w-[450px]  "
           />
         }

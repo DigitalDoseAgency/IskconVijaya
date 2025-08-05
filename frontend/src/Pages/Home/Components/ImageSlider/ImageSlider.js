@@ -40,14 +40,17 @@ const ImageSlider = () => {
     {
       img: banner,
       link: "/GauSeva",
+      alt: "Gauseva"
     },
     {
       img: Ffl,
       link: "/food-for-life",
+      alt: "food for life"
     },
     {
       img: janmashami,
       link: "/janmashtami2025",
+      alt: "Krishna Janmastami 2025"
     },
 
     // {
@@ -98,7 +101,7 @@ const ImageSlider = () => {
                   loading="lazy"
                   decoding="async"
                   src={slide.img}
-                  alt={`Slide ${index + 1}`}
+                  alt={slide.alt}
                   className="imgSlider-img"
                 />
               </div>

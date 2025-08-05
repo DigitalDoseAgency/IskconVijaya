@@ -125,7 +125,7 @@ function SundayFeast() {
             <img
               src={img5}
               className="w-[304px] h-[193px] lg:w-[850px] lg:h-[540px] "
-              alt=""
+              alt="Prayer before annadan"
             />
             <div className="flex flex-col  justify-start items-start lg:h-[500px]">
               <p className="w-[350px] h-[29.16px] lg:w-[653px] lg:h-[85px]  text-[#c61d21] text-2xl lg:text-5xl font-semibold font-['Source Serif Pro'] capitalize text-center">
@@ -159,7 +159,7 @@ function SundayFeast() {
               <img
                 src={img1}
                 className="w-[189px] lg:w-[27.93rem] h-[110px] lg:h-[16.31rem] "
-                alt=""
+                alt="take divine blessings"
               />
               <ul className="w-[331px] lg:w-[50rem] list-disc text-start ">
                 <li className="  ">
@@ -187,7 +187,7 @@ function SundayFeast() {
               <div className="w-full lg:w-[41.68rem] flex-col flex justify-center items-center gap-6 lg:gap-14 ">
                 <img
                   src={img2}
-                  alt=""
+                  alt="take divine blessings"
                   className=" lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
                 />
                 <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">
@@ -204,7 +204,7 @@ function SundayFeast() {
               <div className="w-full lg:w-[41.68rem]  flex-col flex justify-center items-center gap-6 lg:gap-14 ">
                 <img
                   src={img3}
-                  alt=""
+                  alt="take divine blessings"
                   className="w-[305px] lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
                 />
                 <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">
@@ -220,7 +220,7 @@ function SundayFeast() {
               <div className="w-full lg:w-[41.68rem]  flex-col flex justify-center items-center gap-6 lg:gap-14 ">
                 <img
                   src={img4}
-                  alt=""
+                  alt="take divine blessings"
                   className="w-[305px] lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
                 />
                 <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">

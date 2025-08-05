@@ -80,7 +80,7 @@ const Founder = () => {
               <img
                 loading="lazy"
                 src={img}
-                alt="Founder"
+                alt="Samstapaka Acharya"
                 className="founder rounded-2xl"
               />
             </div>

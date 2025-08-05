@@ -76,7 +76,7 @@ const Flame = () => {
         <img
           loading="lazy"
           src={AartiImage}
-          alt="Aarti"
+          alt="Temple schedule"
           className="full-width-image"
         />
 
@@ -100,7 +100,7 @@ const Flame = () => {
               <img
                 loading="lazy"
                 src={flem}
-                alt=""
+                alt="Morning Prayers"
                 className="w-[315px]  lg:w-[585px] lg:h-[595px]"
               />
               <div className="w-[361px] lg:w-[925px] text-justify">
@@ -140,7 +140,7 @@ const Flame = () => {
                 <img
                   loading="lazy"
                   src={img1}
-                  alt=""
+                  alt="Offerings to tulasi plant"
                   className="w-[300px] h-[200px] lg:w-[426px] lg:h-[323px]"
                 />
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
@@ -161,7 +161,7 @@ const Flame = () => {
                 <img
                   loading="lazy"
                   src={img2}
-                  alt=""
+                  alt="Divine darshan of Sri Radha Shyamsundar"
                   className="w-[300px] h-[200px] lg:w-[426px] lg:h-[323px]"
                 />
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
@@ -181,7 +181,7 @@ const Flame = () => {
                 <img
                   loading="lazy"
                   src={img3}
-                  alt=""
+                  alt="Offering humble obeisance's to Prabhupada "
                   className="w-[300px] h-[200px] lg:w-[426px] lg:h-[323px]"
                 />
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
@@ -201,7 +201,7 @@ const Flame = () => {
                 <img
                   loading="lazy"
                   src={img4}
-                  alt=""
+                  alt="Insights from Gita, Bhagavatam & more"
                   className="w-[300px] h-[200px] lg:w-[426px] lg:h-[323px]"
                 />
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
@@ -221,7 +221,7 @@ const Flame = () => {
                 <img
                   loading="lazy"
                   src={img5}
-                  alt=""
+                  alt="Offering variety of food prepared with utmost care"
                   className="w-[300px] h-[200px] lg:w-[426px] lg:h-[323px]"
                 />
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
@@ -240,6 +240,7 @@ const Flame = () => {
                   loading="lazy"
                   src={img6}
                   className="w-[300px] h-[200px] lg:w-[426px] lg:h-[323px]"
+                  alt="Offering aarti to lord"
                 />
                 <h3 className="text-[#f3b01b] text-lg font-bold font-['Source Serif Pro'] capitalize text-center">
                   4.20 p.m. - 4.30 p.m. – Dhupa Aarti
@@ -263,7 +264,7 @@ const Flame = () => {
                 loading="lazy"
                 src={img7}
                 className="lg:w-[426px] lg:h-[323px] w-[300px] h-[200px] "
-                alt=""
+                alt="Gaura aarti offered to lord chaitanya"
               />
               <div className="flex-col justify-start items-start gap-1 lg:gap-1.5 flex w-[300px] lg:w-auto">
                 <h3 className="self-stretch text-center text-black text-lg lg:text-2xl font-bold font-['Source Serif Pro'] capitalize text-center  lg:text-justify">
@@ -284,7 +285,7 @@ const Flame = () => {
                 loading="lazy"
                 src={img8}
                 className="lg:w-[426px] lg:h-[323px] w-[300px] h-[200px]"
-                alt=""
+                alt="Insights from Gita, Bhagavatam & more"
               />
               <div className="flex-col justify-start items-start gap-1 lg:gap-1.5 flex w-[300px] lg:w-auto">
                 <h3 className="self-stretch text-center text-black text-lg lg:text-2xl font-bold font-['Source Serif Pro'] capitalize text-center">
@@ -303,7 +304,7 @@ const Flame = () => {
                 loading="lazy"
                 src={img9}
                 className="lg:w-[426px] lg:h-[323px] w-[300px] h-[200px]"
-                alt=""
+                alt="Final aarti offered to dieties"
               />
               <div className="flex-col justify-center items-center gap-1 lg:gap-1.5 flex w-[300px] lg:w-auto">
                 <h3 className="self-stretch text-center text-black text-lg lg:text-2xl font-bold font-['Source Serif Pro'] capitalize text-center">

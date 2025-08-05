@@ -122,7 +122,7 @@ function SaturdaySatsang() {
               loading="lazy"
               src={img5}
               className="w-[304px] h-[193px] lg:w-[850px] lg:h-[540px] "
-              alt=""
+              alt="Spiritual satsang at temple hall"
             />
             <div className="flex flex-col  justify-start items-start lg:h-[500px] ">
               <p className="w-[350px] h-[29.16px] lg:w-[653px] lg:h-[85px]  text-[#c61d21] text-2xl lg:text-5xl font-semibold font-['Source Serif Pro'] capitalize text-center">
@@ -162,7 +162,7 @@ function SaturdaySatsang() {
                 loading="lazy"
                 src={img1}
                 className="w-[250px] lg:w-[27.93rem] h-[140px] lg:h-[16.31rem] "
-                alt=""
+                alt="Vaishnavas singing together"
               />
               <ul className="w-[339px] lg:w-[50rem] list-disc text-start ">
                 <li className=" lg:m-2 my-1 ">
@@ -191,7 +191,7 @@ function SaturdaySatsang() {
                 <img
                   loading="lazy"
                   src={img2}
-                  alt=""
+                  alt="A feast for all"
                   className=" lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
                 />
                 <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">
@@ -209,7 +209,7 @@ function SaturdaySatsang() {
                 <img
                   loading="lazy"
                   src={img3}
-                  alt=""
+                  alt="Joyful kirtans sang for the lord"
                   className="w-[305px] lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
                 />
                 <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">
@@ -226,7 +226,7 @@ function SaturdaySatsang() {
                 <img
                   loading="lazy"
                   src={img4}
-                  alt=""
+                  alt="elevate consciousness through divine music"
                   className="w-[305px] lg:w-[26.625rem] h-[342.95px] lg:h-[29.93rem]"
                 />
                 <div className="w-[305px] lg:w-[26.625rem] h-[8.25rem] flex-col justify-start items-start lg:gap-1.5 flex">

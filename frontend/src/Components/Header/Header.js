@@ -37,7 +37,7 @@ const Header = () => {
           <img
             loading="lazy"
             src={logo}
-            alt="Iskcon Logo"
+            alt="Iskcon Vijayawada Logo"
             className="iskcon-logo"
           />
         </NavLink>

@@ -111,7 +111,7 @@ function Footer() {
               loading="lazy"
               className="footerImg"
               src={footerImg}
-              alt="Footer"
+              alt="FOUNDER ACHARYA"
             />
             <div className="textBox">
               <h3 className="imgSub">His Divine Grace</h3>

@@ -71,7 +71,7 @@ function Fastival() {
           <img
             loading="lazy"
             src={banner}
-            alt="Festival Banner"
+            alt="Annual Temple Celebrations Guide"
             className="w-full h-[50vh] md:h-[70vh] object-cover"
           />
           <div className="absolute w-[90%] md:w-[80%] flex flex-col gap-1 md:gap-3 items-center top-[0%] md:top-[6%] left-[5%] md:left-[10%]">
@@ -116,7 +116,7 @@ function Fastival() {
               <img
                 loading="lazy"
                 src={box.img}
-                alt={box.heading}
+                alt="Annual Temple Celebrations Guide"
                 className="w-full"
               />
               <div className="w-[60%] md:w-[50%] md:px-8 py-2 md:py-3 bg-[#fff0de] rounded-lg border-2 border-[#c20000] justify-center items-center gap-2.5 flex absolute top-[25%] md:top-[33%] left-[20%] md:left-[25%]">

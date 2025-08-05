@@ -92,7 +92,7 @@ const Philosophy = () => {
               <img
                 loading="lazy"
                 src={img}
-                alt="philosophy-1"
+                alt="Sankirtan for goodwill"
                 className="philosophy"
                 style={{
                   padding: "5rem",
@@ -122,7 +122,7 @@ const Philosophy = () => {
               <img
                 loading="lazy"
                 src={img1}
-                alt="philosophy-2"
+                alt="Lord Chaitanya is the divine union of Radha and Krishna."
                 className="philosophy"
                 style={{
                   padding: "5rem",

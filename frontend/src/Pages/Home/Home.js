@@ -389,11 +389,12 @@ function Home() {
                 src: DailyDarshan,
                 title: "Daily Darshan",
                 link: "https://chat.whatsapp.com/LLGNidlvgoCBc0jeiwFvQ5",
+                alt: "Sri Radha Shyamsundar"
               },
-              { src: Life, title: "Life Membership", link: "/LifeMembership" },
-              { src: Youth, title: "Youth Programs", link: "/YouthSeminar" },
-              { src: Programs, title: "Our Programs", link: "/RamNavami" },
-              { src: Sevak, title: "Become Nitya Sevak", link: "/nitya-seva" },
+              { src: Life, title: "Life Membership", link: "/LifeMembership", alt: "Life membership scheme" },
+              { src: Youth, title: "Youth Programs", link: "/YouthSeminar", alt: "Youth forum activites" },
+              { src: Programs, title: "Our Programs", link: "/RamNavami", alt: "temple programs overview" },
+              { src: Sevak, title: "Become Nitya Sevak", link: "/nitya-seva", alt: "Nityaseva scheme" },
             ].map((item, index) => (
               <div className="item" key={index}>
                 <div className="d-flex justify-content-center">
@@ -410,14 +411,13 @@ function Home() {
                         src={CircleImage}
                         decoding="async"
                         alt="Circle Border"
-                        className={`circle ${
-                          rotatedIndex === index ? "rotate" : ""
-                        }`}
+                        className={`circle ${rotatedIndex === index ? "rotate" : ""
+                          }`}
                       />
                       <img
                         loading="lazy"
                         src={item.src}
-                        alt={item.title}
+                        alt={item.alt}
                         className="inner-image"
                       />
                     </NavLink>

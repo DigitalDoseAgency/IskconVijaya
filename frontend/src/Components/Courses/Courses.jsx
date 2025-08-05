@@ -70,7 +70,7 @@ function Courses() {
       <Header />
       {/* Banner Section */}
       <div className="w-full relative">
-        <img loading="lazy" src={banner} alt="banner" className="w-full " />
+        <img loading="lazy" src={banner} alt="Overview on temple preaching services" className="w-full " />
         <div className="absolute w-[40%]  bg-[#c61d21]/50 top-[15%] md:top-[30%]  left-[30%] flex justify-center items-center p-4 ">
           <h2 className="text-center text-white text-2xl md:text-9xl font-normal font-['DM Serif Display'] m-0 uppercase ">
             Courses
@@ -117,7 +117,7 @@ function Courses() {
               <img
                 loading="lazy"
                 src={path.Image}
-                alt={path.title}
+                alt="Overview on temple preaching services"
                 className="w-[110%]"
               />
               <p className="text-[#c61d21] text-base md:text-4xl font-semibold font-['Poppins'] content m-0">

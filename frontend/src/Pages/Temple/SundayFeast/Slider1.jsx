@@ -13,14 +13,17 @@ const Slider1 = () => {
     {
       images: [image1, image2],
       text: "Delicious Prasadam: Enjoy A Sumptuous Feast Prepared With Love And Devotion Our Prasadam (Offered Food) Is Not Only Delicious But Also Spiritually Uplifting. As It Is Sanctified Through The Process Of Devotional Cooking.",
+      alt: "delicious prasadam"
     },
     {
       images: [image3, image4],
       text: "Spiritual Atmosphere: Experience A Serene And Welcoming Environment Filled  With Devotional Music, Chanting, And The Company Of Like-Minded Individuals.",
+      alt: "vibrant peaceful location"
     },
     {
       images: [image5, image6],
       text: "Meditative Spaces: The Sunday Feast Includes A Special Program Featuring Kirtans (Devotional Singing), Spiritual Discourses, And Opportunities For Prayer And Meditation.",
+      alt: "Young devotees learning vedic culture"
     },
   ];
 
@@ -79,7 +82,7 @@ const Slider1 = () => {
                   loading="lazy"
                   key={index}
                   src={img}
-                  alt={`Slide ${currentSlide + 1} Image ${index + 1}`}
+                  alt={slides.alt}
                   className="object-cover rounded-lg shadow-lg"
                   style={{
                     width: "450px",

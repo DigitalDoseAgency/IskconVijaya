@@ -9,7 +9,7 @@ const Hero = () => {
         <>
             <Header />
             <div className={style.JHeroSection}>
-                        <img src={Banner} alt="img" />
+                        <img src={Banner} alt="Krishna Janmastami 2025" />
             </div>
         </>
     )

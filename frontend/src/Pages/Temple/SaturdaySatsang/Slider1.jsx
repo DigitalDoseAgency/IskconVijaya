@@ -13,14 +13,18 @@ const Slider1 = () => {
     {
       images: [image1, image2],
       text: "Kirtans: Immerse yourself in the joyful sounds of kirtan, where we sing the glories of Lord Krishna. This collective chanting is a powerful way to elevate your consciousness and experience divine joy.",
+      alt: "Special discourses by esteemed monks"
     },
     {
       images: [image3, image4],
       text: "Bhagavatam Class: Join us for an enlightening session on the Srimad Bhagavatam, where we explore the teachings and stories of Lord Krishna. Our knowledgeable speakers will share insights that inspire and guide us on our spiritual journey.",
+      alt: "enlighten through wisdom's of life"
     },
     {
       images: [image5, image6],
       text: " Annadaan: Experience the joy of giving as we participate in Annadaan, the distribution of food to all attendees. Sharing prasadam is a beautiful way to practice compassion and serve the community.",
+      alt: "Prasadam offered to attendees"
+
     },
   ];
 
@@ -79,7 +83,7 @@ const Slider1 = () => {
                   loading="lazy"
                   key={index}
                   src={img}
-                  alt={`Slide ${currentSlide + 1} Image ${index + 1}`}
+                  alt={slides.alt}
                   className="object-cover rounded-lg shadow-lg"
                   style={{
                     width: "450px",
