@@ -63,6 +63,7 @@ import NityaSevaBlog from  './Pages/Blogs/NityaSevaBlog/NityaSevaBlog.jsx'
 import EkadashiImportance from  './Pages/Blogs/EkadashiImportance/EkadashiImportance.jsx'
 import Blogs from "./Pages/Blogs/Blogs.jsx";
 import RathYatra from "./Pages/Rath Yatra/RathYatra.jsx";
+import SriKrishnaJanmashtami from "./Pages/Blogs/Janmashtami/Janmashtami.jsx";
 import SriJagannathRathYatra from "./Pages/Blogs/SriJagannathRathYatra/SriJagannathRathYatra.jsx"
 import RathYatraPage from "./Pages/Rath Yatra Page/RathYatraPage.jsx";
 import RathYatraWalkathon from "./Pages/RathYatraWalkathon/RathYatraWalkathon.jsx";
@@ -124,6 +125,7 @@ root.render(
           <Route path="/nitya-seva-blog" element={<NityaSevaBlog />} />
           <Route path="/ekadashi-importance" element={<EkadashiImportance />} />
           <Route path="/sri-jagannath-rath-yatra" element={<SriJagannathRathYatra />} />
+          <Route path="/sri-krishna-janmashtami" element={<SriKrishnaJanmashtami />} />
 
 
 

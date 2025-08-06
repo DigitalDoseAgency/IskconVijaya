@@ -6,6 +6,7 @@ import NarasimhaChaturdhashi from "../assets/436265320_852c713bf8_c.webp";
 import NityaSeva from "../assets/0O4A6439.webp";
 import Ekadashi from "../assets/0bfb8607a675c43c16a216e05b7377e0.webp";
 import Radhayatra from "../assets/0P9A7515.webp";
+import SriKrishnaJanmashtami from "../assets/Sri_Krishna_Janmashtami.webp";
 import { NavLink } from "react-router-dom";
 import "./recentBlogs.css";
 
@@ -79,6 +80,24 @@ const RecentBlogs = () => {
             spiritual festivity.
           </p>
           <NavLink to="/sri-jagannath-rath-yatra" className="no-underline">
+            <button className="read-more-btn">READ MORE</button>
+          </NavLink>
+        </div>
+        {/* Sri Krishna Janmashtami  */}
+        <div className="recent-card">
+          <div className="image-wrapper-recent-blog">
+            <img
+              src={SriKrishnaJanmashtami}
+              alt="SriKrishnaJanmashtami Festival"
+            />
+          </div>
+          <h3>Sri Krishna Janmashtami</h3>
+          <p>
+            On August 16, 2025, the city of Vijayawada will witness an
+            extraordinary spiritual celebration – the Sri Krishna Janmashtami
+            Mahotsav at ISKCON Vijayawada.
+          </p>
+          <NavLink to="/sri-krishna-janmashtami" className="no-underline">
             <button className="read-more-btn">READ MORE</button>
           </NavLink>
         </div>
