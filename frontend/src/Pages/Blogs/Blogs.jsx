@@ -33,6 +33,21 @@ const Blogs = () => {
           {/* Main Section */}
           <div id="main-section">
             <div id="card-grid">
+             {/* Sri Krishna Janmashtami  */}
+              <div id="card">
+                <div className="image-wrapper-blog">
+                  <img src={SriKrishnaJanmashtami} alt="Festival" />
+                </div>
+                <h3>Sri Krishna Janmashtami </h3>
+                <p>
+                  On August 16, 2025, the city of Vijayawada will witness an
+                  extraordinary spiritual celebration – the Sri Krishna
+                  Janmashtami Mahotsav at ISKCON Vijayawada....
+                </p>
+                <NavLink to="/sri-krishna-janmashtami">
+                  <button id="read-more-btn">READ MORE</button>
+                </NavLink>
+              </div>
               <div id="card">
                 <div className="image-wrapper-blog">
                   <img src={NarasimhaChaturdhashi} alt="Brahmotsava" />
@@ -89,21 +104,7 @@ const Blogs = () => {
                 </NavLink>
               </div>
 
-              {/* Sri Krishna Janmashtami  */}
-              <div id="card">
-                <div className="image-wrapper-blog">
-                  <img src={SriKrishnaJanmashtami} alt="Festival" />
-                </div>
-                <h3>Sri Krishna Janmashtami </h3>
-                <p>
-                  On August 16, 2025, the city of Vijayawada will witness an
-                  extraordinary spiritual celebration – the Sri Krishna
-                  Janmashtami Mahotsav at ISKCON Vijayawada....
-                </p>
-                <NavLink to="/sri-krishna-janmashtami">
-                  <button id="read-more-btn">READ MORE</button>
-                </NavLink>
-              </div>
+             
             </div>
           </div>
 
