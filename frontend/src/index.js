@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./index.css";
 
+
 import Home from "./Pages/Home/Home";
 import About from "./Pages/About/About";
 import Founder from "./Pages/Founder/Founder";
