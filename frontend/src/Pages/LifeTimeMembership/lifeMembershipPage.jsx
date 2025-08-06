@@ -5,7 +5,7 @@ import Footer from "../../Components/Footer/Footer";
 import bellicon from "./assests/bellicon.webp";
 import barcode1 from "./assests/barcode1.webp";
 import barcode2 from "./assests/barcode2.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const LifeMembershipPage = () => {
   useEffect(() => {

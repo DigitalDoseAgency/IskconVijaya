@@ -13,7 +13,7 @@ import img6 from "./assets/image6.webp";
 import img7 from "./assets/image7.webp";
 import img8 from "./assets/image8.webp";
 import img9 from "./assets/image9.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const Flame = () => {
   useEffect(() => {

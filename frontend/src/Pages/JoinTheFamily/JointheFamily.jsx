@@ -13,7 +13,7 @@ import {
   Alert,
 } from "react-bootstrap";
 import "./JointheFamily.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const JointheFamily = () => {
   useEffect(() => {

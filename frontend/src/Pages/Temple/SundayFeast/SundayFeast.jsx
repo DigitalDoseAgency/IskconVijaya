@@ -11,7 +11,7 @@ import img4 from "./assets/img4.webp";
 import { CgMail } from "react-icons/cg";
 import Slider2 from "./Slider2";
 import form_bottom from "./assets/form-bottom.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function SundayFeast() {
   // form data Storing

@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
 
 import Home from "./Pages/Home/Home";
@@ -46,126 +47,130 @@ import AnvIskcon from "./Pages/23ANV/ANVIscon";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
 import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
-import JointheFamily from "./Pages/JoinTheFamily/JointheFamily"
+import JointheFamily from "./Pages/JoinTheFamily/JointheFamily";
 import CorporateProgram2 from "./Pages/CorporateProgram2/CorporateProgram2";
 import RamNavami from "./Pages/RamNavami/Ramnavami";
 import Gallery from "./Pages/Gallery/Gallery.jsx";
 import StepsToBhakti from "./Pages/StepsToBhakti/stepstoBhakti.jsx";
-import BottomNavigation from "./Components/BottomNavigation/BottomNavigation"
+import BottomNavigation from "./Components/BottomNavigation/BottomNavigation";
 // import BackgroundMusic from './Components/Bgmusic/backgroundMusic.jsx'
 import ChandanYatra from "./Pages/Chandan Yatra/ChandanYatra.jsx";
 import Narasimha from "./Pages/NarasimhaChaturdashi/Narasimha.jsx";
 // import VisiterCounter from './Components/visiterCounter/visiterCounter'
 
 //bogs
-import SignificanceOfNarasimha from  './Pages/Blogs/SignificanceOfNarasimha/SignificanceOfNarasimha.jsx'
-import NityaSevaBlog from  './Pages/Blogs/NityaSevaBlog/NityaSevaBlog.jsx'
-import EkadashiImportance from  './Pages/Blogs/EkadashiImportance/EkadashiImportance.jsx'
+import SignificanceOfNarasimha from "./Pages/Blogs/SignificanceOfNarasimha/SignificanceOfNarasimha.jsx";
+import NityaSevaBlog from "./Pages/Blogs/NityaSevaBlog/NityaSevaBlog.jsx";
+import EkadashiImportance from "./Pages/Blogs/EkadashiImportance/EkadashiImportance.jsx";
 import Blogs from "./Pages/Blogs/Blogs.jsx";
 import RathYatra from "./Pages/Rath Yatra/RathYatra.jsx";
 import SriKrishnaJanmashtami from "./Pages/Blogs/Janmashtami/Janmashtami.jsx";
-import SriJagannathRathYatra from "./Pages/Blogs/SriJagannathRathYatra/SriJagannathRathYatra.jsx"
+import SriJagannathRathYatra from "./Pages/Blogs/SriJagannathRathYatra/SriJagannathRathYatra.jsx";
 import RathYatraPage from "./Pages/Rath Yatra Page/RathYatraPage.jsx";
 import RathYatraWalkathon from "./Pages/RathYatraWalkathon/RathYatraWalkathon.jsx";
 import Janmashtami2025 from "./Pages/Janmashtami2025/Janmashtami2025.jsx";
 import ContactUs from "./Pages/ContactUs/ContactUs.jsx";
 
-
-
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(
   <React.StrictMode>
-    <Router>
-      <div>
-     {/* { <BackgroundMusic />} */}
-        <Routes>
-           <Route path="/" element={<Home />} /> 
-          {/* {<Route path="/" element={<RathYatra />} />} */}
-          <Route path="/about" element={<About />} />
-          <Route path="/founder" element={<Founder />} />
-          <Route path="/philosophy" element={<Philosophy />} />
-          <Route path="/mission" element={<Mission />} />
-          <Route path="/more-about-iskcon" element={<MoreAbout />} />
-          <Route path="/nitya-seva" element={<NityaSeva />} />
-          <Route path="/GauSeva" element={<GauSeva />} />
-          <Route path="/MahaKumbhMela" element={<MahaKumbhMela />} />
-          <Route path="/Arti" element={<Arti />} />
-          <Route path="/SaturdaySatsang" element={<SaturdaySatsang />} />
-          <Route path="/SundayFeast" element={<SundayFeast />} />
-          <Route path="/srilanka-ramayana-yatra" element={<SriLanka />} />
-          <Route path="/LifeMembership" element={<LifeMembership />} />
-          <Route path="/food-for-life" element={<FoodForLife />} />
-          <Route path="/BhaktiSastri" element={<BhaktiShashtri />} />
-          <Route path="/BhaktiVriksha" element={<BhaktiVriksha />} />
-          <Route path="/YouthSeminar" element={<YouthSeminar />} />
-          <Route path="/GitaForYou" element={<GitaForYou />} />
-          <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />
-          <Route path="/Counselling" element={<Counselling />} />
-          <Route path="/SocialWork" element={<SocialWork />} />
-          
-          {/* Old corporate Porgram Route */}
+    <HelmetProvider>
+      <Router>
+        <div>
+          {/* { <BackgroundMusic />} */}
+          <Routes>
+            <Route path="/" element={<Home />} />
+            {/* {<Route path="/" element={<RathYatra />} />} */}
+            <Route path="/about" element={<About />} />
+            <Route path="/founder" element={<Founder />} />
+            <Route path="/philosophy" element={<Philosophy />} />
+            <Route path="/mission" element={<Mission />} />
+            <Route path="/more-about-iskcon" element={<MoreAbout />} />
+            <Route path="/nitya-seva" element={<NityaSeva />} />
+            <Route path="/GauSeva" element={<GauSeva />} />
+            <Route path="/MahaKumbhMela" element={<MahaKumbhMela />} />
+            <Route path="/Arti" element={<Arti />} />
+            <Route path="/SaturdaySatsang" element={<SaturdaySatsang />} />
+            <Route path="/SundayFeast" element={<SundayFeast />} />
+            <Route path="/srilanka-ramayana-yatra" element={<SriLanka />} />
+            <Route path="/LifeMembership" element={<LifeMembership />} />
+            <Route path="/food-for-life" element={<FoodForLife />} />
+            <Route path="/BhaktiSastri" element={<BhaktiShashtri />} />
+            <Route path="/BhaktiVriksha" element={<BhaktiVriksha />} />
+            <Route path="/YouthSeminar" element={<YouthSeminar />} />
+            <Route path="/GitaForYou" element={<GitaForYou />} />
+            <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />
+            <Route path="/Counselling" element={<Counselling />} />
+            <Route path="/SocialWork" element={<SocialWork />} />
 
-          {/* <Route
+            {/* Old corporate Porgram Route */}
+
+            {/* <Route
             path="/CorporateProgrammes"
             element={<CorporateProgrammes />}
           /> */}
             {/* temp page rahul */}
             <Route
-            path="/CorporateProgrammes"
-            element={<CorporateProgram2 />}
-          />
-          <Route path="/policies-usage" element={<PoliciesUsage />} />
-          <Route path="/policies-usage/:slug" element={<PolicyDetail />} />
+              path="/CorporateProgrammes"
+              element={<CorporateProgram2 />}
+            />
+            <Route path="/policies-usage" element={<PoliciesUsage />} />
+            <Route path="/policies-usage/:slug" element={<PolicyDetail />} />
 
+            <Route path="/blogs" element={<Blogs />} />
+            <Route
+              path="/significance-of-narasimha"
+              element={<SignificanceOfNarasimha />}
+            />
+            <Route path="/nitya-seva-blog" element={<NityaSevaBlog />} />
+            <Route
+              path="/ekadashi-importance"
+              element={<EkadashiImportance />}
+            />
+            <Route
+              path="/sri-jagannath-rath-yatra"
+              element={<SriJagannathRathYatra />}
+            />
+            <Route
+              path="/sri-krishna-janmashtami"
+              element={<SriKrishnaJanmashtami />}
+            />
 
+            <Route path="/kirtan-booking" element={<KirtanBookingPage />} />
+            <Route path="/yagna-booking" element={<BookYagna />} />
+            <Route path="/festival" element={<Fastival />} />
+            <Route path="/donation-form/:slug" element={<FormPage />} />
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/HowToReach" element={<HowToReach />} />
+            <Route path="/QuickDonate" element={<QuickDonate />} />
 
-          <Route path="/blogs" element={<Blogs />} />
-          <Route path="/significance-of-narasimha" element={<SignificanceOfNarasimha />} />
-          <Route path="/nitya-seva-blog" element={<NityaSevaBlog />} />
-          <Route path="/ekadashi-importance" element={<EkadashiImportance />} />
-          <Route path="/sri-jagannath-rath-yatra" element={<SriJagannathRathYatra />} />
-          <Route path="/sri-krishna-janmashtami" element={<SriKrishnaJanmashtami />} />
+            {/*Temp Route */}
+            <Route path="/donation-temp" element={<DonationTemp />} />
+            <Route path="/gita4You" element={<Gita4YouRegistration />} />
+            <Route path="/anniversary" element={<AnvIskcon />} />
+            <Route path="/GauraPurnima" element={<GauraPurnima />} />
 
+            <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
+            <Route path="/JointheFamily" element={<JointheFamily />} />
+            <Route path="/RamNavami" element={<RamNavami />} />
+            <Route path="/ChandanYatra" element={<ChandanYatra />} />
+            <Route path="/NarasimhaChaturdashi" element={<Narasimha />} />
+            <Route path="/rathyatra" element={<RathYatra />} />
+            <Route path="/rathyatraDonationPage" element={<RathYatraPage />} />
+            <Route path="/Walkathon2025" element={<RathYatraWalkathon />} />
+            <Route path="/janmashtami2025" element={<Janmashtami2025 />} />
+            <Route path="/contactUs" element={<ContactUs />} />
 
-
-
-          <Route path="/kirtan-booking" element={<KirtanBookingPage />} />
-          <Route path="/yagna-booking" element={<BookYagna />} />
-          <Route path="/festival" element={<Fastival />} />
-          <Route path="/donation-form/:slug" element={<FormPage />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route path="/HowToReach" element={<HowToReach />} />
-          <Route path="/QuickDonate" element={<QuickDonate />} />
-
-          {/*Temp Route */}
-          <Route path="/donation-temp" element={<DonationTemp />} />
-          <Route path="/gita4You" element={<Gita4YouRegistration />} />
-          <Route path="/anniversary" element={<AnvIskcon />} />
-          <Route path="/GauraPurnima" element={<GauraPurnima />} />
-
-          <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
-          <Route path="/JointheFamily" element={<JointheFamily />} />
-          <Route path="/RamNavami" element={<RamNavami />} />
-          <Route path="/ChandanYatra" element={<ChandanYatra />} />
-          <Route path="/NarasimhaChaturdashi" element={<Narasimha />} />
-          <Route path="/rathyatra" element={<RathYatra />} />
-          <Route path="/rathyatraDonationPage" element={<RathYatraPage />} />
-          <Route path="/Walkathon2025" element={<RathYatraWalkathon />} />
-          <Route path="/janmashtami2025" element={<Janmashtami2025 />} />
-          <Route path="/contactUs" element={<ContactUs />} />
-
-
-
-
-          <Route path="/StepsToBhakti" element={<StepsToBhakti />} />
-          <Route path="/HD-Photos-Videos" element={<Gallery />} />
-          {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}
-        </Routes>
-        {/* <VisiterCounter/> */}
-        <WhatsAppScroll />
-        <BottomNavigation/>
-      </div>
-    </Router>
+            <Route path="/StepsToBhakti" element={<StepsToBhakti />} />
+            <Route path="/HD-Photos-Videos" element={<Gallery />} />
+            {/* <Route path="/DonationForm/:id" element={<DonationForm />} /> */}
+          </Routes>
+          {/* <VisiterCounter/> */}
+          <WhatsAppScroll />
+          <BottomNavigation />
+        </div>
+      </Router>
+    </HelmetProvider>
   </React.StrictMode>
 );

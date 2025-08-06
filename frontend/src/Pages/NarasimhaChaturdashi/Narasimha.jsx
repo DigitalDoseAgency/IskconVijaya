@@ -10,7 +10,7 @@ import img2 from "./assets/img2.jpg";
 import img3 from "./assets/MahaKirtan.jpg";
 import img4 from "./assets/kathaimg3.jpg";
 import img5 from "./assets/img4.jpg";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
 

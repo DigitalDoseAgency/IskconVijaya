@@ -12,7 +12,7 @@ import img4 from "./assets/mahaannadan.webp";
 import img5 from "./assets/mahaaarti.webp";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function RamNavami() {
   useEffect(() => {

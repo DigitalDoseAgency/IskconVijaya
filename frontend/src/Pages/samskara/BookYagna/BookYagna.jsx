@@ -16,7 +16,7 @@ import "./bookyagna.css";
 import { useEffect, useState } from "react";
 import { RiArrowLeftWideLine, RiArrowRightWideLine } from "react-icons/ri";
 import BookAYagnaForm from "../../Home/Components/formsection/BookAYagnaForm";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const BookYagna = () => {
   const [selectedDate, setSelectedDate] = useState("");

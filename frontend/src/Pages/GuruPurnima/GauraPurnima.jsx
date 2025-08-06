@@ -11,7 +11,7 @@ import Kirtan from "./assets/Kirtan.webp";
 import mahaabhishek from "./assets/Mahaabhishekam.webp";
 import axios from "axios";
 import "./GuruPurnima.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const GauraPurnima = () => {
   useEffect(() => {

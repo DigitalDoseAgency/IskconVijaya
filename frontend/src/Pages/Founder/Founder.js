@@ -7,7 +7,7 @@ import MainBanner from "./components/MainBanner/MainBanner";
 // import img from "./assets/images/img.webp";
 import img from "./assets/images/footer_img2.jpeg";
 import Banner from "./components/Banner/Banner";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const Founder = () => {
   useEffect(() => {

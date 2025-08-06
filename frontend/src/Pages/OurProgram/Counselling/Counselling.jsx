@@ -5,7 +5,7 @@ import Footer from "../../../Components/Footer/Footer";
 import swamiphoto from "./assets/swamiphoto.webp";
 // import bgImg from "./assets/bgImg.webp";
 // import background from "./assets/background1.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function Counselling() {
   const [formData, setFormData] = useState({

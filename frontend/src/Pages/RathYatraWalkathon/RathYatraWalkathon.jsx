@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import rathYatraBanner from "./assets/WEB POSTER.png";
 import img1 from "./assets/img1.jpeg";
 import img2 from "./assets/img2.jpeg";

@@ -5,7 +5,7 @@ import NityaSeva from "./assets/Nitya Seva.png";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
 import "./nityaSevaBlog.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const NityaSevaBlog = () => {
   return (

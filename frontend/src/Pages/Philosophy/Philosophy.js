@@ -7,7 +7,7 @@ import MainBanner from "./components/MainBanner/MainBanner";
 import img from "./assets/images/img.webp";
 import img1 from "./assets/images/img1.webp";
 import Banner from "./components/Banner/Banner";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const Philosophy = () => {
   useEffect(() => {

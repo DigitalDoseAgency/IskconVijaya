@@ -6,7 +6,7 @@ import Footer from "../../Components/Footer/Footer";
 import MainBanner from "./components/MainBanner/MainBanner";
 import img from "./assets/images/img.webp";
 import Banner from "./components/Banner/Banner";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const MoreAbout = () => {
   useEffect(() => {

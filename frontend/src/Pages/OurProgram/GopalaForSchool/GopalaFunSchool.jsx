@@ -4,7 +4,7 @@ import Footer from "../../../Components/Footer/Footer";
 import Header from "../../../Components/Header/Header";
 import grpImg from "./assets/Group 1707480031 (1).webp";
 import Diya from "./assets/Vector (10).webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 import "./styles.css";
 

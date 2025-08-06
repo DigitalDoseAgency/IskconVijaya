@@ -6,7 +6,7 @@ import bg from "./assets/bg.webp";
 import paths from "./course.js";
 import "./course.css";
 import { useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function Courses() {
   const navigate = useNavigate();

@@ -15,7 +15,7 @@ import marigoldImg from "./assets/marigold.webp";
 import whiteFlowerImg from "./assets/whiteFlower.webp";
 import lilyImg from "./assets/lily.webp";
 import axios from "axios";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import "./anniversary.css";
 const AnvIskcon = () => {
   useEffect(() => {

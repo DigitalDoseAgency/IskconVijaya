@@ -5,7 +5,7 @@ import Page3 from "./page3/page3";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import bgImg from "./img/background.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 const BhaktiShashtri = () => {
   // form data Storing
   const [formData, setFormData] = useState({

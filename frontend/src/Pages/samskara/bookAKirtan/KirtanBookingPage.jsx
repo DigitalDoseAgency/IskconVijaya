@@ -14,7 +14,7 @@ import bg4 from "./assets/bg4.webp";
 import dhol from "./assets/dhol.webp";
 import { RiArrowLeftWideLine, RiArrowRightWideLine } from "react-icons/ri";
 import BookKirtanForm from "../../Home/Components/formsection/BookKirtanForm";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import "./bookAKirtan.css";
 
 const KirtanBookingPage = () => {

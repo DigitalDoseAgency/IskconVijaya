@@ -5,7 +5,7 @@ import Footer from "../../../Components/Footer/Footer";
 import Page1 from "./page1/page1";
 import Page3 from "./page3/page3";
 // import bgImg from "./assets/background.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function BhaktiVriksha() {
   // form data Storing

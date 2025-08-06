@@ -6,7 +6,7 @@ import dummy1 from "../SignificanceOfNarasimha/assets/dummy1.jpg";
 import Ekadashi from "../assets/0bfb8607a675c43c16a216e05b7377e0.webp";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const EkadashiImportance = () => {
   useEffect(() => {

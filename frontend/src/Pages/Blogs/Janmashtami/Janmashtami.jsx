@@ -4,7 +4,7 @@ import Header from "../../../Components/Header/Header";
 import SriKrishnaJanmashtami from "../assets/Sri_Krishna_Janmashtami.webp";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const Janmashtami = () => {
   useEffect(() => {

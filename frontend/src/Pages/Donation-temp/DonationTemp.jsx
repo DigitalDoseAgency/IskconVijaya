@@ -15,7 +15,7 @@ import RamNavami from "./assets/SitaRama.webp";
 import ChandanYatra from "./assets/ChandanYatraBG.webp";
 import Narasimha from "./assets/NARASHIMA.jpg";
 
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 
 function DonationTemp() {
