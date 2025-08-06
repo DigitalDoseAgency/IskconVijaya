@@ -8,7 +8,7 @@ import spirit2 from "./assets/spirit2.webp";
 import spirit3 from "./assets/sprit-2.webp";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function Gita4YouRegistration() {
   useEffect(() => {

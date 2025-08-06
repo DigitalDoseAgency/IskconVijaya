@@ -7,7 +7,7 @@ import boxes from "./boxes.js";
 import line from "./assets/line.webp";
 import { Link } from "react-router-dom";
 import { slugify } from "../utils/slugify.js";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function Fastival() {
   return (

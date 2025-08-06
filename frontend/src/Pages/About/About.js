@@ -7,7 +7,7 @@ import MainBanner from "./components/MainBanner/MainBanner";
 import NewImg2 from "./assets/images/NewImg2.jpeg";
 import Banner from "./components/Banner/Banner";
 import List from "./components/List/List";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const About = () => {
   useEffect(() => {

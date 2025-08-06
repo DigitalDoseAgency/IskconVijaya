@@ -13,7 +13,7 @@ import lamp from "./assets/Vector.png";
 import floral from "./assets/floral.webp";
 import floralleft from "./assets/floralleft.webp";
 import "./style.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const CorporateProgram2 = () => {
   return (

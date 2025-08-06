@@ -6,7 +6,7 @@ import { IoMdCall } from "react-icons/io";
 import banner from "./assets/socialWorkdummy.webp";
 
 import diya from "./assets/Vector (10).webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import "./SocialWork.css";
 
 function SocialWork() {

@@ -7,7 +7,7 @@ import thirdbg from "./assets/bg3.webp";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
 import SevasPage from "./fix";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const VaikuntaEkadashi = () => {
   useEffect(() => {

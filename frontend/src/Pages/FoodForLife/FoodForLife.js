@@ -6,7 +6,7 @@ import Banner from "./assets/images/foodForLifeNew.jpg";
 import FoodSlider from "./Components/FoodSlider/FoodSlider";
 import axios from "axios";
 import "./FoodForLife.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import barcode1 from "./assets/images/barcode1.webp";
 import barcode2 from "./assets/images/barcode2.webp";
 

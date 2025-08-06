@@ -30,7 +30,7 @@ import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
 import StepsToBhakti from "./Components/formsection/StepsToBhakti";
 import { Popup } from "react-leaflet";
 
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
 import Indicator from "../../Components/Indicator/Indicator";
 

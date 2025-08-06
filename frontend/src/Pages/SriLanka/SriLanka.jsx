@@ -21,7 +21,7 @@ import comfort3 from "./assets/image/comfor_care_3.webp";
 import comfort4 from "./assets/image/comfor_care_4.webp";
 import styles from "./SriLanka.module.css";
 import Phone from "./assets/image/phone.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const SriLanka = () => {
   useEffect(() => {

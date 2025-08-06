@@ -6,7 +6,7 @@ import axios from "axios";
 import barcode1 from "./assets/barcode1.webp";
 import barcode2 from "./assets/barcode2.webp";
 import NewBanner from "./NewBanner.jpg";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 // import BannerImgDesk from "./assets/NARASHIMA.jpg";
 import puriComes from "./assets/images/puriComes.webp";
 // import img2 from "./assets/images/festival2.png";

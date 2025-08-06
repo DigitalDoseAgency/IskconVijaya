@@ -6,7 +6,7 @@ import Header from "../../../Components/Header/Header";
 // import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
 import gitaImg from "./assets/gita.webp";
 import vishnuImg from "./assets/vishnu.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function GitaForYou() {
   useEffect(() => {

@@ -6,7 +6,7 @@ import NityaSeva from "../assets/0O4A6439.webp";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
 import "./nityaSevaBlog.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const NityaSevaBlog = () => {
   useEffect(() => {

@@ -5,7 +5,7 @@ import Header from "../../../Components/Header/Header";
 import Krishna from "./assets/krishna.webp";
 // import background from "./assets/background.webp";
 // import headingImg from "./assets/firstThreeCombinedDesktopBg.webp";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import "./styles.css";
 
 function YouthSeminar() {

@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import bannerImg from "./assets/bgImage.webp"; // Adjust the import path
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 import "./stepstoBhakti.css"; // Import your CSS file
 

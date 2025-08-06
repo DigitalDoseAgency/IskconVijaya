@@ -5,7 +5,7 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import MainBanner from "./components/MainBanner/MainBanner";
 import List from "./components/List/List";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const Mission = () => {
   useEffect(() => {

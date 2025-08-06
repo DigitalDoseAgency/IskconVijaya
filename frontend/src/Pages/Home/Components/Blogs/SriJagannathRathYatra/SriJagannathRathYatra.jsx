@@ -5,7 +5,7 @@ import dummy1 from "../SignificanceOfNarasimha/assets/dummy1.jpg";
 import Radhayatra from "./assets/Radhayatra.png";
 import Footer from "../../../Components/Footer/Footer";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const SriJagannathRathYatra = () => {
   return (

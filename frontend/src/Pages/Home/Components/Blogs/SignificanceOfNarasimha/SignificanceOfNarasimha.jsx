@@ -5,7 +5,7 @@ import dummy1 from "./assets/dummy1.jpg";
 import NarasimhaChaturdhashi from "./assets/Narasimha Chaturdhashi.png";
 import RecentBlogs from "../RecentBlogs/RecentBlogs";
 import "./significance.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const SignificanceOfNarasimha = () => {
   return (

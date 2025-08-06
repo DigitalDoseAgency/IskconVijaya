@@ -11,7 +11,7 @@ import barcode2 from "./assets/images/barcode2.webp";
 // import becomeNityaSevakCard from "./assets/images/becomeNityaSevakCard.webp";
 import NityaSevaCard from "./components/NityaSevakCard/NityaSevacard";
 import "./NityaSeva.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const NityaSeva = () => {
   useEffect(() => {
