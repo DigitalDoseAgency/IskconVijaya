@@ -6,6 +6,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 // import NarasimhaChaturdhashi from "./SignificanceOfNarasimha/assets/Narasimha Chaturdhashi.png";
+import Janmasthami from "../../../Blogs/assets/Sri_Krishna_Janmashtami.webp";
 import NarasimhaChaturdhashi from "./assets/436265320_852c713bf8_c.webp";
 
 // import NityaSeva from "./NityaSevaBlog/assets/Nitya Seva.png";
@@ -20,6 +21,13 @@ import ArrowRight from "./ArrowRight.svg";
 import ArrowLeft from "./ArrowLeft.svg";
 
 const blogsData = [
+  {
+    img: Janmasthami,
+    title: "Sri Krishna Janmashtami",
+    desc: "On August 16, 2025, the city of Vijayawada will witness an extraordinary spiritual celebration – the ...",
+    link: "/sri-krishna-janmashtami",
+    alt: "Glories of Narasimha Chaturdashi "
+  },
   {
     img: NarasimhaChaturdhashi,
     title: "Significance of Narasimha Chaturdashi",
