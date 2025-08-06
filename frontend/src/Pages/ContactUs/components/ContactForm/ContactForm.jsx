@@ -5,6 +5,7 @@ import pin from './assets/pin.svg';
 import phone from './assets/phone.svg';
 import whatsapp from './assets/whatsapp.svg';
 import mail from './assets/mail.svg';
+import { useNavigate } from "react-router-dom";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -17,6 +18,10 @@ const ContactForm = () => {
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [termsError, setTermsError] = useState(false);
+  const navigate = useNavigate()
+
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -24,6 +29,11 @@ const ContactForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!acceptedTerms) {
+      setTermsError(true);
+      return;
+    }
     setLoading(true);
     setSuccess(false);
 
@@ -174,6 +184,25 @@ const ContactForm = () => {
               onChange={handleChange}
               required
             />
+
+            <div className={style["contactForm-terms"]}>
+              <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.9rem", color: "white" }}>
+                <input
+                  style={{ cursor: "pointer" }}
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={() => {
+                    setAcceptedTerms(!acceptedTerms);
+                    setTermsError(false);
+                  }}
+                />
+
+                <span >
+                  I accept all the <span onClick={() => navigate('/policies-usage/term--conditions')} style={{color: "yellow", cursor: "pointer"}}>terms and conditions</span> and <span onClick={() => navigate('/policies-usage/term--conditions')}  style={{color: "yellow" , cursor: "pointer"}}>privacy policy</span>.
+                </span>
+              </label>
+              {termsError && <p style={{ color: "yellow", fontSize: "0.8rem" }}>You must accept the terms and conditions to submit.</p>}
+            </div>
 
             <button className={style["contactForm-button"]} type="submit">
               SUBMIT

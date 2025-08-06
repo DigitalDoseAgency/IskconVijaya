@@ -94,6 +94,7 @@
   border-radius: 4px;
   resize: none;
   font-size: 16px;
+  color: black;
   margin-bottom: 15px;
 }
 
@@ -205,4 +206,9 @@
   .contactForm-logo {
     width: 150px;
   }
+}
+
+
+.contactForm-terms {
+  margin-bottom: 1rem;
 }

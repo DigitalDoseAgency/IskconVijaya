@@ -29,7 +29,7 @@ const PrivacyPolicyOfBook = () => {
           Controllers of Personal Information
         </h2>
         <p className="text-start font-['Roboto'] text-black text-lg">
-          Any personal information provided to or gathered by ISKCON vijayawada 
+          Any personal information provided to or gathered by ISKCON vijayawada
           in accordance with this Privacy Policy will be stored and controlled
           by ISKCON vijayawada .
         </p>
@@ -129,6 +129,30 @@ const PrivacyPolicyOfBook = () => {
           this Privacy Policy.
         </p>
 
+
+
+
+        <h2 className="text-2xl font-bold text-[#c61d21]">
+          Updates:
+        </h2>
+        <ol className="list-decimal font-['Roboto'] ">
+          <li className="text-lg [&::marker]:text-2xl [&::marker]:text-[#c61d21]">
+            Your usernames, passwords, email addresses and other security-related information used by you in relation to our Services.
+          </li>
+          <li className="text-lg [&::marker]:text-2xl [&::marker]:text-[#c61d21]">
+            Send confirmations either via SMS or Whatsapp or any other messaging service.
+          </li>
+          <li className="text-lg [&::marker]:text-2xl [&::marker]:text-[#c61d21]">
+            We send promotional messages to our customers.
+          </li>
+          <li className="text-lg [&::marker]:text-2xl [&::marker]:text-[#c61d21]">
+            Send verification message(s) & Promotional messages or email(s).
+          </li>
+        </ol>
+
+
+
+
         <h2 className="text-2xl font-bold text-[#c61d21]">
           What about cookies?
         </h2>
@@ -155,7 +179,7 @@ const PrivacyPolicyOfBook = () => {
         </h2>
         <p className="text-start font-['Roboto'] text-black text-lg">
           Information about our users is an important part of our business and
-          we are not in the business of selling it to others. ISKCON vijayawada 
+          we are not in the business of selling it to others. ISKCON vijayawada
           shares user information only as described under this Privacy Policy
           and with the parent company / affiliates / subsidiaries/associates of
           ISKCON vijayawada  and that are either subject to this Privacy Policy
@@ -279,6 +303,7 @@ const PrivacyPolicyOfBook = () => {
           in the past without the consent of affected users.
         </p>
       </div>
+
     </div>
   );
 };
