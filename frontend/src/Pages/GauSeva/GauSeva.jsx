@@ -80,6 +80,20 @@ const GauSeva = () => {
         />
         {/* Canonical URL */}
         <link rel="canonical" href="https://www.iskconvijayawada.org/GauSeva" />
+
+        {/* Google Tag (gtag.js) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=AW-11357231098"
+        ></script>
+        <script>
+          {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-11357231098');
+    `}
+        </script>
       </Helmet>
 
       <Header />
