@@ -37,6 +37,12 @@ const ImageSlider = () => {
     //   img: Krishna,
     //   // link: "/rathyatra",
     // },
+
+    {
+      img: janmashami,
+      link: "/janmashtami2025",
+      alt: "Krishna Janmastami 2025"
+    },
     {
       img: banner,
       link: "/GauSeva",
@@ -46,11 +52,6 @@ const ImageSlider = () => {
       img: Ffl,
       link: "/food-for-life",
       alt: "food for life"
-    },
-    {
-      img: janmashami,
-      link: "/janmashtami2025",
-      alt: "Krishna Janmastami 2025"
     },
 
     // {
