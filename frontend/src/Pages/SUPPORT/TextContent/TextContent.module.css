@@ -1,0 +1,50 @@
+.TextContent {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 20px;
+}
+
+.mainHeading {
+  color: #c61d21;
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: "Playfair Display", serif;
+}
+
+.FHheading {
+  color: #c61d21;
+  font-size: 2.2rem;
+  font-weight: 700;
+  padding-bottom: 1.5%;
+  font-family: "Playfair Display", serif;
+}
+.patagContent {
+  color: rgb(102, 100, 100);
+  padding: 0 10%;
+  text-align: start;
+  font-family: "Poppins" sans-serif;
+}
+
+@media (max-width: 786px) {
+  .mainHeading {
+    color: #c61d21;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .FHheading {
+    color: #c61d21;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding-bottom: 5%;
+  }
+  .patagContent {
+    color: rgb(102, 100, 100);
+    padding: 3% 3%;
+    text-align: start;
+    font-size: 1.1rem;
+  }
+}

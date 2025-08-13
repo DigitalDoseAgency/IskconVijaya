@@ -1,0 +1,156 @@
+.daanSection {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 2%;
+  /* flex-direction: column; */
+}
+
+.cardContainer {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  width: 450px;
+  height: 450px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #f5b301;
+}
+
+.card h2 {
+  /* base */
+  display: inline-block;
+  margin: 0.4rem auto 0.8rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: "Playfair Display", serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff; /* white text on gradient */
+  position: relative;
+  border-radius: 999px; /* pill shape */
+  isolation: isolate; /* lets ::before sit behind without leaking */
+  clip-path: polygon(
+    10% 0,
+    90% 0,
+    100% 50%,
+    90% 100%,
+    10% 100%,
+    0 50%
+  ); /* angled ends */
+}
+
+/* gradient pill behind the text */
+.card h2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c61d21 0%, #f5b301 100%);
+  /* box-shadow:
+    0 10px 24px rgba(245, 179, 1, 0.28),
+    0 4px 10px rgba(198, 29, 33, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18); */
+  z-index: -1;
+}
+
+/* shiny sweep highlight (moves on hover) */
+.card h2::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 40%;
+  height: 100%;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.9;
+  filter: blur(0.5px);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card h2:hover::after {
+  transform: translateX(260%) skewX(-20deg);
+}
+
+.card h3 {
+  font-size: 1rem;
+  color: #c61d21;
+  font-weight: 600;
+  text-align: center;
+}
+
+.card p {
+  flex-grow: 1;
+  font-size: 1rem;
+  font-family: "Poppins" sans-serif;
+  text-align: start;
+  color: rgb(102, 100, 100);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.formHeading h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: "Playfair Display", serif;
+  color: #c61d21;
+  text-align: center;
+}
+.formHeading p {
+  font-size: 1.2rem;
+  font-family: "Poppins" sans-serif;
+  text-align: center;
+  color: rgb(71, 68, 68);
+}
+
+/* Mobile Scrollable Carousel */
+@media (max-width: 768px) {
+  .cardContainer {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin-left: 2%;
+  }
+
+  .card {
+    flex: 0 0 auto;
+    width: 350px;
+    scroll-snap-align: start;
+  }
+
+  .cardContainer::-webkit-scrollbar {
+    display: none;
+  }
+  .formHeading p {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+  .formHeading h2 {
+    margin-top: 7%;
+    font-size: 1.2rem;
+  }
+}

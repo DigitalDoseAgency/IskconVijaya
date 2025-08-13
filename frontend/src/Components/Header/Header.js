@@ -445,6 +445,17 @@ const Header = () => {
                 </li>
               </NavLink>
 
+
+              <NavLink
+                to="/supportIskconVijayawada"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">Support Iskcon Vijayawada</span>
+                </li>
+              </NavLink>
+
             </ul>
 
 
@@ -854,6 +865,16 @@ const Header = () => {
               >
                 <li>
                   <span className="dropdown-item">Janmashtami</span>
+                </li>
+              </NavLink>
+
+              <NavLink
+                to="/supportIskconVijayawada"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">Support Iskcon Vijayawada</span>
                 </li>
               </NavLink>
 
