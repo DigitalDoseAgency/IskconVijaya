@@ -4,24 +4,9 @@ import style from './JForm.module.css'
 
 const DonationForm = () => {
 
-
   const [formData, setFormData] = useState({
-    annadaanSeva: false,
-    donneSeva: false,
-
-    selectedAnnadaanAmount: null,
-    customAnnadaanAmount: "",
-
-    selectedDonneCupAmount: null,
-    customDonneCupAmount: "",
-
-    vastraAlankarSeva: false,
-    chappanBhogSeva: false,
-    pushpaMalaSeva: false,
-    yejnaSeva: false,
-    pushpanjaliSeva: false,
-    // mandirAlnkarnaSeva: false,
-    donateByWish: false,
+    selectedDonationAmount: null,
+    customDonationAmount: "",
 
     sevaDate: "",
     honoureeName: "",
@@ -33,24 +18,6 @@ const DonationForm = () => {
     receive80G: false,
     panNumber: "",
     receiveMahaPrasadam: false,
-
-    selectedAnnadaanAmount: false,
-    selectedvastraAlankarAmount: false,
-    selectedChappanBhogAmount: false,
-    selectedPushpaMalaAmount: false,
-    selectedYejnaAmount: false,
-    selectedPushpanjaliSevaAmount: false,
-    // selectedMandirAlnkarnaAmount: false,
-    selectedDonationAmount: null,
-
-    customAnnadaanAmount: "",
-    customvastraAlankarAmount: "",
-    customChappanBhogAmount: "",
-    customPushpaMalaAmount: "",
-    customYejnaAmount: "",
-    customPushpanjaliSevaAmount: "",
-    // customMandirAlnkarnaAmount: "",
-    customDonationAmount: "",
 
     mahaPrasadamDetails: {
       doorNumber: "",
@@ -77,20 +44,9 @@ const DonationForm = () => {
         [name]: type === "checkbox" ? checked : value,
       };
 
-      if (name === "customAnnadaanAmount" && value) {
-        updatedData.selectedAnnadaanAmount = parseFloat(value);
-      } else if (name === "customvastraAlankarAmount" && value) {
-        updatedData.selectedvastraAlankarAmount = parseFloat(value);
-      } else if (name === "customChappanBhogAmount" && value) {
-        updatedData.selectedChappanBhogAmount = parseFloat(value);
-      } else if (name === "customPushpaMalaAmount" && value) {
-        updatedData.selectedPushpaMalaAmount = parseFloat(value);
-      } else if (name === "customYejnaAmount" && value) {
-        updatedData.selectedYejnaAmount = parseFloat(value);
-      } else if (name === "customPushpanjaliSevaAmount" && value) {
-        updatedData.selectedPushpanjaliSevaAmount = parseFloat(value);
-      } else if (name === "customDonationAmount" && value) {
-        updatedData.selectedDonationAmount = parseFloat(value);
+      if (name === "customDonationAmount" && value) {
+        const num = parseFloat(value);
+        updatedData.selectedDonationAmount = isNaN(num) ? null : num;
       }
 
       return updatedData;
@@ -106,78 +62,14 @@ const DonationForm = () => {
     setShowMahaPrasadamDetails(e.target.checked);
     handleInputChange(e);
   };
-  const handleAmountSelect = (section, amount) => {
-    setFormData((prevData) => {
-      switch (section) {
-        case "annadaan":
-          return {
-            ...prevData,
-            selectedAnnadaanAmount:
-              prevData.selectedAnnadaanAmount === amount ? null : amount,
-            customAnnadaanAmount: "",
-            selectedFullPlateAmount: null,
-            customFullPlateAmount: "",
-            selectedDonneCupAmount: null,
-            customDonneCupAmount: "",
-          };
-        case "fullPlate":
-          return {
-            ...prevData,
-            selectedFullPlateAmount:
-              prevData.selectedFullPlateAmount === amount ? null : amount,
-            customFullPlateAmount: "",
-            selectedAnnadaanAmount: null,
-            customAnnadaanAmount: "",
-          };
-        case "donneCup":
-          return {
-            ...prevData,
-            selectedDonneCupAmount:
-              prevData.selectedDonneCupAmount === amount ? null : amount,
-            customDonneCupAmount: "",
-            selectedAnnadaanAmount: null,
-            customAnnadaanAmount: "",
-          };
-        case "vastraAlankar":
-          return {
-            ...prevData,
-            selectedvastraAlankarAmount:
-              prevData.selectedvastraAlankarAmount === amount ? null : amount,
-            customvastraAlankarAmount: "",
-          };
-        case "chappanBhog":
-          return {
-            ...prevData,
-            selectedChappanBhogAmount:
-              prevData.selectedChappanBhogAmount === amount ? null : amount,
-            customChappanBhogAmount: "",
-          };
-        case "pushpaMala":
-          return {
-            ...prevData,
-            selectedPushpaMalaAmount:
-              prevData.selectedPushpaMalaAmount === amount ? null : amount,
-            customPushpaMalaAmount: "",
-          };
-        case "yejna":
-          return {
-            ...prevData,
-            selectedYejnaAmount:
-              prevData.selectedYejnaAmount === amount ? null : amount,
-            customYejnaAmount: "",
-          };
-        case "pushpanjaliSeva":
-          return {
-            ...prevData,
-            selectedPushpanjaliSevaAmount:
-              prevData.selectedPushpanjaliSevaAmount === amount ? null : amount,
-            customPushpanjaliSevaAmount: "",
-          };
 
-        default:
-          return prevData;
-      }
-    });
+  const handleAmountSelect = (amount) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      selectedDonationAmount:
+        prevData.selectedDonationAmount === amount ? null : amount,
+      customDonationAmount: "",
+    }));
   };
 
   const validateForm = () => {
@@ -190,59 +82,21 @@ const DonationForm = () => {
     if (formData.receive80G && !formData.panNumber)
       newErrors.panNumber = "PAN number is required for 80G certificate";
 
+    // Require at least one donation amount
+    if (!formData.selectedDonationAmount && !formData.customDonationAmount) {
+      newErrors.donationAmount =
+        "Please select a donation amount or enter your own";
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const getTotalAmount = () => {
-    const annadaanAmount =
-      formData.selectedAnnadaanAmount ||
-      parseFloat(formData.customAnnadaanAmount) ||
-      0;
-    const fullPlateAmount =
-      formData.selectedFullPlateAmount ||
-      parseFloat(formData.customFullPlateAmount) ||
-      0;
-    const donneCupAmount =
-      formData.selectedDonneCupAmount ||
-      parseFloat(formData.customDonneCupAmount) ||
-      0;
-    const vastraAlankarAmount =
-      formData.selectedvastraAlankarAmount ||
-      parseFloat(formData.customvastraAlankarAmount) ||
-      0;
-    const chappanBhogAmount =
-      formData.selectedChappanBhogAmount ||
-      parseFloat(formData.customChappanBhogAmount) ||
-      0;
-    const pushpaMalaAmount =
-      formData.selectedPushpaMalaAmount ||
-      parseFloat(formData.customPushpaMalaAmount) ||
-      0;
-    const yejnaAmount =
-      formData.selectedYejnaAmount ||
-      parseFloat(formData.customYejnaAmount) ||
-      0;
-    const PushpanjaliSevaAmount =
-      formData.selectedPushpanjaliSevaAmount ||
-      parseFloat(formData.customPushpanjaliSevaAmount) ||
-      0;
-
-    const donationByWishAmount =
+    return (
       formData.selectedDonationAmount ||
       parseFloat(formData.customDonationAmount) ||
-      0;
-
-    return (
-      annadaanAmount +
-      fullPlateAmount +
-      donneCupAmount +
-      vastraAlankarAmount +
-      chappanBhogAmount +
-      pushpaMalaAmount +
-      yejnaAmount +
-      PushpanjaliSevaAmount +
-      donationByWishAmount
+      0
     );
   };
 
@@ -337,67 +191,27 @@ const DonationForm = () => {
   const storeFormData = async (paymentStatus) => {
     const totalDonationAmount = getTotalAmount();
 
-    // Prepare data in the format expected by your Apps Script
+    // Detect donation type
+    const donationType = formData.customDonationAmount
+      ? "Custom"
+      : formData.selectedDonationAmount
+        ? "Preset"
+        : "None";
+
     const formDataToSend = new URLSearchParams();
 
-    // Add all fields to the form data
     formDataToSend.append("paymentStatus", paymentStatus);
-
-    formDataToSend.append("annadaanSeva", formData.annadaanSeva ? "Yes" : "No");
     formDataToSend.append(
-      "fullPlateAmount",
-      formData.selectedFullPlateAmount || formData.customFullPlateAmount || 0
+      "selectedDonationAmount",
+      formData.selectedDonationAmount || ""
     );
     formDataToSend.append(
-      "donneCupAmount",
-      formData.selectedDonneCupAmount || formData.customDonneCupAmount || 0
+      "customDonationAmount",
+      formData.customDonationAmount || ""
     );
-    formDataToSend.append(
-      "vastraAlankarSeva",
-      formData.vastraAlankarSeva ? "Yes" : "No"
-    );
-    formDataToSend.append(
-      "vastraAlankarAmount",
-      formData.selectedvastraAlankarAmount ||
-      formData.customvastraAlankarAmount ||
-      0
-    );
-    formDataToSend.append(
-      "chappanBhogSeva",
-      formData.chappanBhogSeva ? "Yes" : "No"
-    );
-    formDataToSend.append(
-      "chappanBhogAmount",
-      formData.selectedChappanBhogAmount ||
-      formData.customChappanBhogAmount ||
-      0
-    );
-    formDataToSend.append(
-      "pushpaMalaSeva",
-      formData.pushpaMalaSeva ? "Yes" : "No"
-    );
-    formDataToSend.append(
-      "AbhishekaSeva",
-      formData.selectedPushpaMalaAmount || formData.customPushpaMalaAmount || 0
-    );
-    formDataToSend.append("yejnaSeva", formData.yejnaSeva ? "Yes" : "No");
-    formDataToSend.append(
-      "GausevaAmount",
-      formData.selectedYejnaAmount || formData.customYejnaAmount || 0
-    );
-    formDataToSend.append("pushpanjaliSeva", formData.pushpanjaliSeva ? "Yes" : "No");
-    formDataToSend.append(
-      "PushpanjaliSevaAmount",
-      formData.selectedPushpanjaliSevaAmount || formData.customPushpanjaliSevaAmount || 0
-    );
-
-    formDataToSend.append("donateByWish", formData.donateByWish ? "Yes" : "No");
-    formDataToSend.append(
-      "donationByWishAmount",
-      formData.selectedDonationAmount || formData.customDonationAmount || 0
-    );
-
+    formDataToSend.append("donationType", donationType);
     formDataToSend.append("totalDonationAmount", totalDonationAmount);
+
     formDataToSend.append("sevaDate", formData.sevaDate || "");
     formDataToSend.append("honoureeName", formData.honoureeName || "");
     formDataToSend.append("relationship", formData.relationship || "");
@@ -440,7 +254,7 @@ const DonationForm = () => {
 
     try {
       const response = await fetch(
-        "https://script.google.com/macros/s/AKfycbwC1GYzmhRiDqg_6ftg4gEK_eKS0xyICnZvn-juqZqe4RNmKW6iIMoK3akgNymcLKhh/exec",
+        "https://script.google.com/macros/s/AKfycbxvW5u4H5U2M7iPVL0JJkGwZQ7Vup3jOnDlwm4vRiUuXkrqyFiiw2h34pgADXGoP22cdQ/exec",
         {
           method: "POST",
           headers: {
@@ -475,330 +289,58 @@ const DonationForm = () => {
             </h2>
 
             <div className="innerForm sevaContainer">
-              <div>
-                {/* ANNA DAAN SEVA */}
-                <label className="block">
-                  <input
-                    type="checkbox"
-                    name="annadaanSeva"
-                    checked={formData.annadaanSeva}
-                    onChange={handleInputChange}
-                    style={{ accentColor: "blue" }}
-                  />
-                  ANNDAAN SEVA
+              {/* Donation Amount Selection */}
+              <div className=" p-3 rounded-md ">
+                <label className="block text-black mb-2 font-semibold">
+                  I would like to support:
                 </label>
-
-                {formData.annadaanSeva && (
-                  <div className="grid grid-cols-2 gap-2 mt-0 ml-4">
-                    {[
-                      { text: "1000 plates ₹ 60,000/-", amount: 60000 },
-                      { text: "500 plates ₹ 30,000/-", amount: 30000 },
-                      { text: "250 plates ₹ 15,000/-", amount: 15000 },
-                      { text: "100 plates ₹ 6,000/-", amount: 6000 },
-                      { text: "50 plates ₹ 3,000/-", amount: 3000 },
-                    ].map((item) => (
+                <div className="grid grid-cols-2 gap-3">
+                  {[30000, 60000, 150000, 300000 , 900000].map((amount) => {
+                    const isSelected = formData.selectedDonationAmount === amount;
+                    return (
                       <button
-                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
+                        key={amount}
                         type="button"
-                        key={`annadaan-${item.amount}`}
-                        onClick={() => handleAmountSelect("fullPlate", item.amount)}
-                        style={{
-                          backgroundColor:
-                            formData.selectedFullPlateAmount === item.amount
-                              ? "#fac785"
-                              : "",
-                        }}
+                        className={`rounded-xl py-3 font-semibold transition 
+            ${isSelected
+                            ? "bg-[#d62828] text-white border-2 border-white"
+                            : "bg-[#f8e7d0] text-gray-700 border-2 border-transparent"
+                          }`}
+                        onClick={() => handleAmountSelect(amount)}
                       >
-                        {item.text}
+                        ₹{amount.toLocaleString()}/-
                       </button>
-                    ))}
-                    <input
-                      type="number"
-                      name="customFullPlateAmount"
-                      placeholder="₹ Donate as you wish"
-                      value={formData.customFullPlateAmount || ""}
-                      onChange={handleInputChange}
-                      className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                    />
-                  </div>
-                )}
-
-                {/* DONNE/CUP SEVA */}
-                <label className="block mt-3">
-                  <input
-                    type="checkbox"
-                    name="donneSeva"
-                    checked={formData.donneSeva}
-                    onChange={handleInputChange}
-                    style={{ accentColor: "blue" }}
-                  />
-                  DONNE/CUP PRASADAM SEVA
-                </label>
-
-                {formData.donneSeva && (
-                  <div className="grid grid-cols-2 gap-2 mt-0 ml-4">
-                    {[
-                      { text: "2000 cups ₹ 40,000/-", amount: 40000 },
-                      { text: "1000 cups ₹ 20,000/-", amount: 20000 },
-                      { text: "500 cups ₹ 10,000/-", amount: 10000 },
-                      { text: "300 cups ₹ 6,000/-", amount: 6000 },
-                      { text: "100 cups ₹ 2,000/-", amount: 2000 },
-                    ].map((item) => (
-                      <button
-                        className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                        type="button"
-                        key={`donne-${item.amount}`}
-                        onClick={() => handleAmountSelect("donneCup", item.amount)}
-                        style={{
-                          backgroundColor:
-                            formData.selectedDonneCupAmount === item.amount
-                              ? "#fac785"
-                              : "",
-                        }}
-                      >
-                        {item.text}
-                      </button>
-                    ))}
-                    <input
-                      type="number"
-                      name="customDonneCupAmount"
-                      placeholder="₹ Donate as you wish"
-                      value={formData.customDonneCupAmount || ""}
-                      onChange={handleInputChange}
-                      className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                    />
-                  </div>
-                )}
-              </div>
-
-              <label>
-                <input
-                  type="checkbox"
-                  name="vastraAlankarSeva"
-                  checked={formData.vastraAlankarSeva}
-                  onChange={handleInputChange}
-                  style={{ accentColor: "blue" }}
-                />
-                Vastra Alankar Seva
-              </label>
-              {formData.vastraAlankarSeva && (
-                <div className="grid grid-cols-2 -mt-4">
-                  {[30000, 20000, 15000, 5000].map((amount) => (
-                    <button
-                      className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                      type="button"
-                      key={amount}
-                      onClick={() =>
-                        handleAmountSelect("vastraAlankar", amount)
-                      }
-                      style={{
-                        backgroundColor:
-                          formData.selectedvastraAlankarAmount === amount
-                            ? "#fac785"
-                            : "",
-                        margin: "5px",
-                      }}
-                    >
-                      ₹ {amount.toLocaleString("en-IN")}/-
-                    </button>
-                  ))}
-                  <input
-                    type="number"
-                    name="customvastraAlankarAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customvastraAlankarAmount || ""}
-                    onChange={handleInputChange}
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
-                  />
+                    );
+                  })}
                 </div>
-              )}
 
-              <label>
-                <input
-                  type="checkbox"
-                  name="chappanBhogSeva"
-                  checked={formData.chappanBhogSeva}
-                  onChange={handleInputChange}
-                  style={{ accentColor: "blue" }}
-                />
-                Maha Nivedana Seva (Chappan Bhog)
-              </label>
-              {formData.chappanBhogSeva && (
-                <div className="grid grid-cols-2 -mt-4">
-                  {[15000, 10000, 50000].map((amount) => (
-                    <button
-                      className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                      type="button"
-                      key={amount}
-                      onClick={() =>
-                        handleAmountSelect("chappanBhog", amount)
-                      }
-                      style={{
-                        backgroundColor:
-                          formData.selectedChappanBhogAmount === amount
-                            ? "#fac785"
-                            : "",
-                        margin: "5px",
-                      }}
-                    >
-                      ₹ {amount.toLocaleString("en-IN")}/- day
-                    </button>
-                  ))}
-                  <input
-                    type="number"
-                    name="customChappanBhogAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customChappanBhogAmount || ""}
-                    onChange={handleInputChange}
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
-                  />
-                </div>
-              )}
 
-              <label>
-                <input
-                  type="checkbox"
-                  name="pushpaMalaSeva"
-                  checked={formData.pushpaMalaSeva}
-                  onChange={handleInputChange}
-                  style={{ accentColor: "blue" }}
-                />
-                Maha Shanka Abhisheka
-              </label>
-              {formData.pushpaMalaSeva && (
-                <div className="grid grid-cols-2 -mt-4">
-                  {[5000, 3000, 1000, 500].map((amount) => (
-                    <button
-                      className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                      type="button"
-                      key={amount}
-                      onClick={() =>
-                        handleAmountSelect("pushpaMala", amount)
-                      }
-                      style={{
-                        backgroundColor:
-                          formData.selectedPushpaMalaAmount === amount
-                            ? "#fac785"
-                            : "",
-                        margin: "5px",
-                      }}
-                    >
-                      ₹ {amount.toLocaleString("en-IN")} /- day
-                    </button>
-                  ))}
-                  <input
-                    type="number"
-                    name="customPushpaMalaAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customPushpaMalaAmount || ""}
-                    onChange={handleInputChange}
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
-                  />
-                </div>
-              )}
-
-              <label>
-                <input
-                  type="checkbox"
-                  name="yejnaSeva"
-                  checked={formData.yejnaSeva}
-                  onChange={handleInputChange}
-                  style={{ accentColor: "blue" }}
-                />
-                Gau Seva
-              </label>
-              {formData.yejnaSeva && (
-                <div className="grid grid-cols-2 -mt-4">
-                  {[5000, 3000, 1000, 500].map((amount) => (
-                    <button
-                      className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                      type="button"
-                      key={amount}
-                      onClick={() => handleAmountSelect("yejna", amount)}
-                      style={{
-                        backgroundColor:
-                          formData.selectedYejnaAmount === amount
-                            ? "#fac785"
-                            : "",
-                        margin: "5px",
-                      }}
-                    >
-                      ₹ {amount.toLocaleString("en-IN")} /-
-                    </button>
-                  ))}
-
-                  <input
-                    type="number"
-                    name="customMandirAlnkarnaAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customMandirAlnkarnaAmount || ""}
-                    onChange={handleInputChange}
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
-                  />
-                </div>
-              )}
-              <label>
-                <input
-                  type="checkbox"
-                  name="pushpanjaliSeva"
-                  checked={formData.pushpanjaliSeva}
-                  onChange={handleInputChange}
-                  style={{ accentColor: "blue" }}
-                />
-                Pushpanjali Seva
-              </label>
-              {formData.pushpanjaliSeva && (
-                <div className="grid grid-cols-2 -mt-4">
-                  {[5000, 3000, 1000, 500].map((amount) => (
-                    <button
-                      className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                      type="button"
-                      key={amount}
-                      onClick={() => handleAmountSelect("pushpanjaliSeva", amount)}
-                      style={{
-                        backgroundColor:
-                          formData.selectedPushpanjaliSevaAmount === amount
-                            ? "#fac785"
-                            : "",
-                        margin: "5px",
-                      }}
-                    >
-                      ₹ {amount.toLocaleString("en-IN")} /-
-                    </button>
-                  ))}
-
-                  <input
-                    type="number"
-                    name="customPushpanjaliSevaAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customPushpanjaliSevaAmount || ""}
-                    onChange={handleInputChange}
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
-                  />
-                </div>
-              )}
-              <label>
-                <input
-                  type="checkbox"
-                  name="donateByWish"
-                  checked={formData.donateByWish}
-                  onChange={handleInputChange}
-                  style={{ accentColor: "blue" }}
-                />
-                Donate as you wish
-              </label>
-              {formData.donateByWish && (
-                <div>
+                {/* Custom Amount Field */}
+                <div className="custom-amount mt-6">
+                  <label className="form-label">Donate as you wish:</label>
                   <input
                     type="number"
                     name="customDonationAmount"
-                    placeholder="₹ Donate by your wish"
-                    value={formData.customDonationAmount || ""}
-                    onChange={handleInputChange}
-                    className="w-full p-3 border rounded-xl my-1 text-black"
+                    value={formData.customDonationAmount}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setFormData((prev) => ({
+                        ...prev,
+                        customDonationAmount: value,
+                        // Clear preset selection when typing custom
+                        selectedDonationAmount: null,
+                      }));
+                    }}
+                    className="form-control"
+                    placeholder="Enter custom amount"
                   />
                 </div>
-              )}
+                {errors.donationAmount && (
+                  <div className="error">{errors.donationAmount}</div>
+                )}
+              </div>
+
+
             </div>
 
             <div className="innerForm">
