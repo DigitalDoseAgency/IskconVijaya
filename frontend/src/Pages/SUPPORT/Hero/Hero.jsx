@@ -1,6 +1,6 @@
 import React from 'react'
 import Header from '../../../Components/Header/Header'
-import Banner from '../Daans/assets/Group 1410086115.png'
+import Banner from '../Daans/assets/Group 1410086115.webp'
 import style from './JHero.module.css'
 
 

@@ -1,6 +1,6 @@
-import React from 'react'
-import annadaan from './assets/annadaan.jpeg'
-import vidyaDaan from './assets/vidyaDaan.jpeg'
+import React, { useState } from 'react'
+import annadaan from './assets/annadaan.webp'
+import vidyaDaan from './assets/vidyaDaan.webp'
 import image from '../../Blogs/assets/0O4A6439.webp'
 import style from './daans.module.css'
 
@@ -28,16 +28,31 @@ const Daans = () => {
             h3: "SERVING WITH DEVOTION",
             image: image,
             alt: "SEVADAAN",
-            description: "Sevadaan is the sacred opportunity to support and serve deity worship, daily aarti, abhishek, bhoga offerings, grand festivals. Your seva sustains temple worship and inspires countless souls in their spiritual journey. Contribute today  to serve the Lord and spiritual wisdom."
+            description: "Sevadaan is the sacred opportunity to support and serve deity worship, daily aarti, abhishek, bhoga offerings, grand festivals. Your seva sustains temple worship and inspires countless souls in their spiritual journey. Contribute today to serve the Lord and spiritual wisdom."
         }
     ]
+
+    const [currentIndex, setCurrentIndex] = useState(0)
+
+    const prevSlide = () => {
+        setCurrentIndex((prev) => (prev === 0 ? TypesOfDaans.length - 1 : prev - 1))
+    }
+
+    const nextSlide = () => {
+        setCurrentIndex((prev) => (prev === TypesOfDaans.length - 1 ? 0 : prev + 1))
+    }
 
     return (
         <>
             <div className={style.daanSection}>
+                <button className={style.arrow} onClick={prevSlide}>❮</button>
+
                 <div className={style.cardContainer}>
-                    {TypesOfDaans.map(item => (
-                        <div className={style.card} key={item.id}>
+                    {TypesOfDaans.map((item, index) => (
+                        <div
+                            className={`${style.card} ${index === currentIndex ? style.active : style.hidden}`}
+                            key={item.id}
+                        >
                             <h2>{item.h2}</h2>
                             <h3>{item.h3}</h3>
                             <p>{item.description}</p>
@@ -45,15 +60,24 @@ const Daans = () => {
                         </div>
                     ))}
                 </div>
+
+                <button className={style.arrow} onClick={nextSlide}>❯</button>
+            </div>
+
+            <div className={style.dots}>
+                {TypesOfDaans.map((_, idx) => (
+                    <span
+                        key={idx}
+                        className={`${style.dot} ${idx === currentIndex ? style.activeDot : ''}`}
+                        onClick={() => setCurrentIndex(idx)}
+                    ></span>
+                ))}
             </div>
 
             <div className={style.formHeading}>
-                <h2 >
-                    REQUESTING YOUR CONTRIBUTION
-                </h2>
-                <p >Your generous contributions empower us to continue our mission of spreading spiritual wisdom and preserving the rich heritage and culture</p>
+                <h2>REQUESTING YOUR CONTRIBUTION</h2>
+                <p>Your generous contributions empower us...</p>
             </div>
-
         </>
     )
 }
