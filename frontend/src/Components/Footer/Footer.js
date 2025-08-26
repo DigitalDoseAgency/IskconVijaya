@@ -7,6 +7,7 @@ import itemImg2 from "./assets/image/temple.webp";
 import itemImg3 from "./assets/image/Vaishanava.webp";
 import itemImg4 from "./assets/image/reach.webp";
 import itemImg5 from "./assets/image/balKrishna.jpeg";
+import itemImg6 from "./assets/image/image.png";
 import phone from "./assets/image/phone.svg";
 import whatsapp from "./assets/image/whatsapp.svg";
 import mail from "./assets/image/mail.svg";
@@ -242,20 +243,22 @@ function Footer() {
             <div className="item-text cursor-pointer">
               <img
                 loading="lazy"
-                className="item-img5"
-                src={itemImg5}
+                className="item-img"
+                src={itemImg3}
                 alt="Item4"
               />
               <h3
                 onClick={() => {
-                  navigate("/janmashtami2025");
+                  navigate("/QuickDonate");
                   window.scrollTo(0, 0);
                 }}
                 className="text"
               >
-                Janmashtami 2025
+                Quick Donate
               </h3>
             </div>
+         
+           
           </div>
         </div>
       </div>

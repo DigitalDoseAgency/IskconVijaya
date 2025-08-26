@@ -4,7 +4,7 @@ import style from './TextContent.module.css'
 const TextContent = () => {
     return (
         <div className={style.TextContent}>
-            <h1 className={style.mainHeading}>Sri Radhastami Celebrations 2025 | ISKCON Vijayawada</h1>
+            <h1 className={style.mainHeading}>Sri Radhastami Celebrations | ISKCON Vijayawada</h1>
 
             <p className={style.patagContent}>
                 Sri Radhastami marks the appearance of Srimati Radharani, the eternal consort of Lord Krishna and the embodiment of devotion, compassion, and mercy. On this sacred day, devotees worldwide glorify Her through music, prayers, and offerings, seeking Her blessings to progress in pure bhakti.

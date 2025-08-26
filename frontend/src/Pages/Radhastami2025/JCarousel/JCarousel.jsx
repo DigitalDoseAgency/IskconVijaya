@@ -11,31 +11,31 @@ import styles from './JCarousel.module.css';
 const cards = [
   {
     img: img1,
-    title: "●	Kirtans ",
+    title: "Kirtans ",
     text: "Behold Lord Sri Radha Shyamsundar in His most exquisite and opulent form on this sacred day.",
     alt: ""
   },
   {
     img: img3,
-    title: "●	Maha Abhishekam",
+    title: "Maha Abhishekam",
     text: " Engage your soul in the uplifting waves of kirtans and bhajans led by senior Vaishnavas.",
     alt: "Shankabhishekam Image"
   },
   {
     img: img2,
-    title: "●	Maha Arathi",
+    title: "Maha Aarti",
     text: "Witness the ceremonial bathing of the Lord with sanctified conch water during the auspicious Maha Shankhabhishekam.",
     alt: "Shankabhishekam Image"
   },
   {
     img: img4,
-    title: "●	Pravachanam ",
+    title: "Pravachanam ",
     text: "Gain deep spiritual insights from renowned preachers narrating Krishna's pastimes.",
     alt: "Pushpabhishekam Image"
   },
   {
     img: img5,
-    title: "●	Anna Danam",
+    title: "Anna Danam",
     text: "Experience a breathtaking offering of fragrant flowers showered upon the Lord.",
     alt: "Kirtans Image"
   },
