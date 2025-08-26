@@ -441,7 +441,17 @@ const Header = () => {
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">Janmashtami</span>
+                  <span className="dropdown-item">JANMASHTAMI</span>
+                </li>
+              </NavLink>
+
+              <NavLink
+                to="/radhastami2025"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">RADHASTAMI</span>
                 </li>
               </NavLink>
 
@@ -452,7 +462,7 @@ const Header = () => {
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">Support Iskcon Vijayawada</span>
+                  <span className="dropdown-item">SUPPORT ISKON VIJAYAWADA</span>
                 </li>
               </NavLink>
 
@@ -864,7 +874,17 @@ const Header = () => {
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">Janmashtami</span>
+                  <span className="dropdown-item">JANMASHTAMI</span>
+                </li>
+              </NavLink>
+
+              <NavLink
+                to="/radhastami2025"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">RADHASTAMI</span>
                 </li>
               </NavLink>
 
@@ -874,7 +894,7 @@ const Header = () => {
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">Support Iskcon Vijayawada</span>
+                  <span className="dropdown-item">SUPPORT ISKON VIJAYAWADA</span>
                 </li>
               </NavLink>
 
