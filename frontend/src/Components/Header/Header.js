@@ -456,15 +456,15 @@ const Header = () => {
               </NavLink>
 
 
-              <NavLink
+              {/* <NavLink
                 to="/supportIskconVijayawada"
                 className="nav-link"
                 activeClassName="active"
               >
                 <li>
-                  <span className="dropdown-item">SUPPORT ISKON VIJAYAWADA</span>
+                  <span className="dropdown-item">SUPPORT ISKCON VIJAYAWADA</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
 
             </ul>
 
@@ -888,15 +888,15 @@ const Header = () => {
                 </li>
               </NavLink>
 
-              <NavLink
+              {/* <NavLink
                 to="/supportIskconVijayawada"
                 className="nav-link"
                 activeClassName="active"
               >
-                <li>
-                  <span className="dropdown-item">SUPPORT ISKON VIJAYAWADA</span>
+                <li>ISKCON
+                  <span className="dropdown-item">SUPPORT ISKCON VIJAYAWADA</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
 
             </ul>
           </div>
