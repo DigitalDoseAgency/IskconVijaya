@@ -11,14 +11,14 @@ const Radhastami2025 = () => {
   const eventSchema = {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: "Sri Radhastami Celebrations 2025 | ISKCON Vijayawada",
-    startDate: "2025-08-16T23:49:00+05:30",
-    endDate: "2025-08-17T00:34:00+05:30",
+    name: "Sri Radhastami Celebrations 2025",
+    startDate: "2025-08-31T10:00:00+05:30",
+    endDate: "2025-08-31T14:00:00+05:30",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: {
       "@type": "Place",
-      name: "ISKCON Vijayawada Temple",
+      name: "ISKCON Vijayawada Sri Sri Radha Syam Sundar Mandir",
       address: {
         "@type": "PostalAddress",
         streetAddress:
@@ -35,10 +35,9 @@ const Radhastami2025 = () => {
       url: "https://www.iskconvijayawada.org/",
     },
     description:
-      "Celebrate Sri Radhastami, the appearance of Srimati Radharani, at ISKCON Vijayawada Sri Sri Radha Syam Sundar Mandir on August 31st, 2025. Join devotees for music, prayers, offerings, and seva, and embark on your spiritual journey in a sacred atmosphere.",
+      "Sri Radhastami marks the appearance of Srimati Radharani, celebrated with devotional music, prayers, abhishekam, and seva at ISKCON Vijayawada.",
     image: [
-      "https://www.iskconvijayawada.org/path-to-image1.jpg",
-      "https://www.iskconvijayawada.org/path-to-image2.jpg",
+      "https://www.iskconvijayawada.org/static/media/Sri%20Radhastami_Web_Banner.d292009597a5e5773be3.jpg",
     ],
     offers: {
       "@type": "Offer",
