@@ -11,7 +11,7 @@ const Radhastami2025 = () => {
   const eventSchema = {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: "ISKCON Vijayawada Sri Krishna Janmashtami 2025",
+    name: "Sri Radhastami Celebrations 2025 | ISKCON Vijayawada",
     startDate: "2025-08-16T23:49:00+05:30",
     endDate: "2025-08-17T00:34:00+05:30",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -35,14 +35,14 @@ const Radhastami2025 = () => {
       url: "https://www.iskconvijayawada.org/",
     },
     description:
-      "Celebration of Sri Krishna Janmashtami with Nishita Puja (midnight puja), kirtan & rituals at ISKCON Vijayawada.",
+      "Celebrate Sri Radhastami, the appearance of Srimati Radharani, at ISKCON Vijayawada Sri Sri Radha Syam Sundar Mandir on August 31st, 2025. Join devotees for music, prayers, offerings, and seva, and embark on your spiritual journey in a sacred atmosphere.",
     image: [
       "https://www.iskconvijayawada.org/path-to-image1.jpg",
       "https://www.iskconvijayawada.org/path-to-image2.jpg",
     ],
     offers: {
       "@type": "Offer",
-      url: "https://www.iskconvijayawada.org/janmashtami2025",
+      url: "https://www.iskconvijayawada.org/radhastami2025",
       availability: "https://schema.org/InStock",
       price: "0",
       priceCurrency: "INR",
@@ -60,32 +60,29 @@ const Radhastami2025 = () => {
   return (
     <div>
       <Helmet>
-        <title>
-          Janmashtami 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON
-          Vijayawada
-        </title>
+        <title>Sri Radhastami Celebrations 2025 | ISKCON Vijayawada</title>
         <meta
           name="description"
-          content="Join ISKCON Vijayawada for the divine Janmashtami 2025 celebration with bhajans, pujas, prasadam, and cultural events."
+          content="Celebrate Sri Radhastami, the appearance of Srimati Radharani, at ISKCON Vijayawada Sri Sri Radha Syam Sundar Mandir on August 31st, 2025. Join devotees for music, prayers, offerings, and seva, and embark on your spiritual journey in a sacred atmosphere."
         />
         <meta
           name="keywords"
-          content="ISKCON Vijayawada Janmashtami, Janmashtami ISKCON Vijayawada, Janmashtami ISKCON, Janmashtami celebrations at ISKCON Vijayawada, Janmashtami pooja ISKCON Vijayawada, ISKCON Vijayawada festivals, Lord krishana festival ISKCON, Janmashtami 2025 ISKCON,Janmashtami 2025 Vijayawada,Janmashtami puja ISKCON Vijayawada, Janmashtami ISKCON, Narasimha Chaturdashi ritual Vijayawada, ISKCON spiritual events Vijayawada, Narasimha Chaturdashi significance ISKCON, Narasimha avatar celebration ISKCON"
+          content="Sri Radhastami, ISKCON Vijayawada, Srimati Radharani, Lord Krishna, devotional celebrations, bhakti, spiritual guidance, Radha Shyam Sundar, Jagannath Baldev Subhadra, seva, Krishna consciousness, temple events, programs, spiritual journey."
         />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Janmashtami 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON Vijayawada"
+          content="Sri Radhastami Celebrations 2025 | ISKCON Vijayawada"
         />
         <meta
           property="og:description"
-          content="Join ISKCON Vijayawada for the divine Janmashtami 2025 celebration with bhajans, pujas, prasadam, and cultural events."
+          content="Celebrate Sri Radhastami, the appearance of Srimati Radharani, at ISKCON Vijayawada Sri Sri Radha Syam Sundar Mandir on August 31st, 2025. Join devotees for music, prayers, offerings, and seva, and embark on your spiritual journey in a sacred atmosphere."
         />
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
-          content=" https://www.iskconvijayawada.org/janmashtami2025 "
+          content=" https://www.iskconvijayawada.org/radhastami2025"
         />
         <meta
           property="og:image"
@@ -94,11 +91,11 @@ const Radhastami2025 = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Janmashtami 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON Vijayawada"
+          content="Sri Radhastami Celebrations 2025 | ISKCON Vijayawada"
         />
         <meta
           name="twitter:description"
-          content="Join ISKCON Vijayawada for the divine Janmashtami 2025 celebration with bhajans, pujas, prasadam, and cultural events."
+          content="Celebrate Sri Radhastami, the appearance of Srimati Radharani, at ISKCON Vijayawada Sri Sri Radha Syam Sundar Mandir on August 31st, 2025. Join devotees for music, prayers, offerings, and seva, and embark on your spiritual journey in a sacred atmosphere."
         />
         <meta
           name="twitter:image"
@@ -108,7 +105,7 @@ const Radhastami2025 = () => {
         {/* Canonical URL */}
         <link
           rel="canonical"
-          href="https://www.iskconvijayawada.org/janmashtami2025"
+          href="https://www.iskconvijayawada.org/radhastami2025"
         />
 
         {/* <script type="application/ld+json">
@@ -162,6 +159,20 @@ const Radhastami2025 = () => {
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
           {JSON.stringify(eventSchema)}
+        </script>
+
+        {/* Google Tag (gtag.js) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=AW-17470820924"
+        ></script>
+        <script>
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-17470820924');
+          `}
         </script>
       </Helmet>
       <Hero />

@@ -82,17 +82,31 @@ const GauSeva = () => {
         <link rel="canonical" href="https://www.iskconvijayawada.org/GauSeva" />
 
         {/* Google Tag (gtag.js) */}
-        <script
+        {/* <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=AW-11357231098"
         ></script>
         <script>
           {`
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-11357231098');
-    `}
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-11357231098');
+          `}
+        </script> */}
+
+        {/* Google Tag (gtag.js) - Second Tag */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=AW-17470820924"
+        ></script>
+        <script>
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-17470820924');
+          `}
         </script>
       </Helmet>
 
