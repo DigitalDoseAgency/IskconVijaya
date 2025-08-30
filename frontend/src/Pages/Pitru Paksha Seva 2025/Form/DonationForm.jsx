@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import style from "./JForm.module.css";
 
@@ -59,6 +59,25 @@ const DonationForm = () => {
   const [errors, setErrors] = useState({});
   const [show80GDetails, setShow80GDetails] = useState(false);
   const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
+
+
+  useEffect(() => {
+    const loadRazorpay = () => {
+      return new Promise((resolve) => {
+        if (window.Razorpay) {
+          resolve(true);
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = "https://checkout.razorpay.com/v1/checkout.js";
+        script.onload = () => resolve(true);
+        script.onerror = () => resolve(false);
+        document.body.appendChild(script);
+      });
+    };
+
+    loadRazorpay();
+  }, []);
 
   // ---------------- Helpers ----------------
   const formatINR = (n) => (n || n === 0 ? n.toLocaleString("en-IN") : "");
