@@ -54,6 +54,11 @@ const ImageSlider = () => {
       link: "/food-for-life",
       alt: "food for life"
     },
+    // {
+    //   img: Ffl,
+    //   link: "/pitruPakshaSeva2025",
+    //   alt: "pitruPakshaSeva2025"
+    // },
 
     // {
     //   img: Ramnavami,

@@ -1,0 +1,130 @@
+.TextContent {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 20px;
+}
+
+.mainHeading {
+  color: #c61d21;
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: "Playfair Display", serif;
+}
+
+.FHheading {
+  color: #c61d21;
+  font-size: 2.2rem;
+  font-weight: 700;
+  padding-bottom: 1.5%;
+  font-family: "Playfair Display", serif;
+}
+.patagContent {
+  color: rgb(102, 100, 100);
+  padding: 0 10%;
+  text-align: start;
+  font-family: "Poppins" sans-serif;
+}
+
+.bulletList {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  color: #333;
+}
+
+.bulletList li {
+  position: relative;
+  padding-left: 2.2em; /* more space for custom icon */
+  margin-bottom: 1em;
+  line-height: 1.8;
+  background: #f9f9f9;
+  padding: 0.8em 1em 0.8em 2.2em;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Unique bullet */
+.bulletList li::before {
+  content: "✦"; /* fancy star symbol instead of simple dot */
+  position: absolute;
+  left: 0.8em;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ff6f61;
+  font-size: 1.2em;
+}
+
+/* Hover effect for li */
+.bulletList li:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sevaList {
+  font-family: "Arial", sans-serif;
+  color: #333;
+  max-width: 100%; /* take full width */
+  width: calc(100% - 60px); /* optional: leave some padding from edges */
+  margin: 0 auto;
+  padding: 0 30px; /* align with header padding */
+  box-sizing: border-box;
+}
+
+.sevaItem {
+  margin-bottom: 2em;
+  padding: 1em 1.5em;
+  background: #fdf6f0;
+  border-left: 5px solid #ff6f61;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sevaItem:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.sevaHeading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+  color: #d94e4e;
+}
+
+.sevaText {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #555;
+}
+
+.separator {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 1.5em 0;
+  border-radius: 2px;
+}
+
+@media (max-width: 786px) {
+  .mainHeading {
+    color: #c61d21;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .FHheading {
+    color: #c61d21;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding-bottom: 5%;
+  }
+  .patagContent {
+    color: rgb(102, 100, 100);
+    padding: 3% 3%;
+    text-align: start;
+    font-size: 1.1rem;
+  }
+}

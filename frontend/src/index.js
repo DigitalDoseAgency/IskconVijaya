@@ -73,6 +73,7 @@ import Janmashtami2025 from "./Pages/Janmashtami2025/Janmashtami2025.jsx";
 import Radhastami2025 from "./Pages/Radhastami2025/Radhastami2025.jsx";
 import ContactUs from "./Pages/ContactUs/ContactUs.jsx";
 import SUPPORTUs from "./Pages/SUPPORT/Support.jsx";
+import PitruPakshaSeva2025 from "./Pages/Pitru Paksha Seva 2025/PitruPakshaSeva2025.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -164,6 +165,7 @@ root.render(
             <Route path="/Walkathon2025" element={<RathYatraWalkathon />} />
             <Route path="/janmashtami2025" element={<Janmashtami2025 />} />
             <Route path="/radhastami2025" element={<Radhastami2025 />} />
+            <Route path="/pitruPakshaSeva2025" element={<PitruPakshaSeva2025 />} />
             <Route path="/contactUs" element={<ContactUs />} />
             <Route path="/supportIskconVijayawada" element={<SUPPORTUs />} />
 
