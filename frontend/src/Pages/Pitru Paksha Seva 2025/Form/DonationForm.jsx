@@ -307,10 +307,7 @@ const DonationForm = () => {
       getSevaAmount(formData.selectedGauAmount, formData.customGauAmount)
     );
 
-    formDataToSend.append(
-      "annadanSeva",
-      formData.annadanSeva ? "Yes" : "No"
-    );
+    formDataToSend.append("annadanSeva", formData.annadanSeva ? "Yes" : "No");
     formDataToSend.append(
       "annadanSevaAmount",
       getSevaAmount(formData.selectedAnnadanAmount, formData.customAnnadanAmount)
@@ -359,16 +356,16 @@ const DonationForm = () => {
       );
 
       if (!response.ok) throw new Error("Network response was not ok");
-      console.log("Data stored successfully in Google Sheets");
-      return true;
+      console.log("✅ Data stored successfully in Google Sheets");
     } catch (error) {
-      console.error("Error storing data:", error);
-      alert(
-        "An error occurred while storing your donation details. Please try again."
-      );
-      return false;
+      console.warn("⚠️ Failed to store data in Google Sheets:", error);
+      // Do NOT block payment
     }
+
+    // Always allow payment to proceed
+    return true;
   };
+
 
   // ---------------- JSX (inlined seva blocks) ----------------
   return (

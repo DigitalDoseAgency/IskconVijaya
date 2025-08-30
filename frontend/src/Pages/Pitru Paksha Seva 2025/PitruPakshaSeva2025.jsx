@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import Hero from "./Hero/Hero";
 import Footer from "../../Components/Footer/Footer";
 import TextContent from "./TextContent/TextContent";
-import JCarousel from "./JCarousel/JCarousel";
 import Form from "./Form/DonationForm";
 import Qrcodes from "./QRCodes/Qrcodes.jsx";
 // import { Helmet } from "react-helmet-async";
