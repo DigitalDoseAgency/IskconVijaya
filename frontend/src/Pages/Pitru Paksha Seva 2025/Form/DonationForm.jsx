@@ -10,6 +10,12 @@ import style from "./JForm.module.css";
  */
 
 const AMOUNTS = [10000, 5000, 2500, 1000];
+const BHAGVATGITAAMOUNTS = [
+  { amount: 3000, text: "10 Bhagavad Gita" },
+  { amount: 6000, text: "20 Bhagavad Gita" },
+  { amount: 30000, text: "100 Bhagavad Gita" },
+];
+
 
 const DonationForm = () => {
   const [formData, setFormData] = useState({
@@ -17,6 +23,9 @@ const DonationForm = () => {
     sadhuBhojanaSeva: false,
     gauSeva: false,
     annadanSeva: false,
+    // ADDED NEW SEVAS
+    archanaSeva: false,
+    sponsorGita: false,
 
     // Selected / Custom amounts per seva
     selectedSadhuAmount: null,
@@ -27,6 +36,13 @@ const DonationForm = () => {
 
     selectedAnnadanAmount: null,
     customAnnadanAmount: "",
+
+    // ADDED NEW SEVAS
+    selectedArchanaAmount: null,
+    customArchanaAmount: "",
+
+    selectedGitaAmount: null,
+    customGitaAmount: "",
 
     // In memory of
     honoureeName: "",
@@ -59,7 +75,6 @@ const DonationForm = () => {
   const [errors, setErrors] = useState({});
   const [show80GDetails, setShow80GDetails] = useState(false);
   const [showMahaPrasadamDetails, setShowMahaPrasadamDetails] = useState(false);
-
 
   useEffect(() => {
     const loadRazorpay = () => {
@@ -102,7 +117,16 @@ const DonationForm = () => {
       formData.selectedAnnadanAmount,
       formData.customAnnadanAmount
     );
-    return sadhu + gau + annadan;
+    // ADDED NEW SEVAS
+    const archana = getSevaAmount(
+      formData.selectedArchanaAmount,
+      formData.customArchanaAmount
+    );
+    const gita = getSevaAmount(
+      formData.selectedGitaAmount,
+      formData.customGitaAmount
+    );
+    return sadhu + gau + annadan + archana + gita;
   };
 
   const selectedSevasSummary = () => {
@@ -127,6 +151,21 @@ const DonationForm = () => {
         formData.customAnnadanAmount
       );
       if (amt > 0) parts.push(`Annadan Seva: ₹${formatINR(amt)}`);
+    }
+    // ADDED NEW SEVAS
+    if (formData.archanaSeva) {
+      const amt = getSevaAmount(
+        formData.selectedArchanaAmount,
+        formData.customArchanaAmount
+      );
+      if (amt > 0) parts.push(`Archana Seva: ₹${formatINR(amt)}`);
+    }
+    if (formData.sponsorGita) {
+      const amt = getSevaAmount(
+        formData.selectedGitaAmount,
+        formData.customGitaAmount
+      );
+      if (amt > 0) parts.push(`Sponsor Bhagavad Gita: ₹${formatINR(amt)}`);
     }
     return parts.join(" | ");
   };
@@ -171,6 +210,16 @@ const DonationForm = () => {
         updated.selectedAnnadanAmount =
           prev.selectedAnnadanAmount === amount ? null : amount;
         updated.customAnnadanAmount = "";
+      }
+      // ADDED NEW SEVAS
+      else if (section === "archana") {
+        updated.selectedArchanaAmount =
+          prev.selectedArchanaAmount === amount ? null : amount;
+        updated.customArchanaAmount = "";
+      } else if (section === "gita") {
+        updated.selectedGitaAmount =
+          prev.selectedGitaAmount === amount ? null : amount;
+        updated.customGitaAmount = "";
       }
       return updated;
     });
@@ -332,6 +381,19 @@ const DonationForm = () => {
       getSevaAmount(formData.selectedAnnadanAmount, formData.customAnnadanAmount)
     );
 
+    // ADDED NEW SEVAS
+    formDataToSend.append("archanaSeva", formData.archanaSeva ? "Yes" : "No");
+    formDataToSend.append(
+      "archanaSevaAmount",
+      getSevaAmount(formData.selectedArchanaAmount, formData.customArchanaAmount)
+    );
+
+    formDataToSend.append("sponsorGita", formData.sponsorGita ? "Yes" : "No");
+    formDataToSend.append(
+      "sponsorGitaAmount",
+      getSevaAmount(formData.selectedGitaAmount, formData.customGitaAmount)
+    );
+
     // In Memory Of
     formDataToSend.append("honoureeName", formData.honoureeName || "");
     formDataToSend.append("relationship", formData.relationship || "");
@@ -384,7 +446,6 @@ const DonationForm = () => {
     // Always allow payment to proceed
     return true;
   };
-
 
   // ---------------- JSX (inlined seva blocks) ----------------
   return (
@@ -443,7 +504,6 @@ const DonationForm = () => {
               )}
             </div>
 
-
             {/* ---------------- Gau Seva ---------------- */}
             <div className="mt-4">
               <label className="flex items-center gap-3 p-3 rounded-xl bg-[#F9E7D0] cursor-pointer font-semibold text-gray-800 hover:bg-[#f6d9b8] transition">
@@ -490,7 +550,6 @@ const DonationForm = () => {
                 </div>
               )}
             </div>
-
 
             {/* ---------------- Annadan Seva ---------------- */}
             <div className="mt-4">
@@ -539,6 +598,105 @@ const DonationForm = () => {
               )}
             </div>
 
+            {/* ADDED NEW SEVAS */}
+
+            {/* ---------------- Archana Seva ---------------- */}
+            <div className="mt-4">
+              <label className="flex items-center gap-3 p-3 rounded-xl bg-[#F9E7D0] cursor-pointer font-semibold text-gray-800 hover:bg-[#f6d9b8] transition">
+                <input
+                  type="checkbox"
+                  name="archanaSeva"
+                  checked={formData.archanaSeva}
+                  onChange={handleInputChange}
+                  className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                />
+                Archana Seva
+              </label>
+
+              {formData.archanaSeva && (
+                <div className="grid grid-cols-2 gap-2 mt-2 ml-4">
+                  {AMOUNTS.map((amount) => (
+                    <button
+                      type="button"
+                      key={`archana-${amount}`}
+                      onClick={() => handleAmountSelect("archana", amount)}
+                      className={`col-span-1 font-semibold p-3 rounded-xl text-gray-700 ${formData.selectedArchanaAmount === amount
+                        ? "bg-[#fac785]"
+                        : "bg-[#F9E7D0]"
+                        }`}
+                    >
+                      ₹ {formatINR(amount)}
+                    </button>
+                  ))}
+
+                  <input
+                    type="number"
+                    name="customArchanaAmount"
+                    placeholder="₹ Donate as you wish"
+                    value={formData.customArchanaAmount}
+                    onChange={(e) =>
+                      handleCustomChange(
+                        "selectedArchanaAmount",
+                        "customArchanaAmount",
+                        e.target.value
+                      )
+                    }
+                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* ---------------- Sponsor Bhagavad Gita ---------------- */}
+            <div className="mt-4">
+              <label className="flex items-center gap-3 p-3 rounded-xl bg-[#F9E7D0] cursor-pointer font-semibold text-gray-800 hover:bg-[#f6d9b8] transition">
+                <input
+                  type="checkbox"
+                  name="sponsorGita"
+                  checked={formData.sponsorGita}
+                  onChange={handleInputChange}
+                  className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                />
+                Sponsor Bhagavad Gita
+              </label>
+
+              {formData.sponsorGita && (
+                <div className="grid grid-cols-2 gap-2 mt-2 ml-4">
+                  {BHAGVATGITAAMOUNTS.map(({ amount, text }) => (
+                    <button
+                      type="button"
+                      key={`gita-${amount}`}
+                      onClick={() => handleAmountSelect("gita", amount)}
+                      className={`col-span-1 font-semibold p-3 rounded-xl text-gray-700 ${formData.selectedGitaAmount === amount
+                          ? "bg-[#fac785]"
+                          : "bg-[#F9E7D0]"
+                        }`}
+                    >
+                      <div className="flex flex-col items-center">
+                        <span>₹ {formatINR(amount)}</span>
+                        <span className="text-sm">{text}</span>
+                      </div>
+                    </button>
+                  ))}
+
+                  <input
+                    type="number"
+                    name="customGitaAmount"
+                    placeholder="₹ Donate as you wish"
+                    value={formData.customGitaAmount}
+                    onChange={(e) =>
+                      handleCustomChange(
+                        "selectedGitaAmount",
+                        "customGitaAmount",
+                        e.target.value
+                      )
+                    }
+                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
+                  />
+                </div>
+              )}
+            </div>
+            {/* END OF ADDED SEVAS */}
 
             {/* In Memory Of */}
             <div className="innerForm mt-6">
@@ -576,7 +734,9 @@ const DonationForm = () => {
                   className="w-full p-3 rounded-lg text-black"
                 />
                 {errors.donorName && (
-                  <span className="block mt-1 ml-2 text-sm">{errors.donorName}</span>
+                  <span className="block mt-1 ml-2 text-sm">
+                    {errors.donorName}
+                  </span>
                 )}
               </label>
 
@@ -632,7 +792,9 @@ const DonationForm = () => {
 
             <p className="text-white mt-1 text-xs">
               By continuing, you are agreeing to{" "}
-              <a className="underline text-[#EEF9A3]">Terms of Use and Privacy Policy</a>
+              <a className="underline text-[#EEF9A3]">
+                Terms of Use and Privacy Policy
+              </a>
             </p>
 
             {/* Certificates & Logistics */}
@@ -645,13 +807,17 @@ const DonationForm = () => {
                   onChange={handle80GCheckboxChange}
                   style={{ accentColor: "blue" }}
                 />
-                <span className="ml-2">I would like to receive 80(G) Certificate</span>
+                <span className="ml-2">
+                  I would like to receive 80(G) Certificate
+                </span>
               </label>
 
               {show80GDetails && (
                 <div className="mb-3 mt-2">
                   <p className="text-white text-[10px] text-left ml-2">
-                    Finance Act 2021 mandates uploading donation details for 80(G) deductions. Ensure PAN and address details are provided.
+                    Finance Act 2021 mandates uploading donation details for
+                    80(G) deductions. Ensure PAN and address details are
+                    provided.
                   </p>
                   <input
                     type="text"
@@ -678,16 +844,18 @@ const DonationForm = () => {
                       key={`80g-${key}`}
                       type="text"
                       name={key}
-                      placeholder={{
-                        doorNumber: "Door Number",
-                        houseName: "House / Apartment / Building Name",
-                        streetName: "Street Name",
-                        area: "Location / Area",
-                        country: "Country",
-                        state: "State",
-                        city: "City",
-                        pincode: "Pincode",
-                      }[key]}
+                      placeholder={
+                        {
+                          doorNumber: "Door Number",
+                          houseName: "House / Apartment / Building Name",
+                          streetName: "Street Name",
+                          area: "Location / Area",
+                          country: "Country",
+                          state: "State",
+                          city: "City",
+                          pincode: "Pincode",
+                        }[key]
+                      }
                       className="w-full bg-white text-black px-4 py-2 rounded-lg mt-2"
                       value={formData.mahaPrasadamDetails[key]}
                       onChange={(e) =>
@@ -733,16 +901,18 @@ const DonationForm = () => {
                       key={`prasadam-${key}`}
                       type="text"
                       name={key}
-                      placeholder={{
-                        doorNumber: "Door Number",
-                        houseName: "House / Apartment / Building Name",
-                        streetName: "Street Name",
-                        area: "Location / Area",
-                        country: "Country",
-                        state: "State",
-                        city: "City",
-                        pincode: "Pincode",
-                      }[key]}
+                      placeholder={
+                        {
+                          doorNumber: "Door Number",
+                          houseName: "House / Apartment / Building Name",
+                          streetName: "Street Name",
+                          area: "Location / Area",
+                          country: "Country",
+                          state: "State",
+                          city: "City",
+                          pincode: "Pincode",
+                        }[key]
+                      }
                       className="w-full bg-white text-black px-4 py-2 rounded-lg mt-2"
                       value={formData.mahaPrasadamDetails[key]}
                       onChange={(e) =>

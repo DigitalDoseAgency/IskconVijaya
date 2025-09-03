@@ -1,6 +1,6 @@
 import React from 'react'
 import Header from '../../../Components/Header/Header'
-import Banner from './assets/Sri Radhastami_Web_Banner.jpg'
+import Banner from './assets/Sadhu_Bhojan_Seva.jpg'
 import style from './JHero.module.css'
 
 
@@ -9,7 +9,7 @@ const Hero = () => {
         <>
             <Header />
             <div className={style.JHeroSection}>
-                        <img src={Banner} alt="Krishna Janmastami 2025" />
+                <img src={Banner} alt="Krishna Janmastami 2025" />
             </div>
         </>
     )
