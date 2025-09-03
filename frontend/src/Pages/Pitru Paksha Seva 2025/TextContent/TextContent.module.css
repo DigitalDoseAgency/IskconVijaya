@@ -128,3 +128,45 @@
     font-size: 1.1rem;
   }
 }
+
+
+
+.carouselWrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto;
+  border-radius: 12px;
+}
+
+.carouselInner {
+  display: flex;
+  transition: transform 5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.carouselImg {
+  width: 100%;
+  height: auto;           /* 🔥 auto height */
+  max-height: 350px;      /* 🔥 prevent image from getting too tall */
+  object-fit: contain;    /* 🔥 ensures full image is visible */
+  border-radius: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carouselImg {
+    max-height: 250px;   /* adjust for tablet */
+  }
+}
+
+@media (max-width: 480px) {
+  .carouselImg {
+    max-height: 200px;   /* adjust for mobile */
+  }
+}
