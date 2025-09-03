@@ -15,7 +15,7 @@ const TextContent = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => prev + 1);
-    }, 7000);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
 

@@ -13,6 +13,7 @@ import banner from "../../../GauSeva/assets/GauSevaNew.png";
 import Ffl from "../../../FoodForLife/assets/images/foodForLifeNew.jpg";
 import janmashami from "../../../Janmashtami2025/Hero/assets/Banner.webp";
 import radhastami from "../../../Radhastami2025/Hero/assets/Sri Radhastami_Web_Banner.jpg";
+import radhastami2 from "../../../Pitru Paksha Seva 2025/Hero/assets/Sadhu_Bhojan_Seva.jpg";
 
 
 import "./ImageSlider.css";
@@ -38,6 +39,12 @@ const ImageSlider = () => {
     //   img: Krishna,
     //   // link: "/rathyatra",
     // },
+
+    {
+      img: radhastami2,
+      link: "/pitruPakshaSeva2025",
+      alt: "Radhastami 2025 "
+    },
 
     {
       img: radhastami,
