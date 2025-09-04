@@ -46,11 +46,11 @@ const ImageSlider = () => {
       alt: "Radhastami 2025 "
     },
 
-    {
-      img: radhastami,
-      link: "/radhastami2025",
-      alt: "Radhastami 2025 "
-    },
+    // {
+    //   img: radhastami,
+    //   link: "/radhastami2025",
+    //   alt: "Radhastami 2025 "
+    // },
     {
       img: banner,
       link: "/GauSeva",

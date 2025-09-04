@@ -762,7 +762,7 @@ const DonationForm = () => {
                     value={formData.mobile}
                     onChange={handleInputChange}
                     placeholder="Mobile Number"
-                    className="w-full p-3 rounded-lg text-black"
+                    className="w-full p-[10px]  text-black"
                   />
                   {errors.mobile && (
                     <span className="block mt-1 ml-2 text-sm">{errors.mobile}</span>

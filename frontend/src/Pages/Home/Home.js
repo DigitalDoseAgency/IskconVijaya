@@ -211,7 +211,7 @@ function Home() {
       <div className="mainPage md:mt-8">
         {/* <HomeSlider /> */}
         <ImageSlider />
-        <Indicator />
+        {/* <Indicator /> */}
         <div className="mainSection text-center">
           <h1 className="main-heading-home">
             Welcome to ISKCON Vijayawada – A Temple of Devotion and Peace

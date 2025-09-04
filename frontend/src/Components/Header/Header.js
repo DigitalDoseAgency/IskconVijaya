@@ -435,7 +435,7 @@ const Header = () => {
                   <span className="dropdown-item">Rath Yatra </span>
                 </li>
               </NavLink> */}
-              <NavLink
+              {/* <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
                 activeClassName="active"
@@ -443,9 +443,9 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">JANMASHTAMI</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
 
-              <NavLink
+              {/* <NavLink
                 to="/radhastami2025"
                 className="nav-link"
                 activeClassName="active"
@@ -453,7 +453,7 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">RADHASTAMI</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
 
 
               {/* <NavLink
@@ -465,6 +465,15 @@ const Header = () => {
                   <span className="dropdown-item">SUPPORT ISKCON VIJAYAWADA</span>
                 </li>
               </NavLink> */}
+              <NavLink
+                to="/pitruPakshaSeva2025"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">Pitru PakshaSeva 2025</span>
+                </li>
+              </NavLink>
 
             </ul>
 
@@ -868,7 +877,7 @@ const Header = () => {
                 </li>
               </NavLink> */}
 
-              <NavLink
+              {/* <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
                 activeClassName="active"
@@ -876,9 +885,9 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">JANMASHTAMI</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
 
-              <NavLink
+              {/* <NavLink
                 to="/radhastami2025"
                 className="nav-link"
                 activeClassName="active"
@@ -886,7 +895,7 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">RADHASTAMI</span>
                 </li>
-              </NavLink>
+              </NavLink> */}
 
               {/* <NavLink
                 to="/supportIskconVijayawada"
@@ -897,6 +906,15 @@ const Header = () => {
                   <span className="dropdown-item">SUPPORT ISKCON VIJAYAWADA</span>
                 </li>
               </NavLink> */}
+              <NavLink
+                to="/pitruPakshaSeva2025"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">Pitru PakshaSeva 2025</span>
+                </li>
+              </NavLink>
 
             </ul>
           </div>
