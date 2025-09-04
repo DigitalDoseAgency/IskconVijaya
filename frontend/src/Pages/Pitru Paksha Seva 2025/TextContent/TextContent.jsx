@@ -4,10 +4,11 @@ import style from "./TextContent.module.css";
 // Import your images
 import image1 from "../Hero/assets/Deity Worship.jpg";
 import image2 from "../Hero/assets/Sadhu Bhojana Seva.jpg";
+import Header from "../../../Components/Header/Header";
 
 const TextContent = () => {
   const images = [image1, image2];
-  const infiniteImages = [...images, ...images, ...images, ...images, ...images]; // duplicate for infinite loop
+  const infiniteImages = [...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images, ...images]; // duplicate for infinite loop
   const [current, setCurrent] = useState(0);
   const innerRef = useRef(null);
 
@@ -15,30 +16,51 @@ const TextContent = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => prev + 1);
-    }, 4000);
+    }, 5000);
     return () => clearInterval(interval);
   }, []);
 
   // reset when reaching end
   useEffect(() => {
-    if (current === images.length * 2) {
+    if (current === infiniteImages.length - 1) {
       innerRef.current.style.transition = "none";
       setCurrent(0);
       requestAnimationFrame(() => {
         innerRef.current.style.transition = "transform 0.8s ease-in-out";
       });
     }
-  }, [current, images.length]);
+  }, [current, infiniteImages.length]);
 
-  return (
+
+  return (<>
+
+    <Header />
     <div className={style.TextContent}>
-      <h1 className={style.mainHeading}>
-        Pitru Paksha Seva 2025 | ISKCON Vijayawada
-      </h1>
-      <h2 className={style.FHheading}>
-        – Offer Shraddha Seva to your ancestors and Receive the boundless mercy
-        of Lord Krishna
-      </h2>
+      <div className={style.carouselWrapper}>
+        <h1 className={style.mainHeading}>
+          Pitru Paksha Seva 2025 | ISKCON Vijayawada
+        </h1>
+        <h2 className={style.FHheading}>
+          – Offer Shraddha Seva to your ancestors and Receive the boundless mercy
+          of Lord Krishna
+        </h2>
+        <div
+          ref={innerRef}
+          className={style.carouselInner}
+          style={{ transform: `translateX(-${current * 100}%)` }}
+        >
+          {infiniteImages.map((img, i) => (
+            <div className={style.slide} key={i}>
+              <img
+                src={img}
+                alt={`carousel-${i}`}
+                className={style.carouselImg}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
 
       <p className={style.patagContent}>
         <b>Pitru Paksha</b> is a sacred sixteen-day period in the Vedic calendar,
@@ -112,26 +134,10 @@ const TextContent = () => {
 
 
       {/* Carousel Section */}
-      <div className={style.carouselWrapper}>
-      <h2 className={style.FHheading}>On the occasion of Pitru Paksha, people offer special prayers or Shradh and donate liberally to charity in honour of their forefathers</h2>
 
-        <div
-          ref={innerRef}
-          className={style.carouselInner}
-          style={{ transform: `translateX(-${current * 100}%)` }}
-        >
-          {infiniteImages.map((img, i) => (
-            <div className={style.slide} key={i}>
-              <img
-                src={img}
-                alt={`carousel-${i}`}
-                className={style.carouselImg}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
+  </>
+
   );
 };
 

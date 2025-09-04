@@ -107,7 +107,7 @@ const PitruPakshaSeva2025 = () => {
       </Helmet> */}
 
 
-      <Hero />
+      {/* <Hero /> */}
       <TextContent />
       <Form />
       <Qrcodes />
