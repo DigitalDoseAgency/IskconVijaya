@@ -1,0 +1,56 @@
+.profileContainer {
+  width: 90%;
+  margin: 20px auto;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.profileContainer h2 {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 20px 0 10px 0;
+  text-transform: uppercase;
+}
+
+.profileTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.profileTable th,
+.profileTable td {
+  text-align: left;
+  padding: 12px 15px;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+.profileTable th {
+  font-weight: 600;
+  color: #333;
+}
+
+.profileTable td {
+  color: #666;
+}
+
+.editProfileBtn {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.editProfileBtn:hover {
+  background-color: #000;
+}
+
+input[type="radio"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}

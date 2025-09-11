@@ -1,0 +1,100 @@
+.wrapper {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-top: 20px;
+}
+
+.heading {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #222;
+  text-transform: uppercase;
+}
+
+.table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #ddd;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 12px 8px;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.headerRow {
+  font-weight: 600;
+  color: #333;
+  background: #fafafa;
+}
+
+.cell {
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  color: #444;
+  word-break: break-word;
+}
+
+.status {
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 4px 10px;
+  color: white;
+  text-align: center;
+  display: inline-block;
+}
+
+/* Status Colors */
+.pending {
+  background: #f4b400;
+}
+.completed {
+  background: #4caf50;
+}
+.cancelled {
+  background: #e53935;
+}
+
+/* Action Buttons */
+.actionBtn {
+  padding: 6px 12px;
+  margin-right: 6px;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #1976d2;
+  color: white;
+  transition: background 0.2s ease-in-out;
+}
+
+.actionBtn:hover {
+  background: #0d47a1;
+}
+
+.deleteBtn {
+  background: #e53935;
+}
+
+.deleteBtn:hover {
+  background: #b71c1c;
+}
+
+/* Loading / Empty states */
+.loading {
+  font-style: italic;
+  color: #666;
+  padding: 20px;
+}
+
+.empty {
+  color: #999;
+  padding: 20px;
+}
