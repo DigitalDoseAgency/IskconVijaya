@@ -4,18 +4,19 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import "./Header.css";
+import LoginModal from '../login/login'; // Import the modal
+
 
 const Header = () => {
   const navigate = useNavigate();
-
 
   const [submenu, setsubmenu] = useState({
     menu1: false,
     menu2: false,
     menu3: false,
     menu4: false,
-
   });
+  const [showLogin, setShowLogin] = useState(false);
 
   const toggleMenu = (e, menu) => {
     e.stopPropagation();
@@ -27,8 +28,6 @@ const Header = () => {
       [menu]: !prevMenus[menu],
     }));
   };
-
-
 
   return (
     <>
@@ -51,6 +50,14 @@ const Header = () => {
           >
             QUICK DONATE
           </button>
+          <button
+            onClick={() => setShowLogin(true)}
+            className="btn loginBtn ml-auto"
+          >
+            LOGIN
+          </button>
+                <LoginModal show={showLogin} onClose={() => setShowLogin(false)} />
+
           <button
             className="navbar-toggler bolck md:hidden"
             type="button"
@@ -76,7 +83,6 @@ const Header = () => {
             <NavLink exact to="/" className="nav-link" activeClassName="active">
               HOME
             </NavLink>
-
             {/* ABOUT */}
             <button
               className="nav-link"
@@ -88,7 +94,6 @@ const Header = () => {
             >
               ABOUT
               <span className="float-right">+</span>
-
             </button>
             <ul className="collapse pl-0 pb-0" id="hiddendata">
               <NavLink
@@ -116,7 +121,6 @@ const Header = () => {
               >
                 <li>
                   <span className="dropdown-item">OUR PHILOSOPHY</span>
-
                 </li>
               </NavLink>
               <NavLink
@@ -138,7 +142,6 @@ const Header = () => {
                 </li>
               </NavLink>
             </ul>
-
             {/* Temple  */}
             <button
               className="nav-link"
@@ -150,7 +153,6 @@ const Header = () => {
             >
               TEMPLE
               <span className="float-right">+</span>
-
             </button>
             <ul className="collapse pl-0 pb-0" id="hiddendata1">
               <NavLink to="/arti" className="nav-link" activeClassName="active">
@@ -177,7 +179,6 @@ const Header = () => {
                 </li>
               </NavLink>
             </ul>
-
             {/* OUR PROGRAM */}
             <button
               className="nav-link"
@@ -188,15 +189,12 @@ const Header = () => {
               aria-expanded="false"
             >
               OUR PROGRAM
-
               <span className="float-right">+</span>
             </button>
             <ul className="collapse pl-0 pb-0" id="hiddendata2">
-
               <li className="nav-link">
                 <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu1")} >YOUTH PREACHING <span className="ml-2" style={{ float: "right" }}> {!submenu.menu1 ? "+" : "x"} </span> </span>
               </li>
-
               <div className={submenu.menu1 ? "disblock" : "disnone"} >
                 <NavLink
                   to="/YouthSeminar"
@@ -217,10 +215,8 @@ const Header = () => {
                   </li>
                 </NavLink>
               </div>
-
               <li className="nav-link">
                 <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu2")}>CONGREGATION PREACHING  <span className="ml-2" style={{ float: "right" }}> {!submenu.menu2 ? "+" : "x"} </span>   </span>
-
               </li>
               <div className={submenu.menu2 ? "disblock" : "disnone"}>
                 <NavLink
@@ -242,10 +238,8 @@ const Header = () => {
                   </li>
                 </NavLink>
               </div>
-
               <li className="nav-link">
                 <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu3")}>BHAGVAD GITA COURSES  <span className="ml-2" style={{ float: "right" }}> {!submenu.menu3 ? "+" : "x"} </span> </span>
-
               </li>
               <div className={submenu.menu3 ? "disblock" : "disnone"}>
                 <NavLink
@@ -258,11 +252,8 @@ const Header = () => {
                   </li>
                 </NavLink>
               </div>
-
               <li className="nav-link">
                 <span className="dropdown-item" onClick={(e) => toggleMenu(e, "menu4")}>CHILDREN PREACHING  <span className="ml-2" style={{ float: "right" }}> {!submenu.menu4 ? "+" : "x"} </span> </span>
-
-
               </li>
               <div className={submenu.menu4 ? "disblock" : "disnone"}>
                 <NavLink
@@ -275,9 +266,6 @@ const Header = () => {
                   </li>
                 </NavLink>
               </div>
-
-
-
               <NavLink
                 to="/CorporateProgrammes"
                 className="nav-link"
@@ -287,17 +275,12 @@ const Header = () => {
                   <span className="dropdown-item">CORPORATE PROGRAMMES</span>
                 </li>
               </NavLink>
-
-
-
               <NavLink to="/SocialWork" className="nav-link" activeClassName="active">
                 <li>
                   <span className="dropdown-item">SOCIAL WORK</span>
                 </li>
               </NavLink>
-
             </ul>
-
             {/*DONATE  */}
             <button
               className="nav-link"
@@ -309,7 +292,6 @@ const Header = () => {
             >
               DONATE
               <span className="float-right">+</span>
-
             </button>
             <ul className="collapse pl-0 pb-0" id="hiddendata3">
               <NavLink
@@ -348,93 +330,6 @@ const Header = () => {
                   <span className="dropdown-item">FOOD FOR LIFE ANNADAAN</span>
                 </li>
               </NavLink>
-              {/* <NavLink to="/" className="nav-link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">VIGRAH SEVA</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/VaikuntaEkadashi"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">Vaikunt Ekadashi</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/MahaKumbhMela"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">MAHA KUMBH MELA</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/gita4You"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">Gita 4 You</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/anniversary"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">23rd Anniversary</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/GauraPurnima"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">GAURA PURNIMA</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/RamNavami"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">RAM NAVAMI</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/ChandanYatra"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">CHANDAN YATRA</span>
-                </li>
-              </NavLink> */}
-
-              {/* <NavLink
-                to="/NarasimhaChaturdashi"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">NARASHIMHA CHATURDASHI </span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/rathyatraDonationPage"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">Rath Yatra </span>
-                </li>
-              </NavLink> */}
               <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
@@ -444,7 +339,6 @@ const Header = () => {
                   <span className="dropdown-item">JANMASHTAMI</span>
                 </li>
               </NavLink>
-
               <NavLink
                 to="/radhastami2025"
                 className="nav-link"
@@ -454,33 +348,16 @@ const Header = () => {
                   <span className="dropdown-item">RADHASTAMI</span>
                 </li>
               </NavLink>
-
-
-              {/* <NavLink
-                to="/supportIskconVijayawada"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">SUPPORT ISKCON VIJAYAWADA</span>
-                </li>
-              </NavLink> */}
-
             </ul>
-
-
-
-            <div className="nav-item"> {/* Keep nav-item for consistent styling if it's part of a navbar */}
+            <div className="nav-item">
               <NavLink
                 to="/blogs"
                 className="nav-link"
                 activeClassName="active"
               >
-                FESTIVALS {/* Or "BLOG" - Corrected the text and made it more direct */}
+                FESTIVALS
               </NavLink>
             </div>
-
-
             <button
               className="nav-link"
               type="button"
@@ -491,9 +368,7 @@ const Header = () => {
             >
               SAMSKARA
               <span className="float-right">+</span>
-
             </button>
-
             <ul className="collapse pl-0 pb-0" id="hiddendata4">
               <NavLink
                 to="/kirtan-booking"
@@ -514,7 +389,6 @@ const Header = () => {
                 </li>
               </NavLink>
             </ul>
-
             <NavLink exact to="/contactUs" className="nav-link" activeClassName="active">
               CONTACT US
             </NavLink>
@@ -522,7 +396,6 @@ const Header = () => {
         </div>
       </div>
 
-      {/* <div className="desktop"> */}
       <div className="fixed w-full z-50 desktop hidden md:block">
         <div className="pt-2 pb-2 nav-bar">
           <NavLink exact to="/" className="nav-link" activeClassName="active">
@@ -577,7 +450,6 @@ const Header = () => {
               </NavLink>
             </ul>
           </div>
-
           <div className="nav-item dropdown">
             <div
               className="nav-link dropdown-toggle"
@@ -588,7 +460,6 @@ const Header = () => {
             >
               TEMPLE
             </div>
-
             <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
               <NavLink to="/Arti" className="nav-link" activeClassName="active">
                 <li>
@@ -615,13 +486,6 @@ const Header = () => {
               </NavLink>
             </ul>
           </div>
-
-          {/* <NavLink to="#" className="nav-link" activeClassName="active">
-            TEMPLE
-          </NavLink> */}
-          {/* <NavLink to="#" className="nav-link" activeClassName="active">
-            OUR PROGRAM
-          </NavLink> */}
           <div className="nav-item dropdown">
             <div
               className="nav-link dropdown-toggle"
@@ -632,11 +496,8 @@ const Header = () => {
             >
               OUR PROGRAM
             </div>
-
             <ul className="dropdown-menu" aria-labelledby="programDropdown">
-
               <li className="dropdown-submenu">
-
                 <span className="dropdown-item">YOUTH PREACHING <span className="float-right">+</span> </span>
                 <ul className="dropdown-menu">
                   <NavLink
@@ -659,7 +520,6 @@ const Header = () => {
                   </NavLink>
                 </ul>
               </li>
-
               <li className="dropdown-submenu">
                 <span className="dropdown-item">CONGREGATION PREACHING <span className="float-right">+</span> </span>
                 <ul className="dropdown-menu">
@@ -683,7 +543,6 @@ const Header = () => {
                   </NavLink>
                 </ul>
               </li>
-
               <li className="dropdown-submenu">
                 <span className="dropdown-item">BHAGVAD GITA COURSES <span className="float-right">+</span>  </span>
                 <ul className="dropdown-menu">
@@ -698,7 +557,6 @@ const Header = () => {
                   </NavLink>
                 </ul>
               </li>
-
               <li className="dropdown-submenu">
                 <span className="dropdown-item">CHILDREN PREACHING <span className="float-right">+</span> </span>
                 <ul className="dropdown-menu">
@@ -713,7 +571,6 @@ const Header = () => {
                   </NavLink>
                 </ul>
               </li>
-
               <NavLink
                 to="/CorporateProgrammes"
                 className="nav-link"
@@ -728,12 +585,8 @@ const Header = () => {
                   <span className="dropdown-item">SOCIAL WORK</span>
                 </li>
               </NavLink>
-
             </ul>
           </div>
-          {/* <NavLink to="#" className="nav-link" activeClassName="active">
-            SEVA OPPORTUNITIES
-          </NavLink> */}
           <div className="nav-item dropdown">
             <div
               className="nav-link dropdown-toggle"
@@ -781,93 +634,6 @@ const Header = () => {
                   <span className="dropdown-item">FOOD FOR LIFE ANNADAAN</span>
                 </li>
               </NavLink>
-              {/* <NavLink to="/" className="nav-Link" activeClassName="active">
-                <li>
-                  <span className="dropdown-item">VIGRAH SEVA</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/MahaKumbhMela"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">MAHA KUMBH MELA</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/VaikuntaEkadashi"
-                className="nav-Link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">VAIKUNTA EKADASHI</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/gita4You"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">Gita 4 You</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/anniversary"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">23rd Anniversary</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/GauraPurnima"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">GAURA PURNIMA</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/RamNavami"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">RAM NAVAMI</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/ChandanYatra"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">CHANDAN YATRA</span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/NarasimhaChaturdashi"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">NARASHIMHA CHATURDASHI </span>
-                </li>
-              </NavLink> */}
-              {/* <NavLink
-                to="/rathyatraDonationPage"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">Rath Yatra </span>
-                </li>
-              </NavLink> */}
-
               <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
@@ -877,7 +643,6 @@ const Header = () => {
                   <span className="dropdown-item">JANMASHTAMI</span>
                 </li>
               </NavLink>
-
               <NavLink
                 to="/radhastami2025"
                 className="nav-link"
@@ -887,40 +652,17 @@ const Header = () => {
                   <span className="dropdown-item">RADHASTAMI</span>
                 </li>
               </NavLink>
-
-              {/* <NavLink
-                to="/supportIskconVijayawada"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>ISKCON
-                  <span className="dropdown-item">SUPPORT ISKCON VIJAYAWADA</span>
-                </li>
-              </NavLink> */}
-
             </ul>
           </div>
-          {/* 
-          <NavLink to="#" className="nav-link" activeClassName="active">
-            
-          </NavLink> */}
-
-
-
-          {/* {blogs} */}
-          <div className="nav-item"> {/* Keep nav-item for consistent styling if it's part of a navbar */}
+          <div className="nav-item">
             <NavLink
               to="/blogs"
               className="nav-link"
               activeClassName="active"
             >
-              FESTIVALS {/* Or "BLOG" - Corrected the text and made it more direct */}
+              FESTIVALS
             </NavLink>
           </div>
-
-
-
-
           <div className="nav-item dropdown">
             <div
               className="nav-link dropdown-toggle"
@@ -951,19 +693,10 @@ const Header = () => {
                 </li>
               </NavLink>
             </ul>
-
-
           </div>
-
           <NavLink exact to="/contactUs" className="nav-link" activeClassName="active">
             CONTACT US
           </NavLink>
-
-
-
-
-
-          {/* </div> */}
         </div>
       </div>
     </>
