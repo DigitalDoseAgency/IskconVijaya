@@ -1,14 +1,16 @@
-// LoginModal.jsx (updated)
-import React, { useState, useContext, useEffect } from "react";
+// LoginModal.jsx (polished)
+import React, { useState, useContext, useEffect, useRef } from "react";
 import styles from "./login.module.css";
 import loginImg from "./assets/img1.png";
 import { AuthContext } from "../../context/AuthContext";
+
+const OTP_TIMEOUT_SECONDS = 30; // change to 600 for 10 minutes in real usage
 
 const LoginModal = ({ show, onClose }) => {
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
-  const [timer, setTimer] = useState(30);
+  const [timer, setTimer] = useState(OTP_TIMEOUT_SECONDS);
   const [message, setMessage] = useState("");
   const [showMessage, setShowMessage] = useState(false);
   const [loadingSend, setLoadingSend] = useState(false);
@@ -17,24 +19,18 @@ const LoginModal = ({ show, onClose }) => {
 
   const { sendOtp, verifyOtp, isLoggedIn, user } = useContext(AuthContext);
 
-  useEffect(() => {
-    let interval;
-    if (otpSent && timer > 0) {
-      interval = setInterval(() => setTimer((prev) => prev - 1), 1000);
-    } else if (timer === 0 && otpSent) {
-      setResendAllowed(true);
-      clearInterval(interval);
-    }
-    return () => clearInterval(interval);
-  }, [otpSent, timer]);
+  const mobileRef = useRef(null);
+  const otpRef = useRef(null);
 
+  // Reset/initial focus when modal opens/closes
   useEffect(() => {
-    if (!show) {
-      // reset when modal closed
+    if (show) {
+      setTimeout(() => mobileRef.current?.focus(), 100);
+    } else {
       setMobile("");
       setOtp("");
       setOtpSent(false);
-      setTimer(30);
+      setTimer(OTP_TIMEOUT_SECONDS);
       setShowMessage(false);
       setMessage("");
       setLoadingSend(false);
@@ -43,30 +39,53 @@ const LoginModal = ({ show, onClose }) => {
     }
   }, [show]);
 
-  if (!show) return null;
+  // Close modal automatically if context shows logged in
+  useEffect(() => {
+    if (isLoggedIn && show) {
+      // small delay so user sees any success toast
+      setTimeout(() => onClose?.(), 600);
+    }
+  }, [isLoggedIn, show, onClose]);
+
+  // Timer for OTP countdown
+  useEffect(() => {
+    let interval;
+    if (otpSent && timer > 0) {
+      interval = setInterval(() => setTimer((prev) => prev - 1), 1000);
+    } else if (otpSent && timer === 0) {
+      setResendAllowed(true);
+      if (interval) clearInterval(interval);
+    }
+    return () => clearInterval(interval);
+  }, [otpSent, timer]);
 
   const mobilePattern = /^[0-9]{10}$/;
 
   const showTempMessage = (msg, ms = 2500) => {
     setMessage(msg);
     setShowMessage(true);
-    setTimeout(() => setShowMessage(false), ms);
+    clearTimeout(showTempMessage._t);
+    showTempMessage._t = setTimeout(() => setShowMessage(false), ms);
   };
 
   const handleGetOtp = async () => {
     if (!mobilePattern.test(mobile)) {
       showTempMessage("Please enter a valid 10-digit mobile number");
+      mobileRef.current?.focus();
       return;
     }
+    if (loadingSend) return;
 
     try {
       setLoadingSend(true);
       const res = await sendOtp(mobile);
       if (res.ok) {
         setOtpSent(true);
-        setTimer(30);
+        setTimer(OTP_TIMEOUT_SECONDS);
         setResendAllowed(false);
         showTempMessage("OTP sent successfully 📲");
+        // focus OTP input shortly
+        setTimeout(() => otpRef.current?.focus(), 300);
       } else {
         showTempMessage("Failed to send OTP: " + (res.message || "Try again"));
       }
@@ -79,7 +98,7 @@ const LoginModal = ({ show, onClose }) => {
   };
 
   const handleResend = async () => {
-    if (!resendAllowed) return;
+    if (!resendAllowed || loadingSend) return;
     setOtp("");
     await handleGetOtp();
   };
@@ -87,22 +106,24 @@ const LoginModal = ({ show, onClose }) => {
   const handleLogin = async () => {
     if (!mobilePattern.test(mobile)) {
       showTempMessage("Please enter a valid 10-digit mobile number");
+      mobileRef.current?.focus();
       return;
     }
     if (!otp || otp.trim().length === 0) {
       showTempMessage("Please enter OTP");
+      otpRef.current?.focus();
       return;
     }
+    if (loadingVerify) return;
 
     try {
       setLoadingVerify(true);
       const res = await verifyOtp(mobile, otp);
       if (res.ok) {
         showTempMessage("Login Successful 🎉");
-        // small delay so user sees message, then close
-        setTimeout(() => {
-          onClose();
-        }, 900);
+        // onClose will be triggered by isLoggedIn effect or you can call directly
+        // small delay for UX
+        setTimeout(() => onClose?.(), 700);
       } else {
         showTempMessage("OTP verification failed: " + (res.message || ""));
       }
@@ -114,9 +135,19 @@ const LoginModal = ({ show, onClose }) => {
     }
   };
 
+  // handle Enter key for better UX
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      if (!otpSent) handleGetOtp();
+      else handleLogin();
+    }
+  };
+
+  if (!show) return null;
+
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()} onKeyDown={handleKeyDown}>
         <button className={styles.closeBtn} onClick={onClose}>
           &times;
         </button>
@@ -134,13 +165,13 @@ const LoginModal = ({ show, onClose }) => {
           <h2 className={styles.rightTitle}>LOGIN</h2>
           <div className={styles.underline}></div>
           <p className={styles.rightDesc}>
-            We will send you an OTP on this mobile number and your registered
-            mail id.
+            We will send you an OTP on this mobile number and your registered mail id.
           </p>
 
           {!isLoggedIn ? (
             <>
               <input
+                ref={mobileRef}
                 type="text"
                 className={styles.input}
                 placeholder="Enter Mobile Number"
@@ -148,25 +179,24 @@ const LoginModal = ({ show, onClose }) => {
                 onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
                 disabled={otpSent}
                 maxLength={10}
+                autoComplete="tel"
               />
 
               {!otpSent ? (
-                <button
-                  className={styles.otpBtn}
-                  onClick={handleGetOtp}
-                  disabled={loadingSend}
-                >
+                <button className={styles.otpBtn} onClick={handleGetOtp} disabled={loadingSend}>
                   {loadingSend ? "Sending..." : "GET OTP"}
                 </button>
               ) : (
                 <>
                   <input
+                    ref={otpRef}
                     type="text"
                     className={styles.input}
                     placeholder="Enter OTP"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                     maxLength={6}
+                    autoComplete="one-time-code"
                   />
                   <p>Time remaining: {timer}s</p>
 
@@ -199,7 +229,6 @@ const LoginModal = ({ show, onClose }) => {
               <button
                 className={styles.otpBtn}
                 onClick={() => {
-                  // simply close modal; logout handled elsewhere
                   onClose();
                 }}
               >
