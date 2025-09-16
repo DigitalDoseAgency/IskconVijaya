@@ -5,24 +5,36 @@ import { DashboardContext } from "../../../../context/DashboardContext";
 const AllTransactions = () => {
   const { transactions, nityaSevaTransactions } = useContext(DashboardContext);
 
-  const handleDownload = (receiptNo) => {
-    // 🔹 Replace with actual certificate download API
-    alert(`Downloading certificate for receipt: ${receiptNo}`);
+  const handleDownload80G = (receiptNo) => {
+    alert(`Downloading 80G certificate for receipt: ${receiptNo}`);
+    // 🔹 Replace with actual API call for 80G download
+  };
+
+  const handleDownloadNon80G = (receiptNo) => {
+    alert(`Downloading Non-80G certificate for receipt: ${receiptNo}`);
+    // 🔹 Replace with actual API call for Non-80G download
+  };
+
+  const handleDetails = (receiptNo) => {
+    alert(`Showing details for receipt: ${receiptNo}`);
+    // 🔹 Replace with actual action for showing details
   };
 
   return (
     <div className={style.container}>
-      {/* All Transactions */}
+      
+      {/* All Transactions Section */}
       <div className={style.section}>
         <h2 className={style.title}>All Transactions</h2>
         <table className={style.table}>
           <thead>
             <tr>
               <th>Date</th>
-              <th>Type</th>
+              <th>Status</th>
+              <th>Name</th>
               <th>Amount</th>
-              <th>Receipt No</th>
-              <th>Action</th>
+              <th>Download</th>
+              <th>Dispatch Details</th>
             </tr>
           </thead>
           <tbody>
@@ -30,22 +42,33 @@ const AllTransactions = () => {
               transactions.map((txn) => (
                 <tr key={txn.id}>
                   <td>{txn.date}</td>
-                  <td>{txn.type}</td>
+                  <td>{txn.status}</td>
+                  <td>{txn.name}</td>
                   <td>₹{txn.amount}</td>
-                  <td>{txn.receiptNo}</td>
                   <td>
                     <button
                       className={style.downloadBtn}
-                      onClick={() => handleDownload(txn.receiptNo)}
+                      onClick={() => handleDownload80G(txn.receiptNo)}
                     >
-                      Download Certificate
+                      80G
+                    </button>
+                    <button
+                      className={style.downloadBtn}
+                      onClick={() => handleDownloadNon80G(txn.receiptNo)}
+                    >
+                      NON 80G
+                    </button>
+                  </td>
+                  <td>
+                    <button className={style.downloadBtn}>
+                      TRACK
                     </button>
                   </td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan="5" className={style.noData}>
+                <td colSpan="6" className={style.noData}>
                   No transactions found.
                 </td>
               </tr>
@@ -54,16 +77,17 @@ const AllTransactions = () => {
         </table>
       </div>
 
-      {/* Nitya Seva Transactions */}
+      {/* Nitya Seva Section */}
       <div className={style.section}>
-        <h2 className={style.title}>Nitya Seva Transactions</h2>
+        <h2 className={style.title}>Nitya Seva</h2>
         <table className={style.table}>
           <thead>
             <tr>
+              <th>Purpose</th>
               <th>Date</th>
-              <th>Type</th>
+              <th>Status</th>
+              <th>Name</th>
               <th>Amount</th>
-              <th>Receipt No</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -71,23 +95,24 @@ const AllTransactions = () => {
             {nityaSevaTransactions.length > 0 ? (
               nityaSevaTransactions.map((txn) => (
                 <tr key={txn.id}>
+                  <td>{txn.purpose}</td>
                   <td>{txn.date}</td>
-                  <td>{txn.type}</td>
+                  <td>{txn.status}</td>
+                  <td>{txn.name}</td>
                   <td>₹{txn.amount}</td>
-                  <td>{txn.receiptNo}</td>
                   <td>
                     <button
                       className={style.downloadBtn}
-                      onClick={() => handleDownload(txn.receiptNo)}
+                      onClick={() => handleDetails(txn.receiptNo)}
                     >
-                      Download Certificate
+                      DETAILS
                     </button>
                   </td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan="5" className={style.noData}>
+                <td colSpan="6" className={style.noData}>
                   No Nitya Seva transactions found.
                 </td>
               </tr>

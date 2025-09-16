@@ -350,3 +350,75 @@
   transform: scale(1.1);
   animation: none !important;
 }
+
+
+.donateBtn {
+  background-color: #f3b01b !important;
+  padding: 0.2rem 2rem !important;
+  font-size: 18px !important;
+  line-height: 0 !important;
+  height: 45px !important;
+  border: 3px solid white !important;
+  transition: transform 0.3s ease-in-out !important;
+}
+
+.donateBtn:hover {
+  background-color: white !important;
+  color: #f3b01b !important;
+  border: 3px solid #f3b01b !important;
+  transform: scale(1.1);
+  animation: none !important;
+}
+
+/* LOGIN BUTTON STYLES */
+.loginBtn {
+  background-color: #f3b01b !important;
+  padding: 0.2rem 2rem !important;
+  font-size: 18px !important;
+  line-height: 0 !important;
+  height: 45px !important;
+  border: 3px solid white !important;
+  transition: transform 0.3s ease-in-out !important;
+}
+
+.loginBtn:hover {
+    background-color: white !important;
+  color: #f3b01b !important;
+  border: 3px solid #f3b01b !important;
+  transform: scale(1.1);
+  animation: none !important;
+}
+.dashboardBtn {
+  background-color: #f3b01b !important;
+  padding: 0.2rem 2rem !important;
+  font-size: 18px !important;
+  line-height: 0 !important;
+  height: 45px !important;
+  border: 3px solid white !important;
+  transition: transform 0.3s ease-in-out !important;
+}
+
+.dashboardBtn:hover {
+    background-color: white !important;
+  color: #f3b01b !important;
+  border: 3px solid #f3b01b !important;
+  transform: scale(1.1);
+  animation: none !important;
+}
+.logoutBtn {
+  background-color: #f3b01b !important;
+  padding: 0.2rem 2rem !important;
+  font-size: 18px !important;
+  line-height: 0 !important;
+  height: 45px !important;
+  border: 3px solid white !important;
+  transition: transform 0.3s ease-in-out !important;
+}
+
+.logoutBtn:hover {
+    background-color: white !important;
+  color: #f3b01b !important;
+  border: 3px solid #f3b01b !important;
+  transform: scale(1.1);
+  animation: none !important;
+}

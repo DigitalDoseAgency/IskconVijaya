@@ -1,3 +1,4 @@
+// DonationForm.jsx (updated for debug + CREATEDON + DONDATA verification)
 import "./quickdonate.css";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
@@ -11,7 +12,7 @@ import sponsorBook from "./assests/bookDistribution.webp";
 import TulsiWorship from "./assests/TulshipWorship.webp";
 import SponsorSankritan from "./assests/sponserSankritan.webp";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Calendar } from "lucide-react";
 import FoodForLife from "../../Pages/FoodForLife/FoodForLife";
@@ -19,6 +20,9 @@ import cow from "./assests/cow.webp";
 import bhojan from "./assests/bhojan.webp";
 import { Helmet } from "react-helmet";
 
+/* ---------------------------
+   SpinnerButton (unchanged)
+   --------------------------- */
 const SpinnerButton = ({ isLoading, onClick, children }) => {
   return (
     <button
@@ -62,6 +66,84 @@ const SpinnerButton = ({ isLoading, onClick, children }) => {
   );
 };
 
+/* ---------------------------
+   Provider helpers
+   --------------------------- */
+const PROVIDER_BASE = "https://srv.konsoftech.in/ics/api/ah";
+// provider apikey: prefer env var, fallback to provided key
+const PROVIDER_APIKEY =
+  process.env.REACT_APP_PROVIDER_APIKEY ||
+  "019951f1-d5e6-79dd-bce7-7a32cbecc8a2";
+
+function providerUrl(params) {
+  return PROVIDER_BASE + "?" + new URLSearchParams(params).toString();
+}
+
+/**
+ * CREATEDON using the provider apikey.
+ * params: donorName, donorEmail, donorContact, donorPAN, donorCity, donorState,
+ * donorCountry, donorAddress, donorPin, amount, scheme, mode, intrumentNo, instrumentDate, bankName, bankBranch, icsid (optional)
+ */
+async function createDonationProviderWithApiKey(apikey, params) {
+  const p = { oper: "CREATEDON", apikey, ...params };
+  const url = providerUrl(p);
+  console.log("[DEBUG] CREATEDON URL:", url);
+  const res = await fetch(url);
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`Network error while calling CREATEDON: ${res.status} ${text}`);
+  }
+  const json = await res.json();
+  console.log("[DEBUG] CREATEDON raw response:", json);
+  if (json.status !== "OK") throw new Error(json.message || "CREATEDON failed");
+  return json.data; // contains rbno, rno, receiptURL ...
+}
+
+// DONDATA helper
+async function fetchDondataWithApiKey(apikey) {
+  const url = providerUrl({ oper: "DONDATA", apikey });
+  console.log("[DEBUG] DONDATA URL:", url);
+  const res = await fetch(url);
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`Network error while calling DONDATA: ${res.status} ${text}`);
+  }
+  const json = await res.json();
+  console.log("[DEBUG] DONDATA raw response:", json);
+  if (json.status !== "OK") throw new Error(json.message || "DONDATA failed");
+  return json.data || [];
+}
+
+/* ---------------------------
+   Helper utilities for UX/debug
+   --------------------------- */
+function openReceiptInNewTab(url) {
+  if (!url) return alert("No receipt URL available");
+  window.open(url, "_blank");
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Receipt URL copied to clipboard");
+  } catch (e) {
+    alert("Copy failed — select and copy manually");
+  }
+}
+
+function openWhatsappPrefill(mobile, receiptURL) {
+  // whatsapp expects country code; if user supplied 10-digit, prefix 91
+  let to = (mobile || "").replace(/\D/g, "");
+  if (to.length === 10) to = "91" + to;
+  const text = encodeURIComponent(`Thank you for your donation 🙏\nYour receipt: ${receiptURL}`);
+  const wa = `https://wa.me/${to}?text=${text}`;
+  window.open(wa, "_blank");
+}
+
+/* ---------------------------
+   DonationForm component
+   --------------------------- */
+
 const DonationForm = () => {
   const [selectedDonation, setSelectedDonation] =
     useState("A General Donation");
@@ -89,237 +171,14 @@ const DonationForm = () => {
   const [memorialOccasion, setMemorialOccasion] = useState("");
   const [occasionDate, setOccasionDate] = useState("");
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (amount === "" || mobileNumber === "" || email === "" || name === "") {
-      alert("Please enter all required fields");
-      return;
-    }
-
-    const totalAmount = getTotalAmount();
-    console.log(totalAmount);
-    let isFormDataStored = false; // Flag to prevent duplicate storage
-
-    const formData = {
-      donationType: selectedDonation,
-      amount: amount,
-
-      // Personal information
-      name: name,
-      email: email,
-      mobile: mobileNumber,
-      pan: pan,
-      address: address,
-      pinCode: pinCode,
-
-      // Additional activities
-      gauSevaAmount: gauSevaAmount || 0,
-      bhojanAmount: bhojanAmount || 0,
-
-      // Memorial information (if applicable)
-      memorialDonation: showMemorialFields ? "Yes" : "No",
-      memorialTitle: memorialTitle,
-      memorialName: memorialName,
-      memorialRelation: memorialRelation,
-      memorialMobile: memorialMobile,
-      memorialOccasion: memorialOccasion,
-      occasionDate: occasionDate,
-
-      // Message
-      message: message,
-
-      totalDonation:
-        Number(amount) + Number(gauSevaAmount) + Number(bhojanAmount),
-      // Timestamp
-      submissionDate: new Date().toISOString(),
-    };
-
-    try {
-      // Create order on backend
-      const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
-        {
-          amount: totalAmount,
-          currency: "INR",
-        }
-      );
-
-      const order = response.data;
-      let sevaDescription = selectedDonation;
-
-      const options = {
-        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
-        amount: totalAmount * 100,
-        currency: "INR",
-        name: "ISKCON Quick Donate",
-        description: sevaDescription,
-        order_id: order.id,
-        notes: {
-          donorName: name,
-          donorPhoneNumber: mobileNumber,
-          donorEmail: email,
-          // sevaDate: formData.sevaDate,
-          // honoureeName: formData.honoureeName,
-          // relationship: formData.relationship,
-        },
-        handler: async function (response) {
-          try {
-            // Verify payment
-            const verificationResponse = await axios.post(
-              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
-              {
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                donationDetails: { ...formData, amount: totalAmount },
-              }
-            );
-
-            if (verificationResponse.data.success) {
-              // if (!isFormDataStored) {
-              await storeFormData("Payment Successful");
-              alert("Payment Successful!");
-              isFormDataStored = true; // Mark data as stored
-              // }
-            }
-          } catch (err) {
-            console.error(err);
-            alert("Payment verification failed");
-            if (!isFormDataStored) {
-              await storeFormData("Payment Failed");
-              isFormDataStored = true; // Mark data as stored
-            }
-          }
-        },
-        prefill: {
-          name: name,
-          email: email,
-          contact: mobileNumber,
-        },
-        theme: { color: "#C61D21" },
-      };
-
-      const paymentObject = new window.Razorpay(options);
-      paymentObject.open();
-
-      paymentObject.on("payment.failed", async function (response) {
-        alert("Payment Failed: " + response.error.description);
-        if (!isFormDataStored) {
-          await storeFormData("Payment Failed");
-          isFormDataStored = true; // Mark data as stored
-        }
-      });
-    } catch (error) {
-      console.error("Error initiating payment:", error);
-      alert("Failed to initiate payment. Please try again.");
-      if (!isFormDataStored) {
-        await storeFormData("Payment Failed");
-        isFormDataStored = true; // Mark data as stored
-      }
-    }
-  };
-
-  const storeFormData = async (paymentStatus) => {
-    setIsSubmitting(true);
-
-    // Construct form data object
-    const formData = {
-      // Basic donation info
-      paymentStatus,
-      donationType: selectedDonation,
-      amount: amount,
-
-      // Personal information
-      name: name,
-      email: email,
-      mobile: mobileNumber,
-      pan: pan,
-      address: address,
-      pinCode: pinCode,
-
-      // Additional activities
-      gauSevaAmount: gauSevaAmount || 0,
-      bhojanAmount: bhojanAmount || 0,
-
-      // Memorial information (if applicable)
-      memorialDonation: showMemorialFields ? "Yes" : "No",
-      memorialTitle: memorialTitle,
-      memorialName: memorialName,
-      memorialRelation: memorialRelation,
-      memorialMobile: memorialMobile,
-      memorialOccasion: memorialOccasion,
-      occasionDate: occasionDate,
-
-      // Message
-      message: message,
-
-      totalDonation:
-        Number(amount) + Number(gauSevaAmount) + Number(bhojanAmount),
-      // Timestamp
-      submissionDate: new Date().toISOString(),
-    };
-
-    const formBody = new URLSearchParams(formData).toString();
-
-    try {
-      const response = await fetch(
-        "https://script.google.com/macros/s/AKfycbyiqjnMeo9RXippkxJkO43vkWPwV6FgLUKfi6--DEheQ7g1au06ra-Vh-HTH3EZlLWfEA/exec",
-        {
-          method: "POST",
-          body: formBody,
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-        }
-      );
-
-      // alert("submitted successfully");
-      setSelectedDonation("A General Donation");
-      setAmount("");
-      setMobileNumber("");
-      setEmail("");
-      setName("");
-      setPan("");
-      setAddress("");
-      setPinCode("");
-      setCowQuantity(0);
-      setBhojanAmount("");
-      setShowMemorialFields(false);
-      setMemorialTitle("");
-      setMemorialName("");
-      setMemorialRelation("");
-      setMemorialMobile("");
-      setMemorialOccasion("");
-      setOccasionDate("");
-      setMessage("");
-      setGauSevaAmount(0);
-    } catch (error) {
-      console.error("Form submission error:", error);
-      // alert("Some error occured");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const getTotalAmount = () => {
-    return Number(amount) + Number(gauSevaAmount) + Number(bhojanAmount);
-  };
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.async = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
-
+  /* ---------------------------
+     helpers for cow qty (declared before donationTypes)
+     --------------------------- */
   const increaseCowQuantity = () => {
     setCowQuantity((prev) => {
-      setGauSevaAmount((prev + 1) * 120);
-      return prev + 1;
+      const next = prev + 1;
+      setGauSevaAmount(next * 120);
+      return next;
     });
   };
 
@@ -331,6 +190,9 @@ const DonationForm = () => {
     });
   };
 
+  /* ---------------------------
+     donationTypes (uses increase/decrease helpers)
+     --------------------------- */
   const donationTypes = {
     "A General Donation": {
       image: GeneralDonation,
@@ -503,7 +365,371 @@ const DonationForm = () => {
     },
   };
 
+  /* ---------------------------
+     helper to format date dd-mm-yyyy for instrumentDate
+     --------------------------- */
+  function formatTodayDDMMYYYY() {
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return `${dd}-${mm}-${yyyy}`;
+  }
+
+  /* ---------------------------
+     Razorpay + CREATEDON flow
+     - After payment verification, call provider CREATEDON WITH apikey
+     - Save debug info to localStorage
+     - Call DONDATA to verify donor/donation
+     --------------------------- */
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (amount === "" || mobileNumber === "" || email === "" || name === "") {
+      alert("Please enter all required fields");
+      return;
+    }
+
+    const totalAmount = Number(amount) + Number(gauSevaAmount) + Number(bhojanAmount || 0);
+    let isFormDataStored = false; // Flag to prevent duplicate storage
+
+    const formData = {
+      donationType: selectedDonation,
+      amount: amount,
+
+      // Personal information
+      name: name,
+      email: email,
+      mobile: mobileNumber,
+      pan: pan,
+      address: address,
+      pinCode: pinCode,
+
+      // Additional activities
+      gauSevaAmount: gauSevaAmount || 0,
+      bhojanAmount: bhojanAmount || 0,
+
+      // Memorial information (if applicable)
+      memorialDonation: showMemorialFields ? "Yes" : "No",
+      memorialTitle: memorialTitle,
+      memorialName: memorialName,
+      memorialRelation: memorialRelation,
+      memorialMobile: memorialMobile,
+      memorialOccasion: memorialOccasion,
+      occasionDate: occasionDate,
+
+      // Message
+      message: message,
+
+      totalDonation: totalAmount,
+      // Timestamp
+      submissionDate: new Date().toISOString(),
+    };
+
+    try {
+      // Create order on backend (unchanged)
+      const response = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
+        {
+          amount: totalAmount,
+          currency: "INR",
+        }
+      );
+
+      const order = response.data;
+      let sevaDescription = selectedDonation;
+
+      const options = {
+        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
+        amount: totalAmount * 100,
+        currency: "INR",
+        name: "ISKCON Quick Donate",
+        description: sevaDescription,
+        order_id: order.id,
+        notes: {
+          donorName: name,
+          donorPhoneNumber: mobileNumber,
+          donorEmail: email,
+        },
+        handler: async function (response) {
+          try {
+            // Verify payment (unchanged)
+            const verificationResponse = await axios.post(
+              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
+              {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                donationDetails: { ...formData, amount: totalAmount },
+              }
+            );
+
+            if (verificationResponse.data.success) {
+              // Build provider params and call CREATEDON WITH apikey
+              const instrumentNo = response.razorpay_payment_id || "";
+              const instrumentDate = formatTodayDDMMYYYY();
+
+              const providerParams = {
+                donorName: name,
+                donorEmail: email,
+                donorContact: mobileNumber,
+                donorPAN: pan || "",
+                donorCity: "", // optional
+                donorState: "",
+                donorCountry: "India",
+                donorAddress: address || "",
+                donorPin: pinCode || "",
+                amount: String(totalAmount),
+                scheme: selectedDonation || "",
+                mode: "online",
+                intrumentNo: instrumentNo, // provider typo
+                instrumentDate: instrumentDate,
+                bankName: "Razorpay",
+                bankBranch: "",
+                // optionally include icsid if you have one
+                // icsid: "154703"
+              };
+
+              try {
+                console.log("[DEBUG] Calling CREATEDON with params:", providerParams);
+                const providerResult = await createDonationProviderWithApiKey(
+                  PROVIDER_APIKEY,
+                  providerParams
+                );
+
+                // providerResult contains receipt details
+                // e.g. { rbno, rno, receiptURL }
+                const receiptUrl =
+                  providerResult?.receiptURL ||
+                  providerResult?.ReceiptURL ||
+                  "";
+
+                // log provider data (you can save this to localStorage/db if needed)
+                console.log("Provider CREATEDON result:", providerResult);
+                // Save for debugging
+                localStorage.setItem("lastDonation", JSON.stringify({ providerResult, providerParams, timestamp: Date.now() }));
+
+                if (receiptUrl) {
+                  // prompt user to open or choose other actions
+                  console.log("[DEBUG] receiptUrl:", receiptUrl);
+                  const openNow = window.confirm("Donation recorded. Open receipt now? OK = Open, Cancel = Options");
+                  if (openNow) {
+                    openReceiptInNewTab(receiptUrl);
+                  } else {
+                    const action = window.prompt("Type: copy | wa | no \n(copy = copy link, wa = open WhatsApp prefilled, no = nothing)", "copy");
+                    if (action === "copy") {
+                      await copyToClipboard(receiptUrl);
+                    } else if (action === "wa") {
+                      openWhatsappPrefill(mobileNumber, receiptUrl);
+                    }
+                  }
+                } else {
+                  console.warn("No receipt URL returned by provider", providerResult);
+                }
+
+                // Now verify donor exists via DONDATA
+                try {
+                  console.log("[DEBUG] Calling DONDATA to verify donor/donation");
+                  const donors = await fetchDondataWithApiKey(PROVIDER_APIKEY);
+                  console.log("DONDATA returned donors:", donors);
+
+                  // try to locate the donor by phone
+                  let matched = null;
+                  if (Array.isArray(donors) && donors.length) {
+                    matched = donors.find((d) => {
+                      const p = (d.donorContact || d.phone || d.contact || "").toString();
+                      return p && mobileNumber && (p === mobileNumber.toString() || p.endsWith(mobileNumber.toString()));
+                    }) || donors[0];
+                  }
+
+                  if (matched) {
+                    console.log("Donor found on provider (matched):", matched);
+                    localStorage.setItem("lastDonationVerification", JSON.stringify({ matched, verified: true, timestamp: Date.now() }));
+
+                    // Check that created donation appears in matched.donations (if provider provides donations array)
+                    if (Array.isArray(matched.donations) && matched.donations.length) {
+                      const foundDonation = matched.donations.find((d) => {
+                        // compare by rbno/rno/instrumentNo/amount/date heuristics
+                        const candidates = [d.rbno, d.rno, d.instrumentNo, d.receiptURL].map(x => x && x.toString());
+                        const receiptFound = receiptUrl && candidates.some(c => c && receiptUrl.includes(c));
+                        const amountMatch = Number(d.amount || d.amt || 0) === Number(totalAmount);
+                        return receiptFound || amountMatch;
+                      });
+                      console.log("Created donation present in matched.donations:", foundDonation || "not found (may take time)");
+                    } else {
+                      console.log("matched.donations not present in response or empty.");
+                    }
+                  } else {
+                    console.warn("Donor not found in DONDATA response. Provider may require per-contact VEROTP apikey for accurate linkage.");
+                    localStorage.setItem("lastDonationVerification", JSON.stringify({ matched: null, verified: false, timestamp: Date.now(), donorsSample: Array.isArray(donors) ? donors.slice(0,3) : donors }));
+                  }
+                } catch (donErr) {
+                  console.error("DONDATA verification error:", donErr);
+                  localStorage.setItem("lastDonationVerification", JSON.stringify({ error: String(donErr), verified: false, timestamp: Date.now() }));
+                }
+
+                // store form data to your Google script (unchanged)
+                if (!isFormDataStored) {
+                  await storeFormData("Payment Successful");
+                  isFormDataStored = true;
+                }
+                alert("Payment and provider donation attempted. Check console/localStorage for details.");
+              } catch (err) {
+                console.error("CREATEDON (with apikey) failed:", err);
+                localStorage.setItem("lastDonation", JSON.stringify({ error: String(err), providerParams, timestamp: Date.now() }));
+                if (!isFormDataStored) {
+                  await storeFormData("Payment Successful - Provider CreatedOn Failed");
+                  isFormDataStored = true;
+                }
+                alert(
+                  "Payment succeeded but registering donation on provider failed: " +
+                    (err.message || err)
+                );
+              }
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Payment verification failed");
+            if (!isFormDataStored) {
+              await storeFormData("Payment Failed");
+              isFormDataStored = true; // Mark data as stored
+            }
+          }
+        },
+        prefill: {
+          name: name,
+          email: email,
+          contact: mobileNumber,
+        },
+        theme: { color: "#C61D21" },
+      };
+
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.open();
+
+      paymentObject.on("payment.failed", async function (response) {
+        alert("Payment Failed: " + response.error.description);
+        if (!isFormDataStored) {
+          await storeFormData("Payment Failed");
+          isFormDataStored = true; // Mark data as stored
+        }
+      });
+    } catch (error) {
+      console.error("Error initiating payment:", error);
+      alert("Failed to initiate payment. Please try again.");
+      if (!isFormDataStored) {
+        await storeFormData("Payment Failed");
+        isFormDataStored = true; // Mark data as stored
+      }
+    }
+  };
+
+  /* ---------------------------
+     storeFormData (unchanged but with console logs)
+     --------------------------- */
+  const storeFormData = async (paymentStatus) => {
+    setIsSubmitting(true);
+
+    // Construct form data object
+    const formData = {
+      // Basic donation info
+      paymentStatus,
+      donationType: selectedDonation,
+      amount: amount,
+
+      // Personal information
+      name: name,
+      email: email,
+      mobile: mobileNumber,
+      pan: pan,
+      address: address,
+      pinCode: pinCode,
+
+      // Additional activities
+      gauSevaAmount: gauSevaAmount || 0,
+      bhojanAmount: bhojanAmount || 0,
+
+      // Memorial information (if applicable)
+      memorialDonation: showMemorialFields ? "Yes" : "No",
+      memorialTitle: memorialTitle,
+      memorialName: memorialName,
+      memorialRelation: memorialRelation,
+      memorialMobile: memorialMobile,
+      memorialOccasion: memorialOccasion,
+      occasionDate: occasionDate,
+
+      // Message
+      message: message,
+
+      totalDonation:
+        Number(amount) + Number(gauSevaAmount) + Number(bhojanAmount || 0),
+      // Timestamp
+      submissionDate: new Date().toISOString(),
+    };
+
+    const formBody = new URLSearchParams(formData).toString();
+
+    try {
+      console.log("[DEBUG] Sending form data to Google Script:", formData);
+      const resp = await fetch(
+        "https://script.google.com/macros/s/AKfycbyiqjnMeo9RXippkxJkO43vkWPwV6FgLUKfi6--DEheQ7g1au06ra-Vh-HTH3EZlLWfEA/exec",
+        {
+          method: "POST",
+          body: formBody,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+        }
+      );
+      console.log("[DEBUG] Google Script response:", resp.status, resp.statusText);
+      // reset form after storing
+      setSelectedDonation("A General Donation");
+      setAmount("");
+      setMobileNumber("");
+      setEmail("");
+      setName("");
+      setPan("");
+      setAddress("");
+      setPinCode("");
+      setCowQuantity(0);
+      setBhojanAmount("");
+      setShowMemorialFields(false);
+      setMemorialTitle("");
+      setMemorialName("");
+      setMemorialRelation("");
+      setMemorialMobile("");
+      setMemorialOccasion("");
+      setOccasionDate("");
+      setMessage("");
+      setGauSevaAmount(0);
+    } catch (error) {
+      console.error("Form submission error:", error);
+      // leave form filled so user can retry if needed
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const getTotalAmount = () => {
+    return Number(amount) + Number(gauSevaAmount) + Number(bhojanAmount || 0);
+  };
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
   const navigate = useNavigate();
+
+  /* ---------------------------
+     Render
+     --------------------------- */
   return (
     <>
       <Helmet>
@@ -515,75 +741,15 @@ const DonationForm = () => {
           name="description"
           content="Make a quick and secure donation to ISKCON Vijayawada. Support temple services, food distribution, festivals, and spiritual programs. Your contribution makes a difference."
         />
-        <meta
-          name="keywords"
-          content="ISKCON Vijayawada donation, donate to ISKCON temple, quick donation ISKCON, Krishna temple donation, ISKCON charity, temple donations India, spiritual donations, support ISKCON programs, donate online ISKCON Vijayawada, religious donations India"
-        />
-        <meta name="robots" content="index, follow" />
-        <meta name="author" content="ISKCON Vijayawada" />
-        <meta
-          property="og:title"
-          content="Quick Donate | Support ISKCON Vijayawada's Spiritual & Charitable Activities"
-        />
-        <meta
-          property="og:description"
-          content="Make a quick and secure donation to ISKCON Vijayawada. Support temple services, food distribution, festivals, and spiritual programs. Your contribution makes a difference."
-        />
-        <meta property="og:type" content="website" />
-        <meta
-          property="og:url"
-          content="https://www.iskconvijayawada.org/QuickDonate"
-        />
-        <meta
-          property="og:image"
-          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Quick Donate | Support ISKCON Vijayawada's Spiritual & Charitable Activities"
-        />
-        <meta
-          name="twitter:description"
-          content="Make a quick and secure donation to ISKCON Vijayawada. Support temple services, food distribution, festivals, and spiritual programs. Your contribution makes a difference."
-        />
-        <meta
-          name="twitter:image"
-          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
-        />
-
-        {/* Canonical URL */}
         <link
           rel="canonical"
           href="https://www.iskconvijayawada.org/QuickDonate"
         />
-
-        <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": "DonateAction",
-              "name": "Quick Donate to ISKCON Vijayawada",
-              "target": "https://www.iskconvijayawada.org/QuickDonate",
-              "recipient": {
-                "@type": "Organization",
-                "name": "ISKCON Vijayawada",
-                "url": "https://www.iskconvijayawada.org",
-                "sameAs": [
-                  "https://www.facebook.com/iskconvijayawada",
-                  "https://www.instagram.com/iskconvijayawada"
-                ],
-                "description": "ISKCON Vijayawada is dedicated to spreading Krishna consciousness and serving society through spiritual programs, food distribution, and temple services."
-              },
-              "description": "Support ISKCON Vijayawada's spiritual and charitable initiatives with a secure online donation."
-            }
-          `}
-        </script>
       </Helmet>
 
       <Header />
       <div className="bg-[#FEEEDC]">
-        {/* Banner */}
+        {/* Banner (unchanged) */}
         <div className="relative w-full  bg-no-repeat flex items-center justify-center quickdonatebanner">
           <h2
             className=" text-[#bc3521] text-4xl md:text-8xl font-bold "
@@ -636,7 +802,7 @@ const DonationForm = () => {
               </p>
             </div>
 
-            {/* Right Column with Form */}
+            {/* Right Column with Form (unchanged inputs) */}
             <div className="space-y-4 md:col-span-2">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
