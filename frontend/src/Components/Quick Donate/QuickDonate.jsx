@@ -12,10 +12,8 @@ import sponsorBook from "./assests/bookDistribution.webp";
 import TulsiWorship from "./assests/TulshipWorship.webp";
 import SponsorSankritan from "./assests/sponserSankritan.webp";
 
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Calendar } from "lucide-react";
-import FoodForLife from "../../Pages/FoodForLife/FoodForLife";
 import cow from "./assests/cow.webp";
 import bhojan from "./assests/bhojan.webp";
 import { Helmet } from "react-helmet";
@@ -31,9 +29,8 @@ const SpinnerButton = ({ isLoading, onClick, children }) => {
       className="bg-[#C61D21] p-3 rounded-lg font-['Open Sans'] text-white text-2xl md:text-3xl border border-white m-0 relative min-w-[200px] disabled:opacity-70"
     >
       <span
-        className={`flex items-center justify-center gap-2 ${
-          isLoading ? "invisible" : ""
-        }`}
+        className={`flex items-center justify-center gap-2 ${isLoading ? "invisible" : ""
+          }`}
       >
         {children}
       </span>
@@ -386,88 +383,142 @@ const DonationForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // quick front-end validations
     if (amount === "" || mobileNumber === "" || email === "" || name === "") {
       alert("Please enter all required fields");
       return;
     }
 
-    const totalAmount = Number(amount) + Number(gauSevaAmount) + Number(bhojanAmount || 0);
-    let isFormDataStored = false; // Flag to prevent duplicate storage
+    // show spinner immediately
+    setIsSubmitting(true);
+
+    // sanitize amount input (remove non-digit characters)
+    const sanitizedAmount = amount.toString().replace(/[^\d.]/g, "");
+    const parsedAmount = Number(sanitizedAmount);
+    const totalAmount = Number(parsedAmount) + Number(gauSevaAmount || 0) + Number(bhojanAmount || 0);
+
+    console.log("[DEBUG] raw amount:", amount);
+    console.log("[DEBUG] sanitizedAmount:", sanitizedAmount, "parsedAmount:", parsedAmount);
+    console.log("[DEBUG] gauSevaAmount:", gauSevaAmount, "bhojanAmount:", bhojanAmount);
+    console.log("[DEBUG] totalAmount (calculated):", totalAmount, typeof totalAmount);
+
+    let isFormDataStored = false; // prevent duplicate storage
 
     const formData = {
       donationType: selectedDonation,
       amount: amount,
-
-      // Personal information
-      name: name,
-      email: email,
+      name,
+      email,
       mobile: mobileNumber,
-      pan: pan,
-      address: address,
-      pinCode: pinCode,
-
-      // Additional activities
+      pan,
+      address,
+      pinCode,
       gauSevaAmount: gauSevaAmount || 0,
       bhojanAmount: bhojanAmount || 0,
-
-      // Memorial information (if applicable)
       memorialDonation: showMemorialFields ? "Yes" : "No",
-      memorialTitle: memorialTitle,
-      memorialName: memorialName,
-      memorialRelation: memorialRelation,
-      memorialMobile: memorialMobile,
-      memorialOccasion: memorialOccasion,
-      occasionDate: occasionDate,
-
-      // Message
-      message: message,
-
+      memorialTitle,
+      memorialName,
+      memorialRelation,
+      memorialMobile,
+      memorialOccasion,
+      occasionDate,
+      message,
       totalDonation: totalAmount,
-      // Timestamp
       submissionDate: new Date().toISOString(),
     };
 
     try {
-      // Create order on backend (unchanged)
-      const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
-        {
-          amount: totalAmount,
-          currency: "INR",
+      // Use flexible base so CRA proxy works in dev, and full URL works in prod
+      const apiBase = process.env.REACT_APP_API_URL || "";
+      console.log("[DEBUG] apiBase:", apiBase ? apiBase : "(empty - using relative paths for proxy)");
+      // ----------------------------
+      // Create order on backend (with full logging)
+      // ----------------------------
+      const createOrderUrl = `${apiBase}/api/payment/create-order`;
+      console.log("[DEBUG] create-order URL:", createOrderUrl);
+      console.log("[DEBUG] create-order payload (sent):", { amount: totalAmount, currency: "INR" });
+
+      let createResp;
+      try {
+        createResp = await axios.post(createOrderUrl, { amount: totalAmount, currency: "INR" }, { timeout: 20000 });
+        console.log("[DEBUG] create-order http status:", createResp.status);
+        console.log("[DEBUG] create-order response.data:", createResp.data);
+      } catch (err) {
+        // Detailed axios error handling
+        if (err.response) {
+          console.error("[DEBUG] create-order failed - server responded:", err.response.status, err.response.data);
+          alert("Create order failed: " + (err.response.data?.message || err.response.status));
+        } else if (err.request) {
+          console.error("[DEBUG] create-order failed - no response (request):", err.request);
+          alert("Create order failed: No response from server. Check network/CORS.");
+        } else {
+          console.error("[DEBUG] create-order error:", err.message);
+          alert("Create order error: " + err.message);
         }
-      );
+        setIsSubmitting(false);
+        return;
+      }
 
-      const order = response.data;
-      let sevaDescription = selectedDonation;
+      // normalize order object and id
+      const orderObj = createResp.data;
+      const orderId = orderObj?.id || orderObj?.order_id || orderObj?.data?.id;
+      console.log("[DEBUG] normalized orderObj:", orderObj);
+      if (!orderId) {
+        console.warn("[DEBUG] create-order response missing order id. Full response logged above.");
+        alert("Create order succeeded but no order id returned. See console for response format.");
+        setIsSubmitting(false);
+        return;
+      }
+      console.log("[DEBUG] Using orderId =", orderId);
 
+      // ----------------------------
+      // Prepare Razorpay options
+      // ----------------------------
+      const sevaDescription = selectedDonation;
       const options = {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
         amount: totalAmount * 100,
         currency: "INR",
         name: "ISKCON Quick Donate",
         description: sevaDescription,
-        order_id: order.id,
+        order_id: orderId,
         notes: {
           donorName: name,
           donorPhoneNumber: mobileNumber,
           donorEmail: email,
         },
-        handler: async function (response) {
-          try {
-            // Verify payment (unchanged)
-            const verificationResponse = await axios.post(
-              `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
-              {
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                donationDetails: { ...formData, amount: totalAmount },
-              }
-            );
+        handler: async function (razorResp) {
+          // rename to avoid shadowing outer 'response'
+          console.log("[DEBUG] Razorpay handler invoked. razorResp:", razorResp);
 
-            if (verificationResponse.data.success) {
-              // Build provider params and call CREATEDON WITH apikey
-              const instrumentNo = response.razorpay_payment_id || "";
+          try {
+            // ----------------------------
+            // Verify payment on backend
+            // ----------------------------
+            const verifyUrl = `${apiBase}/api/payment/verify-payment`;
+            console.log("[DEBUG] verify-payment URL:", verifyUrl);
+            console.log("[DEBUG] verify-payment payload:", {
+              razorpay_order_id: razorResp.razorpay_order_id,
+              razorpay_payment_id: razorResp.razorpay_payment_id,
+              razorpay_signature: razorResp.razorpay_signature,
+              donationDetails: { ...formData, amount: totalAmount },
+            });
+
+            const verificationResponse = await axios.post(verifyUrl, {
+              razorpay_order_id: razorResp.razorpay_order_id,
+              razorpay_payment_id: razorResp.razorpay_payment_id,
+              razorpay_signature: razorResp.razorpay_signature,
+              donationDetails: { ...formData, amount: totalAmount },
+            }, { timeout: 20000 });
+
+            console.log("[DEBUG] verify-payment response.status:", verificationResponse.status);
+            console.log("[DEBUG] verify-payment response.data:", verificationResponse.data);
+
+            if (verificationResponse.data?.success) {
+              // ----------------------------
+              // Call provider CREATEDON
+              // ----------------------------
+              const instrumentNo = razorResp.razorpay_payment_id || "";
               const instrumentDate = formatTodayDDMMYYYY();
 
               const providerParams = {
@@ -475,7 +526,7 @@ const DonationForm = () => {
                 donorEmail: email,
                 donorContact: mobileNumber,
                 donorPAN: pan || "",
-                donorCity: "", // optional
+                donorCity: "",
                 donorState: "",
                 donorCountry: "India",
                 donorAddress: address || "",
@@ -483,35 +534,21 @@ const DonationForm = () => {
                 amount: String(totalAmount),
                 scheme: selectedDonation || "",
                 mode: "online",
-                intrumentNo: instrumentNo, // provider typo
+                intrumentNo: instrumentNo, // provider typo kept intentionally
                 instrumentDate: instrumentDate,
                 bankName: "Razorpay",
                 bankBranch: "",
-                // optionally include icsid if you have one
-                // icsid: "154703"
               };
 
               try {
                 console.log("[DEBUG] Calling CREATEDON with params:", providerParams);
-                const providerResult = await createDonationProviderWithApiKey(
-                  PROVIDER_APIKEY,
-                  providerParams
-                );
+                const providerResult = await createDonationProviderWithApiKey(PROVIDER_APIKEY, providerParams);
+                console.log("[DEBUG] CREATEDON result:", providerResult);
 
-                // providerResult contains receipt details
-                // e.g. { rbno, rno, receiptURL }
-                const receiptUrl =
-                  providerResult?.receiptURL ||
-                  providerResult?.ReceiptURL ||
-                  "";
-
-                // log provider data (you can save this to localStorage/db if needed)
-                console.log("Provider CREATEDON result:", providerResult);
-                // Save for debugging
+                const receiptUrl = providerResult?.receiptURL || providerResult?.ReceiptURL || "";
                 localStorage.setItem("lastDonation", JSON.stringify({ providerResult, providerParams, timestamp: Date.now() }));
 
                 if (receiptUrl) {
-                  // prompt user to open or choose other actions
                   console.log("[DEBUG] receiptUrl:", receiptUrl);
                   const openNow = window.confirm("Donation recorded. Open receipt now? OK = Open, Cancel = Options");
                   if (openNow) {
@@ -525,16 +562,17 @@ const DonationForm = () => {
                     }
                   }
                 } else {
-                  console.warn("No receipt URL returned by provider", providerResult);
+                  console.warn("[DEBUG] No receipt URL returned by provider", providerResult);
                 }
 
-                // Now verify donor exists via DONDATA
+                // ----------------------------
+                // DONDATA verification
+                // ----------------------------
                 try {
                   console.log("[DEBUG] Calling DONDATA to verify donor/donation");
                   const donors = await fetchDondataWithApiKey(PROVIDER_APIKEY);
-                  console.log("DONDATA returned donors:", donors);
+                  console.log("[DEBUG] DONDATA returned:", donors);
 
-                  // try to locate the donor by phone
                   let matched = null;
                   if (Array.isArray(donors) && donors.length) {
                     matched = donors.find((d) => {
@@ -544,84 +582,100 @@ const DonationForm = () => {
                   }
 
                   if (matched) {
-                    console.log("Donor found on provider (matched):", matched);
+                    console.log("[DEBUG] Donor matched:", matched);
                     localStorage.setItem("lastDonationVerification", JSON.stringify({ matched, verified: true, timestamp: Date.now() }));
 
-                    // Check that created donation appears in matched.donations (if provider provides donations array)
                     if (Array.isArray(matched.donations) && matched.donations.length) {
                       const foundDonation = matched.donations.find((d) => {
-                        // compare by rbno/rno/instrumentNo/amount/date heuristics
                         const candidates = [d.rbno, d.rno, d.instrumentNo, d.receiptURL].map(x => x && x.toString());
                         const receiptFound = receiptUrl && candidates.some(c => c && receiptUrl.includes(c));
                         const amountMatch = Number(d.amount || d.amt || 0) === Number(totalAmount);
                         return receiptFound || amountMatch;
                       });
-                      console.log("Created donation present in matched.donations:", foundDonation || "not found (may take time)");
+                      console.log("[DEBUG] Created donation present in matched.donations:", foundDonation || "not found (may take time)");
                     } else {
-                      console.log("matched.donations not present in response or empty.");
+                      console.log("[DEBUG] matched.donations not present or empty");
                     }
                   } else {
-                    console.warn("Donor not found in DONDATA response. Provider may require per-contact VEROTP apikey for accurate linkage.");
-                    localStorage.setItem("lastDonationVerification", JSON.stringify({ matched: null, verified: false, timestamp: Date.now(), donorsSample: Array.isArray(donors) ? donors.slice(0,3) : donors }));
+                    console.warn("[DEBUG] Donor not found in DONDATA response.");
+                    localStorage.setItem("lastDonationVerification", JSON.stringify({ matched: null, verified: false, timestamp: Date.now(), donorsSample: Array.isArray(donors) ? donors.slice(0, 3) : donors }));
                   }
                 } catch (donErr) {
-                  console.error("DONDATA verification error:", donErr);
+                  console.error("[DEBUG] DONDATA verification error:", donErr);
                   localStorage.setItem("lastDonationVerification", JSON.stringify({ error: String(donErr), verified: false, timestamp: Date.now() }));
                 }
 
-                // store form data to your Google script (unchanged)
+                // store form data (Google script)
                 if (!isFormDataStored) {
                   await storeFormData("Payment Successful");
                   isFormDataStored = true;
                 }
+
                 alert("Payment and provider donation attempted. Check console/localStorage for details.");
               } catch (err) {
-                console.error("CREATEDON (with apikey) failed:", err);
+                console.error("[DEBUG] CREATEDON (with apikey) failed:", err);
                 localStorage.setItem("lastDonation", JSON.stringify({ error: String(err), providerParams, timestamp: Date.now() }));
                 if (!isFormDataStored) {
                   await storeFormData("Payment Successful - Provider CreatedOn Failed");
                   isFormDataStored = true;
                 }
-                alert(
-                  "Payment succeeded but registering donation on provider failed: " +
-                    (err.message || err)
-                );
+                alert("Payment succeeded but registering donation on provider failed: " + (err.message || err));
+              }
+            } else {
+              console.error("[DEBUG] verify-payment returned success=false:", verificationResponse.data);
+              alert("Payment verification failed on server.");
+              if (!isFormDataStored) {
+                await storeFormData("Payment Failed");
+                isFormDataStored = true;
               }
             }
           } catch (err) {
-            console.error(err);
+            console.error("[DEBUG] Error inside Razorpay handler:", err);
             alert("Payment verification failed");
             if (!isFormDataStored) {
               await storeFormData("Payment Failed");
-              isFormDataStored = true; // Mark data as stored
+              isFormDataStored = true;
             }
+          } finally {
+            // best-effort: stop loader after handler completes
+            setIsSubmitting(false);
           }
         },
         prefill: {
-          name: name,
-          email: email,
+          name,
+          email,
           contact: mobileNumber,
         },
         theme: { color: "#C61D21" },
       };
 
+      console.log("[DEBUG] Initializing Razorpay with options (without handler function body):", {
+        key: options.key,
+        amount: options.amount,
+        currency: options.currency,
+        order_id: options.order_id,
+      });
+
       const paymentObject = new window.Razorpay(options);
       paymentObject.open();
 
-      paymentObject.on("payment.failed", async function (response) {
-        alert("Payment Failed: " + response.error.description);
+      paymentObject.on("payment.failed", async function (resp) {
+        console.error("[DEBUG] Razorpay payment.failed event:", resp);
+        alert("Payment Failed: " + (resp.error?.description || JSON.stringify(resp)));
         if (!isFormDataStored) {
           await storeFormData("Payment Failed");
-          isFormDataStored = true; // Mark data as stored
+          isFormDataStored = true;
         }
+        setIsSubmitting(false);
       });
     } catch (error) {
-      console.error("Error initiating payment:", error);
+      console.error("[DEBUG] Error initiating payment (outer):", error);
       alert("Failed to initiate payment. Please try again.");
       if (!isFormDataStored) {
         await storeFormData("Payment Failed");
-        isFormDataStored = true; // Mark data as stored
+        isFormDataStored = true;
       }
+      setIsSubmitting(false);
     }
   };
 
@@ -853,7 +907,7 @@ const DonationForm = () => {
                     value={mobileNumber}
                     onChange={(e) => setMobileNumber(e.target.value)}
                     placeholder="Mobile number"
-                    className="w-full p-2 border ring-1 rounded-2xl focus:outline-none focus:ring focus:ring-blue-200 m-0 ring-[#bc3521] font-semibold"
+                    className="w-full p-2 border ring-1 rounded-2xl focus:outline-none focus:ring focus:ring-blue-200 m-0 ring-[#bc35221] font-semibold"
                   />
                 </div>
                 <div>
