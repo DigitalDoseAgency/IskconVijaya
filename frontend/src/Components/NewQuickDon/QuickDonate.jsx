@@ -10,11 +10,11 @@ import Footer from '../Footer/Footer'
 // import bhojan from "./assests/bhojan.webp";
 
 import style from "./Q.module.css";
+const API = process.env.NODE_ENV === "development"
+  ? "http://localhost:5000"
+  : (process.env.REACT_APP_API_URL || "");
 
-const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
-if (process.env.NODE_ENV === "production" && !process.env.REACT_APP_API_URL) {
-  console.error("REACT_APP_API_URL is not defined. Set REACT_APP_API_URL to your backend URL at build time.");
-}
+
 const PROVIDER_APIKEY = process.env.REACT_APP_PROVIDER_APIKEY || "";
 
 function useQuery() {
@@ -81,6 +81,16 @@ export default function QuickDonate() {
   const [pan, setPan] = useState("");
   const [address, setAddress] = useState("");
   const [processing, setProcessing] = useState(false);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
