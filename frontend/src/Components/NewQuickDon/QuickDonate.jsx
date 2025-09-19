@@ -12,8 +12,7 @@ import Footer from '../Footer/Footer'
 import style from "./Q.module.css";
 const API = process.env.NODE_ENV === "development"
   ? "http://localhost:5000"
-  : (process.env.REACT_APP_API_URL || "");
-
+  : "https://www.iskconvijayawada.org";
 
 const PROVIDER_APIKEY = process.env.REACT_APP_PROVIDER_APIKEY || "";
 
