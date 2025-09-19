@@ -1,0 +1,18 @@
+import React from 'react'
+import Header from '../../../Components/Header/Header'
+import Banner from './assets/Sadhu_Bhojan_Seva.jpg'
+import style from './JHero.module.css'
+
+
+const Hero = () => {
+    return (
+        <>
+            <Header />
+            <div className={style.JHeroSection}>
+                <img src={Banner} alt="Krishna Janmastami 2025" />
+            </div>
+        </>
+    )
+}
+
+export default Hero

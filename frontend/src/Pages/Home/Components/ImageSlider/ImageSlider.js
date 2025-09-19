@@ -41,6 +41,11 @@ const ImageSlider = () => {
     // },
 
     {
+      img: janmashami,
+      link: "/dasaraMahotsav2025",
+      alt: "DasaraMahotsav2025"
+    },
+    {
       img: radhastami2,
       link: "/pitruPakshaSeva2025",
       alt: "Radhastami 2025 "
