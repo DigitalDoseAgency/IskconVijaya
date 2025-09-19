@@ -11,7 +11,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import banner from "../../../GauSeva/assets/GauSevaNew.png";
 import Ffl from "../../../FoodForLife/assets/images/foodForLifeNew.jpg";
-import janmashami from "../../../Janmashtami2025/Hero/assets/Banner.webp";
+import janmashami from "../../../DasaraMahotsav2025/TextContent/assets/Dasara Mahotsav -Annadan Seva -Main Banner.jpg";
 import radhastami from "../../../Radhastami2025/Hero/assets/Sri Radhastami_Web_Banner.jpg";
 import radhastami2 from "../../../Pitru Paksha Seva 2025/Hero/assets/Sadhu_Bhojan_Seva.jpg";
 

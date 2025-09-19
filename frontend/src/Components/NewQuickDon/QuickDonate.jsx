@@ -148,13 +148,13 @@ export default function QuickDonate() {
     return json;
   }
 
-  async function verifyPaymentOnServer(payload) {
-    const url = `${API}/api/payment/verify-payment`;
-    console.info("[QuickDonate] verify-payment URL:", url, "payload:", payload);
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+    async function verifyPaymentOnServer(payload) {
+      const url = `${API}/api/payment/verify-payment`;
+      console.info("[QuickDonate] verify-payment URL:", url, "payload:", payload);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
     });
     const json = await res.json().catch(() => null);
     if (!res.ok) {

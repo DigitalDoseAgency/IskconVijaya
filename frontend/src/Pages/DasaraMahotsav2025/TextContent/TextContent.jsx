@@ -3,14 +3,14 @@ import React, { useState, useEffect, useRef } from "react";
 import style from "./TextContent.module.css";
 
 // Import your images
-import image1 from "../Hero/assets/Deity Worship.jpg";
-import image2 from "../Hero/assets/Sadhu Bhojana Seva.jpg";
-import image3 from "../Hero/assets/Anna_Dan Seva 1200x350 px.jpg";
-import image4 from "../Hero/assets/Gauseva 1200x350 px.jpg";
+import image1 from "./assets/short banner of size - 1200X350.jpg";
+// import image2 from "../Hero/assets/Sadhu Bhojana Seva.jpg";
+// import image3 from "../Hero/assets/Anna_Dan Seva 1200x350 px.jpg";
+// import image4 from "../Hero/assets/Gauseva 1200x350 px.jpg";
 import Header from "../../../Components/Header/Header";
 
 const TextContent = () => {
-  const images = [image1, image2, image3, image4];
+  const images = [image1];
   const infiniteImages = [...images, ...images, ...images]; // shorten duplication for demo
   const [current, setCurrent] = useState(0);
   const innerRef = useRef(null);
@@ -20,7 +20,7 @@ const TextContent = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => prev + 1);
-    }, 5000);
+    }, 500000);
     return () => clearInterval(interval);
   }, []);
 
