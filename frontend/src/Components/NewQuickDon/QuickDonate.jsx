@@ -10,9 +10,7 @@ import Footer from '../Footer/Footer'
 // import bhojan from "./assests/bhojan.webp";
 
 import style from "./Q.module.css";
-const API = process.env.NODE_ENV === "development"
-  ? "http://localhost:5000"
-  : "https://www.iskconvijayawada.org";
+import axios from "axios";
 
 const PROVIDER_APIKEY = process.env.REACT_APP_PROVIDER_APIKEY || "";
 
@@ -175,167 +173,47 @@ export default function QuickDonate() {
       return;
     }
     setProcessing(true);
+     try {
+      // 1. Create order on server
+      const { data: order } = await axios.post(
+        `${API}/api/payment/create-order`,
+        { amount: Number(amount), currency: "INR" } // amount in rupees
+      );
 
-    try {
-      const createResp = await createOrderOnServer({ amount: Number(amount), currency: "INR" });
-      console.log("[QuickDonate] createResp raw:", createResp);
-
-      let order = (createResp && (createResp.order || createResp || (createResp.data && createResp.data.order))) || {};
-      const orderId = order?.id || order?.order_id || (order?.data && order.data.id) || createResp?.id || createResp?.order_id || (createResp?.data && createResp.data.id);
-      if (!orderId) {
-        console.error("[QuickDonate] create-order didn't return order id. createResp:", createResp);
-        throw new Error("Order creation did not return an order id. Check backend logs/response shape.");
-      }
-      order.id = order.id || order.order_id || createResp?.id || createResp?.order_id || (createResp?.data && createResp.data.id);
-
-      await loadRazorpaySDK();
-      console.log("[QuickDonate] Razorpay SDK loaded");
-
-      const rzpOptions = {
+      // 2. Razorpay checkout options
+      const options = {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
-        amount: (order.amount) || Number(amount) * 100,
-        currency: (order.currency) || "INR",
+        amount: order.amount,
+        currency: order.currency,
         name: "ISKCON Vijayawada",
-        description: DONATION_OPTIONS.find((d) => d.id === selectedId)?.label || "Donation",
+        description: "Donation Payment",
         order_id: order.id,
-        prefill: { name, email, contact: phone },
-        notes: { donation_for: selectedId },
-        handler: async function (resp) {
-          console.log("[QuickDonate] Razorpay handler success:", resp);
-          try {
-            const donationDetails = { amount: Number(amount), donation_for: selectedId, donor: { name, email, phone, pan, address } };
-            const verifyResp = await verifyPaymentOnServer({
-              razorpay_order_id: resp.razorpay_order_id,
-              razorpay_payment_id: resp.razorpay_payment_id,
-              razorpay_signature: resp.razorpay_signature,
-              donationDetails,
-            });
-            console.log("[QuickDonate] verifyResp:", verifyResp);
-
-            if (verifyResp && verifyResp.success) {
-              try { dispatch({ type: "SET_LAST_ORDER", payload: { orderId: resp.razorpay_order_id, paymentId: resp.razorpay_payment_id } }); } catch (e) { }
-
-              // Call ICS CREATEDON (frontend) — returns receiptURL
-              let receiptRecord = {
-                receiptURL: null,
-                rbno: null,
-                rno: null,
-                amount: Number(amount),
-                donor: { name, email, phone },
-                time: Date.now()
-              };
-
-              try {
-                const totalAmount = Number(amount);
-                const providerParams = {
-                  donorName: name || "",
-                  donorEmail: email || "",
-                  donorContact: phone || "",
-                  donorPAN: pan || "",
-                  donorCity: "",
-                  donorState: "",
-                  donorCountry: "India",
-                  donorAddress: address || "",
-                  donorPin: "",
-                  amount: String(totalAmount),
-                  scheme: DONATION_OPTIONS.find(d => d.id === selectedId)?.label || selectedId || "General",
-                  mode: "online",
-                  intrumentNo: resp.razorpay_payment_id || "",
-                  instrumentDate: formatDDMMYYYY(new Date()),
-                  bankName: "Razorpay",
-                  bankBranch: ""
-                };
-
-                if (!PROVIDER_APIKEY) {
-                  console.warn("[QuickDonate] PROVIDER_APIKEY missing in env; skipping CREATEDON call.");
-                } else {
-                  const icsJson = await createDonationProviderWithApiKey(PROVIDER_APIKEY, providerParams);
-                  console.log("[QuickDonate] ICS CREATEDON response:", icsJson);
-
-                  const receiptURL = icsJson?.data?.receiptURL || icsJson?.data?.ReceiptURL || null;
-                  const rbno = icsJson?.data?.rbno || null;
-                  const rno = icsJson?.data?.rno || null;
-
-                  receiptRecord = {
-                    receiptURL,
-                    rbno,
-                    rno,
-                    amount: totalAmount,
-                    donor: { name, email, phone },
-                    time: Date.now()
-                  };
-
-                  // persist to localStorage
-                  try {
-                    localStorage.setItem("lastDonationReceipt", JSON.stringify(receiptRecord));
-                  } catch (err) {
-                    console.warn("Failed to save receipt to localStorage", err);
-                  }
-
-                  if (receiptURL) {
-                    const openNow = window.confirm("Donation recorded. Open receipt now? OK = Open, Cancel = Copy link");
-                    if (openNow) {
-                      window.open(receiptURL, "_blank");
-                    } else {
-                      try {
-                        await navigator.clipboard.writeText(receiptURL);
-                        alert("Receipt URL copied to clipboard");
-                      } catch (err) {
-                        alert("Receipt: " + receiptURL);
-                      }
-                    }
-                  } else {
-                    alert("Donation recorded successfully. (No receipt URL returned by provider.)");
-                  }
-                }
-              } catch (icsErr) {
-                console.error("[QuickDonate] CREATEDON error:", icsErr);
-                // persist partial record so support can reconcile
-                try {
-                  localStorage.setItem("lastDonationReceipt", JSON.stringify(receiptRecord));
-                } catch (err) { }
-                alert("Payment verified but saving donation to provider failed. Support will follow up.");
-              }
-
-              // navigate to thank-you and pass receiptRecord in router state
-              // try {
-              //   navigate("/thank-you", { state: receiptRecord });
-              // } catch (navErr) {
-              //   console.warn("navigate failed:", navErr);
-              // }
-            } else {
-              console.error("verifyResp failed:", verifyResp);
-              alert("Verification failed on server — check server logs.");
-            }
-          } catch (verifyErr) {
-            console.error("Error verifying payment on server:", verifyErr);
-            alert("Server verification failed: " + (verifyErr.message || verifyErr));
-          } finally {
-            setProcessing(false);
+        handler: async (response) => {
+          const verifyRes = await axios.post(
+            `${API}/api/payment/verify-payment`,
+            response
+          );
+          if (verifyRes.data.success) {
+            alert("Payment Successful!");
+          } else {
+            alert("Payment verification failed!");
           }
         },
-        modal: {
-          ondismiss: function () {
-            console.log("Razorpay modal dismissed by user");
-            setProcessing(false);
-          }
-        }
+        prefill: {
+          name: "Varun Sutar",
+          email: "varunsutar98@gmail.com",
+          contact: "9999999999",
+        },
+        theme: {
+          color: "#F37254",
+        },
       };
 
-      const rzp = new window.Razorpay(rzpOptions);
-
-      rzp.on && rzp.on("payment.failed", function (resp) {
-        console.error("Razorpay payment.failed:", resp);
-        alert("Payment failed: " + (resp.error?.description || JSON.stringify(resp.error)));
-        setProcessing(false);
-      });
-
-      console.log("[QuickDonate] Opening Razorpay checkout with options:", { rzpOptions });
+      const rzp = new window.Razorpay(options);
       rzp.open();
     } catch (err) {
-      console.error("[QuickDonate] checkout error:", err);
-      alert("Checkout error: " + (err.message || err));
-      setProcessing(false);
+      console.error(err);
+      alert("Something went wrong");
     }
   }
 
