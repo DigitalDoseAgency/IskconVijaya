@@ -3,13 +3,21 @@ import axios from "axios";
 import style from "./JForm.module.css";
 
 /**
- * DonationForm.jsx
- * - "In Memory Of" removed from JSX and logic.
- * - Preserves styling, layout, validation, and payment logic.
- * - Keeps previously added sevas and global donate-as-you-wish.
+ * DonationForm.jsx - single-seva version
+ * - Replaced many sevas with one always-open seva "Anna Daan Seva"
+ * - Preset amount buttons + custom amount input
+ * - Keeps all payment, validation, Google Sheets storage & other features unchanged
  */
 
-const AMOUNTS = [10000, 5000, 2500, 1000];
+const PRESET_AMOUNTS = [
+  30000,
+  15000,
+  6000,
+  3000,
+  1500
+];
+
+const AMOUNTS = [10000, 5000, 2500, 1000]; // kept (unused) for compatibility if needed
 const BHAGVATGITAAMOUNTS = [
   { amount: 3000, text: "10 Bhagavad Gita" },
   { amount: 6000, text: "20 Bhagavad Gita" },
@@ -20,43 +28,12 @@ const ANNADAN_SUPPORT_AMOUNTS = [3000, 5000];
 
 const DonationForm = () => {
   const [formData, setFormData] = useState({
-    // Seva toggles
-    sadhuBhojanaSeva: false,
-    gauSeva: false,
-    annadanSeva: false,
-    // ADDED NEW SEVAS
-    archanaSeva: false,
-    sponsorGita: false,
+    // single always-open seva
+    sevaDate: "",
+    selectedSevaAmount: null,
+    customSevaAmount: "",
 
-    // Newly requested sevas
-    feedPeopleSeva: false,
-    annadanSupportSeva: false,
-
-    // Selected / Custom amounts per seva
-    selectedSadhuAmount: null,
-    customSadhuAmount: "",
-
-    selectedGauAmount: null,
-    customGauAmount: "",
-
-    selectedAnnadanAmount: null,
-    customAnnadanAmount: "",
-
-    // ADDED NEW SEVAS
-    selectedArchanaAmount: null,
-    customArchanaAmount: "",
-
-    selectedGitaAmount: null,
-    customGitaAmount: "",
-
-    // Newly requested seva amounts
-    selectedFeedAmount: null,
-    customFeedAmount: "",
-
-    selectedAnnadanSupportAmount: null,
-    customAnnadanSupportAmount: "",
-
-    // Global "Donate as you wish"
+    // Global donate-as-you-wish
     donateAsYouWish: "",
 
     // Personal details
@@ -108,121 +85,35 @@ const DonationForm = () => {
   // ---------------- Helpers ----------------
   const formatINR = (n) => (n || n === 0 ? n.toLocaleString("en-IN") : "");
 
-  // prefer selected (button) amount; else fallback to parsed custom input
-  const getSevaAmount = (selected, custom) => {
-    if (selected) return selected;
-    const parsed = parseFloat(custom || "0");
-    return isNaN(parsed) ? 0 : parsed;
-  };
-
   const parseNumber = (v) => {
     const parsed = parseFloat(v || "0");
     return isNaN(parsed) ? 0 : parsed;
   };
 
+  // compute single-seva amount: prefer selected preset else parsed custom
+  const getSevaAmount = () => {
+    if (formData.selectedSevaAmount) return formData.selectedSevaAmount;
+    const parsed = parseNumber(formData.customSevaAmount);
+    return parsed;
+  };
+
   const getTotalAmount = () => {
-    const sadhu = getSevaAmount(
-      formData.selectedSadhuAmount,
-      formData.customSadhuAmount
-    );
-    const gau = getSevaAmount(
-      formData.selectedGauAmount,
-      formData.customGauAmount
-    );
-    const annadan = getSevaAmount(
-      formData.selectedAnnadanAmount,
-      formData.customAnnadanAmount
-    );
-    // ADDED NEW SEVAS
-    const archana = getSevaAmount(
-      formData.selectedArchanaAmount,
-      formData.customArchanaAmount
-    );
-    const gita = getSevaAmount(
-      formData.selectedGitaAmount,
-      formData.customGitaAmount
-    );
-
-    // Newly added sevas
-    const feed = getSevaAmount(
-      formData.selectedFeedAmount,
-      formData.customFeedAmount
-    );
-    const annadanSupport = getSevaAmount(
-      formData.selectedAnnadanSupportAmount,
-      formData.customAnnadanSupportAmount
-    );
-
-    // Global donate-as-you-wish
+    const seva = getSevaAmount();
     const globalDonate = parseNumber(formData.donateAsYouWish);
-
-    return sadhu + gau + annadan + archana + gita + feed + annadanSupport + globalDonate;
+    return seva + globalDonate;
   };
 
   const selectedSevasSummary = () => {
     const parts = [];
-    if (formData.sadhuBhojanaSeva) {
-      const amt = getSevaAmount(
-        formData.selectedSadhuAmount,
-        formData.customSadhuAmount
-      );
-      if (amt > 0) parts.push(`Sadhu Bhojana Seva: ₹${formatINR(amt)}`);
-    }
-    if (formData.gauSeva) {
-      const amt = getSevaAmount(
-        formData.selectedGauAmount,
-        formData.customGauAmount
-      );
-      if (amt > 0) parts.push(`Gau Seva: ₹${formatINR(amt)}`);
-    }
-    if (formData.annadanSeva) {
-      const amt = getSevaAmount(
-        formData.selectedAnnadanAmount,
-        formData.customAnnadanAmount
-      );
-      if (amt > 0) parts.push(`Annadan Seva: ₹${formatINR(amt)}`);
-    }
-    // ADDED NEW SEVAS
-    if (formData.archanaSeva) {
-      const amt = getSevaAmount(
-        formData.selectedArchanaAmount,
-        formData.customArchanaAmount
-      );
-      if (amt > 0) parts.push(`Archana Seva: ₹${formatINR(amt)}`);
-    }
-    if (formData.sponsorGita) {
-      const amt = getSevaAmount(
-        formData.selectedGitaAmount,
-        formData.customGitaAmount
-      );
-      if (amt > 0) parts.push(`Sponsor Bhagavad Gita: ₹${formatINR(amt)}`);
-    }
-
-    // Newly added sevas
-    if (formData.feedPeopleSeva) {
-      const amt = getSevaAmount(
-        formData.selectedFeedAmount,
-        formData.customFeedAmount
-      );
-      if (amt > 0) parts.push(`Feed 50-1000 people: ₹${formatINR(amt)}`);
-    }
-    if (formData.annadanSupportSeva) {
-      const amt = getSevaAmount(
-        formData.selectedAnnadanSupportAmount,
-        formData.customAnnadanSupportAmount
-      );
-      if (amt > 0) parts.push(`Annadaan Support: ₹${formatINR(amt)}`);
-    }
-
-    // Global donate-as-you-wish summary (if provided)
+    const sevaAmt = getSevaAmount();
+    if (sevaAmt > 0) parts.push(`Anna Daan Seva: ₹${formatINR(sevaAmt)}`);
     const globalDonate = parseNumber(formData.donateAsYouWish);
     if (globalDonate > 0) parts.push(`Donate as you wish: ₹${formatINR(globalDonate)}`);
-
-    return parts.join(" | ");
+    if (formData.sevaDate) parts.push(`Seva Date: ${formData.sevaDate}`);
+    return parts.join(" | ") || "Donation Payment";
   };
 
   // ---------------- Handlers ----------------
-  // Generic input handler (does NOT clear selected amounts)
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -245,51 +136,23 @@ const DonationForm = () => {
     });
   };
 
-  // used by amount buttons to set selected and clear custom
-  const handleAmountSelect = (section, amount) => {
-    setFormData((prev) => {
-      const updated = { ...prev };
-      if (section === "sadhu") {
-        updated.selectedSadhuAmount =
-          prev.selectedSadhuAmount === amount ? null : amount;
-        updated.customSadhuAmount = "";
-      } else if (section === "gau") {
-        updated.selectedGauAmount =
-          prev.selectedGauAmount === amount ? null : amount;
-        updated.customGauAmount = "";
-      } else if (section === "annadan") {
-        updated.selectedAnnadanAmount =
-          prev.selectedAnnadanAmount === amount ? null : amount;
-        updated.customAnnadanAmount = "";
-      }
-      // ADDED NEW SEVAS
-      else if (section === "archana") {
-        updated.selectedArchanaAmount =
-          prev.selectedArchanaAmount === amount ? null : amount;
-        updated.customArchanaAmount = "";
-      } else if (section === "gita") {
-        updated.selectedGitaAmount =
-          prev.selectedGitaAmount === amount ? null : amount;
-        updated.customGitaAmount = "";
-      } else if (section === "feed") {
-        updated.selectedFeedAmount =
-          prev.selectedFeedAmount === amount ? null : amount;
-        updated.customFeedAmount = "";
-      } else if (section === "annadanSupport") {
-        updated.selectedAnnadanSupportAmount =
-          prev.selectedAnnadanSupportAmount === amount ? null : amount;
-        updated.customAnnadanSupportAmount = "";
-      }
-      return updated;
-    });
-  };
-
-  // used by custom inputs; only updates the custom value and deselects button
-  const handleCustomChange = (keySelected, keyCustom, value) => {
+  // select preset amount; toggle off if same pressed; clears custom
+  const handleSevaAmountSelect = (amount) => {
     setFormData((prev) => ({
       ...prev,
-      [keyCustom]: value,
-      [keySelected]: null,
+      selectedSevaAmount: prev.selectedSevaAmount === amount ? null : amount,
+      customSevaAmount: "",
+    }));
+  };
+
+  // custom input for single seva: set custom and deselect preset
+  const handleCustomSevaChange = (value) => {
+    // allow only numbers
+    const cleaned = value.replace(/[^0-9.]/g, "");
+    setFormData((prev) => ({
+      ...prev,
+      customSevaAmount: cleaned,
+      selectedSevaAmount: null,
     }));
   };
 
@@ -315,7 +178,7 @@ const DonationForm = () => {
 
     if (getTotalAmount() <= 0)
       newErrors.total =
-        "Please select at least one seva amount or enter a custom amount.";
+        "Please select the seva amount or enter a custom amount.";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -416,52 +279,12 @@ const DonationForm = () => {
     const formDataToSend = new URLSearchParams();
     formDataToSend.append("paymentStatus", paymentStatus);
 
-    // existing sevas
+    // single seva fields
+    formDataToSend.append("sevaName", "Anna Daan Seva");
+    formDataToSend.append("sevaDate", formData.sevaDate || "");
     formDataToSend.append(
-      "sadhuBhojanaSeva",
-      formData.sadhuBhojanaSeva ? "Yes" : "No"
-    );
-    formDataToSend.append(
-      "sadhuBhojanaAmount",
-      getSevaAmount(formData.selectedSadhuAmount, formData.customSadhuAmount)
-    );
-
-    formDataToSend.append("gauSeva", formData.gauSeva ? "Yes" : "No");
-    formDataToSend.append(
-      "gauSevaAmount",
-      getSevaAmount(formData.selectedGauAmount, formData.customGauAmount)
-    );
-
-    formDataToSend.append("annadanSeva", formData.annadanSeva ? "Yes" : "No");
-    formDataToSend.append(
-      "annadanSevaAmount",
-      getSevaAmount(formData.selectedAnnadanAmount, formData.customAnnadanAmount)
-    );
-
-    // ADDED NEW SEVAS
-    formDataToSend.append("archanaSeva", formData.archanaSeva ? "Yes" : "No");
-    formDataToSend.append(
-      "archanaSevaAmount",
-      getSevaAmount(formData.selectedArchanaAmount, formData.customArchanaAmount)
-    );
-
-    formDataToSend.append("sponsorGita", formData.sponsorGita ? "Yes" : "No");
-    formDataToSend.append(
-      "sponsorGitaAmount",
-      getSevaAmount(formData.selectedGitaAmount, formData.customGitaAmount)
-    );
-
-    // Newly requested sevas
-    formDataToSend.append("feedPeopleSeva", formData.feedPeopleSeva ? "Yes" : "No");
-    formDataToSend.append(
-      "feedPeopleSevaAmount",
-      getSevaAmount(formData.selectedFeedAmount, formData.customFeedAmount)
-    );
-
-    formDataToSend.append("annadanSupportSeva", formData.annadanSupportSeva ? "Yes" : "No");
-    formDataToSend.append(
-      "annadanSupportSevaAmount",
-      getSevaAmount(formData.selectedAnnadanSupportAmount, formData.customAnnadanSupportAmount)
+      "sevaAmount",
+      getSevaAmount()
     );
 
     // Global donate-as-you-wish field
@@ -515,11 +338,10 @@ const DonationForm = () => {
       // Do NOT block payment
     }
 
-    // Always allow payment to proceed
     return true;
   };
 
-  // ---------------- JSX (inlined seva blocks) ----------------
+  // ---------------- JSX (single always-open seva) ----------------
   return (
     <div className="JForm">
       <div className="xl:flex xl:justify-center xl:pt-[3.5rem] mb-8 md:mt-4 mt-8">
@@ -529,239 +351,47 @@ const DonationForm = () => {
               Donation Details
             </h2>
 
-            {/* ---------------- Archana Seva ---------------- */}
-            <div className="mt-4">
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-[#F9E7D0] cursor-pointer font-semibold text-gray-800 hover:bg-[#f6d9b8] transition">
+            {/* ---------------- Single always-open Seva: Anna Daan Seva ---------------- */}
+            <div className="mt-6">
+              <div className="p-3 rounded-xl bg-[#F9E7D0] font-semibold text-gray-800 text-lg">
+                Anna Daan Seva
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 mt-3">
+                {PRESET_AMOUNTS.map((amount) => (
+                  <button
+                    type="button"
+                    key={`seva-${amount}`}
+                    onClick={() => handleSevaAmountSelect(amount)}
+                    className={`col-span-1 font-semibold p-3 rounded-xl text-gray-700 ${formData.selectedSevaAmount === amount
+                      ? "bg-[#fac785]"
+                      : "bg-[#F9E7D0]"
+                      }`}
+                  >
+                    ₹ {formatINR(amount)}{amount === 30000 ? " (Feed 1000 People)" : amount === 15000 ? " (Feed 500 People)" : amount === 6000 ? " (Feed 200 People)" : amount === 3000 ? " (Feed 100 People)" : amount === 1500 ? " (Feed 50 People)" : ""}
+                  </button>
+                ))}
+
                 <input
-                  type="checkbox"
-                  name="archanaSeva"
-                  checked={formData.archanaSeva}
-                  onChange={handleInputChange}
-                  className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                  type="text"
+                  name="customSevaAmount"
+                  placeholder="₹ Donate as you wish"
+                  value={formData.customSevaAmount}
+                  onChange={(e) => handleCustomSevaChange(e.target.value)}
+                  className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
                 />
-                Archana Seva
-              </label>
+              </div>
 
-              {formData.archanaSeva && (
-                <div className="grid grid-cols-2 gap-2 mt-2 ml-4">
-                  {AMOUNTS.map((amount) => (
-                    <button
-                      type="button"
-                      key={`archana-${amount}`}
-                      onClick={() => handleAmountSelect("archana", amount)}
-                      className={`col-span-1 font-semibold p-3 rounded-xl text-gray-700 ${formData.selectedArchanaAmount === amount
-                        ? "bg-[#fac785]"
-                        : "bg-[#F9E7D0]"
-                        }`}
-                    >
-                      ₹ {formatINR(amount)}
-                    </button>
-                  ))}
-
-                  <input
-                    type="number"
-                    name="customArchanaAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customArchanaAmount}
-                    onChange={(e) =>
-                      handleCustomChange(
-                        "selectedArchanaAmount",
-                        "customArchanaAmount",
-                        e.target.value
-                      )
-                    }
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* ---------------- Annadan Seva (existing) ---------------- */}
-            <div className="mt-4">
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-[#F9E7D0] cursor-pointer font-semibold text-gray-800 hover:bg-[#f6d9b8] transition">
+              <div className="mt-3 ml-0">
                 <input
-                  type="checkbox"
-                  name="annadanSeva"
-                  checked={formData.annadanSeva}
+                  type="date"
+                  name="sevaDate"
+                  value={formData.sevaDate}
                   onChange={handleInputChange}
-                  className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                  className="w-full p-3 border rounded-xl my-1 text-black"
+                  placeholder="Seva Date"
                 />
-                Annadan Seva
-              </label>
-
-              {formData.annadanSeva && (
-                <div className="grid grid-cols-2 gap-2 mt-2 ml-4">
-                  {AMOUNTS.map((amount) => (
-                    <button
-                      type="button"
-                      key={`annadan-${amount}`}
-                      onClick={() => handleAmountSelect("annadan", amount)}
-                      className={`col-span-1 font-semibold p-3 rounded-xl text-gray-700 ${formData.selectedAnnadanAmount === amount
-                        ? "bg-[#fac785]"
-                        : "bg-[#F9E7D0]"
-                        }`}
-                    >
-                      ₹ {formatINR(amount)}
-                    </button>
-                  ))}
-
-                  <input
-                    type="number"
-                    name="customAnnadanAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customAnnadanAmount}
-                    onChange={(e) =>
-                      handleCustomChange(
-                        "selectedAnnadanAmount",
-                        "customAnnadanAmount",
-                        e.target.value
-                      )
-                    }
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* ADDED NEW SEVAS (Gau) */}
-            <div className="mt-4">
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-[#F9E7D0] cursor-pointer font-semibold text-gray-800 hover:bg-[#f6d9b8] transition">
-                <input
-                  type="checkbox"
-                  name="gauSeva"
-                  checked={formData.gauSeva}
-                  onChange={handleInputChange}
-                  className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                />
-                Gau Seva
-              </label>
-
-              {formData.gauSeva && (
-                <div className="grid grid-cols-2 gap-2 mt-2 ml-4">
-                  {AMOUNTS.map((amount) => (
-                    <button
-                      type="button"
-                      key={`gau-${amount}`}
-                      onClick={() => handleAmountSelect("gau", amount)}
-                      className={`col-span-1 font-semibold p-3 rounded-xl text-gray-700 ${formData.selectedGauAmount === amount
-                        ? "bg-[#fac785]"
-                        : "bg-[#F9E7D0]"
-                        }`}
-                    >
-                      ₹ {formatINR(amount)}
-                    </button>
-                  ))}
-
-                  <input
-                    type="number"
-                    name="customGauAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customGauAmount}
-                    onChange={(e) =>
-                      handleCustomChange(
-                        "selectedGauAmount",
-                        "customGauAmount",
-                        e.target.value
-                      )
-                    }
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* ---------------- New Seva 1: Feed 50-1000 people ---------------- */}
-            <div className="mt-4">
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-[#F9E7D0] cursor-pointer font-semibold text-gray-800 hover:bg-[#f6d9b8] transition">
-                <input
-                  type="checkbox"
-                  name="feedPeopleSeva"
-                  checked={formData.feedPeopleSeva}
-                  onChange={handleInputChange}
-                  className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                />
-                Feed 50 to 1000 people
-              </label>
-
-              {formData.feedPeopleSeva && (
-                <div className="grid grid-cols-2 gap-2 mt-2 ml-4">
-                  {FEED_AMOUNTS.map((amount) => (
-                    <button
-                      type="button"
-                      key={`feed-${amount}`}
-                      onClick={() => handleAmountSelect("feed", amount)}
-                      className={`col-span-1 font-semibold p-3 rounded-xl text-gray-700 ${formData.selectedFeedAmount === amount
-                        ? "bg-[#fac785]"
-                        : "bg-[#F9E7D0]"
-                        }`}
-                    >
-                      ₹ {formatINR(amount)}
-                    </button>
-                  ))}
-
-                  <input
-                    type="number"
-                    name="customFeedAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customFeedAmount}
-                    onChange={(e) =>
-                      handleCustomChange(
-                        "selectedFeedAmount",
-                        "customFeedAmount",
-                        e.target.value
-                      )
-                    }
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* ---------------- New Seva 2: Annadaan Support (requested amounts) ---------------- */}
-            <div className="mt-4">
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-[#F9E7D0] cursor-pointer font-semibold text-gray-800 hover:bg-[#f6d9b8] transition">
-                <input
-                  type="checkbox"
-                  name="annadanSupportSeva"
-                  checked={formData.annadanSupportSeva}
-                  onChange={handleInputChange}
-                  className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                />
-                I would like to donate for Annadaan
-              </label>
-
-              {formData.annadanSupportSeva && (
-                <div className="grid grid-cols-2 gap-2 mt-2 ml-4">
-                  {ANNADAN_SUPPORT_AMOUNTS.map((amount) => (
-                    <button
-                      type="button"
-                      key={`annadanSupport-${amount}`}
-                      onClick={() => handleAmountSelect("annadanSupport", amount)}
-                      className={`col-span-1 font-semibold p-3 rounded-xl text-gray-700 ${formData.selectedAnnadanSupportAmount === amount
-                        ? "bg-[#fac785]"
-                        : "bg-[#F9E7D0]"
-                        }`}
-                    >
-                      ₹ {formatINR(amount)}
-                    </button>
-                  ))}
-
-                  <input
-                    type="number"
-                    name="customAnnadanSupportAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customAnnadanSupportAmount}
-                    onChange={(e) =>
-                      handleCustomChange(
-                        "selectedAnnadanSupportAmount",
-                        "customAnnadanSupportAmount",
-                        e.target.value
-                      )
-                    }
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 text-black"
-                  />
-                </div>
-              )}
+              </div>
             </div>
 
             {/* ---------------- Global Donate As You Wish ---------------- */}

@@ -181,7 +181,7 @@ root.render(
                   <Route path="/janmashtami2025" element={<Janmashtami2025 />} />
                   <Route path="/radhastami2025" element={<Radhastami2025 />} />
                   <Route path="/pitruPakshaSeva2025" element={<PitruPakshaSeva2025 />} />
-                  <Route path="/dasaraMahotsav2025" element={<DasaraMahotsav2025 />} />
+                  <Route path="/dasaraAnnadan" element={<DasaraMahotsav2025 />} />
                   <Route path="/contactUs" element={<ContactUs />} />
                   <Route path="/supportIskconVijayawada" element={<SUPPORTUs />} />
                   <Route path="/dashboard" element={<Dashboard />} />
