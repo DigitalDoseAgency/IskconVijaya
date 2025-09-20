@@ -13,7 +13,7 @@ import style from "./Q.module.css";
 import axios from "axios";
 
 const PROVIDER_APIKEY = process.env.REACT_APP_PROVIDER_APIKEY || "";
-
+// const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
 function useQuery() {
   return new URLSearchParams(useLocation().search);
 }
@@ -128,40 +128,6 @@ export default function QuickDonate() {
     try { dispatch({ type: "SET_AMOUNT", payload: Number(val) || null }); } catch (e) { }
   }
 
-  async function createOrderOnServer(payload) {
-    const url = `${API}/api/payment/create-order`;
-    console.info("[QuickDonate] create-order URL:", url, "payload:", payload);
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const text = await res.text().catch(() => "");
-    let json;
-    try { json = text ? JSON.parse(text) : {}; } catch (e) { throw new Error("create-order invalid JSON: " + text); }
-    if (!res.ok) {
-      const err = json?.error || json?.message || `HTTP ${res.status}`;
-      throw new Error("Create order failed: " + err);
-    }
-    return json;
-  }
-
-    async function verifyPaymentOnServer(payload) {
-      const url = `${API}/api/payment/verify-payment`;
-      console.info("[QuickDonate] verify-payment URL:", url, "payload:", payload);
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-    });
-    const json = await res.json().catch(() => null);
-    if (!res.ok) {
-      const err = json?.error || json?.message || `HTTP ${res.status}`;
-      throw new Error("Verify payment failed: " + err);
-    }
-    return json;
-  }
-
   async function handleSubmit(e) {
     e.preventDefault();
     if (!amount || Number(amount) <= 0) {
@@ -176,7 +142,7 @@ export default function QuickDonate() {
      try {
       // 1. Create order on server
       const { data: order } = await axios.post(
-        `${API}/api/payment/create-order`,
+        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
         { amount: Number(amount), currency: "INR" } // amount in rupees
       );
 
@@ -190,7 +156,7 @@ export default function QuickDonate() {
         order_id: order.id,
         handler: async (response) => {
           const verifyRes = await axios.post(
-            `${API}/api/payment/verify-payment`,
+            `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
             response
           );
           if (verifyRes.data.success) {

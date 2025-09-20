@@ -78,7 +78,7 @@ const Header = () => {
           </button>
 
           {/* DESKTOP: show auth buttons next to QUICK DONATE */}
-          <div className="hidden md:flex gap-2 items-center">
+          {/* <div className="hidden md:flex gap-2 items-center">
             {!isLoggedIn ? (
               <>
                 <button
@@ -108,7 +108,7 @@ const Header = () => {
                 </button>
               </>
             )}
-          </div>
+          </div> */}
 
           {/* Hamburger toggler (visible on mobile) */}
           <button
@@ -328,7 +328,7 @@ const Header = () => {
             </NavLink>
 
             {/* MOBILE-ONLY auth controls (inside hamburger) */}
-            <div className="pt-3 pb-3 md:hidden">
+            {/* <div className="pt-3 pb-3 md:hidden">
               {!isLoggedIn ? (
                 <>
                   <button
@@ -361,8 +361,8 @@ const Header = () => {
                   </button>
                 </>
               )}
-            </div>
-            {/* end mobile-only auth controls */}
+            </div> */}
+            {/* end mobile-only auth controls */}/
           </div>
         </div>
       </div>
