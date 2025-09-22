@@ -1,5 +1,7 @@
 // DashboardContext.jsx
 import React, { createContext, useState, useEffect } from "react";
+import { updateProfileApi } from "../api/profile";
+import { getDonationDataApi } from "../api/donations";
 
 /**
  * DashboardContext
@@ -32,13 +34,9 @@ async function callProvider(params) {
 }
 
 // DONDATA helper
-async function fetchDondata(apikey) {
-  if (!apikey) throw new Error("apikey required for DONDATA");
-  const json = await callProvider({ oper: "DONDATA", apikey });
-  if (json.status !== "OK") throw new Error(json.message || "DONDATA failed");
-  // json.data should be an array of donor objects per the doc
-  return json.data || [];
-}
+
+// ...
+
 
 // INDDATACORR helper (update individual data like address/pan)
 async function callIndDataCorr(apikey, icsid, updates = {}) {
@@ -51,7 +49,7 @@ async function callIndDataCorr(apikey, icsid, updates = {}) {
 }
 
 export const DashboardProvider = ({ children }) => {
-  const [profile, setProfile] = useState(null);
+  const [profile, setProfile] = useState({});
   const [serviceRequests, setServiceRequests] = useState([]);
   const [family, setFamily] = useState([]);
   const [transactions, setTransactions] = useState([]);
@@ -67,116 +65,194 @@ export const DashboardProvider = ({ children }) => {
    *  fetchDashboardData() // will try localStorage for apikey
    *  fetchDashboardData("user_apikey_here")
    */
+  
+  
+  
+  
   const fetchDashboardData = async (userApikey = null) => {
-    setLoading(true);
-    try {
-      // prefer explicit param; else attempt to read from localStorage (AuthContext saves this)
-      let apikey = userApikey;
-      if (!apikey) {
-        try {
-          const raw = localStorage.getItem("iskcon_auth");
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.apikey) {
-              // check expiry if provided
-              if (!parsed.apikeyExpiry || Date.now() <= parsed.apikeyExpiry) {
-                apikey = parsed.apikey;
-              } else {
-                console.warn("Saved apikey expired.");
-              }
-            }
-          }
-        } catch (e) {
-          console.warn("Failed to read iskcon_auth from localStorage", e);
-        }
+  setLoading(true);
+  try {
+    let apikey = userApikey;
+    if (!apikey) {
+      const raw = localStorage.getItem("iskcon_auth");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.apikey) apikey = parsed.apikey;
       }
-
-      if (!apikey) {
-        throw new Error("No user apikey available. Please login (verify OTP) first.");
-      }
-
-      const donors = await fetchDondata(apikey);
-
-      if (!Array.isArray(donors) || donors.length === 0) {
-        // No donor records found for this apikey
-        setProfile(null);
-        setTransactions([]);
-        setNityaSevaTransactions([]);
-        setLoading(false);
-        return;
-      }
-
-      // pick donor record — ideally there will be a single donor for the apikey
-      // but if multiple returned, try to choose the one matching mobile from localStorage user or fallback to first
-      let donor = donors[0];
-      try {
-        const rawAuth = localStorage.getItem("iskcon_auth");
-        if (rawAuth) {
-          const parsedAuth = JSON.parse(rawAuth);
-          if (parsedAuth && parsedAuth.mobile) {
-            const match = donors.find((d) => {
-              const p = (d.donorContact || d.phone || d.contact || "").toString();
-              return p && parsedAuth.mobile && (p === parsedAuth.mobile.toString() || p.endsWith(parsedAuth.mobile.toString()));
-            });
-            if (match) donor = match;
-          }
-        }
-      } catch (e) {
-        // ignore mapping error
-      }
-
-      // Map donor -> profile
-      const profileData = {
-        id: donor.icsid || donor.id || null,
-        name: donor.legalName || donor.donorName || donor.name || "",
-        email: donor.email || donor.donorEmail || "",
-        mobile: donor.phone || donor.donorContact || donor.contact || "",
-        pan: donor.panNo || donor.donorPAN || "",
-        address: [donor.addrLine1, donor.addrLine2].filter(Boolean).join(", ") || donor.donorAddress || "",
-        city: donor.city || "",
-        state: donor.state || "",
-        pin: donor.pincode || donor.pin || "",
-        raw: donor, // keep raw provider object for debugging
-      };
-      setProfile(profileData);
-
-      // Map donor.donations -> transactions
-      const donations = Array.isArray(donor.donations) ? donor.donations : [];
-
-      const mappedTxns = donations.map((d, idx) => {
-        const id = d.rno || d.rbno || d.receiptNo || `${profileData.id || "donor"}_${idx}`;
-        return {
-          id,
-          date: d.receiptDate || d.instrumentDate || d.date || null,
-          type: "Donation",
-          amount: Number(d.amount || d.amt || 0),
-          scheme: d.scheme || d.purpose || d.schemeName || "",
-          mode: (d.mode || "").toUpperCase(),
-          receiptNo: d.rbno || d.rno || "",
-          instrumentNo: d.intrumentNo || d.instrumentNo || d.txnId || "",
-          bankName: d.bankName || "",
-          taxBenefit: !!d.taxBenefit,
-          raw: d,
-        };
-      });
-
-      setTransactions(mappedTxns);
-
-      // derive nityaSevaTransactions by heuristic (scheme contains 'nitya' or 'daily' — adjust if you have exact marker)
-      const nitya = mappedTxns.filter((t) => {
-        const s = (t.scheme || "").toLowerCase();
-        return s.includes("nitya") || s.includes("daily") || s.includes("nitya seva") || s.includes("nitya-seva");
-      });
-      setNityaSevaTransactions(nitya);
-
-      // family/serviceRequests are not provided by DONDATA in doc — keep existing local values
-    } catch (error) {
-      console.error("Dashboard data fetch error:", error.message || error);
-      // Keep previous state in case of failure
-    } finally {
-      setLoading(false);
     }
-  };
+    if (!apikey) throw new Error("No apikey. Please login.");
+
+    // 🔹 call backend instead of provider directly
+    const data = await getDonationDataApi(apikey);
+
+    if (data.status !== "OK") {
+      throw new Error(data.message || "Donation data fetch failed");
+    }
+
+    const donors = data.data || [];
+    if (donors.length === 0) {
+      setProfile({});
+      setTransactions([]);
+      setNityaSevaTransactions([]);
+      return;
+    }
+
+    const donor = donors[0];
+    console.log(donor,"donor")
+    // Profile mapping
+    const profileData = {
+      id: donor.icsid,
+      name: donor.legalName || donor.donorName,
+      mobile: donor.donorContact,
+      pan: donor.panNo,
+      address: donor.addrLine1,
+      city: donor.city,
+      state: donor.state,
+      raw: donor,
+      ...donor,
+    };
+    setProfile(profileData);
+
+    // Transactions mapping
+    const donations = donor.donations || [];
+    const mappedTxns = donations.map((d, idx) => ({
+      id: d.receiptNo || `${profileData.id}_${idx}`,
+      date: d.receiptDate,
+      status: d.status || "SUCCESS",
+      name: donor.legalName,
+      amount: d.amount,
+      receiptNo: d.receiptNo,
+    }));
+    setTransactions(mappedTxns);
+
+    // Nitya Seva filter
+    const nitya = mappedTxns.filter((t) =>
+      (t.scheme || "").toLowerCase().includes("nitya")
+    );
+    setNityaSevaTransactions(nitya);
+
+  } catch (error) {
+    console.error("fetchDashboardData error:", error.message);
+  } finally {
+    setLoading(false);
+  }
+};
+
+  
+  
+  
+  
+  
+  // const fetchDashboardData = async (userApikey = null) => {
+  //   setLoading(true);
+  //   try {
+  //     // prefer explicit param; else attempt to read from localStorage (AuthContext saves this)
+  //     let apikey = userApikey;
+  //     if (!apikey) {
+  //       try {
+  //         const raw = localStorage.getItem("iskcon_auth");
+  //         if (raw) {
+  //           const parsed = JSON.parse(raw);
+  //           if (parsed && parsed.apikey) {
+  //             // check expiry if provided
+  //             if (!parsed.apikeyExpiry || Date.now() <= parsed.apikeyExpiry) {
+  //               apikey = parsed.apikey;
+  //             } else {
+  //               console.warn("Saved apikey expired.");
+  //             }
+  //           }
+  //         }
+  //       } catch (e) {
+  //         console.warn("Failed to read iskcon_auth from localStorage", e);
+  //       }
+  //     }
+
+  //     if (!apikey) {
+  //       throw new Error("No user apikey available. Please login (verify OTP) first.");
+  //     }
+
+  //     const donors = await fetchDondata(apikey);
+
+  //     if (!Array.isArray(donors) || donors.length === 0) {
+  //       // No donor records found for this apikey
+  //       setProfile(null);
+  //       setTransactions([]);
+  //       setNityaSevaTransactions([]);
+  //       setLoading(false);
+  //       return;
+  //     }
+
+  //     // pick donor record — ideally there will be a single donor for the apikey
+  //     // but if multiple returned, try to choose the one matching mobile from localStorage user or fallback to first
+  //     let donor = donors[0];
+  //     try {
+  //       const rawAuth = localStorage.getItem("iskcon_auth");
+  //       if (rawAuth) {
+  //         const parsedAuth = JSON.parse(rawAuth);
+  //         if (parsedAuth && parsedAuth.mobile) {
+  //           const match = donors.find((d) => {
+  //             const p = (d.donorContact || d.phone || d.contact || "").toString();
+  //             return p && parsedAuth.mobile && (p === parsedAuth.mobile.toString() || p.endsWith(parsedAuth.mobile.toString()));
+  //           });
+  //           if (match) donor = match;
+  //         }
+  //       }
+  //     } catch (e) {
+  //       // ignore mapping error
+  //     }
+
+  //     // Map donor -> profile
+  //     const profileData = {
+  //       id: donor.icsid || donor.id || null,
+  //       name: donor.legalName || donor.donorName || donor.name || "",
+  //       email: donor.email || donor.donorEmail || "",
+  //       mobile: donor.phone || donor.donorContact || donor.contact || "",
+  //       pan: donor.panNo || donor.donorPAN || "",
+  //       address: [donor.addrLine1, donor.addrLine2].filter(Boolean).join(", ") || donor.donorAddress || "",
+  //       city: donor.city || "",
+  //       state: donor.state || "",
+  //       pin: donor.pincode || donor.pin || "",
+  //       raw: donor, // keep raw provider object for debugging
+  //     };
+  //     setProfile(profileData);
+
+  //     // Map donor.donations -> transactions
+  //     const donations = Array.isArray(donor.donations) ? donor.donations : [];
+
+  //     const mappedTxns = donations.map((d, idx) => {
+  //       const id = d.rno || d.rbno || d.receiptNo || `${profileData.id || "donor"}_${idx}`;
+  //       return {
+  //         id,
+  //         date: d.receiptDate || d.instrumentDate || d.date || null,
+  //         type: "Donation",
+  //         amount: Number(d.amount || d.amt || 0),
+  //         scheme: d.scheme || d.purpose || d.schemeName || "",
+  //         mode: (d.mode || "").toUpperCase(),
+  //         receiptNo: d.rbno || d.rno || "",
+  //         instrumentNo: d.intrumentNo || d.instrumentNo || d.txnId || "",
+  //         bankName: d.bankName || "",
+  //         taxBenefit: !!d.taxBenefit,
+  //         raw: d,
+  //       };
+  //     });
+
+  //     setTransactions(mappedTxns);
+
+  //     // derive nityaSevaTransactions by heuristic (scheme contains 'nitya' or 'daily' — adjust if you have exact marker)
+  //     const nitya = mappedTxns.filter((t) => {
+  //       const s = (t.scheme || "").toLowerCase();
+  //       return s.includes("nitya") || s.includes("daily") || s.includes("nitya seva") || s.includes("nitya-seva");
+  //     });
+  //     setNityaSevaTransactions(nitya);
+
+  //     // family/serviceRequests are not provided by DONDATA in doc — keep existing local values
+  //   } catch (error) {
+  //     console.error("Dashboard data fetch error:", error.message || error);
+  //     // Keep previous state in case of failure
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   /**
    * updateProfile
@@ -187,48 +263,57 @@ export const DashboardProvider = ({ children }) => {
    * Example:
    *  updateProfile({ icsid: '154703', city: 'Pune', state: 'Maharashtra', pin: '411001', pan: 'ABCDE1234F' })
    */
-  const updateProfile = async (updatedData) => {
-    setLoading(true);
+     
+
+// ...
+
+const updateProfile = async (updatedData) => {
+  setLoading(true);
+  try {
+    // get apikey from localStorage
+
+    console.log("updateProfile",updatedData);
+    let rawAuth = null;
     try {
-      // get user apikey from localStorage (AuthContext stores this)
-      let rawAuth = null;
-      try {
-        rawAuth = JSON.parse(localStorage.getItem("iskcon_auth") || "{}");
-      } catch (e) {
-        rawAuth = {};
-      }
-      const apikey = rawAuth?.apikey;
-      if (!apikey) throw new Error("User apikey missing. Please login (verify OTP).");
-
-      const icsid = updatedData.icsid || profile?.id;
-      if (!icsid) throw new Error("icsid missing (cannot update)");
-
-      // build minimal updates - map fields to provider expected param names (adjust as needed)
-      const updates = {};
-      if (updatedData.city) updates.city = updatedData.city;
-      if (updatedData.state) updates.state = updatedData.state;
-      if (updatedData.pin) updates.pin = updatedData.pin;
-      if (updatedData.pan) updates.pan = updatedData.pan;
-      // provider may accept a1,a2,a3 for address lines; include if present:
-      if (updatedData.addrLine1) updates.a1 = updatedData.addrLine1;
-      if (updatedData.addrLine2) updates.a2 = updatedData.addrLine2;
-
-      if (Object.keys(updates).length === 0) {
-        throw new Error("No updatable fields provided");
-      }
-
-      const res = await callIndDataCorr(apikey, icsid, updates);
-      // per doc, success returns data: "ok" or similar
-      // Refresh local profile from provider after changing
-      await fetchDashboardData(apikey);
-      return { ok: true, data: res };
-    } catch (err) {
-      console.error("updateProfile error:", err.message || err);
-      return { ok: false, message: err.message || "Update failed" };
-    } finally {
-      setLoading(false);
+      rawAuth = JSON.parse(localStorage.getItem("iskcon_auth") || "{}");
+    } catch (e) {
+      rawAuth = {};
     }
-  };
+    const apikey = rawAuth?.apikey;
+    if (!apikey) throw new Error("User apikey missing. Please login (verify OTP).");
+
+    const icsid = updatedData.icsid || profile?.id;
+    if (!icsid) throw new Error("icsid missing (cannot update)");
+
+    // build payload for backend
+    const payload = {
+      apikey,
+      icsid,
+      a1: updatedData.a1 || "",
+      a2: updatedData.a2 || "",
+      a3: updatedData.a3 || "",
+      city: updatedData.city || "",
+      state: updatedData.state || "",
+      ctry: "India", // default if not in form
+      pin: updatedData.pincode || "",
+      pan: updatedData.pan || "",
+    };
+
+    const res = await updateProfileApi(payload);
+
+    if (res.status === "OK") {
+      await fetchDashboardData(apikey); // refresh profile from provider
+      return { ok: true, data: res };
+    } else {
+      return { ok: false, message: res.message || "Profile update failed" };
+    }
+  } catch (err) {
+    return { ok: false, message: err.message || "Update failed" };
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   // Service Request CRUD (kept as-is from your earlier code)
   const addServiceRequest = async (newRequest) => {
@@ -319,7 +404,7 @@ export const DashboardProvider = ({ children }) => {
     };
 
     // Only set dummy if no real profile exists
-    setProfile((prev) => prev || dummyProfile);
+    // setProfile((prev) => prev || dummyProfile);
     setFamily((prev) => (prev && prev.length ? prev : dummyProfile.relatives));
     setServiceRequests((prev) => (prev && prev.length ? prev : [
       {

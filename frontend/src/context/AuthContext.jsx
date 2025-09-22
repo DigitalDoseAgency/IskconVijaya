@@ -1,6 +1,6 @@
 // AuthContext.jsx
 import React, { createContext, useState, useEffect } from "react";
-
+import client from "../api/client"
 /**
  * AuthContext
  *
@@ -73,7 +73,7 @@ async function fetchDondata(apikey) {
 }
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null); // { apikey, apikeyExpiry, mobile, name, email, icsid, ... }
+  const [user, setUser] = useState({}); // { apikey, apikeyExpiry, mobile, name, email, icsid, ... }
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -118,70 +118,41 @@ export const AuthProvider = ({ children }) => {
 
   // Send OTP (GENOTP)
   const sendOtp = async (contact) => {
-    if (!contact) return { ok: false, message: "Contact required" };
-    const key = contactKey(contact);
     try {
       setLoading(true);
-      const params = { oper: "GENOTP" };
-      params[key] = contact;
-      const json = await callProvider(params);
-      if (json?.status === "OK") return { ok: true, message: json.message || "OTP sent" };
-      return { ok: false, message: json?.message || "Failed to send OTP" };
+      const res = await client.get(`/gen-otp/${contact}`);
+      if (res.data.status === "OK") {
+        return { ok: true, message: res.data.message };
+      }
+      return { ok: false, message: res.data.message };
     } catch (err) {
-      console.error("sendOtp error:", err);
-      return { ok: false, message: err.message || "Network error" };
+      return { ok: false, message: err.message };
     } finally {
       setLoading(false);
     }
   };
 
-  // Verify OTP (VEROTP) -> store apikey and try to hydrate donor from DONDATA
   const verifyOtp = async (contact, otp) => {
-    if (!contact || !otp) return { ok: false, message: "Contact and OTP required" };
-    const key = contactKey(contact);
     try {
       setLoading(true);
-      const params = { oper: "VEROTP", otp };
-      params[key] = contact;
-      const json = await callProvider(params);
-      if (!json || json.status !== "OK" || !json.apikey) {
-        return { ok: false, message: json?.message || "OTP verification failed" };
+      const res = await client.get(`/ver-otp/${contact}/${otp}`);
+      const data = res.data;
+      if (data.status === "OK" && data.apikey) {
+        const apikeyExpiry = Date.now() + 30 * 60 * 1000;
+        const userObj = {
+          apikey: data.apikey,
+          apikeyExpiry,
+          mobile: contact,
+          icsid: null,
+          name: null,
+          email: null,
+        };
+        saveUser(userObj);
+        return { ok: true, message: data.message, user: userObj };
       }
-
-      const apikey = json.apikey;
-      // expiry per doc ~30 minutes; allow small buffer
-      const apikeyExpiry = Date.now() + 30 * 60 * 1000;
-
-      // try to fetch DONDATA to hydrate user details (best-effort)
-      let donor = null;
-      try {
-        const donors = await fetchDondata(apikey);
-        if (Array.isArray(donors) && donors.length) {
-          donor =
-            donors.find((d) => {
-              const p = (d.mobile || "").toString().replace(/\D/g, "");
-              const plainContact = (contact || "").toString().replace(/\D/g, "");
-              return p && plainContact && (p === plainContact || p.endsWith(plainContact));
-            }) || donors[0];
-        }
-      } catch (donErr) {
-        console.warn("DONDATA fetch failed after VEROTP:", donErr);
-      }
-
-      const userObj = {
-        apikey,
-        apikeyExpiry,
-        mobile: donor?.mobile || (contactKey(contact) === "phone" ? (contact || "").replace(/\D/g, "") : null),
-        email: donor?.email || (contactKey(contact) === "email" ? contact : null),
-        name: donor?.name || null,
-        icsid: donor?.icsid || null,
-      };
-
-      saveUser(userObj);
-      return { ok: true, message: json.message || "Verified", user: userObj };
+      return { ok: false, message: data.message };
     } catch (err) {
-      console.error("verifyOtp error:", err);
-      return { ok: false, message: err.message || "Verification failed" };
+      return { ok: false, message: err.message };
     } finally {
       setLoading(false);
     }
@@ -235,3 +206,4 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
+

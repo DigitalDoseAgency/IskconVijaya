@@ -12,6 +12,12 @@
   text-transform: uppercase;
   color: #333;
 }
+.titleContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
 
 .form {
   display: flex;

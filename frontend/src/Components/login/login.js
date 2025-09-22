@@ -103,19 +103,24 @@ const LoginModal = ({ show, onClose }) => {
     await handleGetOtp();
   };
 
-  const handleLogin = async () => {
+  const handleLogin = async (e) => {
+    e?.preventDefault();
+    console.log("handleLogin trigger");
     if (!mobilePattern.test(mobile)) {
       showTempMessage("Please enter a valid 10-digit mobile number");
       mobileRef.current?.focus();
       return;
     }
+    console.log("Mobile validated");
     if (!otp || otp.trim().length === 0) {
       showTempMessage("Please enter OTP");
       otpRef.current?.focus();
       return;
     }
+    console.log("OTP validated");
     if (loadingVerify) return;
 
+console.log("Proceeding to verify OTP");
     try {
       setLoadingVerify(true);
       const res = await verifyOtp(mobile, otp);

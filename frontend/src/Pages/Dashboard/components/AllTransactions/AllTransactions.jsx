@@ -1,14 +1,23 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import style from "./AllTransactions.module.css";
 import { DashboardContext } from "../../../../context/DashboardContext";
 
+
 const AllTransactions = () => {
   const { transactions, nityaSevaTransactions } = useContext(DashboardContext);
+  const { fetchDashboardData } = useContext(DashboardContext);
+
 
   const handleDownload80G = (receiptNo) => {
     alert(`Downloading 80G certificate for receipt: ${receiptNo}`);
     // 🔹 Replace with actual API call for 80G download
   };
+
+  
+useEffect(() => {
+  fetchDashboardData(); // will use apikey from localStorage
+}, []);
+
 
   const handleDownloadNon80G = (receiptNo) => {
     alert(`Downloading Non-80G certificate for receipt: ${receiptNo}`);

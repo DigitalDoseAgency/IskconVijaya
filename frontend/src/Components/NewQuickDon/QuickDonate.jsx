@@ -1,5 +1,5 @@
 // QuickDonate.jsx — patched with receipt persistence + navigation state
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDonationState, useDonationDispatch } from "../../context/DonationContext";
 import { DONATION_OPTIONS } from "../../data/donationOptions";
@@ -11,6 +11,7 @@ import Footer from '../Footer/Footer'
 
 import style from "./Q.module.css";
 import axios from "axios";
+import { DashboardContext } from "../../context/DashboardContext";
 
 const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
 if (process.env.NODE_ENV === "production" && !process.env.REACT_APP_API_URL) {
@@ -69,6 +70,8 @@ async function createDonationProviderWithApiKey(apikey, params) {
 }
 
 export default function QuickDonate() {
+  const { profile } = useContext(DashboardContext);
+
   const state = useDonationState();
   const dispatch = useDonationDispatch();
   const query = useQuery();
@@ -117,47 +120,16 @@ export default function QuickDonate() {
   }
 
   function onAmountChange(e) {
+    console.log("check check 1", profile);
     const val = e.target.value.replace(/[^\d]/g, "");
+
     setAmount(val);
     try { dispatch({ type: "SET_AMOUNT", payload: Number(val) || null }); } catch (e) { }
   }
 
-  async function createOrderOnServer(payload) {
-    const url = `${API}/api/payment/create-order`;
-    console.info("[QuickDonate] create-order URL:", url, "payload:", payload);
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const text = await res.text().catch(() => "");
-    let json;
-    try { json = text ? JSON.parse(text) : {}; } catch (e) { throw new Error("create-order invalid JSON: " + text); }
-    if (!res.ok) {
-      const err = json?.error || json?.message || `HTTP ${res.status}`;
-      throw new Error("Create order failed: " + err);
-    }
-    return json;
-  }
-
-  async function verifyPaymentOnServer(payload) {
-    const url = `${API}/api/payment/verify-payment`;
-    console.info("[QuickDonate] verify-payment URL:", url, "payload:", payload);
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const json = await res.json().catch(() => null);
-    if (!res.ok) {
-      const err = json?.error || json?.message || `HTTP ${res.status}`;
-      throw new Error("Verify payment failed: " + err);
-    }
-    return json;
-  }
-
   async function handleSubmit(e) {
     e.preventDefault();
+
     if (!amount || Number(amount) <= 0) {
       alert("Please enter a valid amount");
       return;
@@ -167,7 +139,7 @@ export default function QuickDonate() {
       return;
     }
     setProcessing(true);
-     try {
+    try {
       // 1. Create order on server
       const { data: order } = await axios.post(
         `${API}/api/payment/create-order`,
@@ -188,6 +160,41 @@ export default function QuickDonate() {
             response
           );
           if (verifyRes.data.success) {
+
+            let apikey = null;
+            if (!apikey) {
+              const raw = localStorage.getItem("iskcon_auth");
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed?.apikey) apikey = parsed.apikey;
+              }
+            }
+            if (!apikey) throw new Error("No apikey. Please login.");
+
+            const body = {
+              "oper": "CREATEDON",
+              "apikey": apikey,
+              "icsid": profile?.icsid || "0",
+              "amount": amount,
+              "scheme": selectedId,
+              "mode": "online",
+              "intrumentNo": "1234",
+              "instrumentDate": "24-08-2022",
+              "bankName": "Razorpay",
+              "bankBranch": "web"
+            }
+
+
+            axios.post(
+              `${API}/api/donations/create`, body,
+            )
+              .then((response) => {
+                console.log(JSON.stringify(response.data));
+              })
+              .catch((error) => {
+                console.log(error);
+              });
+
             alert("Payment Successful!");
           } else {
             alert("Payment verification failed!");

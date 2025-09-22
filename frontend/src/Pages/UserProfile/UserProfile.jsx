@@ -1,19 +1,20 @@
 import React, { useContext, useState, useEffect } from "react";
 import { DashboardContext } from "../../context/DashboardContext";
 import style from "./userProfile.module.css";
+import { useNavigate } from "react-router-dom";
 
 const UserProfile = () => {
   const { profile, updateProfile } = useContext(DashboardContext);
-
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    mobile: "",
+    phone: "",
     pan: "",
-    street: "",
-    area: "",
-    address: "",
-    pin: "",
+    a1: "",
+    a2: "",
+    a3: "",
+    pincode: "",
     state: "",
     city: ""
   });
@@ -21,15 +22,16 @@ const UserProfile = () => {
   // Load profile data into form when available
   useEffect(() => {
     if (profile) {
+      console.log("profile data:", profile);
       setFormData({
         name: profile.name || "",
         email: profile.email || "",
-        mobile: profile.mobile || "",
+        phone: profile.phone || "",
         pan: profile.pan || "",
-        street: profile.street || "",
-        area: profile.area || "",
-        address: profile.address || "",
-        pin: profile.pin || "",
+        a1: profile.addrLine1 || "",
+        a2: profile.addrLine2 || "",
+        a3: profile.addrLine3 || "",
+        pincode: profile.pincode || "",
         state: profile.state || "",
         city: profile.city || ""
       });
@@ -43,57 +45,89 @@ const UserProfile = () => {
   };
 
   // Handle submit
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    updateProfile(formData); // Calls context function
-    alert("Profile updated successfully!");
+ const handleSubmit = async (e) => {
+  console.log("rw1",formData);
+  e.preventDefault();
+    const originalProfile = {
+    name: profile.name || "",
+    email: profile.email || "",
+    phone: profile.phone || "",
+    pan: profile.pan || "",
+    a1: profile.addrLine1 || "",
+    a2: profile.addrLine2 || "",
+    a3: profile.addrLine3 || "",
+    pincode: profile.pincode || "",
+    state: profile.state || "",
+    city: profile.city || ""
   };
+
+  const isSame = Object.keys(originalProfile).every(key => originalProfile[key] === formData[key]);
+
+  if (isSame) {
+    alert("Please make some changes before submitting.");
+    return;
+  }
+  const result = await updateProfile(formData);
+    console.log("rw",result);
+  if (result.ok) {
+    alert("Profile updated successfully!");
+    navigate("/dashboard")
+  } else {
+    alert(`Update failed: ${result.message}`);
+  }
+};
+
 
   return (
     <div className={style.container}>
-      <h2 className={style.title}>Update Profile</h2>
+      <div className={style.titleContainer}>
+        <h2 className={style.title}>Update Profile</h2>
+        <button className={style.crossBtn} onClick={() => navigate(-1)}>
+          &times;
+        </button>
+      </div>
       <form onSubmit={handleSubmit} className={style.form}>
         <div className={style.row}>
           <div>
             <label>Name</label>
-            <input type="text" name="name" value={formData.name} onChange={handleChange} />
+            <input type="text" name="name" disabled value={formData.name} onChange={handleChange} />
           </div>
           <div>
             <label>Mobile Number</label>
-            <input type="text" name="mobile" value={formData.mobile} onChange={handleChange} />
+            <input type="text" name="phone" disabled value={formData.phone} onChange={handleChange} />
           </div>
         </div>
 
         <div className={style.row}>
           <div>
             <label>Email</label>
-            <input type="email" name="email" value={formData.email} onChange={handleChange} />
+            <input type="text" name="email" disabled value={formData.email} onChange={handleChange} />
           </div>
           <div>
             <label>PAN</label>
-            <input type="text" name="pan" value={formData.pan} onChange={handleChange} />
+            <input type="text" name="pan" disabled value={formData.pan} onChange={handleChange} />
           </div>
         </div>
 
         <div className={style.row}>
           <div>
             <label>Street Name</label>
-            <input type="text" name="street" value={formData.street} onChange={handleChange} />
+            <input type="text" name="a1" value={formData.a1} onChange={handleChange} />
           </div>
           <div>
             <label>Area Name</label>
-            <input type="text" name="area" value={formData.area} onChange={handleChange} />
+            <input type="text" name="a2" value={formData.a2} onChange={handleChange} />
           </div>
         </div>
 
         <div className={style.row}>
           <div>
             <label>Address</label>
-            <input type="text" name="address" value={formData.address} onChange={handleChange} />
+            <input type="text" name="a3" value={formData.a3} onChange={handleChange} />
           </div>
           <div>
             <label>PIN</label>
-            <input type="text" name="pin" value={formData.pin} onChange={handleChange} />
+            <input type="number" name="pincode" value={formData.pincode} onChange={handleChange} />
           </div>
         </div>
 
@@ -115,3 +149,4 @@ const UserProfile = () => {
 };
 
 export default UserProfile;
+

@@ -1,0 +1,66 @@
+import {
+  callGenerateOtp,
+  callVerifyOtp,
+  callDonationData,
+  callCorrectData,
+  callCreateDonation
+} from "../services/donationService.js";
+
+// Generate OTP
+export const generateOtp = async (req, res) => {
+  try {
+    const { phone } = req.params;
+    console.log(phone, "phone number");
+
+    const response = await callGenerateOtp(phone);
+    console.log(response, "response from service");
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+// Verify OTP
+export const verifyOtp = async (req, res) => {
+  try {
+    const { phone, otp } = req.params;
+    console.log(phone, otp, "phone number and otp");
+    const response = await callVerifyOtp(phone, otp);
+    console.log(response, "response from service");
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+// Donation Data
+export const getDonationData = async (req, res) => {
+  try {
+    const { apikey } = req.params;
+    const response = await callDonationData(apikey);
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+// Correct Individual Data
+export const correctIndividualData = async (req, res) => {
+  try {
+    const { apikey, icsid, a1, a2, a3, city, state, ctry, pin, pan } = req.body;
+    const response = await callCorrectData(apikey, icsid, a1, a2, a3, city, state, ctry, pin, pan);
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+// Create Donation
+export const createDonation = async (req, res) => {
+  try {
+    const response = await callCreateDonation(req.body);
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
