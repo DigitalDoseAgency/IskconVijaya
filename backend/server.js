@@ -1,7 +1,8 @@
-const express = require("express");
-const cors = require("cors");
-const dotenv = require("dotenv");
-const paymentRoutes = require("./routes/payment");
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import paymentRoutes from "./routes/payment.js";
+import donationRoutes from "./routes/donationRoutes.js";
 
 dotenv.config();
 
@@ -13,6 +14,8 @@ app.use(cors());
 
 // Routes
 app.use("/api/payment", paymentRoutes);
+
+app.use("/api/donations", donationRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
