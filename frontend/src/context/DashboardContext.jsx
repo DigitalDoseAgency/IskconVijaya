@@ -407,14 +407,14 @@ const updateProfile = async (updatedData) => {
     // setProfile((prev) => prev || dummyProfile);
     setFamily((prev) => (prev && prev.length ? prev : dummyProfile.relatives));
     setServiceRequests((prev) => (prev && prev.length ? prev : [
-      {
-        id: 1,
-        requestedBy: "Saurabh Shelar",
-        service: "Dog Walking",
-        address: "MG Road, Pune",
-        createdOn: "2025-09-10",
-        status: "Pending",
-      },
+      // {
+      //   id: 1,
+      //   requestedBy: "Saurabh Shelar",
+      //   service: "Dog Walking",
+      //   address: "MG Road, Pune",
+      //   createdOn: "2025-09-10",
+      //   status: "Pending",
+      // },
     ]));
     setTransactions((prev) => (prev && prev.length ? prev : [
       {
