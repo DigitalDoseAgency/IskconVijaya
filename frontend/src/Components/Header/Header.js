@@ -12,7 +12,6 @@ const Header = () => {
   const navigate = useNavigate();
   const { isLoggedIn, logout } = useContext(AuthContext);
   const { profile } = useContext(DashboardContext);
-
   const [submenu, setsubmenu] = useState({
     menu1: false,
     menu2: false,
@@ -46,11 +45,11 @@ const Header = () => {
             />
           </NavLink>
 
-          {isLoggedIn && profile && (
+          {/* {isLoggedIn && profile && (
             <span style={{ color: "white", marginLeft: "10px", fontWeight: "bold" }}>
-              Welcome, {profile.name}
+              Welcome
             </span>
-          )}
+          )} */}
         </div>
 
         <div className="d-flex gap-2 align-items-center">
@@ -82,7 +81,10 @@ const Header = () => {
                 DASHBOARD
               </button>
               <button
-                onClick={logout}
+                onClick={()=>{
+                  logout();
+                  navigate("/");
+                }}
                 className="btn logoutBtn ml-auto"
               >
                 LOGOUT

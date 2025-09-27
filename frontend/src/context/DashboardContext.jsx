@@ -80,7 +80,12 @@ export const DashboardProvider = ({ children }) => {
         if (parsed?.apikey) apikey = parsed.apikey;
       }
     }
-    if (!apikey) throw new Error("No apikey. Please login.");
+    if (!apikey) {
+      setProfile({});
+      setTransactions([]);
+      setNityaSevaTransactions([]);
+      throw new Error("No apikey. Please login.");
+    }
 
     // 🔹 call backend instead of provider directly
     const data = await getDonationDataApi(apikey);
