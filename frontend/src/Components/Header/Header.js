@@ -83,7 +83,7 @@ const Header = () => {
               <button
                 onClick={()=>{
                   logout();
-                  navigate("/");
+                  window.location.href = "/";
                 }}
                 className="btn logoutBtn ml-auto"
               >
