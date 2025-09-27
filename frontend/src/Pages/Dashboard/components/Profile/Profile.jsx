@@ -10,11 +10,11 @@ const Profile = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user.apikey) {
+    if (user?.apikey) {
       fetchDashboardData(user.apikey);
       
     }
-  }, [user.apikey]);
+  }, [user]);
 
   if (loading) return <p>Loading profile...</p>;
 

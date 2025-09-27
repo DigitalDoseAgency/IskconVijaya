@@ -1,6 +1,7 @@
 // AuthContext.jsx
 import React, { createContext, useState, useEffect } from "react";
 import client from "../api/client"
+import { useNavigate } from "react-router-dom";
 /**
  * AuthContext
  *
@@ -76,7 +77,6 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState({}); // { apikey, apikeyExpiry, mobile, name, email, icsid, ... }
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loading, setLoading] = useState(false);
-
   // Restore auth from localStorage
   useEffect(() => {
     try {
