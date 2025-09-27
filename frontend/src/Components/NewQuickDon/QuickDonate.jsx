@@ -1,6 +1,6 @@
 // QuickDonate.jsx — patched with receipt persistence + navigation state
 import React, { useEffect, useState, useContext } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useDonationState, useDonationDispatch } from "../../context/DonationContext";
 import { DONATION_OPTIONS } from "../../data/donationOptions";
 import FoorForLife from "./assests/foodForLife.webp";
@@ -13,8 +13,9 @@ import style from "./Q.module.css";
 import axios from "axios";
 import { DashboardContext } from "../../context/DashboardContext";
 
-const PROVIDER_APIKEY = process.env.REACT_APP_PROVIDER_APIKEY || "";
+// const PROVIDER_APIKEY = process.env.REACT_APP_PROVIDER_APIKEY || "";
 // const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
+const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
 function useQuery() {
   return new URLSearchParams(useLocation().search);
 }
@@ -34,36 +35,8 @@ async function loadRazorpaySDK() {
   });
 }
 
-function formatDDMMYYYY(d = new Date()) {
-  const dd = String(d.getDate()).padStart(2, "0");
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const yyyy = d.getFullYear();
-  return `${dd}-${mm}-${yyyy}`;
-}
 
-async function createDonationProviderWithApiKey(apikey, params) {
-  const base = "https://srv.konsoftech.in/ics/api/ah";
-  const payload = { oper: "CREATEDON", apikey, ...params };
-  const url = base + "?" + new URLSearchParams(payload).toString();
-  console.log("[ICS] CREATEDON URL:", url);
 
-  const res = await fetch(url, { method: "GET" });
-  let json;
-  try {
-    json = await res.json();
-  } catch (e) {
-    const txt = await res.text().catch(() => "");
-    throw new Error("CREATEDON invalid JSON response: " + txt);
-  }
-
-  if (!res.ok) {
-    throw new Error("CREATEDON HTTP error: " + res.status + " - " + JSON.stringify(json));
-  }
-  if (json.status !== "OK") {
-    throw new Error("CREATEDON failed: " + (json.message || JSON.stringify(json)));
-  }
-  return json; // expected { status: "OK", data: { rbno, rno, receiptURL } }
-}
 
 export default function QuickDonate() {
   const { profile } = useContext(DashboardContext);
@@ -71,7 +44,6 @@ export default function QuickDonate() {
   const state = useDonationState();
   const dispatch = useDonationDispatch();
   const query = useQuery();
-  const navigate = useNavigate();
 
   const [selectedId, setSelectedId] = useState("");
   const [amount, setAmount] = useState("");
