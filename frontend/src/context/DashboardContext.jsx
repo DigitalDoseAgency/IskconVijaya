@@ -421,33 +421,33 @@ const updateProfile = async (updatedData) => {
       //   status: "Pending",
       // },
     ]));
-    setTransactions((prev) => (prev && prev.length ? prev : [
-      {
-        id: 1,
-        date: "2025-08-01",
-        type: "Donation",
-        amount: 500,
-        receiptNo: "TXN12345",
-      },
-      {
-        id: 2,
-        date: "2025-08-15",
-        type: "Membership",
-        amount: 1200,
-        receiptNo: "TXN67890",
-      },
-    ]));
-    setNityaSevaTransactions((prev) => (prev && prev.length ? prev : [
-      {
-        id: 1,
-        purpose: "Daily Seva Donation",
-        date: "2025-07-20",
-        status: "SUCCESS",
-        name: "Saurabh Shelar",
-        amount: 2100,
-        receiptNo: "NITYA001",
-      },
-    ]));
+    // setTransactions((prev) => (prev && prev.length ? prev : [
+    //   {
+    //     id: 1,
+    //     date: "2025-08-01",
+    //     type: "Donation",
+    //     amount: 500,
+    //     receiptNo: "TXN12345",
+    //   },
+    //   {
+    //     id: 2,
+    //     date: "2025-08-15",
+    //     type: "Membership",
+    //     amount: 1200,
+    //     receiptNo: "TXN67890",
+    //   },
+    // ]));
+    // setNityaSevaTransactions((prev) => (prev && prev.length ? prev : [
+    //   {
+    //     id: 1,
+    //     purpose: "Daily Seva Donation",
+    //     date: "2025-07-20",
+    //     status: "SUCCESS",
+    //     name: "Saurabh Shelar",
+    //     amount: 2100,
+    //     receiptNo: "NITYA001",
+    //   },
+    // ]));
   }, []);
 
   return (
