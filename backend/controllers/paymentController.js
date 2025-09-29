@@ -1,7 +1,8 @@
-require("dotenv").config();
-const Razorpay = require("razorpay");
-const crypto = require("crypto");
+import Razorpay from "razorpay";
+import { createHmac } from "crypto";
+import dotenv from "dotenv";
 
+dotenv.config();
 // Initialize Razorpay instance
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
@@ -9,7 +10,7 @@ const razorpay = new Razorpay({
 });
 
 // Create Order
-exports.createOrder = async (req, res) => {
+export async function createOrder(req, res) {
   try {
     let { amount, currency = "INR" } = req.body;
 
@@ -43,10 +44,10 @@ exports.createOrder = async (req, res) => {
       .status(500)
       .json({ error: error.response?.data || "Something went wrong" });
   }
-};
+}
 
 // Verify Payment
-exports.verifyPayment = async (req, res) => {
+export async function verifyPayment(req, res) {
   try {
     const {
       razorpay_order_id,
@@ -62,8 +63,7 @@ exports.verifyPayment = async (req, res) => {
 
     // Create expected signature
     const sign = razorpay_order_id + "|" + razorpay_payment_id;
-    const expectedSign = crypto
-      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+    const expectedSign = createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
       .update(sign.toString())
       .digest("hex");
 
@@ -89,4 +89,4 @@ exports.verifyPayment = async (req, res) => {
     console.error("Error verifying payment:", error);
     res.status(500).json({ error: "Something went wrong" });
   }
-};
+}

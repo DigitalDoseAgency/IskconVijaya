@@ -1,8 +1,8 @@
-const express = require('express');
-const router = express.Router();
-const { createOrder, verifyPayment } = require('../controllers/paymentController');
+import { Router } from 'express';
+const router = Router();
+import { createOrder, verifyPayment } from '../controllers/paymentController';
 
 router.post('/create-order', createOrder);
 router.post('/verify-payment', verifyPayment);
 
-module.exports = router;
+export default router;
