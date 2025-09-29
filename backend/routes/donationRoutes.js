@@ -22,4 +22,4 @@ router.post("/correct", correctIndividualData);
 // Create Donation
 router.post("/create", createDonation);
 
-export default router;
+module.exports = router;

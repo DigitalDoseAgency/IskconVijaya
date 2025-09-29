@@ -3,25 +3,25 @@ const axios = require("axios");
 const BASE_URL = process.env.ICS_BASE_URL || "https://server.iskconapp.com/ics/api/ah";
 
 // Generate OTP
-export const callGenerateOtp = async (phone) => {
+const callGenerateOtp = async (phone) => {
   const { data } = await axios.get(`${BASE_URL}?oper=GENOTP&phone=${phone}`);
   return data;
 };
 
 // Verify OTP
-export const callVerifyOtp = async (phone, otp) => {
+const callVerifyOtp = async (phone, otp) => {
   const { data } = await axios.get(`${BASE_URL}?oper=VEROTP&phone=${phone}&otp=${otp}`);
   return data;
 };
 
 // Get Donation Data
-export const callDonationData = async (apikey) => {
+const callDonationData = async (apikey) => {
   const { data } = await axios.get(`${BASE_URL}?oper=DONDATA&apikey=${apikey}`);
   return data;
 };
 
 // Correct Individual Data
-export const callCorrectData = async (apikey, icsid, a1, a2, a3, city, state, ctry, pin, pan) => {
+const callCorrectData = async (apikey, icsid, a1, a2, a3, city, state, ctry, pin, pan) => {
   const { data } = await axios.get(
     `${BASE_URL}?oper=INDDATACORR&apikey=${apikey}&icsid=${icsid}&a1=${a1}&a2=${a2}&a3=${a3}&city=${city}&state=${state}&ctry=${ctry}&pin=${pin}&pan=${pan}`
   );
@@ -29,7 +29,7 @@ export const callCorrectData = async (apikey, icsid, a1, a2, a3, city, state, ct
 };
 
 // Create Donation
-export const callCreateDonation = async (payload) => {
+const callCreateDonation = async (payload) => {
   const {
     apikey, icsid, donorName, donorEmail, donorContact, donorPAN,
     donorCity, donorState, donorCountry, donorAddress, donorPin,
@@ -41,4 +41,12 @@ export const callCreateDonation = async (payload) => {
   );
 
   return data;
+};
+
+module.exports = {
+  callGenerateOtp,
+  callVerifyOtp,
+  callDonationData,
+  callCorrectData,
+  callCreateDonation
 };
