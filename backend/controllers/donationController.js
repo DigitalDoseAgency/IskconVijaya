@@ -1,10 +1,11 @@
-import {
+const donationService = require("../services/donationService");
+const {
   callGenerateOtp,
   callVerifyOtp,
   callDonationData,
   callCorrectData,
   callCreateDonation
-} from "../services/donationService.js";
+} = donationService;
 
 // Generate OTP
 export const generateOtp = async (req, res) => {

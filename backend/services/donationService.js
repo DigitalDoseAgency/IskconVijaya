@@ -1,4 +1,4 @@
-import axios from "axios";
+const axios = require("axios");
 
 const BASE_URL = process.env.ICS_BASE_URL || "https://server.iskconapp.com/ics/api/ah";
 

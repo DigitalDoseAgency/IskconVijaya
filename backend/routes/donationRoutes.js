@@ -1,11 +1,11 @@
-import express from "express";
-import {
+const express = require("express");
+const {
   generateOtp,
   verifyOtp,
   getDonationData,
   correctIndividualData,
   createDonation
-} from "../controllers/donationController.js";
+} = require("../controllers/donationController.js");
 
 const router = express.Router();
 

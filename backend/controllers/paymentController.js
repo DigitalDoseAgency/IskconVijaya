@@ -1,6 +1,6 @@
-import dotenv from "dotenv"
-import Razorpay from "razorpay";
-import crypto from "crypto";
+const dotenv = require('dotenv');
+const Razorpay = require('razorpay');
+const crypto = require('crypto');
 dotenv.config();
 // Initialize Razorpay instance
 const razorpay = new Razorpay({
@@ -36,12 +36,12 @@ exports.createOrder = async (req, res) => {
     res.json(order);
   } catch (error) {
     console.error(
-      "Error creating order:",
-      error.response?.data || error.message || error
-    );
+  "Error creating order:",
+  (error.response && error.response.data) || error.message || error
+);
     res
       .status(500)
-      .json({ error: error.response?.data || "Something went wrong" });
+      .json({ error: (error.response && error.response.data) || "Something went wrong" });
   }
 };
 
@@ -71,7 +71,7 @@ exports.verifyPayment = async (req, res) => {
       console.log("Successful payment:", {
         orderId: razorpay_order_id,
         paymentId: razorpay_payment_id,
-        amount: donationDetails?.amount || "N/A",
+        amount: donationDetails && donationDetails.amount || "N/A",
         donorDetails: donationDetails || {},
       });
 
