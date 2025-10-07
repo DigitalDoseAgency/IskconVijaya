@@ -137,12 +137,14 @@ export default function QuickDonate() {
             `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
             response
           );
-          if(!verifyRes){
+          if (!verifyRes) {
             alert("Payment verification failed!");
             return;
           }
           if (verifyRes.data && verifyRes.data.success) {
+
             alert("Payment Successful!");
+            window.location.href = "/";
           } else {
             alert("Payment verification failed!");
           }
