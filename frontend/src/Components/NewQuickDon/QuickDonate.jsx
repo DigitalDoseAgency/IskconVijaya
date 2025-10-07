@@ -137,42 +137,11 @@ export default function QuickDonate() {
             `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
             response
           );
-          if (verifyRes.data.success) {
-
-            let apikey = null;
-            if (!apikey) {
-              const raw = localStorage.getItem("iskcon_auth");
-              if (raw) {
-                const parsed = JSON.parse(raw);
-                if (parsed?.apikey) apikey = parsed.apikey;
-              }
-            }
-            if (!apikey) throw new Error("No apikey. Please login.");
-
-            const body = {
-              "oper": "CREATEDON",
-              "apikey": apikey,
-              "icsid": profile?.icsid || "0",
-              "amount": amount,
-              "scheme": selectedId,
-              "mode": "online",
-              "intrumentNo": "1234",
-              "instrumentDate": "24-08-2022",
-              "bankName": "Razorpay",
-              "bankBranch": "web"
-            }
-
-
-            axios.post(
-              `${API}/api/donations/create`, body,
-            )
-              .then((response) => {
-                console.log(JSON.stringify(response.data));
-              })
-              .catch((error) => {
-                console.log(error);
-              });
-
+          if(!verifyRes){
+            alert("Payment verification failed!");
+            return;
+          }
+          if (verifyRes.data && verifyRes.data.success) {
             alert("Payment Successful!");
           } else {
             alert("Payment verification failed!");
