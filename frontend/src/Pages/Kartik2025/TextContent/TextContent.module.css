@@ -1,0 +1,126 @@
+/* TextContent.module.css - cleaned for mobile flow + no overlapping */
+
+.TextContent{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* desktop center; overridden on mobile below */
+  flex-direction: column;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 0;
+  box-sizing: border-box;
+}
+
+/* Headings */
+.mainHeading{
+  color: #c61d21;
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: "Playfair Display", serif;
+  margin: 0;
+  line-height: 1.1;
+  margin-bottom: 2%;
+}
+
+.FHheading{
+  color: #c61d21;
+  font-size: 2.2rem;
+  font-weight: 700;
+  padding-bottom: 1.5%;
+  font-family: "Playfair Display", serif;
+  margin-top: 0.75rem;
+}
+
+/* Paragraphs: use margins not <br> */
+.patagContent{
+  color: rgb(73,73,73);
+  padding: 0 10%;
+  text-align: start;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 0 0 1rem 0; /* controls spacing */
+}
+
+/* Collapsible / animation */
+.collapsible{
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform-origin: top center;
+  transform: translateY(-6px) scale(0.995);
+  transition: max-height 600ms cubic-bezier(.2,.9,.2,1), opacity 420ms, transform 420ms;
+  background: transparent; /* transparent so it doesn't visually shift content */
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+}
+
+/* open state: allow full height */
+.open{
+  max-height: 2000px; /* large enough to show full content */
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  padding-bottom: 0.5rem;
+}
+
+/* Read more button */
+.readMoreBtn{
+  --g1: #ff6a88;
+  --g2: #ff8a00;
+  --g3: #ffd200;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: white;
+  background: linear-gradient(90deg,var(--g1) 0%,var(--g2) 60%,var(--g3) 100%);
+  box-shadow: 0 6px 18px rgba(255,138,0,0.18);
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+/* mobile responsive: full width text, remove shifting */
+@media (max-width: 786px){
+  .TextContent{
+    align-items: stretch;          /* let children use full width */
+    padding: 18px 12px;            /* reduce side padding */
+  }
+
+  .mainHeading{
+    font-size: 1.5rem;
+    text-align: left;
+    padding-left: 6px;
+    text-align: center;
+  }
+
+  .FHheading{
+    font-size: 1.5rem;
+    padding-bottom: 5%;
+    text-align: left;
+    padding-left: 6px;
+    text-align: center;
+  }
+
+  .patagContent{
+    padding: 0 6px;               /* smaller horizontal padding */
+    text-align: left;             /* keep left aligned */
+    font-size: 0.98rem;
+    margin-bottom: 0.9rem;
+    /* REMOVED any position:relative / bottom offsets to avoid overlap */
+  }
+
+  .readMoreBtn{
+    align-self: flex-start;
+    margin-left: 6px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.94rem;
+  }
+}

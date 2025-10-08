@@ -86,7 +86,7 @@ const Header = () => {
                   DASHBOARD
                 </button>
                 <button
-                  onClick={()=>{
+                  onClick={() => {
                     logout();
                     window.location.href = "/";
                   }}
@@ -370,7 +370,7 @@ const Header = () => {
                   <span className="dropdown-item">FOOD FOR LIFE ANNADAAN</span>
                 </li>
               </NavLink>
-              <NavLink
+              {/* <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
                 activeClassName="active"
@@ -378,14 +378,23 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">JANMASHTAMI</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/radhastami2025"
                 className="nav-link"
                 activeClassName="active"
               >
                 <li>
                   <span className="dropdown-item">RADHASTAMI</span>
+                </li>
+              </NavLink> */}
+              <NavLink
+                to="/Kartik"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">KARTIK </span>
                 </li>
               </NavLink>
             </ul>
@@ -704,7 +713,7 @@ const Header = () => {
                   <span className="dropdown-item">FOOD FOR LIFE ANNADAAN</span>
                 </li>
               </NavLink>
-              <NavLink
+              {/* <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
                 activeClassName="active"
@@ -712,14 +721,23 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">JANMASHTAMI</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/radhastami2025"
                 className="nav-link"
                 activeClassName="active"
               >
                 <li>
                   <span className="dropdown-item">RADHASTAMI</span>
+                </li>
+              </NavLink> */}
+              <NavLink
+                to="/Kartik"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">KARTIK </span>
                 </li>
               </NavLink>
             </ul>

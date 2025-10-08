@@ -10,6 +10,7 @@ import CultureCamp from "./assets/images/Cultural-Camp.webp";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import banner from "../../../GauSeva/assets/GauSevaNew.png";
+import KartikBanner from "../../../Kartik2025/Hero/assets/KartikBanner.jpg";
 import Ffl from "../../../FoodForLife/assets/images/foodForLifeNew.jpg";
 import janmashami from "../../../DasaraMahotsav2025/TextContent/assets/Dasara Mahotsav -Annadan Seva -Main Banner.jpg";
 import radhastami from "../../../Radhastami2025/Hero/assets/Sri Radhastami_Web_Banner.jpg";
@@ -40,22 +41,27 @@ const ImageSlider = () => {
     //   // link: "/rathyatra",
     // },
 
-    {
-      img: janmashami,
-      link: "/dasaraAnnadan",
-      alt: "DasaraMahotsav2025"
-    },
-    {
-      img: radhastami2,
-      link: "/pitruPakshaSeva2025",
-      alt: "Radhastami 2025 "
-    },
+    // {
+    //   img: janmashami,
+    //   link: "/dasaraAnnadan",
+    //   alt: "DasaraMahotsav2025"
+    // },
+    // {
+    //   img: radhastami2,
+    //   link: "/pitruPakshaSeva2025",
+    //   alt: "Radhastami 2025 "
+    // },
 
     // {
     //   img: radhastami,
     //   link: "/radhastami2025",
     //   alt: "Radhastami 2025 "
     // },
+    {
+      img: KartikBanner,
+      link: "/Kartik",
+      alt: "Kartik"
+    },
     {
       img: banner,
       link: "/GauSeva",
