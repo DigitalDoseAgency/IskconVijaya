@@ -6,7 +6,7 @@ import Profile from './components/Profile/Profile';
 import ServiceRequests from './components/ServiceRequests/ServiceRequests';
 import JoinFamily from './components/JoinFamily/JoinFamily';
 import AllTransactions from './components/AllTransactions/AllTransactions';
-import QuickDonate from '../../Components/Quick Donate/QuickDonate.jsx';
+import QuickDonate from '../../Components/NewQuickDon/QuickDonate';
 import style from './dashboard.module.css';
 import { useNavigate } from "react-router-dom";
 
@@ -70,7 +70,7 @@ const Dashboard = () => {
 
           <button
             className={`${style['dashboard-navbar-button']} ${activeTab === 'donate' ? style['dashboard-navbar-active'] : ''}`}
-            onClick={() => navigate('/QuickDonate')}
+            onClick={() => navigate('/QuickDonate', { state: { component: "donateMore" } })}
           >
             Donate More
           </button>
