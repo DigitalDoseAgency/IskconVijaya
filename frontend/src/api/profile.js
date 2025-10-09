@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE = "http://localhost:5000/api/donations"; // backend base URL
+const API_BASE = `${process.env.REACT_APP_API_URL}/api/donations`; // backend base URL
 
 // Update individual data (profile correction)
 export async function updateProfileApi(data) {

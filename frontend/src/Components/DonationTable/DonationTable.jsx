@@ -34,7 +34,7 @@ export default function DonationTable() {
                 <button
                   onClick={() => handleDonateClick(opt)}
                   style={{
-                    background: "#222",
+                    background: "#c61d21",
                     color: "white",
                     padding: "10px 14px",
                     borderRadius: 6,

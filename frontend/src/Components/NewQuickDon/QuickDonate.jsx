@@ -1,6 +1,6 @@
 // QuickDonate.jsx — patched with receipt persistence + navigation state
 import React, { useEffect, useState, useContext } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useDonationState, useDonationDispatch } from "../../context/DonationContext";
 import { DONATION_OPTIONS } from "../../data/donationOptions";
 import FoorForLife from "./assests/foodForLife.webp";
@@ -49,6 +49,16 @@ export default function QuickDonate() {
   const [pan, setPan] = useState("");
   const [address, setAddress] = useState("");
   const [processing, setProcessing] = useState(false);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -106,7 +116,7 @@ export default function QuickDonate() {
     try {
       // 1. Create order on server
       const { data: order } = await axios.post(
-        `${API}/api/payment/create-order`,
+        `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
         { amount: Number(amount), currency: "INR" } // amount in rupees
       );
 
@@ -120,7 +130,7 @@ export default function QuickDonate() {
         order_id: order.id,
         handler: async (response) => {
           const verifyRes = await axios.post(
-            `${API}/api/payment/verify-payment`,
+            `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
             response
           );
           if (verifyRes.data.success) {

@@ -14,8 +14,6 @@
     background-color: white;
     padding: 0 130px;
     justify-content: space-between;
-    
-
   }
 
   .nav-link {
@@ -24,8 +22,6 @@
     font-size: 15px !important;
     width: 100%;
     text-align: left;
-
-
   }
 
   .nav-link .active {
@@ -35,8 +31,6 @@
 
   .nav-Link {
     text-decoration: none !important;
-
-
   }
 
   .dropdown-menu .dropdown-item:hover,
@@ -44,11 +38,10 @@
   .dropdown-menu .dropdown-item:active {
     background-color: transparent;
     color: #5c5c5c;
-
   }
 
-  .dropdown-item{
-    padding: 0px 16px ;
+  .dropdown-item {
+    padding: 0px 16px;
   }
 
   .dropdown-item:hover {
@@ -56,7 +49,6 @@
   }
 
   .dropdown-menu {
-   
     cursor: pointer;
   }
 
@@ -64,14 +56,11 @@
     position: relative;
   }
 
- 
-
   /* --- */
 
   .disblock {
     display: block;
     padding: 0px 0px 0px 1.3rem;
-
   }
 
   .disnone {
@@ -80,16 +69,9 @@
 
   .disblock .dropdown-item {
     font-size: 15px;
-
   }
 
-  
- 
-
-
   /* --- */
-
-
 
   @media (max-width: 768px) {
     .nav-bar {
@@ -136,7 +118,6 @@
     padding: 0 130px;
     justify-content: space-between;
     /* background-color: #c61d21; */
-
   }
 
   .nav-link {
@@ -169,7 +150,7 @@
   }
 
   /* Show dropdown on hover */
-  #programDropdown:hover+.dropdown-menu,
+  #programDropdown:hover + .dropdown-menu,
   .dropdown-menu:hover {
     display: block;
     animation: slideIn 0.3s ease-in-out;
@@ -193,24 +174,21 @@
     position: relative;
   }
 
-  .dropdown-submenu>.dropdown-menu {
+  .dropdown-submenu > .dropdown-menu {
     top: 0;
     left: 100%;
     margin-top: -5px;
     display: none;
-    
   }
 
   /* Show submenu on hover */
-  .dropdown-submenu:hover>.dropdown-menu {
+  .dropdown-submenu:hover > .dropdown-menu {
     display: block;
     animation: slideIn 0.3s ease-in-out;
-    
-
   }
 
   /* Keep submenu visible while hovering */
-  .dropdown-menu li:hover>.dropdown-menu {
+  .dropdown-menu li:hover > .dropdown-menu {
     display: block;
   }
 
@@ -244,7 +222,7 @@
     }
 
     /* Reset dropdown positions for mobile */
-    .dropdown-submenu>.dropdown-menu {
+    .dropdown-submenu > .dropdown-menu {
       left: 0;
       margin-top: 0;
       padding-left: 1rem;
@@ -293,7 +271,7 @@
       box-shadow: none;
     }
 
-    .dropdown-submenu>.dropdown-menu {
+    .dropdown-submenu > .dropdown-menu {
       display: block;
       margin-left: 15px;
     }
@@ -315,10 +293,10 @@
 
   .donateBtn {
     background-color: #f3b01b !important;
-    padding: 0.2rem 0.8rem !important;
-    font-size: 14px !important;
+    padding: 0.1rem 0.4rem !important;
+    font-size: 10px !important;
     line-height: 0 !important;
-    height: 30px !important;
+    height: 20px !important;
   }
 
   /* .navbar-toggler {
@@ -335,8 +313,8 @@
 
 .donateBtn {
   background-color: #f3b01b !important;
-  padding: 0.2rem 2rem !important;
-  font-size: 18px !important;
+  padding: 0.2rem 1rem !important;
+  font-size: 10px !important;
   line-height: 0 !important;
   height: 45px !important;
   border: 3px solid white !important;
@@ -350,7 +328,6 @@
   transform: scale(1.1);
   animation: none !important;
 }
-
 
 .donateBtn {
   background-color: #f3b01b !important;
@@ -382,7 +359,7 @@
 }
 
 .loginBtn:hover {
-    background-color: white !important;
+  background-color: white !important;
   color: #f3b01b !important;
   border: 3px solid #f3b01b !important;
   transform: scale(1.1);
@@ -399,7 +376,7 @@
 }
 
 .dashboardBtn:hover {
-    background-color: white !important;
+  background-color: white !important;
   color: #f3b01b !important;
   border: 3px solid #f3b01b !important;
   transform: scale(1.1);
@@ -416,9 +393,21 @@
 }
 
 .logoutBtn:hover {
-    background-color: white !important;
+  background-color: white !important;
   color: #f3b01b !important;
   border: 3px solid #f3b01b !important;
   transform: scale(1.1);
   animation: none !important;
+}
+
+@media (max-width: 786px) {
+  .donateBtn {
+    background-color: #f3b01b !important;
+    padding: 0.2rem 1rem !important;
+    font-size: 18px !important;
+    line-height: 0 !important;
+    height: 45px !important;
+    border: 3px solid white !important;
+    transition: transform 0.3s ease-in-out !important;
+  }
 }

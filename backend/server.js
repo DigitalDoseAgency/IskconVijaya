@@ -1,8 +1,8 @@
-import express from "express";
-import cors from "cors";
-import dotenv from "dotenv";
-import paymentRoutes from "./routes/payment.js";
-import donationRoutes from "./routes/donationRoutes.js";
+const express = require("express");
+const cors = require("cors");
+const dotenv = require("dotenv");
+const paymentRoutes = require("./routes/payment.js");
+const donationRoutes = require("./routes/donationRoutes.js");
 
 dotenv.config();
 

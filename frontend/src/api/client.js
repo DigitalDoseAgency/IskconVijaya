@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const client = axios.create({
-  baseURL: "http://localhost:5000/api/donations", // backend server base
+  baseURL: `${process.env.REACT_APP_API_URL}/api/donations`, // backend server base
   timeout: 10000,
 });
 

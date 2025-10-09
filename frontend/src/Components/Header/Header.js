@@ -58,37 +58,43 @@ const Header = () => {
               navigate("/QuickDonate");
               window.scrollTo(0, 0);
             }}
-            className="btn donateBtn ml-auto"
+            className="btn donateBtn ml-auto quickDonateBtn"
           >
             QUICK DONATE
           </button>
+
+          {/* Desktop buttons: keep visible on desktop, hidden on mobile */}
           {!isLoggedIn ? (
             <>
-              <button
-                onClick={() => setShowLogin(true)}
-                className="btn loginBtn ml-auto"
-              >
-                LOGIN
-              </button>
+              <div className="hidden md:block">
+                <button
+                  onClick={() => setShowLogin(true)}
+                  className="btn loginBtn ml-auto"
+                >
+                  LOGIN
+                </button>
+              </div>
               <LoginModal show={showLogin} onClose={() => setShowLogin(false)} />
             </>
           ) : (
             <>
-              <button
-                onClick={() => navigate("/dashboard")}
-                className="btn dashboardBtn ml-auto"
-              >
-                DASHBOARD
-              </button>
-              <button
-                onClick={()=>{
-                  logout();
-                  window.location.href = "/";
-                }}
-                className="btn logoutBtn ml-auto"
-              >
-                LOGOUT
-              </button>
+              <div className="hidden md:block">
+                <button
+                  onClick={() => navigate("/dashboard")}
+                  className="btn dashboardBtn ml-auto"
+                >
+                  DASHBOARD
+                </button>
+                <button
+                  onClick={() => {
+                    logout();
+                    window.location.href = "/";
+                  }}
+                  className="btn logoutBtn ml-auto"
+                >
+                  LOGOUT
+                </button>
+              </div>
             </>
           )}
 
@@ -364,7 +370,7 @@ const Header = () => {
                   <span className="dropdown-item">FOOD FOR LIFE ANNADAAN</span>
                 </li>
               </NavLink>
-              <NavLink
+              {/* <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
                 activeClassName="active"
@@ -372,14 +378,23 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">JANMASHTAMI</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/radhastami2025"
                 className="nav-link"
                 activeClassName="active"
               >
                 <li>
                   <span className="dropdown-item">RADHASTAMI</span>
+                </li>
+              </NavLink> */}
+              <NavLink
+                to="/Kartik"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">KARTIK </span>
                 </li>
               </NavLink>
             </ul>
@@ -426,6 +441,36 @@ const Header = () => {
             <NavLink exact to="/contactUs" className="nav-link" activeClassName="active">
               CONTACT US
             </NavLink>
+
+            {/* Mobile Login / Dashboard / Logout (inside hamburger only) */}
+            <div className="mt-2 md:hidden">
+              {!isLoggedIn ? (
+                <button
+                  onClick={() => setShowLogin(true)}
+                  className="btn loginBtn w-full"
+                >
+                  LOGIN
+                </button>
+              ) : (
+                <>
+                  <button
+                    onClick={() => navigate("/dashboard")}
+                    className="btn dashboardBtn w-full mt-2"
+                  >
+                    DASHBOARD
+                  </button>
+                  <button
+                    onClick={() => {
+                      logout();
+                      window.location.href = "/";
+                    }}
+                    className="btn logoutBtn w-full mt-2"
+                  >
+                    LOGOUT
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -668,7 +713,7 @@ const Header = () => {
                   <span className="dropdown-item">FOOD FOR LIFE ANNADAAN</span>
                 </li>
               </NavLink>
-              <NavLink
+              {/* <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
                 activeClassName="active"
@@ -676,14 +721,23 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">JANMASHTAMI</span>
                 </li>
-              </NavLink>
-              <NavLink
+              </NavLink> */}
+              {/* <NavLink
                 to="/radhastami2025"
                 className="nav-link"
                 activeClassName="active"
               >
                 <li>
                   <span className="dropdown-item">RADHASTAMI</span>
+                </li>
+              </NavLink> */}
+              <NavLink
+                to="/Kartik"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">KARTIK </span>
                 </li>
               </NavLink>
             </ul>

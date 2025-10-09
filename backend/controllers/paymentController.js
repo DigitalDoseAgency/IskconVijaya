@@ -1,7 +1,7 @@
-require("dotenv").config();
-const Razorpay = require("razorpay");
-const crypto = require("crypto");
-
+const dotenv = require('dotenv');
+const Razorpay = require('razorpay');
+const crypto = require('crypto');
+dotenv.config();
 // Initialize Razorpay instance
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
@@ -69,7 +69,7 @@ exports.verifyPayment = async (req, res) => {
       console.log("Successful payment:", {
         orderId: razorpay_order_id,
         paymentId: razorpay_payment_id,
-        amount: donationDetails?.amount || "N/A",
+        amount: donationDetails && donationDetails.amount || "N/A",
         donorDetails: donationDetails || {},
       });
 

@@ -390,27 +390,27 @@ const updateProfile = async (updatedData) => {
 
   // Dummy data for development / fallback (keeps your original behavior)
   useEffect(() => {
-    const dummyProfile = {
-      id: 1,
-      name: "Saurabh Shelar",
-      email: "saurabhshelar514@gmail.com",
-      mobile: "9930294912",
-      pan: "ABCDE1234F",
-      street: "MG Road",
-      area: "Camp",
-      address: "Flat 201, Sunshine Apartments",
-      city: "Pune",
-      state: "Maharashtra",
-      pin: "411001",
-      relatives: [
-        { name: "Rohit Shelar", relation: "Brother", dob: "1995-08-10", ma: "Yes" },
-        { name: "Anita Shelar", relation: "Mother", dob: "1970-04-15", ma: "No" },
-      ],
-    };
+    // const dummyProfile = {
+    //   id: 1,
+    //   name: "Saurabh Shelar",
+    //   email: "saurabhshelar514@gmail.com",
+    //   mobile: "9930294912",
+    //   pan: "ABCDE1234F",
+    //   street: "MG Road",
+    //   area: "Camp",
+    //   address: "Flat 201, Sunshine Apartments",
+    //   city: "Pune",
+    //   state: "Maharashtra",
+    //   pin: "411001",
+    //   relatives: [
+    //     { name: "Rohit Shelar", relation: "Brother", dob: "1995-08-10", ma: "Yes" },
+    //     { name: "Anita Shelar", relation: "Mother", dob: "1970-04-15", ma: "No" },
+    //   ],
+    // };
 
     // Only set dummy if no real profile exists
     // setProfile((prev) => prev || dummyProfile);
-    setFamily((prev) => (prev && prev.length ? prev : dummyProfile.relatives));
+    // setFamily((prev) => (prev && prev.length ? prev : dummyProfile.relatives));
     setServiceRequests((prev) => (prev && prev.length ? prev : [
       // {
       //   id: 1,
@@ -421,33 +421,33 @@ const updateProfile = async (updatedData) => {
       //   status: "Pending",
       // },
     ]));
-    setTransactions((prev) => (prev && prev.length ? prev : [
-      {
-        id: 1,
-        date: "2025-08-01",
-        type: "Donation",
-        amount: 500,
-        receiptNo: "TXN12345",
-      },
-      {
-        id: 2,
-        date: "2025-08-15",
-        type: "Membership",
-        amount: 1200,
-        receiptNo: "TXN67890",
-      },
-    ]));
-    setNityaSevaTransactions((prev) => (prev && prev.length ? prev : [
-      {
-        id: 1,
-        purpose: "Daily Seva Donation",
-        date: "2025-07-20",
-        status: "SUCCESS",
-        name: "Saurabh Shelar",
-        amount: 2100,
-        receiptNo: "NITYA001",
-      },
-    ]));
+    // setTransactions((prev) => (prev && prev.length ? prev : [
+    //   {
+    //     id: 1,
+    //     date: "2025-08-01",
+    //     type: "Donation",
+    //     amount: 500,
+    //     receiptNo: "TXN12345",
+    //   },
+    //   {
+    //     id: 2,
+    //     date: "2025-08-15",
+    //     type: "Membership",
+    //     amount: 1200,
+    //     receiptNo: "TXN67890",
+    //   },
+    // ]));
+    // setNityaSevaTransactions((prev) => (prev && prev.length ? prev : [
+    //   {
+    //     id: 1,
+    //     purpose: "Daily Seva Donation",
+    //     date: "2025-07-20",
+    //     status: "SUCCESS",
+    //     name: "Saurabh Shelar",
+    //     amount: 2100,
+    //     receiptNo: "NITYA001",
+    //   },
+    // ]));
   }, []);
 
   return (

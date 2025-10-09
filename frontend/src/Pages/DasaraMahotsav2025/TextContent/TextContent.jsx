@@ -1,43 +1,16 @@
 // TextContent.jsx
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import style from "./TextContent.module.css";
 
-// Import your images
-import image1 from "../Hero/assets/Deity Worship.jpg";
-import image2 from "../Hero/assets/Sadhu Bhojana Seva.jpg";
-import image3 from "../Hero/assets/Anna_Dan Seva 1200x350 px.jpg";
-import image4 from "../Hero/assets/Gauseva 1200x350 px.jpg";
+// Import your image
+import image1 from "./assets/short banner of size - 1200X350.jpg";
 import Header from "../../../Components/Header/Header";
 
 const TextContent = () => {
-  const images = [image1, image2, image3, image4];
-  const infiniteImages = [...images, ...images, ...images]; // shorten duplication for demo
-  const [current, setCurrent] = useState(0);
-  const innerRef = useRef(null);
   const [readMore, setReadMore] = useState(false);
 
-  // auto slide
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => prev + 1);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // reset when reaching end
-  useEffect(() => {
-    if (!innerRef.current) return;
-    if (current === infiniteImages.length - 1) {
-      innerRef.current.style.transition = "none";
-      setCurrent(0);
-      requestAnimationFrame(() => {
-        innerRef.current.style.transition = "transform 0.8s ease-in-out";
-      });
-    }
-  }, [current, infiniteImages.length]);
-
   const handleReadMore = () => {
-    setReadMore(!readMore);
+    setReadMore((r) => !r);
   };
 
   return (
@@ -48,22 +21,16 @@ const TextContent = () => {
           <h1 className={style.mainHeading}>
             Dasara Mahotsav 2025 – Annadan Seva at Kanaka Durga Temple, Vijayawada
           </h1>
-          <br />
-          <br />
-          <div
-            ref={innerRef}
-            className={style.carouselInner}
-            style={{ transform: `translateX(-${current * 100}%)` }}
-          >
-            {infiniteImages.map((img, i) => (
-              <div className={style.slide} key={i}>
-                <img
-                  src={img}
-                  alt={`carousel-${i}`}
-                  className={style.carouselImg}
-                />
-              </div>
-            ))}
+
+          {/* Static banner (single image) */}
+          <div className={style.carouselInner}>
+            <div className={style.slide}>
+              <img
+                src={image1}
+                alt="Dasara Mahotsav banner"
+                className={style.carouselImg}
+              />
+            </div>
           </div>
         </div>
 
