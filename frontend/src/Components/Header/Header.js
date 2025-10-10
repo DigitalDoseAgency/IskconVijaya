@@ -20,6 +20,25 @@ const Header = () => {
   });
   const [showLogin, setShowLogin] = useState(false);
 
+  // inside Header component (add these functions near your state hooks)
+
+  const closeMobileMenu = () => {
+    const collapseEl = document.getElementById("navbarSupportedContent");
+    const toggler = document.querySelector(".navbar-toggler");
+    if (collapseEl && collapseEl.classList.contains("show")) {
+      collapseEl.classList.remove("show");
+    }
+    if (toggler) {
+      toggler.setAttribute("aria-expanded", "false");
+    }
+  };
+
+  const openLoginAndCloseMenu = () => {
+    setShowLogin(true);
+    closeMobileMenu();
+  };
+
+
   const toggleMenu = (e, menu) => {
     e.stopPropagation();
     setsubmenu((prevMenus) => ({
@@ -446,7 +465,7 @@ const Header = () => {
             <div className="mt-2 md:hidden">
               {!isLoggedIn ? (
                 <button
-                  onClick={() => setShowLogin(true)}
+                  onClick={openLoginAndCloseMenu}
                   className="btn loginBtn w-full"
                 >
                   LOGIN
