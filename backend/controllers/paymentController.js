@@ -35,13 +35,11 @@ exports.createOrder = async (req, res) => {
     }
     res.json(order);
   } catch (error) {
-    console.error(
-  "Error creating order:",
-  (error.response && error.response.data) || error.message || error
-);
-    res
-      .status(500)
-      .json({ error: (error.response && error.response.data) || "Something went wrong" });
+    // console.error(
+    //   "Error creating order:",
+    //   error?.response?.data || error?.message || error
+    // );
+    res.status(500).json({ error: error.response?.data || "Something went wrong" });
   }
 };
 

@@ -6,16 +6,14 @@ import { DONATION_OPTIONS } from "../../data/donationOptions";
 import FoorForLife from "./assests/foodForLife.webp";
 import Header from '../Header/Header'
 import Footer from '../Footer/Footer'
-// import cow from "./assests/cow.webp";
-// import bhojan from "./assests/bhojan.webp";
-
 import style from "./Q.module.css";
 import axios from "axios";
 import { DashboardContext } from "../../context/DashboardContext";
-
-// const PROVIDER_APIKEY = process.env.REACT_APP_PROVIDER_APIKEY || "";
-// const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
 const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
+if (process.env.NODE_ENV === "production" && !process.env.REACT_APP_API_URL) {
+  console.error("REACT_APP_API_URL is not defined. Set REACT_APP_API_URL to your backend URL at build time.");
+}
+
 function useQuery() {
   return new URLSearchParams(useLocation().search);
 }
@@ -36,15 +34,13 @@ async function loadRazorpaySDK() {
 }
 
 
-
-
 export default function QuickDonate() {
   const { profile } = useContext(DashboardContext);
-
+  const location = useLocation();
+  const navigateState = location.state || {};
   const state = useDonationState();
   const dispatch = useDonationDispatch();
   const query = useQuery();
-
   const [selectedId, setSelectedId] = useState("");
   const [amount, setAmount] = useState("");
   const [name, setName] = useState("");
@@ -137,14 +133,40 @@ export default function QuickDonate() {
             `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
             response
           );
-          if (!verifyRes) {
-            alert("Payment verification failed!");
-            return;
-          }
-          if (verifyRes.data && verifyRes.data.success) {
+          if (verifyRes.data.success) {
+            
+            let apikey = null;
+            if (!apikey) {
+              const raw = localStorage.getItem("iskcon_auth");
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed?.apikey) apikey = parsed.apikey;
+              }
+            }
+            const body = {
+              "oper": "CREATEDON",
+              "apikey": apikey,
+              "icsid": profile?.icsid || "0",
+              "amount": amount,
+              "scheme": selectedId,
+              "mode": "online",
+              "intrumentNo": "1234",
+              "instrumentDate": "24-08-2022",
+              "bankName": "Razorpay",
+              "bankBranch": "web"
+            }
+            axios.post(
+              `${API}/api/donations/create`, body,
+            )
+              .then((response) => {
+                console.log(JSON.stringify(response.data));
+              })
+              .catch((error) => {
+                console.log(error);
+              });
 
             alert("Payment Successful!");
-            window.location.href = "/";
+            window.location.href =  "/";
           } else {
             alert("Payment verification failed!");
           }
@@ -171,7 +193,7 @@ export default function QuickDonate() {
     <>
       <Header />
       <div className={style.container}>
-        <h2 className={style.heading}>QUICK DONATE</h2>
+        <h2 className={style.heading}>{(navigateState && navigateState.component == "donateMore") ? "DONATE MORE" : "QUICK DONATE"}</h2>
 
         <p className={style.subText}>
           If you would like to make a donation towards a particular area of activity, please select an option from below. ISKCON relies entirely on voluntary donations and so every donation counts. Please note that donation is processed on a secure site.
