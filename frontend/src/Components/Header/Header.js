@@ -97,10 +97,10 @@ const Header = () => {
             </>
           ) : (
             <>
-              <div className="hidden md:block">
+              <div className="hidden md:block ">
                 <button
                   onClick={() => navigate("/dashboard")}
-                  className="btn dashboardBtn ml-auto"
+                  className="btn dashboardBtn ml-auto  mr-2 "
                 >
                   DASHBOARD
                 </button>
