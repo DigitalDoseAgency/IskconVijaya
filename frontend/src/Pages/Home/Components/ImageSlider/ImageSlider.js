@@ -11,6 +11,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import banner from "../../../GauSeva/assets/GauSevaNew.png";
 import KartikBanner from "../../../Kartik2025/Hero/assets/KartikBanner.jpg";
+import mobileBanner from "../../../Kartik2025/Hero/assets/KartikBanner2.jpg";
 import Ffl from "../../../FoodForLife/assets/images/foodForLifeNew.jpg";
 import janmashami from "../../../DasaraMahotsav2025/TextContent/assets/Dasara Mahotsav -Annadan Seva -Main Banner.jpg";
 import radhastami from "../../../Radhastami2025/Hero/assets/Sri Radhastami_Web_Banner.jpg";
@@ -59,6 +60,7 @@ const ImageSlider = () => {
     // },
     {
       img: KartikBanner,
+      mobile: mobileBanner,
       link: "/Kartik",
       alt: "Kartik"
     },
