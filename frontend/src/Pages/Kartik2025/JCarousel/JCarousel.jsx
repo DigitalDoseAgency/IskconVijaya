@@ -1,10 +1,10 @@
 import React from 'react';
 import img1 from './assets/Deep-daan.webp';
-import img2 from './assets/Gavshala.jpg';
-import img3 from './assets/Annadaan.jpeg';
-import img4 from './assets/visesh naivadya seva.jpg';
-import img5 from './assets/P1240056.00_27_13_05.Still003.png';
-import Kalash from './assets/Kirtan.jpg';
+import img2 from './assets/Gavshala.webp';
+import img3 from './assets/Annadaan.webp';
+import img4 from './assets/visesh naivadya seva.webp';
+import img5 from './assets/P1240056.00_27_13_05.Still003.webp';
+import Kalash from './assets/Kirtan.webp';
 
 import styles from './JCarousel.module.css';
 
