@@ -23,7 +23,7 @@ const cards = [
   },
   {
     img: img2,
-    title: "Gavshala",
+    title: "Gau Seva",
     text: "Witness the ceremonial bathing of the Lord with sanctified conch water during the auspicious Maha Shankhabhishekam.",
     alt: "Shankabhishekam Image"
   },
@@ -35,7 +35,7 @@ const cards = [
   },
   {
     img: img5,
-    title: "Spritual disc",
+    title: "Spritual Discourses",
     text: "Experience a breathtaking offering of fragrant flowers showered upon the Lord.",
     alt: "Kirtans Image"
   },

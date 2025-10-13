@@ -600,7 +600,7 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Pushpalankara Seva
+                PUSHPALANKARA SEVA
               </label>
               {formData.pushpalankaraSeva && (
                 <div className="grid grid-cols-2 -mt-4">
@@ -642,7 +642,7 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Sadhu Bhoj
+                SADHU BHOJ
               </label>
               {formData.visheshaNaivedyaSeva && (
                 <div className="grid grid-cols-2 -mt-4">
@@ -686,7 +686,7 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Gau Seva
+                GAU SEVA
               </label>
               {formData.gauSeva && (
                 <div className="grid grid-cols-2 -mt-4">
@@ -726,7 +726,7 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Vishesha Naivedya Seva
+                VISHESHA NAIVEDYA SEVA
               </label>
               {formData.spiritualDiscourseSeva && (
                 <div className="grid grid-cols-2 -mt-4">
@@ -766,7 +766,8 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Donate as you wish
+                DONATE AS YOU WISH
+
               </label>
               {formData.donateByWish && (
                 <div>
