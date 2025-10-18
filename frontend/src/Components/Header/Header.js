@@ -389,6 +389,17 @@ const Header = () => {
                   <span className="dropdown-item">FOOD FOR LIFE ANNADAAN</span>
                 </li>
               </NavLink>
+
+                {/* DiwaliDonation */}
+              <NavLink
+                to="/DiwaliDonation"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">Diwali Donation</span>
+                </li>
+              </NavLink>
               {/* <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
@@ -416,6 +427,11 @@ const Header = () => {
                   <span className="dropdown-item">KARTIK </span>
                 </li>
               </NavLink>
+            
+
+
+
+
             </ul>
             <div className="nav-item">
               <NavLink
@@ -757,6 +773,16 @@ const Header = () => {
               >
                 <li>
                   <span className="dropdown-item">KARTIK </span>
+                </li>
+              </NavLink>
+              {/* DiwaliDonation */}
+              <NavLink
+                to="/DiwaliDonation"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">DIWALI DONATION</span>
                 </li>
               </NavLink>
             </ul>

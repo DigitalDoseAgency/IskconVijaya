@@ -1,0 +1,838 @@
+/* DonationForm.css */
+
+/* Custom Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+/* --- Global Styles for the Container --- */
+.donation-page-container {
+    background-color: #f9e4c9;
+    padding: 5px 15px 50px;
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Marigold Garland Styles --- */
+.marigold-garlands {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.marigold-left,
+.marigold-right {
+    height: 170px;
+    width: auto;
+    object-fit: contain;
+}
+
+.marigold-left {
+    transform: scaleX(-1);
+}
+
+.marigold-right {
+    align-self: flex-start;
+}
+
+/* --- Header Section Styling - FULLY RESPONSIVE --- */
+/* --- Header Section Styling - General (Desktop/Large Screens) --- */
+.header-content {
+    margin-bottom: 40px;
+    color: #333;
+    width: 100%;
+    margin-top: 50px; /* Adjusted base margin */
+    z-index: 3;
+    position: relative;
+    /* Center the highlight box below this block */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Diwali Support Section - DEFAULT HORIZONTAL LAYOUT (Desktop) */
+.diwali-support {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px; /* Horizontal gap for desktop */
+    margin-bottom: 30px;
+    width: 100%;
+    padding: 0 15px;
+    flex-wrap: nowrap;
+}
+
+.diya-icon {
+    /* Base size for desktop */
+    width: 120px; 
+    height: 120px;
+    object-fit: contain;
+    flex-shrink: 0; 
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 152, 0, 0.7));
+}
+
+.diwali-message {
+    /* Base font size for desktop */
+    font-size: 36px; 
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-align: center;
+    color: #333;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    flex-shrink: 1; 
+    margin: 0;
+    padding: 0;
+}
+
+.support-text {
+    color: rgba(188, 53, 33, 1);
+    font-weight: 900;
+    display: inline;
+    margin: 0 5px;
+}
+
+.highlight-box {
+    /* Keep existing desktop/base styles */
+    border: 5px solid rgba(188, 53, 33, 1);
+    border-radius: 60px;
+    padding: 20px 70px;
+    font-size: 35px;
+    font-weight: 900;
+    color: rgba(188, 53, 33, 1);
+    background-color: white;
+    display: inline-block;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    text-align: center;
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+    line-height: 1.1;
+}
+
+/* --- APPLY VERTICAL LAYOUT ONLY FOR SMALL SCREENS --- */
+
+/* Tablet Portrait and down (Max-width 767px) */
+@media (max-width: 767px) {
+    .header-content {
+        margin-top: 15px; /* Adjust top margin for mobile */
+    }
+    
+    .diwali-support {
+        /* CRITICAL: Switch to vertical flex direction */
+        flex-direction: column; 
+        gap: 10px; /* Vertical gap */
+        width: 95%; 
+        max-width: 500px;
+        padding: 0 10px;
+    }
+    
+    .diya-icon {
+        /* Scale down the diya size for tablet */
+        width: 65px; 
+        height: 65px;
+    }
+    
+    .diwali-message {
+        /* Scale down the text size for tablet */
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.3;
+        padding: 5px 0;
+    }
+    
+    .highlight-box {
+        font-size: 26px;
+        padding: 12px 35px;
+        margin-bottom: 30px;
+    }
+
+    /* Scaling for donation boxes (keep this part from the previous mobile styles) */
+    .main-options-section {
+        padding: 30px 20px;
+    }
+    .main-options-grid {
+        gap: 20px;
+    }
+    .donation-option-box {
+        min-width: 200px;
+        max-width: 45%; 
+        padding: 25px 20px;
+        min-height: 200px;
+    }
+    /* ... other donation option scaling styles for tablet ... */
+}
+
+/* Mobile Large and down (Max-width 575px) */
+@media (max-width: 575px) {
+    .diya-icon {
+        width: 50px;
+        height: 50px;
+    }
+    .diwali-message {
+        font-size: 30px;
+    }
+    .highlight-box {
+        font-size: 20px;
+        padding: 10px 30px;
+    }
+
+    /* Force donation boxes to stack full width */
+    .donation-option-box {
+        min-width: 100%;
+        max-width: 100%;
+    }
+    /* ... other mobile specific styles ... */
+    .larger-option-row {
+        flex-direction: column; /* Stack on mobile */
+        align-items: stretch;
+    }
+}
+
+/* Mobile Small (Max 480px) */
+@media (max-width: 480px) {
+    .diya-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .diwali-message {
+        font-size: 30px;
+    }
+    .highlight-box {
+        font-size: 18px;
+        padding: 8px 25px;
+    }
+}
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px); 
+    }
+    50% { 
+        transform: translateY(-10px); 
+    }
+}
+
+
+
+@keyframes pulse-glow {
+    from {
+        box-shadow: 0 0 12px rgba(188, 53, 33, 0.3);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(188, 53, 33, 0.5);
+    }
+}
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+
+/* Large Desktop */
+@media (min-width: 1400px) {
+    .diwali-support {
+        gap: 30px;
+    }
+    .diya-icon {
+        width: 140px;
+        height: 140px;
+    }
+    .diwali-message {
+        font-size: 42px;
+    }
+}
+
+/* Desktop */
+@media (max-width: 1399px) and (min-width: 1200px) {
+    .diwali-support {
+        gap: 25px;
+    }
+    .diya-icon {
+        width: 120px;
+        height: 120px;
+    }
+    .diwali-message {
+        font-size: 38px;
+    }
+}
+
+/* Laptop */
+@media (max-width: 1199px) and (min-width: 992px) {
+    .diwali-support {
+        gap: 22px;
+    }
+    .diya-icon {
+        width: 110px;
+        height: 110px;
+    }
+    .diwali-message {
+        font-size: 34px;
+    }
+    .highlight-box {
+        font-size: 36px;
+        padding: 18px 60px;
+    }
+}
+
+/* Tablet Landscape */
+@media (max-width: 991px) and (min-width: 768px) {
+    .diwali-support {
+        gap: 18px;
+    }
+    .diya-icon {
+        width: 90px;
+        height: 90px;
+    }
+    .diwali-message {
+        font-size: 28px;
+        font-weight: 800;
+    }
+    .highlight-box {
+        font-size: 32px;
+        padding: 16px 50px;
+    }
+}
+
+/* Tablet Portrait */
+@media (max-width: 767px) and (min-width: 576px) {
+    .diwali-support {
+        gap: 15px;
+        padding: 0 10px;
+    }
+    .diya-icon {
+        width: 75px;
+        height: 75px;
+    }
+    .diwali-message {
+        font-size: 22px;
+        font-weight: 900; /* Extra bold on tablets */
+        line-height: 1.3;
+    }
+    .support-text {
+        font-weight: 900;
+    }
+    .highlight-box {
+        font-size: 26px;
+        padding: 14px 40px;
+    }
+    .marigold-garlands {
+        height: 140px;
+    }
+    .marigold-left,
+    .marigold-right {
+        height: 130px;
+    }
+}
+
+/* Mobile Large */
+@media (max-width: 575px) and (min-width: 481px) {
+    .diwali-support {
+        gap: 12px;
+        padding: 0 8px;
+    }
+    .diya-icon {
+        width: 65px;
+        height: 65px;
+    }
+    .diwali-message {
+        font-size: 30px;
+        font-weight: 900; /* Extra bold on mobile */
+        line-height: 1.3;
+    }
+    .support-text {
+        font-weight: 900;
+    }
+    .highlight-box {
+        font-size: 24px;
+        padding: 12px 35px;
+        margin-bottom: 30px;
+    }
+    .marigold-garlands {
+        height: 120px;
+    }
+    .marigold-left,
+    .marigold-right {
+        height: 110px;
+    }
+}
+
+/* Mobile Medium */
+@media (max-width: 480px) and (min-width: 376px) {
+    .diwali-support {
+        gap: 10px;
+        padding: 0 6px;
+    }
+    .diya-icon {
+        width: 55px;
+        height: 55px;
+    }
+    .diwali-message {
+        font-size: 22px;
+        font-weight: 900;
+        line-height: 1.4;
+        letter-spacing: 0.5px;
+    }
+    .support-text {
+        font-weight: 900;
+    }
+    .highlight-box {
+        font-size: 22px;
+        padding: 10px 30px;
+        margin-bottom: 25px;
+    }
+    .marigold-garlands {
+        height: 100px;
+    }
+    .marigold-left,
+    .marigold-right {
+        height: 90px;
+    }
+}
+
+/* Mobile Small */
+@media (max-width: 375px) {
+    .diwali-support {
+        gap: 8px;
+        padding: 0 5px;
+    }
+    .diya-icon {
+        width: 50px;
+        height: 50px;
+    }
+    .diwali-message {
+        font-size: 16px;
+        font-weight: 900;
+        line-height: 1.4;
+        letter-spacing: 0.3px;
+    }
+    .support-text {
+        font-weight: 900;
+    }
+    .highlight-box {
+        font-size: 20px;
+        padding: 8px 25px;
+        margin-bottom: 20px;
+    }
+    .marigold-garlands {
+        height: 90px;
+    }
+    .marigold-left,
+    .marigold-right {
+        height: 80px;
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 320px) {
+    .diwali-support {
+        gap: 6px;
+        padding: 0 4px;
+    }
+    .diya-icon {
+        width: 45px;
+        height: 45px;
+    }
+    .diwali-message {
+        font-size: 15px;
+        font-weight: 900;
+        line-height: 1.4;
+    }
+    .highlight-box {
+        font-size: 18px;
+        padding: 6px 20px;
+    }
+}
+
+/* --- Smart Text Wrapping for Very Small Screens --- */
+@media (max-width: 280px) {
+    .diwali-support {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .diwali-message {
+        font-size: 14px;
+        order: -1;
+        width: 100%;
+    }
+    .diya-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* --- Main Donation Options Section --- */
+.main-options-section {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    padding: 50px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    width: 100%;
+}
+
+/* Clean border design */
+.main-options-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 4px solid rgba(188, 53, 33, 1);
+    border-radius: 45px;
+    z-index: 0;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* 4 IN ONE ROW GRID */
+.main-options-grid {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    z-index: 1;
+    width: 100%;
+}
+
+.donation-option-box {
+    flex: 1;
+    min-width: 260px;
+    max-width: 280px;
+    background: white;
+    border: 3px solid rgba(188, 53, 33, 0.3);
+    border-radius: 25px;
+    padding: 35px 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 250px;
+    color: #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.donation-option-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.donation-option-box:hover::before {
+    left: 100%;
+}
+
+.donation-option-box:hover {
+    border-color: rgba(188, 53, 33, 0.8);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.donation-option-box.selected {
+    background-color: rgba(188, 53, 33, 1);
+    border-color: rgba(188, 53, 33, 1);
+    transform: scale(1.05);
+    color: white;
+    animation: selected-pulse 2s ease-in-out infinite;
+}
+
+@keyframes selected-pulse {
+    0%, 100% { transform: scale(1.05); }
+    50% { transform: scale(1.08); }
+}
+
+.donation-option-box.selected .donate-btn-yellow {
+    background-color: white;
+    color: rgba(188, 53, 33, 1);
+    animation: btn-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes btn-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.meals-text {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: inherit;
+    line-height: 1.2;
+}
+
+.price-display {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 25px;
+    color: inherit;
+    line-height: 1.1;
+}
+
+/* Animated Terracotta Button Style */
+.donate-btn-yellow {
+    background-color: rgba(188, 53, 33, 1);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 18px 25px;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    line-height: 1.2;
+}
+
+.donate-btn-yellow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.donate-btn-yellow:hover::before {
+    left: 100%;
+}
+
+.donate-btn-yellow:hover {
+    background-color: #A32E1D;
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 6px 18px rgba(163, 46, 29, 0.4);
+}
+
+/* --- Larger Donation Options --- */
+.larger-options-box {
+    background-color: white;
+    border: 4px solid rgba(188, 53, 33, 0.9);
+    border-radius: 22px;
+    padding: 40px 45px;
+    max-width: 1050px;
+    width: 95%;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.larger-options-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(188, 53, 33, 0.03), transparent);
+    animation: shine 6s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.larger-option-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 22px 28px;
+    border-bottom: 3px solid #f0f0f0;
+    background: rgba(249, 228, 201, 0.4);
+    border-radius: 18px;
+    transition: all 0.3s ease;
+    min-height: 90px;
+}
+
+.larger-option-row:hover {
+    background: rgba(249, 228, 201, 0.7);
+    transform: translateX(6px);
+    border-bottom-color: rgba(188, 53, 33, 0.4);
+}
+
+.larger-option-row:last-child {
+    border-bottom: none;
+}
+
+/* Animated Meals Button */
+.meals-btn-purple {
+    background-color: white;
+    color: rgba(188, 53, 33, 1);
+    border: 3px solid rgba(188, 53, 33, 1);
+    border-radius: 12px;
+    padding: 20px 30px;
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+    flex: 2;
+    transition: all 0.3s ease-in-out;
+    min-width: 320px;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    line-height: 1.2;
+}
+
+.meals-btn-purple::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(188, 53, 33, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.meals-btn-purple:hover::before {
+    left: 100%;
+}
+
+.meals-btn-purple:hover {
+    background-color: rgba(188, 53, 33, 0.1);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 5px 15px rgba(188, 53, 33, 0.2);
+}
+
+.price-in-white-box {
+    color: black;
+    font-size: 24px;
+    font-weight: 900;
+    flex: 1;
+    text-align: center;
+    min-width: 160px;
+    white-space: nowrap;
+    padding: 0 18px;
+    line-height: 1.2;
+}
+
+/* Animated Small Yellow Button */
+.small-yellow-btn {
+    background-color: rgba(188, 53, 33, 1);
+    color: white;
+    width: auto;
+    flex: 1;
+    padding: 20px 28px;
+    font-size: 22px;
+    font-weight: 900;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    min-width: 180px;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    line-height: 1.2;
+}
+
+.small-yellow-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.small-yellow-btn:hover::before {
+    left: 100%;
+}
+
+.small-yellow-btn:hover {
+    background-color: #A32E1D;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(163, 46, 29, 0.4);
+}
+
+.international-text {
+    color: #333;
+    font-size: 24px;
+    margin-top: 35px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+/* Animated Contribute Button */
+.contribute-btn-main {
+    background: linear-gradient(135deg, rgba(188, 53, 33, 1), #A32E1D);
+    color: white;
+    border: none;
+    border-radius: 18px;
+    padding: 25px 50px;
+    font-size: 28px;
+    font-weight: 900;
+    cursor: pointer;
+    width: 90%;
+    margin: 0 auto;
+    transition: all 0.3s ease-in-out;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: contribute-pulse 2s ease-in-out infinite;
+    line-height: 1.2;
+}
+
+@keyframes contribute-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.contribute-btn-main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.7s ease;
+}
+
+.contribute-btn-main:hover::before {
+    left: 100%;
+}
+
+.contribute-btn-main:hover {
+    background: linear-gradient(135deg, #A32E1D, rgba(188, 53, 33, 1));
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 25px rgba(188, 53, 33, 0.4);
+}

@@ -13,10 +13,11 @@ import banner from "../../../GauSeva/assets/GauSevaNew.png";
 import KartikBanner from "../../../Kartik2025/Hero/assets/KartikBanner.webp";
 import mobileBanner from "../../../Kartik2025/Hero/assets/KartikBanner2.jpg";
 import Ffl from "../../../FoodForLife/assets/images/foodForLifeNew.jpg";
+import DiwaliDonationbanner from "./DiwaliDonationbanner.jpg";
+
 import janmashami from "../../../DasaraMahotsav2025/TextContent/assets/Dasara Mahotsav -Annadan Seva -Main Banner.jpg";
 import radhastami from "../../../Radhastami2025/Hero/assets/Sri Radhastami_Web_Banner.jpg";
 import radhastami2 from "../../../Pitru Paksha Seva 2025/Hero/assets/Sadhu_Bhojan_Seva.jpg";
-
 
 import "./ImageSlider.css";
 
@@ -58,6 +59,12 @@ const ImageSlider = () => {
     //   link: "/radhastami2025",
     //   alt: "Radhastami 2025 "
     // },
+
+    {
+      img: DiwaliDonationbanner,
+      link: "/DiwaliDonation",
+      alt: "DiwaliDonation"
+    },
     {
       img: KartikBanner,
       mobile: mobileBanner,
@@ -74,6 +81,7 @@ const ImageSlider = () => {
       link: "/food-for-life",
       alt: "food for life"
     },
+     
     // {
     //   img: Ffl,
     //   link: "/pitruPakshaSeva2025",
@@ -100,7 +108,8 @@ const ImageSlider = () => {
       }, 5000);
     }
     return () => clearInterval(interval);
-  }, []);
+  }, [isAutoPlaying, slides.length]);
+  
   const nextSlide = () => {
     setIsAutoPlaying(false);
     setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
@@ -157,10 +166,8 @@ const ImageSlider = () => {
           ))}
         </div>
       </div>
-
     </>
-
   );
 };
 
-export default ImageSlider;        
+export default ImageSlider;
