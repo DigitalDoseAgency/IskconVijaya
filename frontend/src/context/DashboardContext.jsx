@@ -103,12 +103,12 @@ export const DashboardProvider = ({ children }) => {
     }
 
     const donor = donors[0];
-    console.log(donor,"donor")
+    console.log("donor", donor);
     // Profile mapping
     const profileData = {
       id: donor.icsid,
       name: donor.legalName || donor.donorName,
-      mobile: donor.donorContact,
+      mobile: donor.phone,
       pan: donor.panNo,
       address: donor.addrLine1,
       city: donor.city,
