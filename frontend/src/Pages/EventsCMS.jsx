@@ -1,91 +1,187 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 import "./EventsCMS.css";
 
 const EventsCMS = () => {
   const [events, setEvents] = useState([]);
-  const [formData, setFormData] = useState({ title: "", description: "", image: null });
+  const [activeTab, setActiveTab] = useState("addEvent");
   const [editingId, setEditingId] = useState(null);
+  const [formData, setFormData] = useState({
+    title: "",
+    shortDescription: "",
+    fullDescription: "",
+    image: null,
+  });
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      window.location.href = "/admin-login";
-    }
-  }, []);
+  const quillModules = {
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline", "blockquote"],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link", "image"],
+      ["clean"],
+    ],
+  };
 
-
+  // Fetch events
   const fetchEvents = async () => {
     const { data } = await axios.get("http://localhost:5000/api/events");
     setEvents(data);
   };
 
-  useEffect(() => { fetchEvents(); }, []);
+  useEffect(() => {
+    fetchEvents();
+  }, []);
 
+  // Handle form input
   const handleChange = (e) => {
     const { name, value, files } = e.target;
     setFormData((prev) => ({ ...prev, [name]: files ? files[0] : value }));
   };
 
+  // Submit event
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = new FormData();
     form.append("title", formData.title);
-    form.append("description", formData.description);
+    form.append("shortDescription", formData.shortDescription);
+    form.append("fullDescription", formData.fullDescription);
     if (formData.image) form.append("image", formData.image);
 
+    const config = {
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+    };
+
     if (editingId) {
-      await axios.put(`http://localhost:5000/api/events/${editingId}`, form, {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
-      });
+      await axios.put(`http://localhost:5000/api/events/${editingId}`, form, config);
     } else {
-      await axios.post("http://localhost:5000/api/events/create", form, {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
-      });
+      await axios.post("http://localhost:5000/api/events/create", form, config);
     }
 
-    setFormData({ title: "", description: "", image: null });
+    setFormData({ title: "", shortDescription: "", fullDescription: "", image: null });
     setEditingId(null);
     fetchEvents();
   };
 
+  // Edit & Delete
   const handleEdit = (event) => {
-    setFormData({ title: event.title, description: event.description, image: null });
+    setFormData({
+      title: event.title,
+      shortDescription: event.shortDescription,
+      fullDescription: event.fullDescription,
+      image: null,
+    });
     setEditingId(event._id);
+    setActiveTab("addEvent");
   };
 
   const handleDelete = async (id) => {
     await axios.delete(`http://localhost:5000/api/events/${id}`, {
-      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
     });
     fetchEvents();
   };
 
-  return (
-    <div className="cms-container">
-      <h2>Manage Events</h2>
-      <form onSubmit={handleSubmit} className="event-form">
-        <input name="title" value={formData.title} onChange={handleChange} placeholder="Title" required />
-        <textarea name="description" value={formData.description} onChange={handleChange} placeholder="Description" required />
-        <input type="file" name="image" onChange={handleChange} accept="image/*" />
-        <button type="submit">{editingId ? "Update" : "Add"} Event</button>
-      </form>
+  // Logout
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    window.location.href = "/admin-login";
+  };
 
-      <div className="event-grid">
-        {events.map((event) => (
-          <div className="event-card" key={event._id}>
-            <img src={`http://localhost:5000${event.image}`} alt={event.title} />
-            <h3>{event.title}</h3>
-            <p>{event.description.substring(0, 100)}...</p>
-            <div className="event-buttons">
-              <button onClick={() => handleEdit(event)}>Edit</button>
-              <button onClick={() => handleDelete(event._id)}>Delete</button>
-            </div>
+  // Create new admin redirect
+  const handleCreateAdmin = () => {
+    window.location.href = "/create-admin";
+  };
+
+  return (
+    <div className="cms-dashboard">
+      {/* Sidebar */}
+      <aside className="cms-sidebar">
+        <h2>Admin Panel</h2>
+        <button
+          className={activeTab === "addEvent" ? "active" : ""}
+          onClick={() => setActiveTab("addEvent")}
+        >
+          ➕ Add Event
+        </button>
+        <button
+          className={activeTab === "history" ? "active" : ""}
+          onClick={() => setActiveTab("history")}
+        >
+          📜 Event History
+        </button>
+      </aside>
+
+      {/* Main Section */}
+      <div className="cms-main">
+        <header className="cms-topbar">
+          <div className="topbar-right">
+            <button onClick={handleCreateAdmin}>Create Admin</button>
+            <button onClick={handleLogout} className="logout-btn">
+              Logout
+            </button>
           </div>
-        ))}
+        </header>
+
+        <div className="cms-content">
+          {activeTab === "addEvent" && (
+            <div className="form-section">
+              <h2>{editingId ? "Edit Event" : "Add New Event"}</h2>
+              <form onSubmit={handleSubmit} className="event-form">
+                <input
+                  name="title"
+                  value={formData.title}
+                  onChange={handleChange}
+                  placeholder="Title"
+                  required
+                />
+                <textarea
+                  name="shortDescription"
+                  value={formData.shortDescription}
+                  onChange={handleChange}
+                  placeholder="Short Description"
+                  required
+                />
+                <ReactQuill
+                  theme="snow"
+                  value={formData.fullDescription}
+                  onChange={(value) =>
+                    setFormData((prev) => ({ ...prev, fullDescription: value }))
+                  }
+                  modules={quillModules}
+                  placeholder="Full Description (Add headings, paragraphs, etc.)"
+                />
+                <input type="file" name="image" onChange={handleChange} accept="image/*" />
+                <button type="submit">{editingId ? "Update Event" : "Add Event"}</button>
+              </form>
+            </div>
+          )}
+
+          {activeTab === "history" && (
+            <div className="event-history">
+              <h2>Uploaded Events</h2>
+              <div className="event-grid">
+                {events.map((event) => (
+                  <div className="event-card" key={event._id}>
+                    <img src={event.image} alt={event.title} />
+                    <h3>{event.title}</h3>
+                    <p>{event.shortDescription}</p>
+                    <div className="event-buttons">
+                      <button onClick={() => handleEdit(event)}>Edit</button>
+                      <button onClick={() => handleDelete(event._id)}>Delete</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
 };
 
 export default EventsCMS;
+

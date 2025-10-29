@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import "./AdminLogin.css";
 
-const AdminLogin = ({ onLogin }) => {
+const AdminLogin = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -16,10 +16,9 @@ const AdminLogin = ({ onLogin }) => {
       });
 
       localStorage.setItem("token", data.token);
-           window.location.href = "/EventsCMS";
-      onLogin();
+      window.location.href = "/EventsCMS";
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
+      setError(err.response?.data?.message);
     }
   };
 

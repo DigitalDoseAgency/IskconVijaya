@@ -86,6 +86,9 @@ import UserProfile from "./Pages/UserProfile/UserProfile.jsx";
 import EventsCMS from "./Pages/EventsCMS.jsx";
 import ThankYou from "./Components/ThankYou/ThankYou.jsx";
 import { DashboardProvider } from "./context/DashboardContext.jsx";
+import EventDetails from "./Pages/Blogs/EventDetails.jsx";
+import CreateAdmin from "./Pages/CreateAdmin.jsx";
+import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -125,7 +128,11 @@ root.render(
                   <Route path="/SocialWork" element={<SocialWork />} />
                   <Route path="/thank-you" element={<ThankYou />} />
                   <Route path="/admin-login" element={<AdminLogin />} />
+                  <Route element={<ProtectedRoutes />}>
                   <Route path="/EventsCMS" element={<EventsCMS />} />
+                  <Route path="/create-admin" element={<CreateAdmin />} />
+                  </Route>
+                  <Route path="/event/:id" element={<EventDetails />} />
 
 
 

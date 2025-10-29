@@ -1,0 +1,37 @@
+.create-admin-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.create-admin-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.create-admin-container input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.create-admin-container button {
+  background-color: #c61d21;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.create-admin-container .msg {
+  margin-top: 15px;
+  color: green;
+}
