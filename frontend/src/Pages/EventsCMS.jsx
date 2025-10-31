@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import "./EventsCMS.css";
+import rehypeRaw from "rehype-raw";
 
 const EventsCMS = () => {
   const [events, setEvents] = useState([]);
@@ -15,17 +16,6 @@ const EventsCMS = () => {
     image: null,
   });
 
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "blockquote"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
-  };
-
-  // Fetch events
   const fetchEvents = async () => {
     const { data } = await axios.get("http://localhost:5000/api/events");
     setEvents(data);
@@ -35,13 +25,11 @@ const EventsCMS = () => {
     fetchEvents();
   }, []);
 
-  // Handle form input
   const handleChange = (e) => {
     const { name, value, files } = e.target;
     setFormData((prev) => ({ ...prev, [name]: files ? files[0] : value }));
   };
 
-  // Submit event
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = new FormData();
@@ -55,17 +43,29 @@ const EventsCMS = () => {
     };
 
     if (editingId) {
-      await axios.put(`http://localhost:5000/api/events/${editingId}`, form, config);
+      await axios.put(
+        `http://localhost:5000/api/events/${editingId}`,
+        form,
+        config
+      );
     } else {
-      await axios.post("http://localhost:5000/api/events/create", form, config);
+      await axios.post(
+        "http://localhost:5000/api/events/create",
+        form,
+        config
+      );
     }
 
-    setFormData({ title: "", shortDescription: "", fullDescription: "", image: null });
+    setFormData({
+      title: "",
+      shortDescription: "",
+      fullDescription: "",
+      image: null,
+    });
     setEditingId(null);
     fetchEvents();
   };
 
-  // Edit & Delete
   const handleEdit = (event) => {
     setFormData({
       title: event.title,
@@ -84,13 +84,11 @@ const EventsCMS = () => {
     fetchEvents();
   };
 
-  // Logout
   const handleLogout = () => {
     localStorage.removeItem("token");
     window.location.href = "/admin-login";
   };
 
-  // Create new admin redirect
   const handleCreateAdmin = () => {
     window.location.href = "/create-admin";
   };
@@ -137,6 +135,7 @@ const EventsCMS = () => {
                   placeholder="Title"
                   required
                 />
+
                 <textarea
                   name="shortDescription"
                   value={formData.shortDescription}
@@ -144,17 +143,37 @@ const EventsCMS = () => {
                   placeholder="Short Description"
                   required
                 />
-                <ReactQuill
-                  theme="snow"
-                  value={formData.fullDescription}
-                  onChange={(value) =>
-                    setFormData((prev) => ({ ...prev, fullDescription: value }))
-                  }
-                  modules={quillModules}
-                  placeholder="Full Description (Add headings, paragraphs, etc.)"
+
+                <h3>Full Description (Markdown Supported)</h3>
+                <div className="markdown-editor">
+                  <textarea
+                    placeholder="Use Markdown — e.g. # Heading, **bold**, - list"
+                    value={formData.fullDescription}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        fullDescription: e.target.value,
+                      })
+                    }
+                    rows="12"
+                    className="markdown-input"
+                  />
+                  <div className="markdown-preview">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
+                      {formData.fullDescription || "*Live preview will appear here...*"}
+                    </ReactMarkdown>
+                  </div>
+                </div>
+
+                <input
+                  type="file"
+                  name="image"
+                  onChange={handleChange}
+                  accept="image/*"
                 />
-                <input type="file" name="image" onChange={handleChange} accept="image/*" />
-                <button type="submit">{editingId ? "Update Event" : "Add Event"}</button>
+                <button type="submit">
+                  {editingId ? "Update Event" : "Add Event"}
+                </button>
               </form>
             </div>
           )}
@@ -170,7 +189,9 @@ const EventsCMS = () => {
                     <p>{event.shortDescription}</p>
                     <div className="event-buttons">
                       <button onClick={() => handleEdit(event)}>Edit</button>
-                      <button onClick={() => handleDelete(event._id)}>Delete</button>
+                      <button onClick={() => handleDelete(event._id)}>
+                        Delete
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -184,4 +205,3 @@ const EventsCMS = () => {
 };
 
 export default EventsCMS;
-

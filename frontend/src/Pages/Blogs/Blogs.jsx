@@ -168,8 +168,7 @@ const Blogs = () => {
           <div id="main-section">
             <div id="card-grid">
 
-              {/* 🔹 1. Static Cards (optional, keep or remove) */}
-              <div id="card">
+              {/* <div id="card">
                 <div className="image-wrapper-blog">
                   <img src={SriKrishnaJanmashtami} alt="Festival" />
                 </div>
@@ -221,7 +220,7 @@ const Blogs = () => {
                 <NavLink to="/ekadashi-importance">
                   <button id="read-more-btn">READ MORE</button>
                 </NavLink>
-              </div>
+              </div> */}
 
               <div id="card">
                 <div className="image-wrapper-blog">

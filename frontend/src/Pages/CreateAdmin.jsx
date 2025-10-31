@@ -52,6 +52,7 @@ const CreateAdmin = () => {
         />
         <button type="submit">Create Admin</button>
       </form>
+      <button className="back-btn" onClick={() => window.location.href = "/EventsCMS"}>Back to EventsCMS</button>
       {message && <p className="msg">{message}</p>}
     </div>
   );

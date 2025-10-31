@@ -4,6 +4,9 @@ import axios from "axios";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import "./EventDetails.css";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import rehypeRaw from "rehype-raw";
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -38,12 +41,18 @@ const EventDetails = () => {
           />
         )}
 
-        {/* 👇 CHANGE THIS PART 👇 */}
-        <div
+        {/* <div
           className="event-full-description"
           dangerouslySetInnerHTML={{ __html: event.fullDescription }}
-        ></div>
-        {/* 👆 This allows your rich HTML (h1, p, etc.) from CMS to render properly */}
+        ></div> */}
+
+
+              <div className="event-full-description">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} >
+                      {event.fullDescription}
+                  </ReactMarkdown>
+              </div>
+
       </div>
       <Footer />
     </>

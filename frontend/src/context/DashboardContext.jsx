@@ -90,6 +90,8 @@ export const DashboardProvider = ({ children }) => {
     // 🔹 call backend instead of provider directly
     const data = await getDonationDataApi(apikey);
 
+    console.log("data test 1", data);
+
     if (data.status !== "OK") {
       throw new Error(data.message || "Donation data fetch failed");
     }
@@ -109,6 +111,7 @@ export const DashboardProvider = ({ children }) => {
       id: donor.icsid,
       name: donor.legalName || donor.donorName,
       mobile: donor.phone,
+      email: donor.email,
       pan: donor.panNo,
       address: donor.addrLine1,
       city: donor.city,
