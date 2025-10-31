@@ -1,0 +1,63 @@
+const express = require("express");
+const jwt = require("jsonwebtoken");
+const bcrypt = require("bcryptjs");
+const Admin = require("../models/Admin.js");
+const verifyToken = require("../middleware/authMiddleware.js");
+
+const router = express.Router();
+
+// Admin registration (use once, then comment out)
+router.post("/register", async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    const existing = await Admin.findOne({ username });
+    if (existing) return res.status(400).json({ message: "Admin already exists" });
+
+    const admin = new Admin({ username, password });
+    await admin.save();
+    res.status(201).json({ message: "Admin created successfully" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// Admin login
+router.post("/login", async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    const admin = await Admin.findOne({ username });
+
+    if (!admin) return res.status(400).json({ message: "Invalid credentials" });
+
+    const isMatch = await bcrypt.compare(password, admin.password);
+    if (!isMatch) return res.status(400).json({ message: "Invalid credentials" });
+
+    const token = jwt.sign(
+      { id: admin._id, username: admin.username },
+      process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    );
+
+    res.json({ token });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.post("/create-admin", verifyToken, async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    const existing = await Admin.findOne({ username });
+    if (existing) return res.status(400).json({ message: "Admin already exists" });
+
+    const newAdmin = new Admin({ username, password });
+    await newAdmin.save();
+
+    res.status(201).json({ message: "New admin created successfully" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+
+module.exports = router;

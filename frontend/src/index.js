@@ -69,6 +69,7 @@ import SignificanceOfNarasimha from "./Pages/Blogs/SignificanceOfNarasimha/Signi
 import NityaSevaBlog from "./Pages/Blogs/NityaSevaBlog/NityaSevaBlog.jsx";
 import EkadashiImportance from "./Pages/Blogs/EkadashiImportance/EkadashiImportance.jsx";
 import Blogs from "./Pages/Blogs/Blogs.jsx";
+import AdminLogin from "./Pages/AdminLogin.jsx"
 import RathYatra from "./Pages/Rath Yatra/RathYatra.jsx";
 import SriKrishnaJanmashtami from "./Pages/Blogs/Janmashtami/Janmashtami.jsx";
 import SriJagannathRathYatra from "./Pages/Blogs/SriJagannathRathYatra/SriJagannathRathYatra.jsx";
@@ -83,8 +84,12 @@ import PitruPakshaSeva2025 from "./Pages/Pitru Paksha Seva 2025/PitruPakshaSeva2
 import DasaraMahotsav2025 from "./Pages/DasaraMahotsav2025/DasaraMahotsav2025.jsx";
 import Dashboard from "./Pages/Dashboard/Dashboard.jsx";
 import UserProfile from "./Pages/UserProfile/UserProfile.jsx";
+import EventsCMS from "./Pages/EventsCMS.jsx";
 import ThankYou from "./Components/ThankYou/ThankYou.jsx";
 import { DashboardProvider } from "./context/DashboardContext.jsx";
+import EventDetails from "./Pages/Blogs/EventDetails.jsx";
+import CreateAdmin from "./Pages/CreateAdmin.jsx";
+import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -126,6 +131,14 @@ root.render(
                   <Route path="/Counselling" element={<Counselling />} />
                   <Route path="/SocialWork" element={<SocialWork />} />
                   <Route path="/thank-you" element={<ThankYou />} />
+                  <Route path="/admin-login" element={<AdminLogin />} />
+                  <Route element={<ProtectedRoutes />}>
+                  <Route path="/EventsCMS" element={<EventsCMS />} />
+                  <Route path="/create-admin" element={<CreateAdmin />} />
+                  </Route>
+                  <Route path="/event/:id" element={<EventDetails />} />
+
+
 
                   {/* Old corporate Porgram Route */}
 

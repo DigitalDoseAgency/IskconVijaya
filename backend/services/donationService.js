@@ -4,7 +4,7 @@ const BASE_URL = process.env.ICS_BASE_URL || "https://server.iskconapp.com/ics/a
 
 // Generate OTP
 const callGenerateOtp = async (phone) => {
-  const { data } = await axios.get(`${BASE_URL}?oper=GENOTP&phone=${phone}`);
+  const { data } = await axios.get(`${BASE_URL}?oper=GENOTP&phone=${phone}&centreName=Vijayawada`);
   return data;
 };
 

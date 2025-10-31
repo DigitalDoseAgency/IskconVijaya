@@ -9,7 +9,7 @@ import Footer from '../Footer/Footer'
 import style from "./Q.module.css";
 import axios from "axios";
 import { DashboardContext } from "../../context/DashboardContext";
-const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
+const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : " https://www.iskconvijayawada.org/api ");
 if (process.env.NODE_ENV === "production" && !process.env.REACT_APP_API_URL) {
   console.error("REACT_APP_API_URL is not defined. Set REACT_APP_API_URL to your backend URL at build time.");
 }
@@ -36,6 +36,7 @@ async function loadRazorpaySDK() {
 
 export default function QuickDonate() {
   const { profile } = useContext(DashboardContext);
+  console.log("check check profile", profile);
   const location = useLocation();
   const navigateState = location.state || {};
   const state = useDonationState();
@@ -50,15 +51,15 @@ export default function QuickDonate() {
   const [address, setAddress] = useState("");
   const [processing, setProcessing] = useState(false);
 
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.async = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
+  // useEffect(() => {
+  //   const script = document.createElement("script");
+  //   script.src = "https://checkout.razorpay.com/v1/checkout.js";
+  //   script.async = true;
+  //   document.body.appendChild(script);
+  //   return () => {
+  //     document.body.removeChild(script);
+  //   };
+  // }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -157,6 +158,9 @@ export default function QuickDonate() {
             }
             axios.post(
               `${API}/api/donations/create`, body,
+              {
+                headers: { Authorization: `Bearer ${apikey}` },
+              }
             )
               .then((response) => {
                 console.log(JSON.stringify(response.data));
@@ -171,11 +175,13 @@ export default function QuickDonate() {
             alert("Payment verification failed!");
           }
         },
+       
         prefill: {
-          name: "Varun Sutar",
-          email: "varunsutar98@gmail.com",
-          contact: "9999999999",
+          name: name || profile?.name || "Guest Donor",
+          email: email || profile?.email || "donor@iskcon.org",
+          contact: phone || profile?.phone || "",
         },
+
         theme: {
           color: "#F37254",
         },
@@ -193,7 +199,7 @@ export default function QuickDonate() {
     <>
       <Header />
       <div className={style.container}>
-        <h2 className={style.heading}>{(navigateState && navigateState.component == "donateMore") ? "DONATE MORE" : "QUICK DONATE"}</h2>
+        <h2 className={style.heading}>{(navigateState && navigateState?.component == "donateMore") ? "DONATE MORE" : "QUICK DONATE"}</h2>
 
         <p className={style.subText}>
           If you would like to make a donation towards a particular area of activity, please select an option from below. ISKCON relies entirely on voluntary donations and so every donation counts. Please note that donation is processed on a secure site.
@@ -276,3 +282,4 @@ export default function QuickDonate() {
     </>
   );
 }
+

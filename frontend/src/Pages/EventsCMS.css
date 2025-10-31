@@ -1,0 +1,132 @@
+.cms-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafb;
+  font-family: "Poppins", sans-serif;
+}
+
+
+
+/* Sidebar */
+.cms-sidebar {
+  width: 220px;
+  background: #222;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.cms-sidebar h2 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.cms-sidebar button {
+  background: none;
+  border: none;
+  color: #fff;
+  text-align: left;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.cms-sidebar button.active,
+.cms-sidebar button:hover {
+  background: #c61d21;
+}
+
+/* Main Area */
+.cms-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.cms-topbar {
+  background: #fff;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.topbar-right button {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border: none;
+  background: #c61d21;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.topbar-right .logout-btn {
+  background: #e11d48;
+}
+
+/* Content */
+.cms-content {
+  padding: 20px;
+}
+
+.event-form input,
+.event-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.event-form button {
+  background: #c61d21;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.event-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.event-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.event-buttons {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+}
+
+.event-buttons button {
+  background: #c61d21;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.event-buttons button:last-child {
+  background: #dc2626;
+}
