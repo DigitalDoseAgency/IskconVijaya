@@ -4,6 +4,8 @@ const bcrypt = require("bcryptjs");
 const adminSchema = new mongoose.Schema({
   username: { type: String, required: true, unique: true },
   password: { type: String, required: true },
+  createdBy: { type: String, default: "Super Admin" },
+  createdAt: { type: Date, default: Date.now },
 });
 
 // Hash password before saving

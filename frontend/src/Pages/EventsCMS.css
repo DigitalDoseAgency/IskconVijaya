@@ -130,3 +130,117 @@
 .event-buttons button:last-child {
   background: #dc2626;
 }
+
+.admin-list-heading {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+  color: #fff;
+}
+
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  color: #ddd;
+}
+
+.admin-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #333;
+  font-size: 0.9rem;
+}
+
+.delete-admin-btn {
+  background: none;
+  border: none;
+  color: #ff6666;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.delete-admin-btn:hover {
+  color: #ff2e2e;
+}
+
+.admin-tab {
+  padding: 20px;
+}
+
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.admin-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #ddd;
+  font-size: 1rem;
+  color: #333;
+}
+
+.delete-admin-btn {
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: color 0.2s;
+}
+
+.delete-admin-btn:hover {
+  color: #d90000;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.admin-table th,
+.admin-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.admin-table th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
+
+.admin-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.delete-admin-btn {
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: color 0.2s;
+}
+
+.delete-admin-btn:hover {
+  color: #d90000;
+}
+
+.event-meta {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 8px;
+}
+
+.event-meta p {
+  margin: 2px 0;
+}
