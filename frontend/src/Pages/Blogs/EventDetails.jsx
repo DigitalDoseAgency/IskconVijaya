@@ -40,11 +40,16 @@ const EventDetails = () => {
             className="event-image"
           />
         )}
+        <p className="created-date">
+          🗓️ <b>Created on:</b>{" "}
+          {new Date(event.createdAt).toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+          })}
+        </p>
 
-        {/* <div
-          className="event-full-description"
-          dangerouslySetInnerHTML={{ __html: event.fullDescription }}
-        ></div> */}
+       
 
 
               <div className="event-full-description">

@@ -108,3 +108,19 @@
   font-family: monospace;
   font-size: 0.95rem;
 }
+
+.event-full-description ul {
+  list-style-type: disc;
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+.event-full-description ol {
+  list-style-type: decimal;
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+.event-full-description li {
+  margin-bottom: 6px;
+}

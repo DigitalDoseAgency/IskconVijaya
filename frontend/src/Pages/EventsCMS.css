@@ -54,6 +54,7 @@
   border-bottom: 1px solid #ddd;
   display: flex;
   justify-content: flex-end;
+  align-items: center;
 }
 
 .topbar-right button {
@@ -75,6 +76,27 @@
   padding: 20px;
 }
 
+.add-event-section{
+  display: flex;
+  flex-direction: row;
+}
+
+.form-section{
+  width: 55%;
+  
+}
+
+.markdown-preview{
+  width: 40%;
+  margin: 10px;
+  margin-top: 45px;
+  margin-bottom: 0px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  /* background: #fefefe; */
+}
+
 .event-form input,
 .event-form textarea {
   width: 100%;
@@ -92,6 +114,10 @@
   border: none;
   border-radius: 6px;
   cursor: pointer;
+}
+
+.event-form {
+  width: 100%;
 }
 
 .event-grid {
@@ -124,7 +150,7 @@
   color: white;
   border: none;
   border-radius: 5px;
-  padding: 6px 10px;
+  padding: 10px 35px;
   cursor: pointer;
 }
 .event-buttons button:last-child {
@@ -243,4 +269,214 @@
 
 .event-meta p {
   margin: 2px 0;
+}
+
+
+/* Markdown Preview Styling */
+.markdown-preview {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  max-height: 85vh;
+  overflow-y: auto;
+  line-height: 1.6;
+  color: #222;
+  font-size: 15px;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4 {
+  font-weight: 600;
+  color: #111;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.markdown-preview p {
+  margin: 0.5rem 0;
+}
+
+/* ✅ Fix for bullets and numbers */
+.markdown-preview ul {
+  list-style-type: disc;
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+.markdown-preview ol {
+  list-style-type: decimal;
+  margin-left: 25px;
+  padding-left: 20px;
+}
+
+.markdown-preview li {
+  margin-bottom: 6px;
+}
+
+/* ✅ Inline styles */
+.markdown-preview strong {
+  font-weight: 600;
+}
+
+.markdown-preview em {
+  font-style: italic;
+}
+
+.markdown-preview a {
+  color: #c61d21;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.markdown-preview a:hover {
+  text-decoration: underline;
+}
+
+/* ✅ Images & Quotes */
+.markdown-preview img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.markdown-preview blockquote {
+  border-left: 4px solid #c61d21;
+  background: #f8f8f8;
+  padding: 10px 15px;
+  margin: 10px 0;
+  color: #333;
+  font-style: italic;
+}
+
+/* ✅ Code blocks */
+.markdown-preview code {
+  background: #f4f4f4;
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-family: "Courier New", monospace;
+  color: #c61d21;
+}
+
+.markdown-preview hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 1.5rem 0;
+}
+
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cancel-btn {
+  background: #6b7280; /* Gray */
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cancel-btn:hover {
+  background: #4b5563;
+}
+
+
+/* ===== Popup Modal ===== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.popup-content {
+  background: #fff;
+  width: 70%;
+  max-width: 800px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.35s ease-out;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c61d21;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.close-popup {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #c61d21;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.close-popup:hover {
+  transform: scale(1.2);
+}
+
+.popup-body {
+  line-height: 1.6;
+  color: #222;
+}
+
+.popup-body h4 {
+  margin-top: 15px;
+  color: #c61d21;
+}
+
+.popup-body code {
+  background: #f4f4f4;
+  padding: 3px 6px;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 3px 0;
+  font-family: "Courier New", monospace;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+
+.iskcon-logoo {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(100%) saturate(7489%) hue-rotate(0deg) brightness(99%) contrast(110%);
+}
+
+.iskcon-logoo {
+  width: 65px;    
+  height: auto;     
+  object-fit: contain;
+ 
+}
+
+.cms-topbar img.iskcon-logoo {
+  position: relative;
+  left: -500px;
 }

@@ -59,7 +59,7 @@ router.get("/:id", async (req, res) => {
 
 
 // Get all events
-router.get("/", verifyToken, async (req, res) => {
+router.get("/",  async (req, res) => {
   const events = await Event.find().sort({ date: -1 });
   res.json(events);
 });
