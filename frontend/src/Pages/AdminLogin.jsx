@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "./AdminLogin.css";
+import logo from "../Components/Header/assets/images/logo.png";
+import { NavLink } from "react-router-dom";
 
 const AdminLogin = () => {
   const [username, setUsername] = useState("");
@@ -16,13 +18,24 @@ const AdminLogin = () => {
       });
 
       localStorage.setItem("token", data.token);
-      window.location.href = "/EventsCMS";
+      window.location.href = "/iskconCMS";
     } catch (err) {
       setError(err.response?.data?.message);
     }
   };
 
   return (
+     <div className="admin-login-page">
+      
+        <NavLink to="/">
+          <img
+            loading="lazy"
+            src={logo}
+            alt="Iskcon Vijayawada Logo"
+            className="iskcon-loginlogo"
+          />
+        </NavLink>
+      
     <div className="login-container">
       <h2>Admin Login</h2>
       <form onSubmit={handleSubmit}>
@@ -43,6 +56,7 @@ const AdminLogin = () => {
         {error && <p className="error">{error}</p>}
         <button type="submit">Login</button>
       </form>
+    </div>
     </div>
   );
 };

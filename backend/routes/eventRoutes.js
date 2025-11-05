@@ -34,6 +34,8 @@ router.post("/create", verifyToken, upload.single("image"), async (req, res) => 
       shortDescription,
       fullDescription,
       image: imageUrl,
+      createdBy: req.admin.username, // comes from token
+      createdAt: new Date(),
     });
     res.status(201).json(newEvent);
   } catch (error) {
@@ -57,7 +59,7 @@ router.get("/:id", async (req, res) => {
 
 
 // Get all events
-router.get("/", async (req, res) => {
+router.get("/",  async (req, res) => {
   const events = await Event.find().sort({ date: -1 });
   res.json(events);
 });
@@ -67,13 +69,32 @@ router.put("/:id", verifyToken, upload.single("image"), async (req, res) => {
   try {
     const { title, shortDescription, fullDescription } = req.body;
     const updateData = { title, shortDescription, fullDescription };
-    if (req.file) updateData.image = `/uploads/${req.file.filename}`;
-    const event = await Event.findByIdAndUpdate(req.params.id, updateData, { new: true });
-    res.json(event);
+
+    // If a new image is uploaded
+    if (req.file) {
+      const uploadResult = await cloudinary.uploader.upload(req.file.path, {
+        folder: "events",
+      });
+      updateData.image = uploadResult.secure_url;
+      fs.unlinkSync(req.file.path); // remove temp file
+    }
+
+    const updatedEvent = await Event.findByIdAndUpdate(
+      req.params.id,
+      updateData,
+      { new: true }
+    );
+
+    if (!updatedEvent) {
+      return res.status(404).json({ message: "Event not found" });
+    }
+
+    res.json(updatedEvent);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 });
+
 
 // Delete event
 router.delete("/:id", verifyToken, async (req, res) => {

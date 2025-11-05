@@ -1,10 +1,20 @@
 .event-details-container {
-  max-width: 900px;
+  width: 80%;
   margin: 50px auto;
   padding: 0 20px;
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+
+}
+
+.event-main {
+
+  margin: 0 50px;
+  width: 100%;
+  
 }
 
 .event-title {
@@ -14,6 +24,8 @@
   margin: 40px 0 20px;
   color: #b32d00;
 }
+
+
 
 .event-image {
   display: block;
@@ -107,4 +119,20 @@
   border-radius: 4px;
   font-family: monospace;
   font-size: 0.95rem;
+}
+
+.event-full-description ul {
+  list-style-type: disc;
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+.event-full-description ol {
+  list-style-type: decimal;
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+.event-full-description li {
+  margin-bottom: 6px;
 }

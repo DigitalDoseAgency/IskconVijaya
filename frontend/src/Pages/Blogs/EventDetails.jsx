@@ -7,6 +7,7 @@ import "./EventDetails.css";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
+import RecentBlogs from "./RecentBlogs/RecentBlogs";
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -31,27 +32,38 @@ const EventDetails = () => {
     <>
       <Header />
       <div className="event-details-container">
-        <h1 className="event-title">{event.title}</h1>
+        <div className="event-main">
+          <h1 className="event-title">{event.title}</h1>
 
-        {event.image && (
-          <img
-            src={event.image}
-            alt={event.title}
-            className="event-image"
-          />
-        )}
+          {event.image && (
+            <img
+              src={event.image}
+              alt={event.title}
+              className="event-image"
+            />
+          )}
+          <p className="created-date">
+            🗓️ <b>Created on:</b>{" "}
+            {new Date(event.createdAt).toLocaleDateString("en-IN", {
+              day: "2-digit",
+              month: "long",
+              year: "numeric",
+            })}
+          </p>
 
-        {/* <div
-          className="event-full-description"
-          dangerouslySetInnerHTML={{ __html: event.fullDescription }}
-        ></div> */}
 
 
-              <div className="event-full-description">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} >
-                      {event.fullDescription}
-                  </ReactMarkdown>
-              </div>
+
+          <div className="event-full-description">
+            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} >
+              {event.fullDescription}
+            </ReactMarkdown>
+          </div>
+        </div>
+
+        <div id="details-sidebar-section">
+          <RecentBlogs />
+        </div>
 
       </div>
       <Footer />

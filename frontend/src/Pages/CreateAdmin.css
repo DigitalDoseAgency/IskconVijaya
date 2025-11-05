@@ -1,37 +1,151 @@
+ /* === Global Reset for Safe Isolation === */
 .create-admin-container {
-  max-width: 400px;
-  margin: 80px auto;
-  padding: 30px;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #b71c1c, #d32f2f);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+  padding: 20px;
+}
+
+/* === Card Container === */
+.create-admin-container form {
   background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  padding: 35px 45px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.create-admin-container form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* === Title === */
+.create-admin-container h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #b71c1c;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   text-align: center;
 }
 
-.create-admin-container h2 {
-  margin-bottom: 20px;
-  color: #333;
-}
-
+/* === Inputs === */
 .create-admin-container input {
   width: 100%;
-  margin-bottom: 10px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  background: #fafafa;
+  transition: all 0.25s ease;
 }
 
+.create-admin-container input:focus {
+  border-color: #b71c1c;
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(183, 28, 28, 0.3);
+}
+
+/* === Buttons === */
 .create-admin-container button {
-  background-color: #c61d21;
-  color: white;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
   width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #b71c1c, #d32f2f);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.3s ease;
+  margin-top: 5px;
 }
 
-.create-admin-container .msg {
-  margin-top: 15px;
-  color: green;
+.create-admin-container button:hover {
+  background: linear-gradient(90deg, #9a0007, #b71c1c);
+  transform: translateY(-2px);
+}
+
+/* === Back Button === */
+.back-btn {
+  margin-top: 18px;
+  background: transparent !important;
+  border: 2px solid #fff !important;
+  color: #fff !important;
+  width: auto !important;
+  padding: 10px 20px !important;
+  border-radius: 50px !important;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #fff !important;
+  color: #b71c1c !important;
+  border-color: #fff !important;
+}
+
+/* === Success / Error Message === */
+.msg {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  background: #fff3f3;
+  color: #b71c1c;
+  box-shadow: 0 2px 6px rgba(183, 28, 28, 0.2);
+}
+
+/* === Animations === */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.create-admin-container form,
+.create-admin-container h2,
+.msg {
+  animation: fadeInUp 0.5s ease;
+}
+
+
+.iskcon-loogoo {
+  width: 90px;
+  height: auto;
+ 
+  transition: filter 0.3s ease;
+  margin-bottom: 20px;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  .create-admin-container form {
+    padding: 25px 20px;
+  }
+  .create-admin-container h2 {
+    font-size: 20px;
+  }
 }

@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "./CreateAdmin.css";
-
+import { NavLink } from "react-router-dom";
+import loogoo from "../Components/Header/assets/images/logo.png";
 const CreateAdmin = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -34,7 +35,18 @@ const CreateAdmin = () => {
 
   return (
     <div className="create-admin-container">
-      <h2>Create New Admin</h2>
+       <div> 
+             <NavLink to="/">
+            <img
+              loading="lazy"
+              src={loogoo}
+              alt="Iskcon Vijayawada Logo"
+              className="iskcon-loogoo"
+            />
+          </NavLink>
+          </div>
+
+      <h2 style={{color : "#ffff"}}>Create New Admin</h2>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
@@ -52,7 +64,7 @@ const CreateAdmin = () => {
         />
         <button type="submit">Create Admin</button>
       </form>
-      <button className="back-btn" onClick={() => window.location.href = "/EventsCMS"}>Back to EventsCMS</button>
+      <button className="back-btn" onClick={() => window.location.href = "/iskconCMS"}>Back to iskconCMS</button>
       {message && <p className="msg">{message}</p>}
     </div>
   );

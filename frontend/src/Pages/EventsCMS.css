@@ -1,132 +1,387 @@
+ /* === General Layout === */
 .cms-dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f9fafb;
+  background: #f8f9fc;
   font-family: "Poppins", sans-serif;
+  color: #222;
 }
 
-
-
-/* Sidebar */
+/* === Sidebar === */
 .cms-sidebar {
-  width: 220px;
-  background: #222;
+  width: 250px;
+  background: linear-gradient(180deg, #b71c1c, #d32f2f);
   color: #fff;
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  padding: 25px 15px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
 }
 
 .cms-sidebar h2 {
-  font-size: 1.3rem;
-  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 25px;
   text-align: center;
+  letter-spacing: 0.5px;
 }
 
 .cms-sidebar button {
-  background: none;
+  background: transparent;
   border: none;
   color: #fff;
+  font-size: 15px;
   text-align: left;
-  padding: 10px 15px;
-  margin-bottom: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 8px;
   cursor: pointer;
-  border-radius: 6px;
-  transition: background 0.3s;
+  transition: all 0.25s ease-in-out;
 }
 
-.cms-sidebar button.active,
-.cms-sidebar button:hover {
-  background: #c61d21;
+.cms-sidebar button:hover,
+.cms-sidebar button.active {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(3px);
 }
 
-/* Main Area */
+/* === Main Section === */
 .cms-main {
   flex: 1;
+  margin-left: 250px;
   display: flex;
   flex-direction: column;
 }
 
-/* Topbar */
+/* === Topbar === */
 .cms-topbar {
-  background: #fff;
-  padding: 10px 20px;
-  border-bottom: 1px solid #ddd;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 15px 30px;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.iskcon-logoo {
+  width: 90px;
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(12%) sepia(100%) saturate(7489%) hue-rotate(0deg) brightness(60%) contrast(120%);
+  transition: filter 0.3s ease;
+}
+
+.iskcon-logoo:hover {
+  filter: brightness(0) saturate(100%) invert(24%) sepia(88%) saturate(5163%) hue-rotate(350deg) brightness(90%) contrast(120%);
+}
+
+.current-admin-banner p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  background: #ffeaea;
+  color: #b71c1c;
+  padding: 8px 15px;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.1);
 }
 
 .topbar-right button {
   margin-left: 10px;
-  padding: 8px 12px;
+  padding: 8px 16px;
+  background: linear-gradient(90deg, #b71c1c, #d32f2f);
+  color: white;
   border: none;
-  background: #c61d21;
-  color: #fff;
-  border-radius: 5px;
+  border-radius: 8px;
+  font-size: 14px;
   cursor: pointer;
+  transition: 0.3s ease;
 }
 
-.topbar-right .logout-btn {
-  background: #e11d48;
+.topbar-right button:hover {
+  background: linear-gradient(90deg, #9a0007, #b71c1c);
 }
 
-/* Content */
+/* === Content === */
 .cms-content {
-  padding: 20px;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* === Add/Edit Event === */
+.add-event-section {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.form-section {
+  flex: 1;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .event-form input,
-.event-form textarea {
+.event-form textarea,
+.event-form select {
   width: 100%;
-  padding: 10px;
-  margin-bottom: 15px;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
   border-radius: 8px;
-  border: 1px solid #ccc;
-  font-size: 14px;
+  font-size: 15px;
+  margin-bottom: 14px;
+  transition: border 0.25s ease;
+}
+
+.event-form input:focus,
+.event-form textarea:focus {
+  outline: none;
+  border-color: #c62828;
+  box-shadow: 0 0 5px rgba(198, 40, 40, 0.3);
 }
 
 .event-form button {
-  background: #c61d21;
+  background: linear-gradient(90deg, #b71c1c, #d32f2f);
   color: white;
-  padding: 10px 15px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
+  padding: 12px 0;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.event-form button:hover {
+  background: linear-gradient(90deg, #9a0007, #c62828);
+}
+
+.cancel-btn {
+  background: #f4f4f4 !important;
+  color: #333 !important;
+  border: 1px solid #ccc;
+}
+
+.cancel-btn:hover {
+  background: #e0e0e0 !important;
+}
+
+/* === Markdown Preview === */
+.markdown-editor {
+  position: relative;
+}
+
+.markdown-preview {
+  flex: 1;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.markdown-input {
+  font-family: "Fira Code", monospace;
+  background: #f9fafc;
+  color: #333;
+  resize: vertical;
+  border: 1px solid #ddd;
+}
+
+/* === Popup Instructions === */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.popup-content {
+  background: white;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  animation: popupFade 0.3s ease;
+  
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #b71c1c;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px 10px 0 0;
+}
+
+.close-popup {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  
+  
+}
+
+/* === Event History === */
+.event-history h2 {
+  margin-bottom: 20px;
 }
 
 .event-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
 }
 
 .event-card {
-  background: white;
+  background: #fff;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
 }
 
 .event-card img {
   width: 100%;
-  height: 150px;
+  height: 180px;
   object-fit: cover;
+}
+
+.event-card h3 {
+  margin: 15px;
+  font-size: 18px;
+  color: #b71c1c;
+}
+
+.event-card p {
+  margin: 0 15px 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.event-meta {
+  background: #fafafa;
+  padding: 10px 15px;
+  border-top: 1px solid #eee;
+  font-size: 13px;
+  color: #666;
 }
 
 .event-buttons {
   display: flex;
-  justify-content: space-around;
-  padding: 10px;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-top: 1px solid #eee;
 }
 
 .event-buttons button {
-  background: #c61d21;
+  background: linear-gradient(90deg, #b71c1c, #d32f2f);
   color: white;
   border: none;
-  border-radius: 5px;
-  padding: 6px 10px;
+  border-radius: 6px;
+  padding: 10px 32px;
+  font-size: 14px;
   cursor: pointer;
+  transition: 0.3s;
 }
-.event-buttons button:last-child {
-  background: #dc2626;
+
+.event-buttons button:hover {
+  background: linear-gradient(90deg, #9a0007, #b71c1c);
+}
+
+/* === Admins Table === */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+  background: #f5f5f5;
+  color: #b71c1c;
+  font-weight: 600;
+}
+
+.admin-table tr:hover {
+  background: #fef6f6;
+}
+
+.delete-admin-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #b71c1c;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.delete-admin-btn:hover {
+  color: #ff0000;
+  transform: scale(1.1);
+}
+
+/* === Scrollbar Hide for Preview === */
+.markdown-preview::-webkit-scrollbar,
+.popup-content::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+.popup-body{
+  padding: 30px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .cms-sidebar {
+    display: none;
+  }
+  .cms-main {
+    margin-left: 0;
+  }
+  .add-event-section {
+    flex-direction: column;
+  }
 }
