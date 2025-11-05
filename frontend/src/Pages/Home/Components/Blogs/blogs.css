@@ -138,3 +138,17 @@
   right: -5%; /* instead of -5% */
   border-radius: 10px;
 }
+
+.no-events-msg {
+  text-align: center;
+  padding: 2rem;
+  color: #888;
+  font-style: italic;
+}
+
+.blogsCarousel-date {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 0.5rem;
+}
+
