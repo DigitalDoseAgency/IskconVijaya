@@ -16,7 +16,7 @@ const EventDetails = () => {
   useEffect(() => {
     const fetchEvent = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/events/${id}`);
+        const { data } = await axios.get(`${process.env.REACT_APP_API_URL}/api/events/${id}`);
         setEvent(data);
         window.scrollTo(0, 0);
       } catch (error) {

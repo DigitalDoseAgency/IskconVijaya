@@ -13,7 +13,7 @@ const CreateAdmin = () => {
     try {
       const token = localStorage.getItem("token");
       const { data } = await axios.post(
-        "http://localhost:5000/api/auth/create-admin",
+        `${process.env.REACT_APP_API_URL}/api/auth/create-admin`,
         { username, password },
         {
           headers: {

@@ -25,7 +25,7 @@ const EventsCMS = () => {
   const fetchEvents = async () => {
     try {
       const token = localStorage.getItem("token");
-      const { data } = await axios.get("http://localhost:5000/api/events", {
+      const { data } = await axios.get(`${process.env.REACT_APP_API_URL}/api/events`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setEvents(data);
@@ -47,7 +47,7 @@ const [admins, setAdmins] = useState([]);
   const fetchAdmins = async () => {
   try {
     const token = localStorage.getItem("token");
-    const { data } = await axios.get("http://localhost:5000/api/auth/all", {
+    const { data } = await axios.get(`${process.env.REACT_APP_API_URL}/api/auth/all`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     setAdmins(data);
@@ -69,7 +69,7 @@ useEffect(() => {
   const fetchAdmin = async () => {
     try {
       const token = localStorage.getItem("token");
-      const { data } = await axios.get("http://localhost:5000/api/auth/verify-token", {
+      const { data } = await axios.get(`${process.env.REACT_APP_API_URL}/api/auth/verify-token`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setCurrentAdmin(data);
@@ -86,7 +86,7 @@ const handleDeleteAdmin = async (id) => {
 
   try {
     const token = localStorage.getItem("token");
-    await axios.delete(`http://localhost:5000/api/auth/${id}`, {
+    await axios.delete(`${process.env.REACT_APP_API_URL}/api/auth/${id}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     setAdmins(admins.filter((admin) => admin._id !== id));
@@ -122,13 +122,13 @@ const handleDeleteAdmin = async (id) => {
 
     if (editingId) {
       await axios.put(
-        `http://localhost:5000/api/events/${editingId}`,
+        `${process.env.REACT_APP_API_URL}/api/events/${editingId}`,
         form,
         config
       );
     } else {
       await axios.post(
-        "http://localhost:5000/api/events/create",
+        `${process.env.REACT_APP_API_URL}/api/events/create`,
         form,
         config
       );
@@ -167,7 +167,7 @@ const handleDeleteAdmin = async (id) => {
   const handleDelete = async (id) => {
 
     try {
-        await axios.delete(`http://localhost:5000/api/events/${id}`, {
+        await axios.delete(`${process.env.REACT_APP_API_URL}/api/events/${id}`, {
       headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
     });
     fetchEvents();

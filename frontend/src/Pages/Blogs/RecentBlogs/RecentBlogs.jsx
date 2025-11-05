@@ -12,7 +12,7 @@ const RecentBlogs = () => {
 
   const fetchRecentEvents = async () => {
     try {
-      const { data } = await axios.get("http://localhost:5000/api/events");
+      const { data } = await axios.get(`${process.env.REACT_APP_API_URL}/api/events`);
       // Sort by newest first and limit to 5
       const sorted = data
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
