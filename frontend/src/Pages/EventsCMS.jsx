@@ -296,10 +296,10 @@ const handleDeleteAdmin = async (id) => {
                           onClick={(e) => e.stopPropagation()} // Prevent close on inner click
                         >
                           <div className="popup-header">
-                            <h3>📘 Full Description Formatting Guide</h3>
-                            <button className="close-popup" onClick={() => setShowInstructions(false)}>
-                              ✖
-                            </button>
+                            <h5>Formatting Guide</h5>
+                            <span className="close-popup" onClick={() => setShowInstructions(false)}>
+                              &#x2715;
+                            </span>
                           </div>
 
                           <div className="popup-body">

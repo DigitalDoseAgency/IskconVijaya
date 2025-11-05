@@ -1,10 +1,20 @@
 .event-details-container {
-  max-width: 900px;
+  width: 80%;
   margin: 50px auto;
   padding: 0 20px;
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+
+}
+
+.event-main {
+
+  margin: 0 50px;
+  width: 100%;
+  
 }
 
 .event-title {
@@ -14,6 +24,8 @@
   margin: 40px 0 20px;
   color: #b32d00;
 }
+
+
 
 .event-image {
   display: block;

@@ -35,6 +35,7 @@
 #main-section {
   flex: 0 0 70%;
   box-sizing: border-box;
+  margin-right: 70px;
 }
 
 /* Recent blogs sidebar */

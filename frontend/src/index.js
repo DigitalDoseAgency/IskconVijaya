@@ -129,7 +129,7 @@ root.render(
                   <Route path="/thank-you" element={<ThankYou />} />
                   <Route path="/admin-login" element={<AdminLogin />} />
                   <Route element={<ProtectedRoutes />}>
-                  <Route path="/EventsCMS" element={<EventsCMS />} />
+                  <Route path="/iskconCMS" element={<EventsCMS />} />
                   <Route path="/create-admin" element={<CreateAdmin />} />
                   </Route>
                   <Route path="/event/:id" element={<EventDetails />} />

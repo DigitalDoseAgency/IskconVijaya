@@ -99,7 +99,7 @@ const Blogs = () => {
                 </NavLink>
               </div> */}
 
-              <div id="card">
+              {/* <div id="card">
                 <div className="image-wrapper-blog">
                   <img src={Radhayatra} alt="Festival" />
                 </div>
@@ -112,7 +112,7 @@ const Blogs = () => {
                 <NavLink to="/sri-jagannath-rath-yatra">
                   <button id="read-more-btn">READ MORE</button>
                 </NavLink>
-              </div>
+              </div> */}
 
               {/* 🔹 2. Dynamic Cards (from Database) */}
               {events.map((event) => (
