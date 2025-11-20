@@ -21,6 +21,10 @@ import SriLanka from "./Pages/SriLanka/SriLanka";
 import LifeMembership from "./Pages/LifeTimeMembership/lifeMembershipPage";
 import GauSeva from "./Pages/GauSeva/GauSeva";
 import DiwaliDonation from "./Pages/DiwaliDonation/DiwaliDonation.jsx";
+
+import GitaJayanti from "./Pages/Gita-Jayanti/GitaJayanti.jsx";
+
+
 import FoodForLife from "./Pages/FoodForLife/FoodForLife";
 import BhaktiVriksha from "./Pages/OurProgram/BhaktiVriskha/BhaktiVriksha";
 import YouthSeminar from "./Pages/OurProgram/YouthSeminar/YouthSeminar";
@@ -115,6 +119,8 @@ root.render(
                   <Route path="/GauSeva" element={<GauSeva />} />
                   
                   <Route path="/DiwaliDonation" element={<DiwaliDonation />} />
+
+                  <Route path="/gita-jayanti" element={<GitaJayanti />} />
 
                   <Route path="/MahaKumbhMela" element={<MahaKumbhMela />} />
                   <Route path="/Arti" element={<Arti />} />

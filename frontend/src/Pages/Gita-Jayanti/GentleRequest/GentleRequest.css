@@ -1,0 +1,40 @@
+/* Gentle Request Message Styles - Simple Version */
+.gentle-request-simple {
+  background: #fff7e6;
+  border: 2px solid #f7c35f;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  text-align: center;
+}
+
+.gentle-request-title {
+  color: #c61d21;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.gentle-request-text {
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gentle-request-simple {
+    padding: 15px;
+    margin: 15px;
+  }
+  
+  .gentle-request-title {
+    font-size: 1.1rem;
+  }
+  
+  .gentle-request-text {
+    font-size: 0.95rem;
+  }
+}

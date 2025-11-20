@@ -390,7 +390,7 @@ const Header = () => {
                 </li>
               </NavLink>
 
-                {/* DiwaliDonation */}
+                {/* DiwaliDonation
               <NavLink
                 to="/DiwaliDonation"
                 className="nav-link"
@@ -399,7 +399,21 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">Diwali Donation</span>
                 </li>
+              </NavLink> */}
+
+
+              <NavLink
+                to="/gita-jayanti"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">GITA JAYANTI</span>
+                </li>
               </NavLink>
+
+
+
               {/* <NavLink
                 to="/janmashtami2025"
                 className="nav-link"
@@ -418,7 +432,7 @@ const Header = () => {
                   <span className="dropdown-item">RADHASTAMI</span>
                 </li>
               </NavLink> */}
-              <NavLink
+              {/* <NavLink
                 to="/Kartik"
                 className="nav-link"
                 activeClassName="active"
@@ -426,7 +440,7 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">KARTIK </span>
                 </li>
-              </NavLink>
+              </NavLink> */}
             
 
 
@@ -766,7 +780,9 @@ const Header = () => {
                   <span className="dropdown-item">RADHASTAMI</span>
                 </li>
               </NavLink> */}
-              <NavLink
+
+
+              {/* <NavLink
                 to="/Kartik"
                 className="nav-link"
                 activeClassName="active"
@@ -774,8 +790,10 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">KARTIK </span>
                 </li>
-              </NavLink>
-              {/* DiwaliDonation */}
+              </NavLink> */}
+
+
+              {/* DiwaliDonation
               <NavLink
                 to="/DiwaliDonation"
                 className="nav-link"
@@ -784,7 +802,19 @@ const Header = () => {
                 <li>
                   <span className="dropdown-item">DIWALI DONATION</span>
                 </li>
+              </NavLink> */}
+
+              {/* /gita-jayanti */}
+                <NavLink
+                to="/gita-jayanti"
+                className="nav-link"
+                activeClassName="active"
+              >
+                <li>
+                  <span className="dropdown-item">GITA JAYANTI</span>
+                </li>
               </NavLink>
+
             </ul>
           </div>
           <div className="nav-item">
