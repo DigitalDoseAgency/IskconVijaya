@@ -30,11 +30,7 @@ const ImagesSlider = () => {
       title: "Spritual Discourses",
       image: imageslider4,
     },
-    {
-      id: 5,
-      title: "Kirtan",
-      image: imageslider5,
-    },
+    
   ];
 
   // Duplicate slides for seamless infinite loop

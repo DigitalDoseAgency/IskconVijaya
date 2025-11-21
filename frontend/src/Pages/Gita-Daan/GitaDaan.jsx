@@ -113,37 +113,30 @@ const GitaDaan = () => {
         <h1 className="page-title">Gita Jayanti Celebration</h1>
 
         <p className="page-text">
-          Gita Daan is a divine opportunity to help spread the timeless knowledge of the Bhagavad Gita
-          to students, families, villages, and communities. Your contribution helps transform lives
-          through spiritual wisdom.
+          Every year, ISKCON celebrates Gita Jayanti, the auspicious day when Lord Krishna imparted  the timeless wisdom of the Bhagavad Gita to Arjuna on the battlefield of Kurukshetra. To commemorate this sacred occasion, ISKCON devotees around the world engage in the widespread distribution of the Bhagavad Gita, ensuring that its profound teachings reach as many people as possible. By sharing the Gita, we offer others the opportunity to deepen their devotion to Lord Krishna, live a life of purpose, and fulfill the true potential of this human form of life.
         </p>
 
         <p className="page-text">
-          ISKCON distributes millions of Bhagavad Gita copies every year across India and the world.
-          Through your support, we can reach even more people with this sacred gift.
+          This is the call to action—just as Lord Krishna imparted this eternal wisdom to Arjuna, we now have the opportunity to pass it on to the world, helping people realize their true potential through the teachings of the Bhagavad Gita. The Bhagavad Gita is not just a book; it is a spiritual guide that offers practical solutions for living a righteous and fulfilling life.
         </p>
 
         {showMore && (
           <div className="read-more-content">
             <p>
-              By sponsoring Gita distribution, you directly participate in the sacred mission of 
-              enlightening society with spiritual knowledge.
+              Lord Krishna guaranteed in Bhagavad Gita 18.68-69: "For one who explains this supreme secret to the devotees, pure devotional service is guaranteed, and at the end, he will come back to Me, Lord Krishna. There is no one in this world more dear to Me (Lord Krishna) than he, nor will there ever be one more dear."
             </p>
 
             <p>
-              Every Gita distributed has the potential to inspire and uplift a soul, guiding them
-              towards a life of peace, devotion, and purpose.
+              Achievement in 59 years of Service - ISKCON has distributed 60.25 Crores of Bhagavad Gita and Srimad Bhagavatam and other Vedic Literature  all over the World
+Goal of December 2025 - To distribute 50 lakhs of Bhagavad Gita in schools, colleges, villages and jails.
+
             </p>
 
             <p>
-              “One who shares this knowledge with devotees becomes extremely dear to Krishna.”  
-              – *Bhagavad Gita 18.68–69*
+              We invite everyone to join us in spreading the divine wisdom of the Bhagavad Gita & be a part of an inspiring mission to place the Bhagavad Gita in public libraries, schools, tribal areas, and communities across India, and beyond. Your donation will help us share this timeless scripture, empowering students, communities, and individuals with the wisdom and guidance to live a life of purpose, peace, and spiritual fulfillment.
             </p>
 
-            <p>
-              Be a part of this divine movement and help distribute the Bhagavad Gita to schools,
-              colleges, remote villages, hospitals, libraries, prisons, and tribal regions.
-            </p>
+            
           </div>
         )}
 
