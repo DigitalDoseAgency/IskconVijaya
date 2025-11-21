@@ -220,6 +220,12 @@ const BookDonation = () => {
 
   return (
     <div className="book-simple-container">
+      {/* Donation Details Header */}
+      <div className="donation-header">
+        <h2>Donation Details</h2>
+        {/* <p>Select the books you wish to donate and choose the quantity</p> */}
+      </div>
+
       {bookData.map((book, i) => {
         const key = `${book.title}-${book.language}`;
         const quantity = getQuantity(key);
@@ -284,82 +290,3 @@ const BookDonation = () => {
 };
 
 export default BookDonation;
-// with only subtotal
-
-
-// import React, { useState } from "react";
-// import "./BookDonation.css";
-
-// const BookDonation = () => {
-//   const [cart, setCart] = useState({});
-
-//   const bookData = [
-//     { title: "BHAGAVAD GITA", language: "TELUGU", price: 240 },
-//     { title: "BHAGAVAD GITA", language: "ENGLISH", price: 260 },
-//     { title: "BHAGAVAD GITA", language: "HINDI", price: 230 },
-//     { title: "RAMAYAN", language: "TELUGU", price: 250 },
-//     { title: "RAMAYAN", language: "ENGLISH", price: 250 },
-//     { title: "RAMAYAN", language: "HINDI", price: 250 },
-//     { title: "SB 1st canto", language: "TELUGU", price: 450 },
-//     { title: "SB 1st canto", language: "ENGLISH", price: 650 },
-//     { title: "SB 1st canto", language: "HINDI", price: 650 },
-//     { title: "MAHABHARAT", language: "ENGLISH", price: 320 },
-//     { title: "MAHABHARAT", language: "HINDI", price: 300 },
-//     { title: "MAHABHARAT", language: "TELUGU", price: 320 }
-//   ];
-
-//   const getQuantity = (key) => cart[key] || 0;
-
-//   const updateQuantity = (key, change) => {
-//     setCart((prev) => ({
-//       ...prev,
-//       [key]: Math.max(0, (prev[key] || 0) + change)
-//     }));
-//   };
-
-//   const getTotalAmount = () =>
-//     bookData.reduce((total, book) => {
-//       const key = `${book.title}-${book.language}`;
-//       return total + book.price * getQuantity(key);
-//     }, 0);
-
-//   return (
-//     <div className="book-simple-container">
-//       {bookData.map((book, i) => {
-//         const key = `${book.title}-${book.language}`;
-//         return (
-//           <div className="book-simple-card" key={i}>
-//             {/* Book title on left */}
-//             <div className="row-left">
-//               <span className="title">
-//                 {book.title} ({book.language})
-//               </span>
-//             </div>
-
-//             {/* Right side: Price + Quantity + Donate button with larger gaps */}
-//             <div style={{ display: 'flex', alignItems: 'center', gap: '35px' }}>
-//               <span className="price">₹ {book.price}</span>
-              
-//               <div className="row-middle">
-//                 <button onClick={() => updateQuantity(key, -1)}>-</button>
-//                 <span>{getQuantity(key)}</span>
-//                 <button onClick={() => updateQuantity(key, 1)}>+</button>
-//               </div>
-
-//               <button className="donate-btn">Donate</button>
-//             </div>
-//           </div>
-//         );
-//       })}
-
-//       {getTotalAmount() > 0 && (
-//         <div className="simple-summary">
-//           <span>Total: ₹ {getTotalAmount()}</span>
-//           <button className="checkout-btn">Checkout</button>
-//         </div>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default BookDonation;

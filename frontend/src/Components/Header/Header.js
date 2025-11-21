@@ -403,14 +403,14 @@ const Header = () => {
 
 
               <NavLink
-                to="/gita-jayanti"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">GITA JAYANTI</span>
-                </li>
-              </NavLink>
+  to="/gita-daan"
+  className="nav-link"
+  activeClassName="active"
+>
+  <li>
+    <span className="dropdown-item">GITA DAAN</span> 
+  </li>
+</NavLink>
 
 
 
@@ -805,15 +805,15 @@ const Header = () => {
               </NavLink> */}
 
               {/* /gita-jayanti */}
-                <NavLink
-                to="/gita-jayanti"
-                className="nav-link"
-                activeClassName="active"
-              >
-                <li>
-                  <span className="dropdown-item">GITA JAYANTI</span>
-                </li>
-              </NavLink>
+               <NavLink
+  to="/gita-daan"
+  className="nav-link"
+  activeClassName="active"
+>
+  <li>
+    <span className="dropdown-item">GITA DAAN</span>  
+  </li>
+</NavLink>
 
             </ul>
           </div>

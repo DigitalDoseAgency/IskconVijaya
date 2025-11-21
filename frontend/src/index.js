@@ -22,7 +22,7 @@ import LifeMembership from "./Pages/LifeTimeMembership/lifeMembershipPage";
 import GauSeva from "./Pages/GauSeva/GauSeva";
 import DiwaliDonation from "./Pages/DiwaliDonation/DiwaliDonation.jsx";
 
-import GitaJayanti from "./Pages/Gita-Jayanti/GitaJayanti.jsx";
+import GitaDaan from "./Pages/Gita-Daan/GitaDaan.jsx";
 
 
 import FoodForLife from "./Pages/FoodForLife/FoodForLife";
@@ -120,7 +120,7 @@ root.render(
                   
                   <Route path="/DiwaliDonation" element={<DiwaliDonation />} />
 
-                  <Route path="/gita-jayanti" element={<GitaJayanti />} />
+                  <Route path="/gita-daan" element={<GitaDaan />} />
 
                   <Route path="/MahaKumbhMela" element={<MahaKumbhMela />} />
                   <Route path="/Arti" element={<Arti />} />

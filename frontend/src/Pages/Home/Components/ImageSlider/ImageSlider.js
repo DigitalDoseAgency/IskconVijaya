@@ -15,8 +15,8 @@ import KartikBanner from "../../../Kartik2025/Hero/assets/KartikBanner.webp";
 import mobileBanner from "../../../Kartik2025/Hero/assets/KartikBanner2.jpg";
 import Ffl from "../../../FoodForLife/assets/images/foodForLifeNew.jpg";
 import DiwaliDonationbanner from "./DiwaliDonationbanner.jpg";
-import GitaJayanti01 from "../../../../Pages/Gita-Jayanti/assets/gitajayantihome1.jpg";
-import GitaJayanti02 from "../../../../Pages/Gita-Jayanti/assets/gitajayantihome2.jpg";
+import GitaJayanti01 from "../../../../Pages/Gita-Daan/assets/gitajayantihome1.jpg";
+import GitaJayanti02 from "../../../../Pages/Gita-Daan/assets/gitajayantihome2.jpg";
 import janmashami from "../../../DasaraMahotsav2025/TextContent/assets/Dasara Mahotsav -Annadan Seva -Main Banner.jpg";
 import radhastami from "../../../Radhastami2025/Hero/assets/Sri Radhastami_Web_Banner.jpg";
 import radhastami2 from "../../../Pitru Paksha Seva 2025/Hero/assets/Sadhu_Bhojan_Seva.jpg";
@@ -28,12 +28,12 @@ const ImageSlider = () => {
   const slides = [
     {
       img: GitaJayanti01,
-      link: "/gita-jayanti",
+      link: "/gita-daan",
       alt: "Gita Jayanti Celebration"
     },
     {
       img: GitaJayanti02,
-      link: "/gita-jayanti",
+      link: "/gita-daan",
       alt: "Gita Jayanti Celebration"
     },
     // Uncomment other slides as needed
