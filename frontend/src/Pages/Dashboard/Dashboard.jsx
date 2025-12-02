@@ -47,12 +47,12 @@ const Dashboard = () => {
             Profile
           </button>
 
-          <button
+          {/* <button
             className={`${style['dashboard-navbar-button']} ${activeTab === 'service' ? style['dashboard-navbar-active'] : ''}`}
             onClick={() => setActiveTab('service')}
           >
             Service Request
-          </button>
+          </button> */}
 
           <button
             className={`${style['dashboard-navbar-button']} ${activeTab === 'join' ? style['dashboard-navbar-active'] : ''}`}

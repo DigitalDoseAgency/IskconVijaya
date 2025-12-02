@@ -9,6 +9,8 @@ import Footer from '../Footer/Footer'
 import style from "./Q.module.css";
 import axios from "axios";
 import { DashboardContext } from "../../context/DashboardContext";
+import { AuthContext } from "../../context/AuthContext";
+import moment from "moment";
 const API = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : " https://www.iskconvijayawada.org/api ");
 if (process.env.NODE_ENV === "production" && !process.env.REACT_APP_API_URL) {
   console.error("REACT_APP_API_URL is not defined. Set REACT_APP_API_URL to your backend URL at build time.");
@@ -36,6 +38,7 @@ async function loadRazorpaySDK() {
 
 export default function QuickDonate() {
   const { profile } = useContext(DashboardContext);
+  const { user } = useContext(AuthContext);
   console.log("check check profile", profile);
   const location = useLocation();
   const navigateState = location.state || {};
@@ -134,33 +137,31 @@ export default function QuickDonate() {
             `${process.env.REACT_APP_API_URL}/api/payment/verify-payment`,
             response
           );
+          console.log("check check verifyRes", verifyRes);
           if (verifyRes.data.success) {
-            
-            let apikey = null;
-            if (!apikey) {
-              const raw = localStorage.getItem("iskcon_auth");
-              if (raw) {
-                const parsed = JSON.parse(raw);
-                if (parsed?.apikey) apikey = parsed.apikey;
-              }
-            }
             const body = {
               "oper": "CREATEDON",
-              "apikey": apikey,
-              "icsid": profile?.icsid || "0",
+              "icsid": user?.icsid || "",
               "amount": amount,
-              "scheme": selectedId,
-              "mode": "online",
-              "intrumentNo": "1234",
-              "instrumentDate": "24-08-2022",
+              // "schemeName": selectedId,
+              "schemeName": "Janmastami", //kept as this due to selectid values from sandeep pending
+              "modeName": "online",
+              "instrumentNo": response?.razorpay_payment_id,
+              "instrumentDate": moment().format("DD-MM-YYYY"),
               "bankName": "Razorpay",
-              "bankBranch": "web"
+              "bankBranch": "web",
+              donorName: name,
+              donorEmail: email,
+              donorContact: phone,
+              donorPAN: pan,
+              donorCity: "",
+              donorState: "",
+              donorCountry: "",
+              donorAddress: address,
+              donorPin: "", 
             }
             axios.post(
-              `${API}/api/donations/create`, body,
-              {
-                headers: { Authorization: `Bearer ${apikey}` },
-              }
+              `${API}/api/donations/create`, body
             )
               .then((response) => {
                 console.log(JSON.stringify(response.data));
@@ -170,7 +171,7 @@ export default function QuickDonate() {
               });
 
             alert("Payment Successful!");
-            window.location.href =  "/";
+            // window.location.href =  "/";
           } else {
             alert("Payment verification failed!");
           }
@@ -189,8 +190,10 @@ export default function QuickDonate() {
 
       const rzp = new window.Razorpay(options);
       rzp.open();
+      setProcessing(false);
     } catch (err) {
       console.error(err);
+      setProcessing(false);
       alert("Something went wrong");
     }
   }

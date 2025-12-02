@@ -4,7 +4,100 @@
   padding: 20px;
   margin: 20px auto;
   max-width: 1100px;
-  width: calc(100% - 40px);
+  background: #fff;
+}
+
+.heading {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field input,
+.relativeRow input,
+.relativeRow select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.relativesSection {
+  margin-top: 20px;
+}
+
+.subheading {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.relativeRow {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr) auto;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.smallInput {
+  font-size: 14px;
+  padding: 6px;
+}
+
+.addRelativeBtn,
+.submitBtn,
+.addBtn,
+.deleteBtn {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.editBtn {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.addBtn {
+  background: green;
+}
+
+.deleteBtn {
+  background: #c61d21;
+}
+
+.editBtn {
+  background: #f3b01b !important;
+}
+.wrapper {
+  border: 2px solid #333;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 1100px;
   background: #fff;
   border-radius: 8px;
   box-sizing: border-box;
@@ -118,7 +211,7 @@
 }
 
 .deleteBtn {
-  background: #d00000; /* red */
+  background: #c61d21;
   color: #fff;
   padding: 8px 10px;
 }

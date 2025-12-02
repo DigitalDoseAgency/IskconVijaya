@@ -4,7 +4,12 @@ const {
   callVerifyOtp,
   callDonationData,
   callCorrectData,
-  callCreateDonation
+  callCreateDonation,
+  callUserDetails,
+  callAddRelative,
+  callAddRelativeWithUser,
+  callDeleteRelative,
+  callEditRelative
 } = donationService;
 
 // Generate OTP
@@ -66,10 +71,62 @@ const createDonation = async (req, res) => {
   }
 };
 
+const getUserDetails = async (req, res) => {
+  try {
+    console.log(req.query, "query params in controller");
+    console.log(req.params, "type of phone");
+    const response = await callUserDetails(req.query);
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+const addRelative = async (req, res) => {
+  try {
+    const response = await callAddRelative(req.query);
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+const addRelativeWithUser = async (req, res) => {
+  try {
+    const response = await callAddRelativeWithUser(req.query);
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+const deleteRelative = async (req, res) => {
+  try {
+    const response = await callDeleteRelative(req.query);
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+const editRelative = async (req, res) => {
+  try {
+    const response = await callEditRelative(req.query);
+    res.json(response);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
 module.exports = {
   generateOtp,
   verifyOtp,
   getDonationData,
   correctIndividualData,
-  createDonation
+  createDonation,
+  getUserDetails,
+  addRelative,
+  addRelativeWithUser,
+  deleteRelative,
+  editRelative
 };
