@@ -15,7 +15,7 @@ import CircleImage from "./assets/images/Vector.webp";
 import ImageSlider from "./Components/ImageSlider/ImageSlider";
 
 import { Link, NavLink } from "react-router-dom";
-import courseimg from "./assets/coures.webp";
+import courseimg from "./assets/coures.webp"
 import festivalimg from "./assets/festival.webp";
 import yatraimg from "./assets/images/yatra.jpg";
 import lord from "./assets/lord.webp";

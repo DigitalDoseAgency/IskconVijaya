@@ -319,7 +319,7 @@ const JoinFamily = () => {
               onChange={handleChange}
             />
             <button className={style.addBtn} onClick={handleAddRelative}>
-              +
+              Add
             </button>
           </div>
         </div>

@@ -1,0 +1,466 @@
+/* DonateViaUpi.css */
+.donate-upi-container {
+  width: 100%;
+  padding: 30px 20px;
+  background: transparent;
+}
+
+.upi-boxes-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.upi-box {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8e8e8;
+}
+
+.box-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.box-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #c2410c;
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Bank Transfer Box */
+.bank-transfer-box .box-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bank-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.detail-label {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 17px;
+  color: #c2410c;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+.copy-btn {
+  background: #c2410c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.copy-btn:hover {
+  background: #ea580c;
+}
+
+/* QR Code Box - Specific class for middle box content */
+.qr-code-box .box-content-with-margin {
+  display: flex;
+  margin-top: 70px; /* Add margin top for this specific content */
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Regular box content without margin */
+.qr-code-box .box-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.qr-code {
+  width: 180px;
+  height: 180px;
+  background: #f8f8f8;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+}
+
+.qr-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.qr-text {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.qr-name {
+  font-size: 18px;
+  color: #c2410c;
+  font-weight: 600;
+  margin: 0;
+}
+
+.donate-btn {
+  background: #c2410c;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.donate-btn:hover {
+  background: #ea580c;
+}
+
+/* UPI Section in QR Code Box */
+.upi-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.upi-label {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+  text-align: center;
+}
+
+.upi-id-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+}
+
+.upi-id {
+  font-size: 17px;
+  color: #c2410c;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  flex: 1;
+  text-align: center;
+}
+
+.upi-copy-btn {
+  margin: 0;
+}
+
+.upi-or {
+  text-align: center;
+  position: relative;
+  margin: 8px 0;
+  width: 100%;
+}
+
+.upi-or::before,
+.upi-or::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 45%;
+  height: 1px;
+  background: #e8e8e8;
+}
+
+.upi-or::before {
+  left: 0;
+}
+
+.upi-or::after {
+  right: 0;
+}
+
+.upi-or span {
+  background: white;
+  padding: 0 12px;
+  color: #666;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.upi-note {
+  text-align: center;
+  font-size: 15px;
+  color: #666;
+  line-height: 1.4;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+/* Responsive Design - IMPROVED mobile layout */
+@media (max-width: 768px) {
+  .upi-boxes-wrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .upi-box {
+    padding: 20px;
+  }
+  
+  .detail-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    padding-right: 100px;
+  }
+  
+  .detail-left {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .detail-label {
+    font-size: 15px;
+  }
+  
+  .detail-value {
+    word-break: break-all;
+    font-size: 15px;
+  }
+  
+  .copy-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 0;
+    padding: 6px 12px;
+    font-size: 13px;
+    min-width: 70px;
+  }
+  
+  .upi-id-wrapper {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    padding-right: 90px;
+  }
+  
+  .upi-id {
+    text-align: left;
+    word-break: break-all;
+    font-size: 15px;
+    flex: 1;
+  }
+  
+  .upi-copy-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 13px;
+    min-width: 70px;
+  }
+  
+  .qr-code {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .qr-name {
+    font-size: 16px;
+  }
+  
+  .upi-label {
+    font-size: 15px;
+  }
+  
+  /* Mobile responsive margin for the specific content */
+  .qr-code-box .box-content-with-margin {
+    margin-top: 50px; /* Reduced margin for mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .donate-upi-container {
+    padding: 20px 15px;
+  }
+  
+  .upi-box {
+    padding: 18px;
+  }
+  
+  .box-title {
+    font-size: 20px;
+  }
+  
+  .detail-value,
+  .upi-id {
+    font-size: 14px;
+  }
+  
+  .detail-label {
+    font-size: 14px;
+  }
+  
+  .detail-row {
+    padding-right: 85px;
+  }
+  
+  .upi-id-wrapper {
+    padding-right: 85px;
+  }
+  
+  .copy-btn,
+  .upi-copy-btn {
+    min-width: 65px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  
+  .qr-code {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .donate-btn {
+    padding: 10px 25px;
+    font-size: 15px;
+    max-width: 180px;
+  }
+  
+  /* Smaller margin for very small screens */
+  .qr-code-box .box-content-with-margin {
+    margin-top: 40px;
+  }
+}
+
+/* Extra Small Screens */
+@media (max-width: 360px) {
+  .donate-upi-container {
+    padding: 15px 10px;
+  }
+  
+  .upi-box {
+    padding: 15px;
+  }
+  
+  .detail-row {
+    padding-right: 75px;
+  }
+  
+  .upi-id-wrapper {
+    padding-right: 75px;
+  }
+  
+  .copy-btn,
+  .upi-copy-btn {
+    min-width: 60px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  
+  .detail-value,
+  .upi-id {
+    font-size: 13px;
+  }
+  
+  .detail-label {
+    font-size: 13px;
+  }
+  
+  .box-title {
+    font-size: 18px;
+  }
+  
+  .qr-code {
+    width: 130px;
+    height: 130px;
+  }
+  
+  .qr-name {
+    font-size: 15px;
+  }
+  
+  .upi-label {
+    font-size: 14px;
+  }
+  
+  .donate-btn {
+    padding: 8px 20px;
+    font-size: 14px;
+    max-width: 160px;
+  }
+  
+  /* Even smaller margin for extra small screens */
+  .qr-code-box .box-content-with-margin {
+    margin-top: 30px;
+  }
+}

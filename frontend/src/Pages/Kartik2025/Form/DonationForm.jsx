@@ -600,7 +600,7 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Pushpalankara Seva
+                PUSHPALANKARA SEVA
               </label>
               {formData.pushpalankaraSeva && (
                 <div className="grid grid-cols-2 -mt-4">
@@ -642,11 +642,11 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Vishesha Naivedya Seva
+                SADHU BHOJ
               </label>
               {formData.visheshaNaivedyaSeva && (
                 <div className="grid grid-cols-2 -mt-4">
-                  {[15000, 10000, 50000].map((amount) => (
+                  {[15000, 10000, 5000].map((amount) => (
                     <button
                       className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
                       type="button"
@@ -662,7 +662,7 @@ const DonationForm = () => {
                         margin: "5px",
                       }}
                     >
-                      ₹ {amount.toLocaleString("en-IN")}/- day
+                      ₹ {amount.toLocaleString("en-IN")}
                     </button>
                   ))}
                   <input
@@ -676,47 +676,7 @@ const DonationForm = () => {
                 </div>
               )}
 
-              <label>
-                <input
-                  type="checkbox"
-                  name="kirtanSeva"
-                  checked={formData.kirtanSeva}
-                  onChange={handleInputChange}
-                  style={{ accentColor: "blue" }}
-                />
-                Kirtan
-              </label>
-              {formData.kirtanSeva && (
-                <div className="grid grid-cols-2 -mt-4">
-                  {[5000, 3000, 1000, 500].map((amount) => (
-                    <button
-                      className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-gray-600"
-                      type="button"
-                      key={amount}
-                      onClick={() =>
-                        handleAmountSelect("pushpaMala", amount)
-                      }
-                      style={{
-                        backgroundColor:
-                          formData.selectedKirtanAmount === amount
-                            ? "#fac785"
-                            : "",
-                        margin: "5px",
-                      }}
-                    >
-                      ₹ {amount.toLocaleString("en-IN")} /- day
-                    </button>
-                  ))}
-                  <input
-                    type="number"
-                    name="customKirtanAmount"
-                    placeholder="₹ Donate as you wish"
-                    value={formData.customKirtanAmount || ""}
-                    onChange={handleInputChange}
-                    className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
-                  />
-                </div>
-              )}
+              
 
               <label>
                 <input
@@ -726,7 +686,7 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Gau Seva
+                GAU SEVA
               </label>
               {formData.gauSeva && (
                 <div className="grid grid-cols-2 -mt-4">
@@ -766,7 +726,7 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Raj Bhog Seva
+                VISHESHA NAIVEDYA SEVA
               </label>
               {formData.spiritualDiscourseSeva && (
                 <div className="grid grid-cols-2 -mt-4">
@@ -806,7 +766,8 @@ const DonationForm = () => {
                   onChange={handleInputChange}
                   style={{ accentColor: "blue" }}
                 />
-                Donate as you wish
+                DONATE AS YOU WISH
+
               </label>
               {formData.donateByWish && (
                 <div>

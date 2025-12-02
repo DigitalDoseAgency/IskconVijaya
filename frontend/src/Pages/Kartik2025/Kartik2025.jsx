@@ -61,7 +61,7 @@ const Kartik2025 = () => {
     <div>
       <Helmet>
         <title>
-          Kertik Maas 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON
+          Kertik Mass 2025 – Celebrate Sri Krishna’s Appearance Day | ISKCON
           Vijayawada
         </title>
         <meta

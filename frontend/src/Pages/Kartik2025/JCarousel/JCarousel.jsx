@@ -1,10 +1,10 @@
 import React from 'react';
 import img1 from './assets/Deep-daan.webp';
-import img2 from './assets/Gavshala.jpg';
-import img3 from './assets/Annadaan.jpeg';
-import img4 from './assets/visesh naivadya seva.jpg';
-import img5 from './assets/P1240056.00_27_13_05.Still003.png';
-import Kalash from './assets/Kirtan.jpg';
+import img2 from './assets/Gavshala.webp';
+import img3 from './assets/Annadaan.webp';
+import img4 from './assets/visesh naivadya seva.webp';
+import img5 from './assets/P1240056.00_27_13_05.Still003.webp';
+import Kalash from './assets/Kirtan.webp';
 
 import styles from './JCarousel.module.css';
 
@@ -23,7 +23,7 @@ const cards = [
   },
   {
     img: img2,
-    title: "Gavshala",
+    title: "Gau Seva",
     text: "Witness the ceremonial bathing of the Lord with sanctified conch water during the auspicious Maha Shankhabhishekam.",
     alt: "Shankabhishekam Image"
   },
@@ -35,7 +35,7 @@ const cards = [
   },
   {
     img: img5,
-    title: "Spritual disc",
+    title: "Spritual Discourses",
     text: "Experience a breathtaking offering of fragrant flowers showered upon the Lord.",
     alt: "Kirtans Image"
   },

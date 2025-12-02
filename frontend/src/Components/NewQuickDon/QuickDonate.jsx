@@ -143,7 +143,8 @@ export default function QuickDonate() {
               "oper": "CREATEDON",
               "icsid": user?.icsid || "",
               "amount": amount,
-              "schemeName": "Janmastami",
+              // "schemeName": selectedId,
+              "schemeName": "Janmastami", //kept as this due to selectid values from sandeep pending
               "modeName": "online",
               "instrumentNo": response?.razorpay_payment_id,
               "instrumentDate": moment().format("DD-MM-YYYY"),

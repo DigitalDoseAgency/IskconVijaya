@@ -1,10 +1,17 @@
+/* AllTransactions.module.css - responsive table + UI */
+
 .container {
   padding: 20px;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
+/* sections & titles */
 .section {
   margin-bottom: 40px;
 }
@@ -14,16 +21,29 @@
   font-weight: 600;
   margin-bottom: 15px;
   color: #333;
-  border-left: 4px solid #e67e22; /* Primary highlight color */
+  border-left: 4px solid #e67e22;
   padding-left: 10px;
+  box-sizing: border-box;
 }
 
+/* wrapper for horizontal scroll on small screens */
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  background: transparent;
+}
+
+/* table */
 .table {
   width: 100%;
+  min-width: 720px; /* natural scroll breakpoint on smaller devices */
   border-collapse: collapse;
   background: #fafafa;
   border-radius: 8px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .table th {
@@ -33,18 +53,22 @@
   font-weight: 600;
   padding: 12px;
   border-bottom: 1px solid #ddd;
+  white-space: nowrap;
 }
 
 .table td {
   padding: 12px;
   border-bottom: 1px solid #eee;
   color: #444;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
 .table tr:hover {
   background: #f9f9f9;
 }
 
+/* empty state */
 .noData {
   text-align: center;
   padding: 20px;
@@ -52,17 +76,169 @@
   font-style: italic;
 }
 
+/* buttons */
 .downloadBtn {
-  padding: 6px 12px;
+  padding: 8px 12px;
   border: none;
   border-radius: 6px;
   background: #e67e22;
   color: #fff;
   font-size: 14px;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: 0.15s ease;
+  white-space: nowrap;
 }
 
+/* small actions grouping inside a single cell */
+.actionsCell {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap; /* allow wrapping if space is tight */
+  align-items: center;
+}
+
+.smallAction {
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #f39c12;
+}
+
+.trackBtn {
+  background: #e67e22;
+}
+
+/* hover */
 .downloadBtn:hover {
-  background: #d35400;
+  filter: brightness(0.95);
+}
+
+/* Ensure buttons don't force table too wide */
+.table td .downloadBtn {
+  white-space: normal;
+}
+
+/* --- Responsive breakpoints --- */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .container {
+    padding: 16px;
+  }
+  .title {
+    font-size: 18px;
+  }
+  .table th,
+  .table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .table {
+    min-width: 640px;
+  }
+}
+
+/* Mobile: allow horizontal scroll and better tap targets */
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+  .title {
+    font-size: 17px;
+  }
+  .table {
+    min-width: 520px;
+  }
+  .table th,
+  .table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .downloadBtn {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+/* Very small screens: stack rows into cards and show labels via data-label */
+@media (max-width: 480px) {
+  .table {
+    border: 0;
+    min-width: 100%;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: block;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    white-space: normal;
+    align-items: center;
+  }
+
+  .table td:before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #555;
+    margin-right: 8px;
+    flex: 0 0 40%;
+    text-align: left;
+  }
+
+  .table td:last-child {
+    border-bottom: 0;
+  }
+
+  /* Make action buttons full width inside stacked card */
+  .actionsCell {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .smallAction,
+  .downloadBtn,
+  .trackBtn {
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+}
+/* Ensure both 80G and NON 80G buttons have equal size */
+.actionsCell .downloadBtn {
+  flex: 1 1 48%;           /* same width for both, fits two per row */
+  text-align: center;
+  height: 38px;            /* consistent height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Keep gap consistent and wrap neatly */
+.actionsCell {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* On mobile, both buttons become full width */
+@media (max-width: 480px) {
+  .actionsCell .downloadBtn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }

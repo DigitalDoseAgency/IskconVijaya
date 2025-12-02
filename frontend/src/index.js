@@ -20,6 +20,11 @@ import SundayFeast from "./Pages/Temple/SundayFeast/SundayFeast";
 import SriLanka from "./Pages/SriLanka/SriLanka";
 import LifeMembership from "./Pages/LifeTimeMembership/lifeMembershipPage";
 import GauSeva from "./Pages/GauSeva/GauSeva";
+import DiwaliDonation from "./Pages/DiwaliDonation/DiwaliDonation.jsx";
+
+import GitaDaan from "./Pages/Gita-Daan/GitaDaan.jsx";
+
+
 import FoodForLife from "./Pages/FoodForLife/FoodForLife";
 import BhaktiVriksha from "./Pages/OurProgram/BhaktiVriskha/BhaktiVriksha";
 import YouthSeminar from "./Pages/OurProgram/YouthSeminar/YouthSeminar";
@@ -112,6 +117,11 @@ root.render(
                   <Route path="/more-about-iskcon" element={<MoreAbout />} />
                   <Route path="/nitya-seva" element={<NityaSeva />} />
                   <Route path="/GauSeva" element={<GauSeva />} />
+                  
+                  <Route path="/DiwaliDonation" element={<DiwaliDonation />} />
+
+                  <Route path="/gita-daan" element={<GitaDaan />} />
+
                   <Route path="/MahaKumbhMela" element={<MahaKumbhMela />} />
                   <Route path="/Arti" element={<Arti />} />
                   <Route path="/SaturdaySatsang" element={<SaturdaySatsang />} />
