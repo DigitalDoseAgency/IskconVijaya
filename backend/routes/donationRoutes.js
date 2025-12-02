@@ -4,7 +4,12 @@ const {
   verifyOtp,
   getDonationData,
   correctIndividualData,
-  createDonation
+  createDonation,
+  getUserDetails,
+  addRelative,
+  editRelative,
+  addRelativeWithUser,
+  deleteRelative
 } = require("../controllers/donationController.js");
 
 const router = express.Router();
@@ -21,5 +26,10 @@ router.post("/correct", correctIndividualData);
 
 // Create Donation
 router.post("/create", createDonation);
+router.get("/get-user-details", getUserDetails);
+router.get("/add-relative", addRelative);
+router.get("/add-relative-with-user", addRelativeWithUser);
+router.get("/delete-relative", deleteRelative);
+router.get("/edit-relative", editRelative);
 
 module.exports = router;

@@ -1,16 +1,22 @@
 import React, { useContext, useState } from "react";
 import style from "./joinFamily.module.css";
 import { DashboardContext } from "../../../../context/DashboardContext";
+import axios from "axios";
+import client from "../../../../api/client";
+import { AuthContext } from "../../../../context/AuthContext";
+import { useEffect } from "react";
+import moment from "moment";
 
 const JoinFamily = () => {
-  const { profile, family, addRelative, deleteRelative } =
-    useContext(DashboardContext);
-
+  const { user } = useContext(AuthContext);
   const [showRelatives, setShowRelatives] = useState(false);
-
+  const [userData, setUserData] = useState({});
+  const [editingId, setEditingId] = useState(null);
+  const [editingRelation, setEditingRelation] = useState("");
   const [newRelative, setNewRelative] = useState({
     name: "",
     relation: "",
+    gender: "",
     dob: "",
     type: "Birthday",
     address: "",
@@ -18,14 +24,79 @@ const JoinFamily = () => {
     phone: "",
   });
 
+  console.log(user, "user in join family");
+
+  const getUserDetails = async () => {
+    try {
+      const res = await client.get(`/get-user-details`, {
+        params: {
+          icsid: user.icsid,
+          phone: user.mobile,
+          mode: 'DETAILED_WITH_DONATIONS'
+        }
+      });
+      const data = res.data?.data?.[0];
+      if (data) {
+        console.log("User details fetched successfully", data);
+        setUserData(data);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    getUserDetails();
+  }, []);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setNewRelative((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleAddRelative = () => {
+  const handleAddRelative = async () => {
     if (!newRelative.name || !newRelative.relation) return;
-    addRelative(newRelative);
+    console.log(newRelative, "new relative to be added");
+    const res = await client.get(`/add-relative`, {
+      params: {
+        lname: newRelative.name,
+        iname: newRelative.name,
+        gender: newRelative.gender || 'Male',
+        mobileNo: newRelative.phone,
+        email: "",
+        panNo: '',
+        dob: newRelative.dob ? moment(newRelative.dob, "YYYY-MM-DD").format('DD-MM-YYYY') : '',
+        ma: '',
+        address: newRelative.address,
+        address2: '',
+        address3: '',
+        city: '',
+        state: '',
+        country: '',
+        pincode: '',
+        category: 'FAMILY',
+        type: newRelative.type,
+        strictdq: 'no',
+      }
+    });
+    console.log(res, "response from add relative");
+    const data = res.data
+    if (data) {
+      console.log("User details fetched successfully", data);
+
+      const addRelativeWithUserData = await client.get(`/add-relative-with-user`, {
+        params: {
+          "individual1ICSId": data.icsid,
+          "individual2ICSId": user.icsid,
+          relationName: newRelative.relation,
+          relationCategory: 'FAMILY',
+          oper: 'add'
+        }
+      });
+
+      console.log(addRelativeWithUserData, "response from add relative with user");
+      getUserDetails();
+    }
     setNewRelative({
       name: "",
       relation: "",
@@ -34,8 +105,58 @@ const JoinFamily = () => {
       address: "",
       pin: "",
       phone: "",
+      gender: "",
     });
     setShowRelatives(true);
+  };
+
+  const deleteRelative = async (id) => {
+    try {
+      await client.get(`/delete-relative`, {
+        params: {
+          oper: "del",
+          id: id,
+        },
+      });
+
+      getUserDetails();
+    } catch (err) {
+      console.error("Delete failed:", err);
+    }
+  };
+
+  const editRelative = async (id, newRelation) => {
+    try {
+      await client.get(`/edit-relative`, {
+        params: {
+          oper: "edit",
+          id: id,
+          relationName: newRelation,
+        },
+      });
+
+      getUserDetails();
+      setEditingId(null);
+      setEditingRelation("");
+    } catch (err) {
+      console.error("Edit failed:", err);
+    }
+  };
+
+  const handleEditClick = (id, currentRelation) => {
+    setEditingId(id);
+    setEditingRelation(currentRelation);
+  };
+
+  const handleSaveEdit = () => {
+    if (editingRelation.trim()) {
+      editRelative(editingId, editingRelation);
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setEditingRelation("");
   };
 
   return (
@@ -46,15 +167,15 @@ const JoinFamily = () => {
       <div className={style.grid}>
         <div className={style.field}>
           <label>Your Name</label>
-          <input type="text" value={profile?.name || ""} readOnly />
+          <input type="text" value={userData?.name || ""} readOnly />
         </div>
         <div className={style.field}>
           <label>Your Date of Birth</label>
-          <input type="date" />
+          <input type="date" value={userData?.dob ? moment(userData?.dob, "DD-MM-YYYY").format("YYYY-MM-DD") : ""} />
         </div>
         <div className={style.field}>
           <label>Your Contact Number</label>
-          <input type="text" value={profile?.mobile || ""} readOnly />
+          <input type="text" value={userData?.number || ""} readOnly />
         </div>
         <div className={style.field}>
           <label>Spouse Name</label>
@@ -70,109 +191,139 @@ const JoinFamily = () => {
         </div>
         <div className={style.field}>
           <label>Marriage Anniversary</label>
-          <input type="date" />
+          <input type="date" placeholder="Marriage Anniversary" value={userData?.marriageAnniversary ? moment(userData?.marriageAnniversary, "DD-MM-YYYY").format("YYYY-MM-DD") : ""} />
         </div>
       </div>
 
       {/* Relatives Section */}
-      {showRelatives && (
-        <div className={style.relativesSection}>
-          <h3 className={style.subheading}>Relatives</h3>
+      <div className={style.relativesSection}>
+        <h3 className={style.subheading}>Relatives</h3>
 
-          {family.map((rel) => (
-            <div key={rel.id} className={style.relativeCard}>
-              <div className={style.relativeRow}>
-                <input type="text" value={rel.name} readOnly />
+        {userData.relatives?.map((rel) => (
+          <div key={rel.ind1_ICSID} className={style.relativeCard}>
+            <div className={style.relativeRow}>
+              <input type="text" value={rel.ind1_name} readOnly />
+              {editingId === rel.id ? (
+                <input
+                  type="text"
+                  value={editingRelation}
+                  onChange={(e) => setEditingRelation(e.target.value)}
+                  placeholder="Edit relation"
+                />
+              ) : (
                 <input type="text" value={rel.relation} readOnly />
-                <input type="date" value={rel.dob} readOnly />
-                <input type="text" value={rel.type} readOnly />
-              </div>
-              <div className={style.relativeRow}>
-                <input type="text" value={rel.address} readOnly />
-                <input type="text" value={rel.pin} readOnly />
-                <input type="text" value={rel.phone} readOnly />
-                <button
-                  className={style.deleteBtn}
-                  onClick={() => deleteRelative(rel.id)}
-                >
-                  ✕
-                </button>
-              </div>
+              )}
+              <input type="text" value={rel.ind1_dob} readOnly />
+              <input type="text" value={rel.ind1_ma} readOnly />
             </div>
-          ))}
 
-          {/* Add New Relative */}
-          <div className={style.relativeCard}>
             <div className={style.relativeRow}>
-              <input
-                type="text"
-                name="name"
-                placeholder="Name of the relative"
-                value={newRelative.name}
-                onChange={handleChange}
-              />
-              <input
-                type="text"
-                name="relation"
-                placeholder="Relation"
-                value={newRelative.relation}
-                onChange={handleChange}
-              />
-              <input
-                type="date"
-                name="dob"
-                value={newRelative.dob}
-                onChange={handleChange}
-              />
-              <select
-                name="type"
-                value={newRelative.type}
-                onChange={handleChange}
+              <input type="text" value={rel.ind1_address?.line1} readOnly />
+              <input type="text" value={rel.ind1_address?.pincode} readOnly />
+              <input type="text" value={rel.ind1_phone} readOnly />
+              <input type="text" value={rel.ind1_gender} readOnly />
+              <button
+                className={style.deleteBtn}
+                onClick={() => deleteRelative(rel.id)}
               >
-                <option value="Birthday">Birthday</option>
-                <option value="Anniversary">Anniversary</option>
-              </select>
-            </div>
-            <div className={style.relativeRow}>
-              <input
-                type="text"
-                name="address"
-                placeholder="Address"
-                value={newRelative.address}
-                onChange={handleChange}
-              />
-              <input
-                type="text"
-                name="pin"
-                placeholder="PIN"
-                value={newRelative.pin}
-                onChange={handleChange}
-              />
-              <input
-                type="text"
-                name="phone"
-                placeholder="Relative Phone Number"
-                value={newRelative.phone}
-                onChange={handleChange}
-              />
-              <button className={style.addBtn} onClick={handleAddRelative}>
-                +
+                Delete
               </button>
+              {editingId === rel.id ? (
+                <>
+                  <button
+                    className={style.deleteBtn}
+                    onClick={handleSaveEdit}
+                  >
+                    Save
+                  </button>
+                  <button
+                    className={style.deleteBtn}
+                    onClick={handleCancelEdit}
+                  >
+                    Cancel
+                  </button>
+                </>
+              ) : (
+                <button
+                  className={style.editBtn}
+                  onClick={() => handleEditClick(rel.id, rel.relation)}
+                >
+                  Edit
+                </button>
+              )}
             </div>
           </div>
+        ))}
+
+        {/* Add New Relative */}
+        <div className={style.relativeCard}>
+          <div className={style.relativeRow}>
+            <input
+              type="text"
+              name="name"
+              placeholder="Name of the relative"
+              value={newRelative.name}
+              onChange={handleChange}
+            />
+            <input
+              type="text"
+              name="relation"
+              placeholder="Relation"
+              value={newRelative.relation}
+              onChange={handleChange}
+            />
+            <input
+              type="date"
+              name="dob"
+              value={newRelative.dob}
+              onChange={handleChange}
+            />
+            <select
+              name="type"
+              value={newRelative.type}
+              onChange={handleChange}
+            >
+              <option value="Birthday">Birthday</option>
+              <option value="Anniversary">Anniversary</option>
+            </select>
+          </div>
+          <div className={style.relativeRow}>
+            <input
+              type="text"
+              name="address"
+              placeholder="Address"
+              value={newRelative.address}
+              onChange={handleChange}
+            />
+            <input
+              type="text"
+              name="pin"
+              placeholder="PIN"
+              value={newRelative.pin}
+              onChange={handleChange}
+            />
+            <select
+              name="gender"
+              value={newRelative.gender}
+              onChange={handleChange}
+              placeholder="Gender of the relative"
+            >
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <input
+              type="text"
+              name="phone"
+              placeholder="Relative Phone Number"
+              value={newRelative.phone}
+              onChange={handleChange}
+            />
+            <button className={style.addBtn} onClick={handleAddRelative}>
+              +
+            </button>
+          </div>
         </div>
-      )}
-
-      {!showRelatives && (
-        <button
-          className={style.addRelativeBtn}
-          onClick={() => setShowRelatives(true)}
-        >
-          ADD RELATIVE
-        </button>
-      )}
-
-      <button className={style.submitBtn}>SUBMIT</button>
+      </div>
     </div>
   );
 };

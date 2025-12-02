@@ -90,7 +90,7 @@ const Header = () => {
                     logout();
                     window.location.href = "/";
                   }}
-                  className="btn logoutBtn ml-auto"
+                  className="btn logoutBtn ml-2"
                 >
                   LOGOUT
                 </button>

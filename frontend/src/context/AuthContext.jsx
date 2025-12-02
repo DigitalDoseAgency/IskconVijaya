@@ -73,6 +73,7 @@ async function fetchDondata(apikey) {
   return data.map(normalizeDonor);
 }
 
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState({}); // { apikey, apikeyExpiry, mobile, name, email, icsid, ... }
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -143,9 +144,10 @@ export const AuthProvider = ({ children }) => {
           apikey: data.apikey,
           apikeyExpiry,
           mobile: contact,
-          icsid: null,
+          icsid: data.icsid,
           name: null,
           email: null,
+          ...data,
         };
         saveUser(userObj);
         return { ok: true, message: data.message, user: userObj };

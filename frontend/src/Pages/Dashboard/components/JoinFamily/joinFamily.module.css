@@ -72,12 +72,25 @@
   border-radius: 4px;
 }
 
+.editBtn {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
 .addBtn {
   background: green;
 }
 
 .deleteBtn {
-  background: red;
+  background: #c61d21;
+}
+
+.editBtn {
+  background: #f3b01b !important;
 }
 .wrapper {
   border: 2px solid #333;
@@ -176,7 +189,7 @@
 }
 
 .deleteBtn {
-  background: red;
+  background: #c61d21;
   color: #fff;
 }
 
