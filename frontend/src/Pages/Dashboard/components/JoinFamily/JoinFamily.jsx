@@ -66,7 +66,7 @@ const JoinFamily = () => {
         email: "",
         panNo: '',
         dob: newRelative.dob ? moment(newRelative.dob, "YYYY-MM-DD").format('DD-MM-YYYY') : '',
-        ma: '',
+        ma: newRelative.type,
         address: newRelative.address,
         address2: '',
         address3: '',
@@ -283,6 +283,7 @@ const JoinFamily = () => {
               value={newRelative.type}
               onChange={handleChange}
             >
+              <option value="">Select Type</option>
               <option value="Birthday">Birthday</option>
               <option value="Anniversary">Anniversary</option>
             </select>
