@@ -53,6 +53,7 @@ export default function QuickDonate() {
   const [pan, setPan] = useState("");
   const [address, setAddress] = useState("");
   const [processing, setProcessing] = useState(false);
+  const [errors, setErrors] = useState({phone: ""});
 
   // useEffect(() => {
   //   const script = document.createElement("script");
@@ -107,13 +108,21 @@ export default function QuickDonate() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-
+    if(errors.phone){
+      alert("Please fix the errors before submitting the form");
+      return;
+    }
     if (!amount || Number(amount) <= 0) {
       alert("Please enter a valid amount");
       return;
     }
     if (!name || !phone) {
       alert("Please enter your name and phone");
+      return;
+    }
+
+    if(phone.length !==10){
+      alert("Please enter a valid 10-digit phone number");
       return;
     }
     setProcessing(true);
@@ -143,8 +152,8 @@ export default function QuickDonate() {
               "oper": "CREATEDON",
               "icsid": user?.icsid || "",
               "amount": amount,
-              // "schemeName": selectedId,
-              "schemeName": "Janmastami", //kept as this due to selectid values from sandeep pending
+              "schemeName": selectedId,
+              // "schemeName": "Janmastami", //kept as this due to selectid values from sandeep pending
               "modeName": "online",
               "instrumentNo": response?.razorpay_payment_id,
               "instrumentDate": moment().format("DD-MM-YYYY"),
@@ -243,7 +252,16 @@ export default function QuickDonate() {
 
               <div>
                 <label className={style.label}>Mobile Number</label>
-                <input className={style.input} value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^\d]/g, ""))} placeholder="Phone Number" />
+                <input className={style.input} value={phone} onChange={(e) => {
+                  const cleaned = e.target.value.replace(/[^\d]/g, "");
+                  if (cleaned.length > 10) {
+                    setErrors((prev) => ({ ...prev, phone: "Please enter a valid 10-digit phone number" }));
+                  } else {
+                    setErrors((prev) => ({ ...prev, phone: "" }));
+                  }
+                  setPhone(cleaned);
+                }} placeholder="Phone Number" />
+                {errors.phone && <p className={style.errorLabel}>{errors.phone}</p>}
               </div>
 
               <div>

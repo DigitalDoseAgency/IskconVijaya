@@ -153,6 +153,12 @@
   cursor: not-allowed;
 }
 
+.errorLabel {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
 /* responsive */
 @media (max-width: 920px) {
   .grid {

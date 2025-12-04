@@ -18,7 +18,7 @@ const JoinFamily = () => {
     relation: "",
     gender: "",
     dob: "",
-    type: "Birthday",
+    ma: "",
     address: "",
     pin: "",
     phone: "",
@@ -66,16 +66,16 @@ const JoinFamily = () => {
         email: "",
         panNo: '',
         dob: newRelative.dob ? moment(newRelative.dob, "YYYY-MM-DD").format('DD-MM-YYYY') : '',
-        ma: '',
+        ma:newRelative.ma ? moment(newRelative.ma, "YYYY-MM-DD").format('DD-MM-YYYY') : '',
         address: newRelative.address,
         address2: '',
         address3: '',
         city: '',
         state: '',
         country: '',
-        pincode: '',
+        pincode: newRelative.pin,
         category: 'FAMILY',
-        type: newRelative.type,
+        type: "",
         strictdq: 'no',
       }
     });
@@ -101,7 +101,7 @@ const JoinFamily = () => {
       name: "",
       relation: "",
       dob: "",
-      type: "Birthday",
+      ma: "",
       address: "",
       pin: "",
       phone: "",
@@ -265,27 +265,24 @@ const JoinFamily = () => {
               value={newRelative.name}
               onChange={handleChange}
             />
-            <input
-              type="text"
-              name="relation"
-              placeholder="Relation"
-              value={newRelative.relation}
-              onChange={handleChange}
-            />
+            <select name="relation" className="relativeCard mb-3" value={newRelative.relation} onChange={handleChange} >
+            <option value="">Select Relation</option>
+            <option value="brother">Brother</option>
+            <option value="sister">Sister</option>
+            <option value="relative">Relative</option>
+            </select>
             <input
               type="date"
               name="dob"
               value={newRelative.dob}
               onChange={handleChange}
             />
-            <select
-              name="type"
-              value={newRelative.type}
+             <input
+              type="date"
+              name="ma"
+              value={newRelative.ma}
               onChange={handleChange}
-            >
-              <option value="Birthday">Birthday</option>
-              <option value="Anniversary">Anniversary</option>
-            </select>
+            />
           </div>
           <div className={style.relativeRow}>
             <input
@@ -296,7 +293,7 @@ const JoinFamily = () => {
               onChange={handleChange}
             />
             <input
-              type="text"
+              type="number"
               name="pin"
               placeholder="PIN"
               value={newRelative.pin}
@@ -307,7 +304,9 @@ const JoinFamily = () => {
               value={newRelative.gender}
               onChange={handleChange}
               placeholder="Gender of the relative"
-            >
+              className="relativeCard mb-3"
+            > 
+              <option value="">Select Gender</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
             </select>
