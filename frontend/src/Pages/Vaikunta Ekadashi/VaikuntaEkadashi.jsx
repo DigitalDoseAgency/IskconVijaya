@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from "react";
 import "./VaikuntaEkadashi.css";
-import banner from "./assets/banner.webp";
+
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import thirdbg from "./assets/bg3.webp";
-import barcode1 from "./assets/barcode1.webp";
-import barcode2 from "./assets/barcode2.webp";
-import SevasPage from "./fix";
-import { Helmet } from "react-helmet-async";
+import ImagesSlider from "./ImagesSlider/ImagesSlider";
 
+import { Helmet } from "react-helmet-async";
+import DonateViaUpi from "./DonateViaUpi/DonateViaUpi";
+import banner2 from "./assets/banner2.jpeg";
+import DonationForm from "./Form/DonationForm";
 const VaikuntaEkadashi = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -88,22 +89,21 @@ const VaikuntaEkadashi = () => {
       <Header />
       <div
         className="vaikunta-container bg-cover bg-center"
-        style={{ backgroundImage: `url(${thirdbg})` }}
+        // style={{ backgroundImage: `url(${thirdbg})` }}
       >
         {/* Header Section */}
         <header className="vaikunta-header relative w-full ">
           {/* Image container */}
-          <div className="w-full h-[70vh] sm:h-[45rem] md:h-[60rem] lg:h-[62rem] 2xl:h-[80rem] relative">
+          <div className="relative w-full">
             <img
-              loading="lazy"
-              src={banner}
+              src={banner2}
               alt="Vaikunta Ekadashi Banner"
-              className="w-full h-full object-cover object-top"
+              className="w-full h-auto object-cover lg:mt-10"
             />
           </div>
 
           {/* Text overlay - positioned absolutely over the image */}
-          <div className="absolute top-0 left-0 right-0 w-full pt-8 sm:pt-6 md:pt-20 bg-gradient-to-b from-black/30 to-transparent">
+          {/* <div className="absolute top-0 left-0 right-0 w-full pt-8 sm:pt-6 md:pt-20 bg-gradient-to-b from-black/30 to-transparent">
             <div className="max-w-4xl mx-auto text-center">
               <h1
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black 
@@ -119,13 +119,13 @@ const VaikuntaEkadashi = () => {
                 Experience the gateway to spiritual bliss
               </p>
             </div>
-          </div>
+          </div> */}
         </header>
 
         {/* Introduction Section */}
         <div
           className="vaikunta-intro bg-cover bg-center"
-          style={{ backgroundImage: `url(${thirdbg})` }}
+          // style={{ backgroundImage: `url(${thirdbg})` }}
         >
           <div className="VaikuntaEkadashi-section-heading">
             <h1 className="VaikuntaEkadashi-heading">
@@ -136,51 +136,36 @@ const VaikuntaEkadashi = () => {
             </h2>
           </div>
           <p>
-            Vaikunta Ekadashi is a divine opportunity to attain spiritual
-            elevation and experience the boundless grace of Lord Vishnu, the
-            preserver of the universe. Deeply rooted in Vedic tradition, this
-            sacred day is celebrated during the Shukla Paksha of the
-            Margashirsha month. The Padma Purana glorifies Vaikunta Ekadashi as
-            a day when the celestial gates of Vaikunta, Lord Vishnu’s eternal
-            abode, are opened for devotees, symbolizing the soul’s passage
-            toward liberation and eternal bliss.
+            It is said that Lord Krishna personally comes to the entrance of His
+            temple on the auspicious day of Vaikuntha Ekadashi. Anyone who
+            serves the Lord with even a little faith is guaranteed entry into
+            Vaikuntha, His eternal spiritual abode.
           </p>
           <p>
-            Observing Vaikunta Ekadashi through fasting, chanting, and
-            devotional service not only purifies the mind and soul but also
-            liberates one from the bondage of past karma. The Bhagavad Gita
-            (9.26) emphasizes the power of devotion, where Lord Krishna states:
-            "Patram pushpam phalam toyam yo me bhaktya prayacchati Tad aham
-            bhakty-upahritam asnamiprayatatmanah" ("If one offers Me with love
-            and devotion a leaf, a flower, fruit, or water, I will accept it.")
+            At ISKCON Vijayawada, Lord Krishna, the Supreme Personality of
+            Godhead, will receive an elaborate abhishekam in the morning,
+            followed by many other magnificent sevas throughout the day.
           </p>
           <p>
-            This verse highlights the importance of sincerity and devotion in
-            any offering, making acts of kindness such as Annadaan (food
-            donation) especially meritorious on Vaikunta Ekadashi. Passing
-            through the Vaikunta Dwaram on this day is symbolic of leaving
-            behind material attachments and advancing toward moksha, the
-            ultimate goal of human life.
-          </p>
-          <p>
-            ISKCON Vijayawada invites you to immerse yourself in this divine
-            celebration. Join us inperforming sevas, engaging in spiritual
-            discourses, and contributing to activities that uplift society.
-            Participate in the Annadaan Seva and other offerings to seek the
-            blessings of the Supreme Lord and to share the joy of Vaikunta
-            Ekadashi with countless souls.
+            Offer your seva and be blessed with the divine grace of Lord
+            Krishna. You will also receive prasadam from the temple at your
+            home.
           </p>
         </div>
 
+        <ImagesSlider />
+
         {/* Seva Section */}
-        <SevasPage />
+        {/* <SevasPage /> */}
+        <DonationForm />
         {/* Payment Section */}
+        <DonateViaUpi />
         <div
           className=" bg-cover bg-center"
-          style={{ backgroundImage: `url(${thirdbg})` }}
+          // style={{ backgroundImage: `url(${thirdbg})` }}
         >
           {/* donation Through Bank */}
-          <div className="mx-4 ">
+          {/* <div className="mx-4 ">
             <div className="md:mx-44 md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
               <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                 Donation Through Bank (NEFT/RTGS){" "}
@@ -249,10 +234,10 @@ const VaikuntaEkadashi = () => {
                 </li>
               </ul>
             </div>
-          </div>
+          </div> */}
 
           {/* UPI Payment */}
-          <div className="mx-4 ">
+          {/* <div className="mx-4 ">
             <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
               <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
                 Donate Through UPI
@@ -298,11 +283,11 @@ const VaikuntaEkadashi = () => {
                 exemption under Section 80G of the Income Tax Act.
               </p>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Experience section */}
-        <section className="w-[95%] mx-auto flex flex-col md:hidden py-4 px-2  rounded-lg mb-[5%] ">
+        {/* <section className="w-[95%] mx-auto flex flex-col md:hidden py-4 px-2  rounded-lg mb-[5%] ">
           <h3 className="text-white text-xs font-bold font-['Open Sans'] uppercase leading-normal">
             Experience the Celebrations at ISKCON Vijayawada
           </h3>
@@ -329,7 +314,7 @@ const VaikuntaEkadashi = () => {
               devotees and the needy
             </li>
           </ul>
-        </section>
+        </section> */}
       </div>
       <Footer />
     </>
