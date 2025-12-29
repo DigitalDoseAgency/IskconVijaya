@@ -20,6 +20,7 @@ import GitaJayanti02 from "../../../../Pages/Gita-Daan/assets/gitajayantihome2.j
 import janmashami from "../../../DasaraMahotsav2025/TextContent/assets/Dasara Mahotsav -Annadan Seva -Main Banner.jpg";
 import radhastami from "../../../Radhastami2025/Hero/assets/Sri Radhastami_Web_Banner.jpg";
 import radhastami2 from "../../../Pitru Paksha Seva 2025/Hero/assets/Sadhu_Bhojan_Seva.jpg";
+import Vaikunthbanner from "../../../Vaikunta Ekadashi/assets/banner2.jpeg";
 
 const ImageSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -35,7 +36,12 @@ const ImageSlider = () => {
       img: GitaJayanti02,
       link: "/gita-daan",
       alt: "Gita Jayanti Celebration"
-    },
+    },{
+      img: Vaikunthbanner,
+      link: "/VaikuntaEkadashi",
+      alt: "Vaikunta Ekadashi 2025"
+    }
+    
     // Uncomment other slides as needed
     // {
     //   img: CultureCamp,
