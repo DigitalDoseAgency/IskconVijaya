@@ -28,6 +28,11 @@ const ImageSlider = () => {
 
   const slides = [
     {
+      img: Vaikunthbanner,
+      link: "/VaikuntaEkadashi",
+      alt: "Vaikunta Ekadashi Celebration"
+    },
+    {
       img: GitaJayanti01,
       link: "/gita-daan",
       alt: "Gita Jayanti Celebration"
@@ -36,11 +41,7 @@ const ImageSlider = () => {
       img: GitaJayanti02,
       link: "/gita-daan",
       alt: "Gita Jayanti Celebration"
-    },{
-      img: Vaikunthbanner,
-      link: "/VaikuntaEkadashi",
-      alt: "Vaikunta Ekadashi 2025"
-    }
+    },
     
     // Uncomment other slides as needed
     // {
