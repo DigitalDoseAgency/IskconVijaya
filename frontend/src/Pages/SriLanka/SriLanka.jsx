@@ -53,7 +53,7 @@ const SriLanka = () => {
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
-          content="https://www.iskconvijayawada.org/srilanka-ramayana-yatra"
+          content="https://www.iskconvijayawada.org/yatra"
         />
         <meta
           property="og:image"
@@ -76,7 +76,7 @@ const SriLanka = () => {
         {/* Canonical URL */}
         <link
           rel="canonical"
-          href="https://www.iskconvijayawada.org/https://www.iskconvijayawada.org/srilanka-ramayana-yatra"
+          href="https://www.iskconvijayawada.org/https://www.iskconvijayawada.org/yatra"
         />
       </Helmet>
       <Header />

@@ -6,7 +6,6 @@ import { AuthProvider } from "./context/AuthContext";
 import { DonationProvider } from "./context/DonationContext";
 import "./index.css";
 
-
 import Home from "./Pages/Home/Home";
 import About from "./Pages/About/About";
 import Founder from "./Pages/Founder/Founder";
@@ -23,7 +22,6 @@ import GauSeva from "./Pages/GauSeva/GauSeva";
 import DiwaliDonation from "./Pages/DiwaliDonation/DiwaliDonation.jsx";
 
 import GitaDaan from "./Pages/Gita-Daan/GitaDaan.jsx";
-
 
 import FoodForLife from "./Pages/FoodForLife/FoodForLife";
 import BhaktiVriksha from "./Pages/OurProgram/BhaktiVriskha/BhaktiVriksha";
@@ -73,7 +71,7 @@ import SignificanceOfNarasimha from "./Pages/Blogs/SignificanceOfNarasimha/Signi
 import NityaSevaBlog from "./Pages/Blogs/NityaSevaBlog/NityaSevaBlog.jsx";
 import EkadashiImportance from "./Pages/Blogs/EkadashiImportance/EkadashiImportance.jsx";
 import Blogs from "./Pages/Blogs/Blogs.jsx";
-import AdminLogin from "./Pages/AdminLogin.jsx"
+import AdminLogin from "./Pages/AdminLogin.jsx";
 import RathYatra from "./Pages/Rath Yatra/RathYatra.jsx";
 import SriKrishnaJanmashtami from "./Pages/Blogs/Janmashtami/Janmashtami.jsx";
 import SriJagannathRathYatra from "./Pages/Blogs/SriJagannathRathYatra/SriJagannathRathYatra.jsx";
@@ -102,7 +100,6 @@ root.render(
     <DonationProvider>
       <AuthProvider>
         <DashboardProvider>
-
           <HelmetProvider>
             <Router>
               <div>
@@ -117,34 +114,38 @@ root.render(
                   <Route path="/more-about-iskcon" element={<MoreAbout />} />
                   <Route path="/nitya-seva" element={<NityaSeva />} />
                   <Route path="/GauSeva" element={<GauSeva />} />
-                  
+
                   <Route path="/DiwaliDonation" element={<DiwaliDonation />} />
 
                   <Route path="/gita-daan" element={<GitaDaan />} />
 
                   <Route path="/MahaKumbhMela" element={<MahaKumbhMela />} />
                   <Route path="/Arti" element={<Arti />} />
-                  <Route path="/SaturdaySatsang" element={<SaturdaySatsang />} />
+                  <Route
+                    path="/SaturdaySatsang"
+                    element={<SaturdaySatsang />}
+                  />
                   <Route path="/SundayFeast" element={<SundayFeast />} />
-                  <Route path="/srilanka-ramayana-yatra" element={<SriLanka />} />
+                  <Route path="/yatra" element={<SriLanka />} />
                   <Route path="/LifeMembership" element={<LifeMembership />} />
                   <Route path="/food-for-life" element={<FoodForLife />} />
                   <Route path="/BhaktiSastri" element={<BhaktiShashtri />} />
                   <Route path="/BhaktiVriksha" element={<BhaktiVriksha />} />
                   <Route path="/YouthSeminar" element={<YouthSeminar />} />
                   <Route path="/GitaForYou" element={<GitaForYou />} />
-                  <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />
+                  <Route
+                    path="/GopalaFunSchool"
+                    element={<GopalaFunSchool />}
+                  />
                   <Route path="/Counselling" element={<Counselling />} />
                   <Route path="/SocialWork" element={<SocialWork />} />
                   <Route path="/thank-you" element={<ThankYou />} />
                   <Route path="/admin-login" element={<AdminLogin />} />
                   <Route element={<ProtectedRoutes />}>
-                  <Route path="/iskconCMS" element={<EventsCMS />} />
-                  <Route path="/create-admin" element={<CreateAdmin />} />
+                    <Route path="/iskconCMS" element={<EventsCMS />} />
+                    <Route path="/create-admin" element={<CreateAdmin />} />
                   </Route>
                   <Route path="/event/:id" element={<EventDetails />} />
-
-
 
                   {/* Old corporate Porgram Route */}
 
@@ -158,7 +159,10 @@ root.render(
                     element={<CorporateProgram2 />}
                   />
                   <Route path="/policies-usage" element={<PoliciesUsage />} />
-                  <Route path="/policies-usage/:slug" element={<PolicyDetail />} />
+                  <Route
+                    path="/policies-usage/:slug"
+                    element={<PolicyDetail />}
+                  />
 
                   <Route path="/blogs" element={<Blogs />} />
                   <Route
@@ -179,7 +183,10 @@ root.render(
                     element={<SriKrishnaJanmashtami />}
                   />
 
-                  <Route path="/kirtan-booking" element={<KirtanBookingPage />} />
+                  <Route
+                    path="/kirtan-booking"
+                    element={<KirtanBookingPage />}
+                  />
                   <Route path="/yagna-booking" element={<BookYagna />} />
                   <Route path="/festival" element={<Fastival />} />
                   <Route path="/donation-form/:slug" element={<FormPage />} />
@@ -194,21 +201,42 @@ root.render(
                   <Route path="/anniversary" element={<AnvIskcon />} />
                   <Route path="/GauraPurnima" element={<GauraPurnima />} />
 
-                  <Route path="/VaikuntaEkadashi" element={<VaikuntaEkadashi />} />
+                  <Route
+                    path="/VaikuntaEkadashi"
+                    element={<VaikuntaEkadashi />}
+                  />
                   <Route path="/JointheFamily" element={<JointheFamily />} />
                   <Route path="/RamNavami" element={<RamNavami />} />
                   <Route path="/ChandanYatra" element={<ChandanYatra />} />
                   <Route path="/NarasimhaChaturdashi" element={<Narasimha />} />
                   <Route path="/rathyatra" element={<RathYatra />} />
-                  <Route path="/rathyatraDonationPage" element={<RathYatraPage />} />
-                  <Route path="/Walkathon2025" element={<RathYatraWalkathon />} />
-                  <Route path="/janmashtami2025" element={<Janmashtami2025 />} />
+                  <Route
+                    path="/rathyatraDonationPage"
+                    element={<RathYatraPage />}
+                  />
+                  <Route
+                    path="/Walkathon2025"
+                    element={<RathYatraWalkathon />}
+                  />
+                  <Route
+                    path="/janmashtami2025"
+                    element={<Janmashtami2025 />}
+                  />
                   <Route path="/Kartik" element={<Kartik2025 />} />
                   <Route path="/radhastami2025" element={<Radhastami2025 />} />
-                  <Route path="/pitruPakshaSeva2025" element={<PitruPakshaSeva2025 />} />
-                  <Route path="/dasaraAnnadan" element={<DasaraMahotsav2025 />} />
+                  <Route
+                    path="/pitruPakshaSeva2025"
+                    element={<PitruPakshaSeva2025 />}
+                  />
+                  <Route
+                    path="/dasaraAnnadan"
+                    element={<DasaraMahotsav2025 />}
+                  />
                   <Route path="/contactUs" element={<ContactUs />} />
-                  <Route path="/supportIskconVijayawada" element={<SUPPORTUs />} />
+                  <Route
+                    path="/supportIskconVijayawada"
+                    element={<SUPPORTUs />}
+                  />
                   <Route path="/dashboard" element={<Dashboard />} />
                   <Route path="/UserProfile" element={<UserProfile />} />
 
@@ -222,10 +250,8 @@ root.render(
               </div>
             </Router>
           </HelmetProvider>
-
         </DashboardProvider>
       </AuthProvider>
     </DonationProvider>
-
   </React.StrictMode>
 );

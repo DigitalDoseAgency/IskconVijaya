@@ -45,7 +45,7 @@ import AnvIskcon from "./Pages/23ANV/ANVIscon";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
 import GauraPurnima from "./Pages/GuruPurnima/GauraPurnima";
-import JointheFamily from "./Pages/JoinTheFamily/JointheFamily"
+import JointheFamily from "./Pages/JoinTheFamily/JointheFamily";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -65,7 +65,7 @@ root.render(
           <Route path="/Arti" element={<Arti />} />
           <Route path="/SaturdaySatsang" element={<SaturdaySatsang />} />
           <Route path="/SundayFeast" element={<SundayFeast />} />
-          <Route path="/srilanka-ramayana-yatra" element={<SriLanka />} />
+          <Route path="/yatra" element={<SriLanka />} />
           <Route path="/LifeMembership" element={<LifeMembership />} />
           <Route path="/food-for-life" element={<FoodForLife />} />
           <Route path="/BhaktiSastri" element={<BhaktiShashtri />} />
@@ -75,7 +75,7 @@ root.render(
           <Route path="/GopalaFunSchool" element={<GopalaFunSchool />} />
           <Route path="/Counselling" element={<Counselling />} />
           <Route path="/SocialWork" element={<SocialWork />} />
-          
+
           <Route
             path="/CorporateProgrammes"
             element={<CorporateProgrammes />}

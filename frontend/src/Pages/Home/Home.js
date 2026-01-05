@@ -15,7 +15,7 @@ import CircleImage from "./assets/images/Vector.webp";
 import ImageSlider from "./Components/ImageSlider/ImageSlider";
 
 import { Link, NavLink } from "react-router-dom";
-import courseimg from "./assets/coures.webp"
+import courseimg from "./assets/coures.webp";
 import festivalimg from "./assets/festival.webp";
 import yatraimg from "./assets/images/yatra.jpg";
 import lord from "./assets/lord.webp";
@@ -276,6 +276,7 @@ function Home() {
             />
             <div className="w-full  absolute top-[40%] bg-[#b11a1fc3] py-4 flex items-center justify-center">
               <Link
+                to="/yatra"
                 onClick={() => window.scrollTo(0, 0)}
                 className=" text-center text-white text-4xl font-semibold font-['Inter'] no-underline hover:underline "
               >
@@ -389,12 +390,32 @@ function Home() {
                 src: DailyDarshan,
                 title: "Daily Darshan",
                 link: "https://chat.whatsapp.com/LLGNidlvgoCBc0jeiwFvQ5",
-                alt: "Sri Radha Shyamsundar"
+                alt: "Sri Radha Shyamsundar",
               },
-              { src: Life, title: "Life Membership", link: "/LifeMembership", alt: "Life membership scheme" },
-              { src: Youth, title: "Youth Programs", link: "/YouthSeminar", alt: "Youth forum activites" },
-              { src: Programs, title: "Our Programs", link: "/RamNavami", alt: "temple programs overview" },
-              { src: Sevak, title: "Become Nitya Sevak", link: "/nitya-seva", alt: "Nityaseva scheme" },
+              {
+                src: Life,
+                title: "Life Membership",
+                link: "/LifeMembership",
+                alt: "Life membership scheme",
+              },
+              {
+                src: Youth,
+                title: "Youth Programs",
+                link: "/YouthSeminar",
+                alt: "Youth forum activites",
+              },
+              {
+                src: Programs,
+                title: "Our Programs",
+                link: "/RamNavami",
+                alt: "temple programs overview",
+              },
+              {
+                src: Sevak,
+                title: "Become Nitya Sevak",
+                link: "/nitya-seva",
+                alt: "Nityaseva scheme",
+              },
             ].map((item, index) => (
               <div className="item" key={index}>
                 <div className="d-flex justify-content-center">
@@ -411,8 +432,9 @@ function Home() {
                         src={CircleImage}
                         decoding="async"
                         alt="Circle Border"
-                        className={`circle ${rotatedIndex === index ? "rotate" : ""
-                          }`}
+                        className={`circle ${
+                          rotatedIndex === index ? "rotate" : ""
+                        }`}
                       />
                       <img
                         loading="lazy"
