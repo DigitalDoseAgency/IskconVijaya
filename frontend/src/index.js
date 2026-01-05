@@ -16,7 +16,7 @@ import NityaSeva from "./Pages/NityaSeva/NityaSeva";
 import Arti from "./Pages/Temple/Arti/Arti";
 import SaturdaySatsang from "./Pages/Temple/SaturdaySatsang/SaturdaySatsang";
 import SundayFeast from "./Pages/Temple/SundayFeast/SundayFeast";
-import SriLanka from "./Pages/SriLanka/SriLanka";
+import MathuraVrindavan from "./Pages/MathuraVrindavan/MathuraVrindavan";
 import LifeMembership from "./Pages/LifeTimeMembership/lifeMembershipPage";
 import GauSeva from "./Pages/GauSeva/GauSeva";
 import DiwaliDonation from "./Pages/DiwaliDonation/DiwaliDonation.jsx";
@@ -126,7 +126,7 @@ root.render(
                     element={<SaturdaySatsang />}
                   />
                   <Route path="/SundayFeast" element={<SundayFeast />} />
-                  <Route path="/yatra" element={<SriLanka />} />
+                  <Route path="/yatra" element={<MathuraVrindavan />} />
                   <Route path="/LifeMembership" element={<LifeMembership />} />
                   <Route path="/food-for-life" element={<FoodForLife />} />
                   <Route path="/BhaktiSastri" element={<BhaktiShashtri />} />
