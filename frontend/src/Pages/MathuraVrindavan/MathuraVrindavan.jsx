@@ -3,11 +3,6 @@ import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 
-import explore2 from "./assets/image/forest.webp";
-import explore3 from "./assets/image/LadaliMandir.webp";
-import explore4 from "./assets/image/Temple.webp";
-import explore5 from "./assets/image/Temple2.webp";
-import explore6 from "./assets/image/pool.webp";
 // import explore7 from "./assets/image/explore7.webp";
 // import explore8 from "./assets/image/explore8.webp";
 // import explore9 from "./assets/image/explore9.webp";
@@ -21,7 +16,8 @@ import styles from "./MathuraVrindavan.module.css";
 
 import { Helmet } from "react-helmet-async";
 import banner from "./assets/image/Banner.jpg";
-import explore1 from "./assets/image/Boat.webp";
+
+import ImagesSlider from "./ImagesSlider/ImagesSlider";
 
 const MathuraVrindavan = () => {
   const [showModal, setShowModal] = useState(false);
@@ -217,13 +213,13 @@ const MathuraVrindavan = () => {
             <h1 className={styles.borderedText}>
               ISKCON Vijayawada’s Mathura-Vrindavan Yatra
             </h1>
-            <h4 className={styles.sectionDesc} style={{ margin: "30px 0" }}>
+            <h4 className={styles.sectionDesc}>
               <strong>Hare Krishna!</strong>
             </h4>
-            <h4 className={styles.sectionDesc}>
-              Experience the{" "}
-              <strong>land of Sri Krishna's divine pastimes</strong> through a
-              spiritually immersive <strong>Mathura-Vrindavan Yatra,</strong>
+            <h4>
+              Experience the
+              <strong> land of Sri Krishna's divine pastimes</strong> through a
+              spiritually immersive <strong>Mathura-VrindavanYatra,</strong>
               carefully organized by ISKCON. This yatra is not just a pilgrimage
               - it is a journey of devotion, learning, and inner transformation,
               guided by experienced devotees and spiritual mentors.
@@ -252,66 +248,7 @@ const MathuraVrindavan = () => {
         </div> */}
         <div className={styles.exploreLocationSection}>
           <h1 className={styles.exploreHeading}>Explore amazing locations</h1>
-          <div className={styles.exploreImagesRow}>
-            <div className={styles.exploreImageItem}>
-              <img
-                loading="lazy"
-                src={explore1}
-                alt=""
-                className="h-[300px] max-sm:h-[200px] w-[350px] md:mb-6 rounded"
-              />
-              {/* <h3 className={styles.exploreItemText}>Chilav</h3> */}
-            </div>
-            <div className={styles.exploreImageItem}>
-              <img
-                loading="lazy"
-                src={explore2}
-                alt=""
-                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
-              />
-              {/* <h3 className={styles.exploreItemText}>Anuradhapura</h3> */}
-            </div>
-            <div className={styles.exploreImageItem}>
-              <img
-                loading="lazy"
-                src={explore3}
-                alt=""
-                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
-              />
-              {/* <h3 className={styles.exploreItemText}>Trincomalee</h3> */}
-            </div>
-          </div>
-          <div className={styles.exploreImagesRow}>
-            <div className={styles.exploreImageItem}>
-              <img
-                loading="lazy"
-                src={explore4}
-                alt=""
-                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
-              />
-              {/* <h3 className={styles.exploreItemText}>Kandy</h3> */}
-            </div>
-            <div className={styles.exploreImageItem}>
-              <img
-                loading="lazy"
-                src={explore5}
-                alt=""
-                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
-              />
-              {/* <h3 className={styles.exploreItemText}>Dambulla Cave Temple</h3> */}
-            </div>
-            <div className={styles.exploreImageItem}>
-              <img
-                loading="lazy"
-                src={explore6}
-                alt=""
-                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
-              />
-              {/* <h3 className={styles.exploreItemText}>
-                Nagadweep Shakti Peetham
-              </h3> */}
-            </div>
-          </div>
+          <ImagesSlider />
           {/*   <div className={styles.exploreImagesRow}>
             <div className={styles.exploreImageItem}>
               <img
@@ -420,7 +357,7 @@ const MathuraVrindavan = () => {
           </div>
           */}
         {/* Registration form */}
-        <div className=" justify-center items-center mt-8">
+        <div className=" justify-center items-center ">
           <h1 className="text-red text-center">REGISTRATION FORM </h1>
           <form
             className="w-full max-w-lg mx-auto p-6 rounded-lg"
