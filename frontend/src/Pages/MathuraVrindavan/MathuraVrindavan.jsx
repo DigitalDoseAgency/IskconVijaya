@@ -480,7 +480,7 @@ const MathuraVrindavan = () => {
           <div className="bg-white rounded-lg p-6 max-w-4xl max-h-[80vh] overflow-y-auto m-4">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-bold text-red-600">
-                Rules and Regulations
+                యాత్ర నియమావళి: యాత్ర నియమావళి
               </h2>
               <button
                 onClick={() => setShowModal(false)}
@@ -492,58 +492,64 @@ const MathuraVrindavan = () => {
             <div className="space-y-4 text-sm text-gray-700">
               <div>
                 <p className=" text-red">
-                  We kindly request you to read the regulations carefully and
-                  mark <strong>“Agree”</strong> to proceed with the payment This
-                  is a pilgrimage not an excursion so be prepared to do some
-                  austerity
+                  దయచేసి నియమాలను జాగ్రత్తగా చదివి మరియు <strong>Agree</strong>{" "}
+                  మీద టిక్ చేసి తర్వత చెల్లింపులు చేయవలెను
                 </p>
                 <ul className="list-disc">
                   <li>
-                    Devotees are expected to follow all the regulative
-                    principles i.e. No meat eating, no intoxication, no smoking
-                    etc.
+                    ఈ యాత్ర ఇస్కాన్ వారు ధర్మ ప్రచార నిమిత్తం చేస్తున్న
+                    ఆధ్యాత్మిక యాత్ర. కావున యాత్రికులందరూ యాత్ర యాజమాన్యం ఇచ్చిన
+                    నియమాలను మరియు ఆదేశాలను తప్పక పాటించాలి.
                   </li>
                   <li>
-                    Every new comer is expected to chant at least 8 rounds of
-                    Japa
+                    8,000/- ప్యాకేజీ లో రూముకు ముగ్గురు చొప్పున కేటాయించడం
+                    జరుగుతుంది.
                   </li>
                   <li>
-                    Devotees should pay attention on the instructions of the
-                    organizers and follow
+                    యాత్రకు మీరు ఇద్దరే వస్తునట్లయితే, మూడవ వ్యక్తితో మీరు
+                    రూమును షేర్ చేసుకోవాల్సి ఉంటుంది, ఆ సర్దుబాటు సమయంలో కలిగే
+                    ఏవైనా ఇబ్బందులకు యాత్ర యాజమాన్యం బాధ్యత వహించదు
                   </li>
                   <li>
-                    Devotees should follow the punctuality. Do not let everyone
-                    wait due to one person’s delay
+                    ఒకవేళ మీరు ఇద్దరే వస్తునట్టలైతే డబుల్ షేరింగ్ రూమ్ తీసుకోవడం
+                    ఉత్తమం.
+                  </li>
+                  <li>ప్రతీ ప్యాకేజీ పై 5%GST వర్తిస్తుంది.</li>
+                  <li>
+                    యాత్ర లో జరిగే ఆధ్యాత్మిక కార్యక్రమాలకు అందరూ తప్పక హాజరు
+                    కావలెను.
                   </li>
                   <li>
-                    If we are punctual, we can visit many places otherwise, we
-                    need to cut them down according to the available time
+                    యాత్రికులు ప్రతీ రోజూ విధిగా 8 మాలల హరేకృష్ణ మహామంత్రంను
+                    జపించవలెను
                   </li>
                   <li>
-                    Before going to any place other than the tour sites, please
-                    inform the organizers
+                    ⁠సమయ పాలన చేయడం వలన మనం మరిన్ని ప్రదేశాలను సందర్శించ
+                    వచ్చును, లేని యెడల ముఖ్యమైన ప్రదేశాలు మాత్రమే
+                    సందర్శించగల్గుతాము
                   </li>
-                  <li>Make serving other devotees as the prime duty</li>
+                  <li>⁠లోకల్ ఆటోల చార్జీల బాద్యత యాత్రికులదే.</li>
                   <li>
-                    We came here to get the mercy of the Lord. So, control not
-                    to fight for small things. Avoid un-necessary talks
-                  </li>
-                  <li>
-                    During Darshan and whenever is required please follow queue
-                  </li>
-                  <li>Give priority to senior devotees and ladies</li>
-                  <li>
-                    Parents are requested to pay attention on their children
-                    during trip and lecture
-                  </li>
-                  <li>Do not invite unknown (local) guests to join yatra</li>
-                  <li>
-                    Yatra is possible because of the presence of every devotee
-                    so be with grateful heart
+                    యాత్ర మొత్తంలో ధూమపానం, మద్యపానం, మాంసాహార ఆహారం నిషిద్ధం,
+                    వాటిని స్వీకరించరాదు
                   </li>
                   <li>
-                    Organizers are expecting your full co-operation to run the
-                    yatra smoothly
+                    యాత్ర యాజమాన్యం ద్వారా అందించబడు వసతులు, రూములు, మూడుపూటలా
+                    ఆహారం, లోకల్ బస్ ప్రయాణాలు.
+                  </li>
+                  <li>⁠రైలు టికెట్ల బాధ్యత యాత్రికులదే</li>
+                  <li>
+                    ఏదైనా కారణం చేత మీరు యాత్రకి రావడం రద్దు చేయాలి అంటే 4,000/-
+                    రద్దు ఛార్జీలు వర్తిస్తాయి.
+                  </li>
+                  <li>
+                    ⁠65 సంవత్సరాల వయసు పైబడిన వారు తప్పనిసరిగా తమతో సహాయకులను
+                    తీసుకురావలెను.
+                  </li>
+                  <li>
+                    నియమాలను పాటించని వారిని బ్లాక్ లిస్ట్ లో పెట్టడం జరుగుతుంది
+                    తద్వారా మేము నిర్వహించే తదుపరి యాత్రలలో పాల్గొనే అవకాశం
+                    కోల్పోతారు.
                   </li>
                 </ul>
               </div>
@@ -562,14 +568,17 @@ const MathuraVrindavan = () => {
                 </label>
               </div>
 
-              <div className="flex gap-4 justify-center items-center">
+              <div className="flex flex-col gap-1 justify-center items-center">
                 {agreeRules && (
-                  <button
-                    onClick={() => handlePaymethod()}
-                    className="bg-red text-white px-6 py-2 rounded hover:p-8 no-underline"
-                  >
-                    Pay ₹ {getTotalAmount()}
-                  </button>
+                  <>
+                    <button
+                      onClick={() => handlePaymethod()}
+                      className="bg-red text-white px-6 py-2 rounded hover:p-8 no-underline"
+                    >
+                      Pay ₹ {getTotalAmount()}
+                    </button>{" "}
+                    <p className="text-sm">5% GST Included </p>{" "}
+                  </>
                 )}
               </div>
             </div>{" "}
