@@ -1,12 +1,12 @@
 .ramayanPage {
-  background-image: url("./assets/image/bg.webp");
+  /* background-image: url("./assets/image/bg.webp"); */
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 .ramayanDiv {
-  padding: 60px 50px;
+  padding: 50px 50px;
 }
 
 .ramayanSection {
@@ -62,7 +62,7 @@
 }
 
 .whyJoinSection {
-  background-image: url("./assets/image/sectionBg.webp");
+  /* background-image: url("./assets/image/sectionBg.webp"); */
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -104,11 +104,11 @@
 }
 
 .exploreLocationSection {
-  background-image: url("./assets/image/exploreBg.webp");
+  /* background-image: url("./assets/image/exploreBg.webp"); */
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  padding: 50px 0;
+  padding: 0px 0;
 }
 
 .exploreHeading {
@@ -147,7 +147,7 @@
 }
 
 .comfortCareSection {
-  background-image: url("./assets/image/comfort_care_bg.webp");
+  /* background-image: url("./assets/image/comfort_care_bg.webp"); */
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -300,7 +300,7 @@
   }
 
   .whyJoinSection {
-    background-image: url("./assets/image/sectionBg.webp");
+    /* background-image: url("./assets/image/sectionBg.webp"); */
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;

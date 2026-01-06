@@ -20,7 +20,7 @@ import comfort4 from "./assets/image/comfor_care_4.webp";
 import styles from "./MathuraVrindavan.module.css";
 
 import { Helmet } from "react-helmet-async";
-import banner from "./assets/image/Banner.webp";
+import banner from "./assets/image/Banner.jpg";
 import explore1 from "./assets/image/Boat.webp";
 
 const MathuraVrindavan = () => {
@@ -46,7 +46,6 @@ const MathuraVrindavan = () => {
     };
     setFormData(data);
     setShowModal(true);
-    alert("Registration Successful!");
   };
 
   const handlePaymethod = async () => {
@@ -86,6 +85,7 @@ const MathuraVrindavan = () => {
             if (response.status < 400) {
               alert("Registration Successfully");
               setShowModal(false);
+              window.location.reload();
             } else {
               alert("something wrong");
             }
@@ -202,7 +202,7 @@ const MathuraVrindavan = () => {
         />
       </Helmet>
       <Header />
-      <img loading="lazy" src={banner} alt="" className="w-full mt-5" />
+      <img loading="lazy" src={banner} alt="" className="w-full md:mt-10" />
       <div className={styles.ramayanPage}>
         <div className={styles.ramayanDiv}>
           <div className={styles.MathuraVrindavanSectionHeading}>
@@ -258,7 +258,7 @@ const MathuraVrindavan = () => {
                 loading="lazy"
                 src={explore1}
                 alt=""
-                className="h-[300px] w-[350px] mb-1 rounded"
+                className="h-[300px] max-sm:h-[200px] w-[350px] md:mb-6 rounded"
               />
               {/* <h3 className={styles.exploreItemText}>Chilav</h3> */}
             </div>
@@ -267,7 +267,7 @@ const MathuraVrindavan = () => {
                 loading="lazy"
                 src={explore2}
                 alt=""
-                className="h-[300px] w-[350px] rounded"
+                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
               />
               {/* <h3 className={styles.exploreItemText}>Anuradhapura</h3> */}
             </div>
@@ -276,7 +276,7 @@ const MathuraVrindavan = () => {
                 loading="lazy"
                 src={explore3}
                 alt=""
-                className="h-[300px] w-[350px] rounded"
+                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
               />
               {/* <h3 className={styles.exploreItemText}>Trincomalee</h3> */}
             </div>
@@ -287,7 +287,7 @@ const MathuraVrindavan = () => {
                 loading="lazy"
                 src={explore4}
                 alt=""
-                className="h-[300px] w-[350px] rounded"
+                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
               />
               {/* <h3 className={styles.exploreItemText}>Kandy</h3> */}
             </div>
@@ -296,7 +296,7 @@ const MathuraVrindavan = () => {
                 loading="lazy"
                 src={explore5}
                 alt=""
-                className="h-[300px] w-[350px] rounded"
+                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
               />
               {/* <h3 className={styles.exploreItemText}>Dambulla Cave Temple</h3> */}
             </div>
@@ -305,7 +305,7 @@ const MathuraVrindavan = () => {
                 loading="lazy"
                 src={explore6}
                 alt=""
-                className="h-[300px] w-[350px] rounded"
+                className="h-[300px] max-sm:h-[200px] w-[350px] rounded"
               />
               {/* <h3 className={styles.exploreItemText}>
                 Nagadweep Shakti Peetham
@@ -362,8 +362,8 @@ const MathuraVrindavan = () => {
             </div>  
           </div> */}
         </div>
-        <div className={styles.comfortCareSection}>
-          <h1 className={styles.comfortCareHeading}>Enjoy Comfort and Care</h1>
+        {/* <div className={styles.comfortCareSection}> */}
+        {/* <h1 className={styles.comfortCareHeading}>Enjoy Comfort and Care</h1>
           <div className={styles.comfortCareImages}>
             <div className={styles.comfortCareItem}>
               <img loading="lazy" src={comfort1} alt="" />
@@ -381,8 +381,8 @@ const MathuraVrindavan = () => {
               <img loading="lazy" src={comfort4} alt="" />
               <h4 className={styles.comfortCareText}>Experienced Guides</h4>
             </div>
-          </div>
-          {/* <div className="d-flex justify-content-center">
+          </div> */}
+        {/* <div className="d-flex justify-content-center">
             <div className={styles.comfortCareCard}>
               <div className={styles.comfortCardHead}>
                 <h1 className={styles.cardHeading}>Limited Spots</h1>
@@ -419,122 +419,122 @@ const MathuraVrindavan = () => {
             </NavLink> 
           </div>
           */}
-          {/* Registration form */}
-          <div className=" justify-center items-center  pt-10">
-            <h1 className="text-red text-center">REGISTRATION FORM </h1>
-            <form
-              className="w-full max-w-lg mx-auto p-6 rounded-lg"
-              onSubmit={handleSubmit}
-            >
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-gray-700 text-sm font-bold mb-2"
-                >
-                  Name
-                </label>
-                <input
-                  className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                  id="name"
-                  name="name"
-                  type="text"
-                  placeholder="Name"
-                  autoComplete="off"
-                  required
-                />
-              </div>
+        {/* Registration form */}
+        <div className=" justify-center items-center mt-8">
+          <h1 className="text-red text-center">REGISTRATION FORM </h1>
+          <form
+            className="w-full max-w-lg mx-auto p-6 rounded-lg"
+            onSubmit={handleSubmit}
+          >
+            <div>
+              <label
+                htmlFor="name"
+                className="block text-gray-700 text-sm font-bold mb-2"
+              >
+                Name
+              </label>
+              <input
+                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Name"
+                autoComplete="off"
+                required
+              />
+            </div>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-gray-700 text-sm font-bold mb-2"
-                >
-                  Email
-                </label>
-                <input
-                  className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="Email"
-                  autoComplete="off"
-                  required
-                />
-              </div>
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-gray-700 text-sm font-bold mb-2"
+              >
+                Email
+              </label>
+              <input
+                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Email"
+                autoComplete="off"
+                required
+              />
+            </div>
 
-              <div>
-                <label
-                  htmlFor="phone"
-                  className="block text-gray-700 text-sm font-bold mb-2"
-                >
-                  Phone Number
-                </label>
-                <input
-                  className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                  id="phone"
-                  autoComplete="off"
-                  name="phone"
-                  type="tel"
-                  placeholder="Phone Number"
-                  pattern="[0-9]{10}"
-                  maxLength="10"
-                  onInput={(e) =>
-                    (e.target.value = e.target.value.replace(/[^0-9]/g, ""))
-                  }
-                  required
-                />
-              </div>
+            <div>
+              <label
+                htmlFor="phone"
+                className="block text-gray-700 text-sm font-bold mb-2"
+              >
+                Phone Number
+              </label>
+              <input
+                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                id="phone"
+                autoComplete="off"
+                name="phone"
+                type="tel"
+                placeholder="Phone Number"
+                pattern="[0-9]{10}"
+                maxLength="10"
+                onInput={(e) =>
+                  (e.target.value = e.target.value.replace(/[^0-9]/g, ""))
+                }
+                required
+              />
+            </div>
 
-              <div className="my-6 flex items-center">
-                <label
-                  htmlFor="travelers"
-                  className="block text-gray-700 text-sm font-bold mb-2 mr-2"
-                >
-                  Number of Travelers
-                </label>
-                <button
-                  type="button"
-                  className="bg-gray-200 px-3 py-1 rounded-l"
-                  onClick={() => {
-                    const input = document.getElementById("travelers");
-                    if (input.value > 1) input.value = Number(input.value) - 1;
-                  }}
-                >
-                  -
-                </button>
-                <input
-                  className="shadow appearance-none border w-20 py-2 px-3 text-red-500 text-center leading-tight focus:outline-none focus:shadow-outline"
-                  id="travelers"
-                  name="travelers"
-                  type="number"
-                  min="1"
-                  defaultValue="1"
-                  placeholder="Travelers"
-                  required
-                />
-                <button
-                  type="button"
-                  className="bg-gray-200 px-3 py-1 rounded-r"
-                  onClick={() => {
-                    const input = document.getElementById("travelers");
-                    input.value = Number(input.value) + 1;
-                  }}
-                >
-                  +
-                </button>
-              </div>
+            <div className="my-6 flex items-center">
+              <label
+                htmlFor="travelers"
+                className="block text-gray-700 text-sm font-bold mb-2 mr-2"
+              >
+                Number of Travelers
+              </label>
+              <button
+                type="button"
+                className="bg-gray-200 px-3 py-1 rounded-l"
+                onClick={() => {
+                  const input = document.getElementById("travelers");
+                  if (input.value > 1) input.value = Number(input.value) - 1;
+                }}
+              >
+                -
+              </button>
+              <input
+                className="shadow appearance-none border w-20 py-2 px-3 text-red-500 text-center leading-tight focus:outline-none focus:shadow-outline"
+                id="travelers"
+                name="travelers"
+                type="number"
+                min="1"
+                defaultValue="1"
+                placeholder="Travelers"
+                required
+              />
+              <button
+                type="button"
+                className="bg-gray-200 px-3 py-1 rounded-r"
+                onClick={() => {
+                  const input = document.getElementById("travelers");
+                  input.value = Number(input.value) + 1;
+                }}
+              >
+                +
+              </button>
+            </div>
 
-              <div className="flex items-center justify-center">
-                <button
-                  className="bg-red  text-white w-full font-bold py-2 px-4 rounded  hover:border hover:border-black"
-                  type="submit"
-                >
-                  Submit
-                </button>
-              </div>
-            </form>{" "}
-          </div>
+            <div className="flex items-center justify-center">
+              <button
+                className="bg-red  text-white w-full font-bold py-2 px-4 rounded  hover:border hover:border-black"
+                type="submit"
+              >
+                Submit
+              </button>
+            </div>
+          </form>{" "}
         </div>
+        {/* </div> */}
       </div>
 
       {/* Rules and Regulations Modal */}
