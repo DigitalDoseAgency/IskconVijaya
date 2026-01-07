@@ -479,9 +479,10 @@ const MathuraVrindavan = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 max-w-4xl max-h-[80vh] overflow-y-auto m-4">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-2xl font-bold text-red-600">
-                యాత్ర నియమావళి: యాత్ర నియమావళి
-              </h2>
+              <p className="font-bold text-red">
+                దయచేసి నియమాలను జాగ్రత్తగా చదివి మరియు <strong>Agree</strong>{" "}
+                  మీద టిక్ చేసి తర్వత చెల్లింపులు చేయవలెన
+              </p>
               <button
                 onClick={() => setShowModal(false)}
                 className="text-gray-500 hover:text-gray-700 text-2xl"
@@ -490,11 +491,8 @@ const MathuraVrindavan = () => {
               </button>
             </div>
             <div className="space-y-4 text-sm text-gray-700">
-              <div>
-                <p className=" text-red">
-                  దయచేసి నియమాలను జాగ్రత్తగా చదివి మరియు <strong>Agree</strong>{" "}
-                  మీద టిక్ చేసి తర్వత చెల్లింపులు చేయవలెను
-                </p>
+              
+               
                 <ul className="list-disc">
                   <li>
                     ఈ యాత్ర ఇస్కాన్ వారు ధర్మ ప్రచార నిమిత్తం చేస్తున్న
@@ -559,7 +557,7 @@ const MathuraVrindavan = () => {
                     అవకాశం కోల్పోతారు.
                   </li>
                 </ul>
-              </div>
+              
             </div>
             <div className="mt-6 flex flex-col  gap-4">
               <div className="flex ">
