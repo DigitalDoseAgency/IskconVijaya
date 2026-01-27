@@ -14,7 +14,8 @@ const TermsAndConditions = () => {
             www.iskconvijayawada.org
           </a>{" "}
           is fully owned by International Society of Krishna Consciousness
-          (ISKCON), Hare Krishna Land, vijayawada, Skew Bridge, Krishna Lanka, Vijayawada - 520013
+          (ISKCON), Hare Krishna Land, vijayawada, Skew Bridge, Krishna Lanka,
+          Vijayawada - 520013
         </p>
         <p className="text-start font-['Roboto'] text-black text-lg">
           Your use of the Site is governed by the policies, terms, and
@@ -103,33 +104,59 @@ const TermsAndConditions = () => {
           <h2 className="text-2xl font-bold text-[#c61d21]">Security</h2>
         </h2>
         <p className="text-start font-['Roboto'] text-black text-lg">
-        We take precautions to protect your information. When you submit sensitive information via the website, your information is protected both online and offline.
+          We take precautions to protect your information. When you submit
+          sensitive information via the website, your information is protected
+          both online and offline.
         </p>
         <p className="text-start font-['Roboto'] text-black text-lg">
-        We take precautions to protect your information. When you submit sensitive information via the website, your information is protected both online and offline.
+          We take precautions to protect your information. When you submit
+          sensitive information via the website, your information is protected
+          both online and offline.
         </p>
         <p className="text-start font-['Roboto'] text-black text-lg">
-        While we use encryption to protect sensitive information transmitted online, we also protect your information offline. Only employees who need the information to perform a specific job (for example, billing or customer service) are granted access to personally identifiable information. The computer servers in which we store personally identifiable information are kept in a highly secure environment.
+          While we use encryption to protect sensitive information transmitted
+          online, we also protect your information offline. Only employees who
+          need the information to perform a specific job (for example, billing
+          or customer service) are granted access to personally identifiable
+          information. The computer servers in which we store personally
+          identifiable information are kept in a highly secure environment.
         </p>
         <p className="text-start font-['Roboto'] text-black text-lg">
-        If you feel that we are not abiding by this privacy policy, you should contact our business head immediately via telephone at +91-2226206860 or via email at info@iskcon.com
+          If you feel that we are not abiding by this privacy policy, you should
+          contact our business head immediately via telephone at +91-8006880038
+          or via email at seva@iskconvijaywada.org
         </p>
       </div>
       <div>
-      <h2 className="text-2xl font-bold text-[#c61d21]">
-          <h2 className="text-2xl font-bold text-[#c61d21]">Refund and Cancellation Policy</h2>
+        <h2 className="text-2xl font-bold text-[#c61d21]">
+          <h2 className="text-2xl font-bold text-[#c61d21]">
+            Refund and Cancellation Policy
+          </h2>
         </h2>
 
         <p className="text-start font-['Roboto'] text-black text-lg">
-        ISKCON currently accepts donations through its Online Payment Gateway Facility for various charitable / social purposes. ISKCON also accepts the payment of "booking of our Guest House". Any payment made multiple times due to error, or any other kind of erroneous payment may be brought to the notice of the Site officials and the payment would be refunded if the Site official is satisfied with the cause and/or reason of error by the payee.
+          ISKCON currently accepts donations through its Online Payment Gateway
+          Facility for various charitable / social purposes. ISKCON also accepts
+          the payment of "booking of our Guest House". Any payment made multiple
+          times due to error, or any other kind of erroneous payment may be
+          brought to the notice of the Site officials and the payment would be
+          refunded if the Site official is satisfied with the cause and/or
+          reason of error by the payee.
         </p>
         <p className="text-start font-['Roboto'] text-black text-lg">
-        All donations and/or payment made through the Site, the acceptance of the same is at the sole discretion of the temple management and its trustees. The management reserves its sole rights to accept or cancel any donation and/or payment without assigning any reason thereof.
+          All donations and/or payment made through the Site, the acceptance of
+          the same is at the sole discretion of the temple management and its
+          trustees. The management reserves its sole rights to accept or cancel
+          any donation and/or payment without assigning any reason thereof.
         </p>
         <p className="text-start font-['Roboto'] text-black text-lg">
-        Please note that donations once made cannot be charged back, except in cases of fraudulent use, once investigation is carried out by necessary governmental / Bank authorities and proofs substantiated. In case any donation receipt is issued against the same, that shall stand cancelled, and any income tax benefit so derived shall be null and void.
+          Please note that donations once made cannot be charged back, except in
+          cases of fraudulent use, once investigation is carried out by
+          necessary governmental / Bank authorities and proofs substantiated. In
+          case any donation receipt is issued against the same, that shall stand
+          cancelled, and any income tax benefit so derived shall be null and
+          void.
         </p>
-
       </div>
     </div>
   );

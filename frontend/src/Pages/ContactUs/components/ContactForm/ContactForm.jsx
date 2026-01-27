@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import style from "./contactForm.module.css";
 import dummyLogo from "./assets/logo.png";
-import pin from './assets/pin.svg';
-import phone from './assets/phone.svg';
-import whatsapp from './assets/whatsapp.svg';
-import mail from './assets/mail.svg';
+import pin from "./assets/pin.svg";
+import phone from "./assets/phone.svg";
+import whatsapp from "./assets/whatsapp.svg";
+import mail from "./assets/mail.svg";
 import { useNavigate } from "react-router-dom";
 
 const ContactForm = () => {
@@ -20,8 +20,8 @@ const ContactForm = () => {
   const [success, setSuccess] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [termsError, setTermsError] = useState(false);
-  const navigate = useNavigate()
-
+  const [bycommitment, setByCommitment] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -43,7 +43,7 @@ const ContactForm = () => {
         {
           method: "POST",
           body: JSON.stringify(formData),
-        }
+        },
       );
 
       if (res.ok) {
@@ -92,8 +92,8 @@ const ContactForm = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Main Temple - Amaravathi Karakatta Road, Undavalli, Vijayawada,
-                  522 501
+                  Main Temple - Amaravathi Karakatta Road, Undavalli,
+                  Vijayawada, 522 501
                 </a>
               </h6>
 
@@ -186,7 +186,15 @@ const ContactForm = () => {
             />
 
             <div className={style["contactForm-terms"]}>
-              <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.9rem", color: "white" }}>
+              <label
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  fontSize: "0.9rem",
+                  color: "white",
+                }}
+              >
                 <input
                   style={{ cursor: "pointer" }}
                   type="checkbox"
@@ -197,11 +205,54 @@ const ContactForm = () => {
                   }}
                 />
 
-                <span >
-                  I accept all the <span onClick={() => navigate('/policies-usage/term--conditions')} style={{color: "yellow", cursor: "pointer"}}>terms and conditions</span> and <span onClick={() => navigate('/policies-usage/term--conditions')}  style={{color: "yellow" , cursor: "pointer"}}>privacy policy</span>.
+                <span>
+                  I accept all the{" "}
+                  <span
+                    onClick={() => navigate("/policies-usage/term--conditions")}
+                    style={{ color: "yellow", cursor: "pointer" }}
+                  >
+                    terms and conditions
+                  </span>{" "}
+                  and{" "}
+                  <span
+                    onClick={() => navigate("/policies-usage/term--conditions")}
+                    style={{ color: "yellow", cursor: "pointer" }}
+                  >
+                    privacy policy
+                  </span>
+                  .
                 </span>
               </label>
-              {termsError && <p style={{ color: "yellow", fontSize: "0.8rem" }}>You must accept the terms and conditions to submit.</p>}
+              {termsError && (
+                <p style={{ color: "yellow", fontSize: "0.8rem" }}>
+                  You must accept the terms and conditions to submit.
+                </p>
+              )}
+            </div>
+            <div className={style["contactForm-terms"]}>
+              <label
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  fontSize: "0.9rem",
+                  color: "white",
+                }}
+              >
+                <input
+                  style={{ cursor: "pointer" }}
+                  type="checkbox"
+                  checked={bycommitment}
+                  onChange={() => {
+                    setByCommitment(!bycommitment);
+                  }}
+                />
+
+                <span>
+                  By continuing, you agree to authorize our represetatives to
+                  Call/Email/SMS/RCS/WhatsApp you regarding your application
+                </span>
+              </label>
             </div>
 
             <button className={style["contactForm-button"]} type="submit">

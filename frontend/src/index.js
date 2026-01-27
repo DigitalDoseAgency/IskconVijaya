@@ -50,7 +50,7 @@ import VaikuntaEkadashi from "./Pages/Vaikunta Ekadashi/VaikuntaEkadashi";
 import WhatsAppScroll from "./Components/whatsAppScroll/WhatsappScroll";
 import MahaKumbhMela from "./Pages/MahaKumbhMela/MahaKumbhMela";
 import DonationTemp from "./Pages/Donation-temp/DonationTemp";
-import Gita4You from "./Pages/Gita4You/Gita4You";
+// import Gita4You from "./Pages/Gita4You/Gita4You";
 import AnvIskcon from "./Pages/23ANV/ANVIscon";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri";
 import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration";
@@ -253,5 +253,5 @@ root.render(
         </DashboardProvider>
       </AuthProvider>
     </DonationProvider>
-  </React.StrictMode>
+  </React.StrictMode>,
 );
