@@ -80,7 +80,7 @@ function Home() {
       case 3:
         return <RequestKrishnaPrasadForm />;
       case 4:
-        window.open("https://wa.me/+918006880038", "_blank");
+        window.open("https://wa.me/+919051752933", "_blank");
         return null;
       case 5:
         window.location.href = "/kirtan-booking"; // Redirects to a new page

@@ -1,35 +1,24 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: [
+    "./src/**/*.{js,jsx,ts,tsx}",
+    "./public/index.html"
+  ],
   theme: {
     extend: {
       fontFamily: {
-        Black_Hans_Snas: '"Black Han Sans", serif',
-        Open_Sans: '"Open Sans-Bold", Helvetica',
-        Neuton: '"Neuton", serif',
-        josefin: '"Josefin Sans"',
-        garamond: '"EB Garamond"',
-      },
-      fontSize: {
-        64: "64px",
-        48: "48px",
-        32: "32px",
-        30: "30px",
-        28: "28px",
-        22: "22px",
+        'dm-serif': ['"DM Serif Display"', 'serif'],
+        'open-sans': ['"Open Sans"', 'sans-serif'],
+        'neuton': ['"Neuton"', 'serif'],
+        'josefin': ['"Josefin Sans"', 'sans-serif'],
+        'garamond': ['"EB Garamond"', 'serif']
       },
       colors: {
-        orange: "#DE7D0D",
-        red: "#C61D21",
-        darkRed: "#600E10",
-        gradients: {
-          radial:
-            "radial-gradient(circle, #C61D21 0%, #AA191C 27%, #600E10 100%)",
-          linear: "linear-gradient(0deg, #C61D21 0%, #600E10 100%)",
-          radialAlt: "radial-gradient(circle, #C61D21 0%, #600E10 100%)",
-        },
-      },
-    },
+        red: '#C61D21',
+        darkred: '#600E10',
+        orange: '#DE7D0D'
+      }
+    }
   },
-  plugins: [],
-};
+  plugins: []
+}

@@ -3,21 +3,28 @@ import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 
-// import explore7 from "./assets/image/explore7.webp";
-// import explore8 from "./assets/image/explore8.webp";
-// import explore9 from "./assets/image/explore9.webp";
-// import explore10 from "./assets/image/explore10.webp";
-// import explore11 from "./assets/image/explore11.webp";
-import comfort1 from "./assets/image/comfor_care_1.webp";
-import comfort2 from "./assets/image/comfor_care_2.webp";
-import comfort3 from "./assets/image/comfor_care_3.webp";
-import comfort4 from "./assets/image/comfor_care_4.webp";
+// import explore7 from "./assets/explore7.webp";
+// import explore8 from "./assets/explore8.webp";
+// import explore9 from "./assets/explore9.webp";
+// import explore10 from "./assets/explore10.webp";
+// import explore11 from "./assets/explore11.webp";
+import comfort1 from "./assets/comfor_care_1.webp";
+import comfort2 from "./assets/comfor_care_2.webp";
+import comfort3 from "./assets/comfor_care_3.webp";
+import comfort4 from "./assets/comfor_care_4.webp";
 import styles from "./MathuraVrindavan.module.css";
 
 import { Helmet } from "react-helmet-async";
-import banner from "./assets/image/Banner.jpg";
+import banner from "./assets/Banner.jpg";
 
-import ImagesSlider from "./ImagesSlider/ImagesSlider";
+import Hero from "../../Components/Hero";
+import AutoImageSlider from "../../Components/AutoImageSlider";
+import imageslider1 from "./assets/Boat.webp";
+import imageslider2 from "./assets/forest.webp";
+import imageslider3 from "./assets/LadaliMandir.webp";
+import imageslider4 from "./assets/Temple.webp";
+import imageslider5 from "./assets/Temple2.webp";
+import imageslider6 from "./assets/pool.webp";
 
 const MathuraVrindavan = () => {
   const [showModal, setShowModal] = useState(false);
@@ -74,7 +81,7 @@ const MathuraVrindavan = () => {
               headers: { "Content-Type": "application/json" },
               mode: "no-cors",
               body: JSON.stringify(jsonbody),
-            }
+            },
           ).then((response) => {
             // console.log("Form submitted successfully:", response);
             // response.json();
@@ -145,6 +152,38 @@ const MathuraVrindavan = () => {
       }
     };
   }, []);
+  const ImageSliders = [
+    {
+      id: 1,
+      title: "boat",
+      image: imageslider1,
+    },
+    {
+      id: 2,
+      title: "Forest",
+      image: imageslider2,
+    },
+    {
+      id: 3,
+      title: "Ladlimandir",
+      image: imageslider3,
+    },
+    {
+      id: 4,
+      title: "Temple",
+      image: imageslider4,
+    },
+    {
+      id: 5,
+      title: "Temple2",
+      image: imageslider5,
+    },
+    {
+      id: 6,
+      title: "pool",
+      image: imageslider6,
+    },
+  ];
 
   return (
     <>
@@ -198,7 +237,8 @@ const MathuraVrindavan = () => {
         />
       </Helmet>
       <Header />
-      <img loading="lazy" src={banner} alt="" className="w-full md:mt-10" />
+      <Hero image={banner} />
+      {/* <img loading="lazy" src={banner} alt="" className="w-full md:mt-10" /> */}
       <div className={styles.ramayanPage}>
         <div className={styles.ramayanDiv}>
           <div className={styles.MathuraVrindavanSectionHeading}>
@@ -248,7 +288,8 @@ const MathuraVrindavan = () => {
         </div> */}
         <div className={styles.exploreLocationSection}>
           <h1 className={styles.exploreHeading}>Explore amazing locations</h1>
-          <ImagesSlider />
+          {/* <ImagesSlider /> */}
+          <AutoImageSlider images={ImageSliders} />
           {/*   <div className={styles.exploreImagesRow}>
             <div className={styles.exploreImageItem}>
               <img

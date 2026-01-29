@@ -3,13 +3,14 @@ import "./VaikuntaEkadashi.css";
 
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
-import thirdbg from "./assets/bg3.webp";
+
 import ImagesSlider from "./ImagesSlider/ImagesSlider";
 
 import { Helmet } from "react-helmet-async";
 import DonateViaUpi from "./DonateViaUpi/DonateViaUpi";
-import banner2 from "./assets/banner2.jpeg";
+import VaikuntaEkadashibanner from "../../assets/vaikuntaEkadashibanner.jpeg";
 import DonationForm from "./Form/DonationForm";
+import Hero from "../../Components/Hero";
 const VaikuntaEkadashi = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -87,21 +88,13 @@ const VaikuntaEkadashi = () => {
       </Helmet>
 
       <Header />
+      <Hero image={VaikuntaEkadashibanner} />
       <div
         className="vaikunta-container bg-cover bg-center"
         // style={{ backgroundImage: `url(${thirdbg})` }}
       >
         {/* Header Section */}
         <header className="vaikunta-header relative w-full ">
-          {/* Image container */}
-          <div className="relative w-full">
-            <img
-              src={banner2}
-              alt="Vaikunta Ekadashi Banner"
-              className="w-full h-auto object-cover lg:mt-10"
-            />
-          </div>
-
           {/* Text overlay - positioned absolutely over the image */}
           {/* <div className="absolute top-0 left-0 right-0 w-full pt-8 sm:pt-6 md:pt-20 bg-gradient-to-b from-black/30 to-transparent">
             <div className="max-w-4xl mx-auto text-center">

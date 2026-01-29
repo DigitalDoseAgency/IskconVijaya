@@ -6,8 +6,7 @@ import "./ImageSlider.css";
 
 import GitaJayanti01 from "../../../../Pages/Gita-Daan/assets/gitajayantihome1.jpg";
 import GitaJayanti02 from "../../../../Pages/Gita-Daan/assets/gitajayantihome2.jpg";
-
-import yatrabanner from "../../../MathuraVrindavan/assets/image/Banner.jpg";
+import charmdhambanner from "../../../../assets/chardhambanner.jpeg";
 
 const ImageSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -15,9 +14,9 @@ const ImageSlider = () => {
 
   const slides = [
     {
-      img: yatrabanner,
+      img: charmdhambanner,
       link: "/yatra",
-      alt: "Matura Vrindavan",
+      alt: "Char Dham Yatra",
     },
     {
       img: GitaJayanti01,
@@ -51,7 +50,7 @@ const ImageSlider = () => {
   const prevSlide = () => {
     setIsAutoPlaying(false);
     setCurrentSlide((prevSlide) =>
-      prevSlide === 0 ? slides.length - 1 : prevSlide - 1
+      prevSlide === 0 ? slides.length - 1 : prevSlide - 1,
     );
   };
 
