@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import "./VaikuntaEkadashi.css";
 
 import Header from "../../Components/Header/Header";
@@ -7,7 +7,7 @@ import Footer from "../../Components/Footer/Footer";
 import ImagesSlider from "./ImagesSlider/ImagesSlider";
 
 import { Helmet } from "react-helmet-async";
-import DonateViaUpi from "./DonateViaUpi/DonateViaUpi";
+import AccountDetails from "../../Components/AccountDetails";
 import VaikuntaEkadashibanner from "../../assets/vaikuntaEkadashibanner.jpeg";
 import DonationForm from "./Form/DonationForm";
 import Hero from "../../Components/Hero";
@@ -15,22 +15,6 @@ const VaikuntaEkadashi = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  const [copiedText, setCopiedText] = useState(null);
-  const copyToClipboard = async (text, id) => {
-    try {
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        setCopiedText(id);
-        setTimeout(() => setCopiedText(null), 2000);
-      } else {
-        alert("Copy functionality is not supported in this browser.");
-      }
-    } catch (error) {
-      console.error("Failed to copy text: ", error);
-      alert("Failed to copy. Please try again.");
-    }
-  };
 
   return (
     <>
@@ -152,7 +136,7 @@ const VaikuntaEkadashi = () => {
         {/* <SevasPage /> */}
         <DonationForm />
         {/* Payment Section */}
-        <DonateViaUpi />
+        <AccountDetails />
         <div
           className=" bg-cover bg-center"
           // style={{ backgroundImage: `url(${thirdbg})` }}

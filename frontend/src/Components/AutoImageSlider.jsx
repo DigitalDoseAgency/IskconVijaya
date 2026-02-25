@@ -22,13 +22,18 @@ const AutoImageSlider = ({ images, speed = 40 }) => {
                          sm:w-[320px] sm:h-[380px] sm:mx-4
                          xs:w-[300px] xs:h-[350px] xs:mx-3 "
             >
-              <div className="w-full h-full overflow-hidden flex items-center justify-center flex-shrink-0 ">
+              <div className="w-full flex-1 overflow-hidden flex items-center justify-center">
                 <img
                   src={slide.src || slide.image}
                   alt={slide.title || slide.alt || `Slide ${slide.id}`}
                   className="w-full h-full object-cover object-center block border-2 border-red transition-transform duration-300 hover:scale-105"
                 />
               </div>
+              {slide.title && (
+                <div className="w-full bg-red  text-white text-center py-2 ">
+                  <p className="">{slide.title}</p>
+                </div>
+              )}
             </div>
           ))}
         </div>

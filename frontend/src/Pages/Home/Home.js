@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./Home.css";
 import "@fontsource/dm-serif-display";
 import Header from "../../Components/Header/Header";
-import HomeSlider from "../../Components/HomeSlider/HomeSlider";
+
 import NewsSlider from "../../Components/NewsSlider/NewsSlider";
 import YouTubeSlider from "../../Components/YtSlider/YtSlider";
 import Footer from "../../Components/Footer/Footer";
@@ -12,8 +12,6 @@ import Programs from "./assets/images/Programs.webp";
 import Sevak from "./assets/images/Sevak.webp";
 import Youth from "./assets/images/Youth.webp";
 import CircleImage from "./assets/images/Vector.webp";
-import ImageSlider from "./Components/ImageSlider/ImageSlider";
-
 import { Link, NavLink } from "react-router-dom";
 import courseimg from "./assets/coures.webp";
 import festivalimg from "./assets/festival.webp";
@@ -33,6 +31,12 @@ import { Popup } from "react-leaflet";
 import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
 import Indicator from "../../Components/Indicator/Indicator";
+import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
+import GitaJayanti01 from "../../Pages/Gita-Daan/assets/gitajayantihome1.jpg";
+import GitaJayanti02 from "../../Pages/Gita-Daan/assets/gitajayantihome2.jpg";
+import charmdhambanner from "./../../assets/chardhambanner.jpeg";
+import GauraPurnimaBanner1 from "./../../assets/GauraPurnimaBanner1.jpeg";
+import GauraPurnimaBanner2 from "./../../assets/GauraPurnimaBanner2.jpeg";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -208,9 +212,38 @@ function Home() {
         </script>
       </Helmet>
       <Header />
-      <div className="mainPage md:mt-8">
+      <div className="mainPage">
         {/* <HomeSlider /> */}
-        <ImageSlider />
+
+        <HeroSectionImageSlider
+          slides={[
+            {
+              img: GauraPurnimaBanner1,
+              link: "/gaurapurnima",
+              alt: "Gaura Purnima",
+            },
+            {
+              img: GauraPurnimaBanner2,
+              link: "/gaurapurnima",
+              alt: "Gaura Purnima",
+            },
+            {
+              img: charmdhambanner,
+              link: "/yatra",
+              alt: "Char Dham Yatra",
+            },
+            {
+              img: GitaJayanti01,
+              link: "/gita-daan",
+              alt: "Gita Jayanti Celebration",
+            },
+            {
+              img: GitaJayanti02,
+              link: "/gita-daan",
+              alt: "Gita Jayanti Celebration",
+            },
+          ]}
+        />
         {/* <Indicator /> */}
         <div className="mainSection text-center">
           <h1 className="main-heading-home">
