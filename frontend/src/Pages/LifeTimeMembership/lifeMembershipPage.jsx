@@ -279,7 +279,7 @@ const LifeMembershipPage = () => {
           <div className="flex flex-col items-start md:px-6 justify-center pl-10">
             <h2 className=" text-red font-bold md:text-[45px] text-[24px] text-left pt-2  ">
               ISKCON Lifetime Membership at Rs.
-              <span className="text-[#515659]">35,555 /-</span> Only
+              <span className="text-[#515659]">55,555 /-</span> Only
             </h2>
             <p className="md:text-[20px] text-[16px] text-left font-bold leading-7 text-red tracking-none">
               (Installment option is also available)
@@ -388,7 +388,7 @@ const LifeMembershipPage = () => {
                 class="text-white md:text-3xl text-base italic font-normal text-left no-underline"
                 style={{ textDecoration: "none" }}
               >
-                Donation of Rs.35,555 for Life Patron Membership Programme One
+                Donation of Rs.55,555 for Life Patron Membership Programme One
                 Time Payment
               </p>
               <button

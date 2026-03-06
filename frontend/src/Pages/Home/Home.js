@@ -20,23 +20,17 @@ import lord from "./assets/lord.webp";
 import datas from "./joiningformcontect";
 import SpeakWithPriestForm from "./Components/formsection/SpeakWithPriestForm";
 import RequestKrishnaPrasadForm from "./Components/formsection/RequestKrishnaPrasadForm";
-import BookKirtanForm from "./Components/formsection/BookKirtanForm";
+
 import GetConnectForm from "./Components/formsection/GetConnectForm";
 import DownloadVideoForm from "./Components/formsection/DownloadVideoForm";
 import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
 
-import StepsToBhakti from "./Components/formsection/StepsToBhakti";
-import { Popup } from "react-leaflet";
-
 import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
-import Indicator from "../../Components/Indicator/Indicator";
 import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
 import GitaJayanti01 from "../../Pages/Gita-Daan/assets/gitajayantihome1.jpg";
 import GitaJayanti02 from "../../Pages/Gita-Daan/assets/gitajayantihome2.jpg";
-import charmdhambanner from "./../../assets/chardhambanner.jpeg";
-import GauraPurnimaBanner1 from "./../../assets/GauraPurnimaBanner1.jpeg";
-import GauraPurnimaBanner2 from "./../../assets/GauraPurnimaBanner2.jpeg";
+import FlowerFestivalBanner from "./../../assets/FlowerFestivalBanner.jpeg";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -218,19 +212,9 @@ function Home() {
         <HeroSectionImageSlider
           slides={[
             {
-              img: GauraPurnimaBanner1,
-              link: "/gaurapurnima",
+              img: FlowerFestivalBanner,
+              link: "/flowerFestival",
               alt: "Gaura Purnima",
-            },
-            {
-              img: GauraPurnimaBanner2,
-              link: "/gaurapurnima",
-              alt: "Gaura Purnima",
-            },
-            {
-              img: charmdhambanner,
-              link: "/yatra",
-              alt: "Char Dham Yatra",
             },
             {
               img: GitaJayanti01,

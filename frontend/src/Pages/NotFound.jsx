@@ -1,23 +1,29 @@
 import { Link } from "react-router-dom";
+import { BiErrorCircle } from "react-icons/bi";
 
 const NotFound = () => {
   return (
-    <div className="hero min-h-screen bg-base-200">
-      <div className="hero-content text-center px-4">
-        <div className="max-w-md w-full">
-          <h1 className="text-6xl sm:text-8xl md:text-9xl font-bold text-primary">
-            404
-          </h1>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold py-4 sm:py-6">
-            Page Not Found
-          </h2>
-          <p className="py-4 sm:py-6 text-sm sm:text-base">
-            The page you're looking for doesn't exist.
-          </p>
-          <Link to="/" className="btn btn-primary btn-sm sm:btn-md">
-            Go Home
-          </Link>
+    <div className="min-h-screen flex items-center justify-center px-4 py-8">
+      <div className="max-w-2xl w-full text-center">
+        <div className="animate-bounce mb-6">
+          <BiErrorCircle className="w-20 h-20 sm:w-24 sm:h-24 mx-auto" />
         </div>
+
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+          Oops! Page Not Found
+        </h2>
+
+        <p className="text-base sm:text-lg text-gray-600 mb-8 max-w-md mx-auto">
+          The path you seek does not exist. Let us guide you back to the divine
+          journey.
+        </p>
+
+        <Link
+          to="/"
+          className="no-underline  text-red bg-slate-300 px-8 py-3 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 inline-flex items-center gap-2"
+        >
+          Go to Home
+        </Link>
       </div>
     </div>
   );

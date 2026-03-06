@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
-import GauraPurnimaBanner1 from "./../assets/GauraPurnimaBanner1.jpeg";
-import GauraPurnimaBanner2 from "./../assets/GauraPurnimaBanner2.jpeg";
 import Annadan from "./../assets/Annadan.jpeg";
 import MahaPushpaAbhieksham from "./../assets/MahaPushpaAbhieksham.jpeg";
 import Kirtan from "./../assets/Kirtan.jpeg";
 import MahaShankhaAbhiskem from "./../assets/MahaShankhaAbhiskem.jpeg";
-
+import FlowerFestivalBanner from "./../assets/FlowerFestivalBanner.jpeg";
 import gulabiImg from "./../assets/gulabi.webp";
 import lotusImg from "./../assets/lotus.webp";
 import jasmineImg from "./../assets/jasmine.webp";
@@ -15,12 +13,10 @@ import marigoldImg from "./../assets/marigold.webp";
 import whiteFlowerImg from "./../assets/whiteFlower.webp";
 import lilyImg from "./../assets/lily.webp";
 import axios from "axios";
-import { Helmet } from "react-helmet-async";
 import AutoImageSlider from "../Components/AutoImageSlider";
-import HeroSectionImageSlider from "../Components/HeroSectionImageSlider";
 import AccountDetails from "../Components/AccountDetails";
 
-const GauruPurnima = () => {
+const HighLightFestival = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -229,7 +225,7 @@ const GauruPurnima = () => {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
         amount: formData.totalAmount * 100,
         currency: "INR",
-        name: "ISKCON Gaura Purinma",
+        name: "ISKCON Flower Festival",
         prefill: {
           name: formData.donorName,
           email: formData.email,
@@ -400,74 +396,16 @@ const GauruPurnima = () => {
 
   return (
     <>
-      <Helmet>
-        <title>
-          ISKCON Vijayawada Anniversary – Celebrating Devotion &amp; Service
-        </title>
-        <meta
-          name="description"
-          content="Celebrate the ISKCON Vijayawada temple anniversary with us—special events, kirtans, prasadam, and reflections on years of devotion and seva."
-        />
-        <meta
-          name="keywords"
-          content="ISKCON vijayawada anniversary event, ISKCON vijayawada Temple anniversary celebration, Krishna event Vijayawada, ISKCON vijayawada milestone celebration"
-        />
-        <meta name="robots" content="index, follow" />
-        <meta name="author" content="ISKCON Vijayawada" />
-        <meta
-          property="og:title"
-          content="ISKCON Vijayawada Anniversary – Celebrating Devotion &amp; Service"
-        />
-        <meta
-          property="og:description"
-          content="Celebrate the ISKCON Vijayawada temple anniversary with us—special events, kirtans, prasadam, and reflections on years of devotion and seva."
-        />
-        <meta property="og:type" content="website" />
-        <meta
-          property="og:url"
-          content="https://www.iskconvijayawada.org/anniversary"
-        />
-        <meta
-          property="og:image"
-          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="ISKCON Vijayawada Anniversary – Celebrating Devotion &amp; Service"
-        />
-        <meta
-          name="twitter:description"
-          content="Celebrate the ISKCON Vijayawada temple anniversary with us—special events, kirtans, prasadam, and reflections on years of devotion and seva."
-        />
-        <meta
-          name="twitter:image"
-          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
-        />
-        <link
-          rel="canonical"
-          href="https://www.iskconvijayawada.org/anniversary"
-        />
-      </Helmet>
-
       <Header />
 
       <div className="w-full flex flex-col justify-center items-center space-y-5 md:space-y-10">
         {/* Section 1 – Hero Image */}
         <div className="w-full">
-          <HeroSectionImageSlider
-            slides={[
-              {
-                img: GauraPurnimaBanner1,
-                link: "/gaurapurnima",
-                alt: "Gaura Purnima",
-              },
-              {
-                img: GauraPurnimaBanner2,
-                link: "/gaurapurnima",
-                alt: "Gaura Purnima",
-              },
-            ]}
+          <img
+            loading="lazy"
+            src={FlowerFestivalBanner}
+            alt="ISKCON Vijayawada Flower Festival"
+            className="w-full mt-12"
           />
         </div>
 
@@ -478,32 +416,18 @@ const GauruPurnima = () => {
               <div className="text-center space-y-6">
                 <p className="text-gray-800 text-base sm:text-lg md:text-xl lg:text-2xl font-medium leading-relaxed">
                   <strong className="text-[#C61D21] font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl">
-                    Sri Gaura Purnima
-                  </strong>{" "}
-                  is the most auspicious appearance day of{" "}
-                  <strong className="text-[#C61D21] font-bold">
-                    Sri Chaitanya Mahaprabhu
+                    Sri Sri Radha Shyamsundar Ji Maha Pushpabhishekam – 1000 KG
+                    Flower Offering
                   </strong>
-                  , the golden incarnation of divine love who spread the
-                  chanting of the Holy Name across the world.
                 </p>
 
                 <div className="w-16 h-1 bg-gradient-to-r from-transparent via-[#C61D21] to-transparent mx-auto"></div>
 
                 <p className="text-gray-700 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed">
-                  On this sacred occasion,{" "}
-                  <strong className="text-[#C61D21] font-semibold">
-                    ISKCON Vijayawada
-                  </strong>{" "}
-                  warmly invites you and your family to participate in the{" "}
-                  <strong className="text-[#C61D21] font-semibold">
-                    Grand Maha Pushpa Abhishekam
-                  </strong>
-                  , where the Lord will be offered a magnificent shower of{" "}
-                  <strong className="text-[#C61D21] font-semibold">
-                    1000 kilograms of fragrant, hand-picked flowers
-                  </strong>{" "}
-                  in an expression of pure devotion and gratitude.
+                  We are delighted to invite all devotees and well-wishers to
+                  the divine celebration of Sri Sri Radha Shyamsundar Ji Maha
+                  Pushpabhishekam, a grand offering of devotion with 1000
+                  kilograms of fragrant flowers.
                 </p>
               </div>
             </div>
@@ -524,42 +448,6 @@ const GauruPurnima = () => {
           ]}
           speed={30}
         />
-
-        {/* Section 4 – Annadaan Seva */}
-        <div className="mt-5 mb-2 w-full flex flex-col items-center justify-center bg-[#C61D21] p-1">
-          <h1 className="text-white text-3xl md:text-5xl font-semibold mb-4 p-2">
-            Annadaan Seva
-          </h1>
-
-          <div className="grid grid-cols-2 gap-2 mt-2 w-full lg:w-[95%] px-1">
-            {paymentOptions.slice(1).map((option, index) => (
-              <button
-                key={index}
-                onClick={() => setAmount(option.amount)}
-                className="bg-[#F9E7D0] text-red-800 text-center py-1 rounded-xl focus:bg-[#FAC785] focus:outline-none transition"
-              >
-                <p className="text-black text-lg lg:text-xl font-bold">
-                  ₹{option.amount.toLocaleString()}
-                </p>
-                <p className="text-black text-sm lg:text-lg">
-                  ({option.plates} Plates)
-                </p>
-              </button>
-            ))}
-          </div>
-
-          {/* Custom Amount Input */}
-          <div className="my-6 w-full lg:w-[95%] px-1 rounded-xl">
-            <input
-              type="text"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              className="w-full text-lg px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
-              placeholder="₹ Donate As You Wish"
-            />
-          </div>
-        </div>
-
         {/* Section 5 – Pushpa Abhishek Seva */}
         <div className="w-full lg:w-[95%] flex flex-col items-center justify-center bg-[#E2CFAF] text-center lg:border-4 border-solid border-[#C61D21]">
           <h1 className="w-full text-white bg-[#C61D21] text-2xl lg:text-4xl font-bold mb-6 p-2">
@@ -689,6 +577,41 @@ const GauruPurnima = () => {
               </table>
             </div>
           )}
+        </div>
+
+        {/* Section 4 – Annadaan Seva */}
+        <div className="mt-5 mb-2 w-full flex flex-col items-center justify-center bg-[#C61D21] p-1">
+          <h1 className="text-white text-3xl md:text-5xl font-semibold mb-4 p-2">
+            Annadaan Seva
+          </h1>
+
+          <div className="grid grid-cols-2 gap-2 mt-2 w-full lg:w-[95%] px-1">
+            {paymentOptions.slice(1).map((option, index) => (
+              <button
+                key={index}
+                onClick={() => setAmount(option.amount)}
+                className="bg-[#F9E7D0] text-red-800 text-center py-1 rounded-xl focus:bg-[#FAC785] focus:outline-none transition"
+              >
+                <p className="text-black text-lg lg:text-xl font-bold">
+                  ₹{option.amount.toLocaleString()}
+                </p>
+                <p className="text-black text-sm lg:text-lg">
+                  ({option.plates} Plates)
+                </p>
+              </button>
+            ))}
+          </div>
+
+          {/* Custom Amount Input */}
+          <div className="my-6 w-full lg:w-[95%] px-1 rounded-xl">
+            <input
+              type="text"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              className="w-full text-lg px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+              placeholder="₹ Donate As You Wish"
+            />
+          </div>
         </div>
 
         {/* Section 6 – Donation Form */}
@@ -902,4 +825,4 @@ const GauruPurnima = () => {
   );
 };
 
-export default GauruPurnima;
+export default HighLightFestival;

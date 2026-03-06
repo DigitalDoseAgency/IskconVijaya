@@ -21,12 +21,11 @@ import NityaSeva from "./Pages/NityaSeva/NityaSeva.js";
 import Arti from "./Pages/Temple/Arti/Arti.js";
 import SaturdaySatsang from "./Pages/Temple/SaturdaySatsang/SaturdaySatsang.jsx";
 import SundayFeast from "./Pages/Temple/SundayFeast/SundayFeast.jsx";
-import MathuraVrindavan from "./Pages/MathuraVrindavan/MathuraVrindavan.jsx";
 import LifeMembership from "./Pages/LifeTimeMembership/lifeMembershipPage.jsx";
 import GauSeva from "./Pages/GauSeva/GauSeva.jsx";
 import DiwaliDonation from "./Pages/DiwaliDonation/DiwaliDonation.jsx";
 import GitaDaan from "./Pages/Gita-Daan/GitaDaan.jsx";
-import FoodForLife from "./Pages/FoodForLife/FoodForLife.js";
+import FoodForLife from "./Pages/FoodForLife/FoodForLife";
 import BhaktiVriksha from "./Pages/OurProgram/BhaktiVriskha/BhaktiVriksha.jsx";
 import YouthSeminar from "./Pages/OurProgram/YouthSeminar/YouthSeminar.jsx";
 import GitaForYou from "./Pages/OurProgram/GitaForYou/GitaForYou.jsx";
@@ -54,7 +53,7 @@ import RathYatraWalkathon from "./Pages/RathYatraWalkathon/RathYatraWalkathon.js
 import Janmashtami2025 from "./Pages/Janmashtami2025/Janmashtami2025.jsx";
 import Kartik2025 from "./Pages/Kartik2025/Kartik2025.jsx";
 import Radhastami2025 from "./Pages/Radhastami2025/Radhastami2025.jsx";
-import ContactUs from "./Pages/ContactUs/ContactUs.jsx";
+import ContactUs from "./Pages/ContactUs.jsx";
 import SUPPORTUs from "./Pages/SUPPORT/Support.jsx";
 import PitruPakshaSeva2025 from "./Pages/Pitru Paksha Seva 2025/PitruPakshaSeva2025.jsx";
 import DasaraMahotsav2025 from "./Pages/DasaraMahotsav2025/DasaraMahotsav2025.jsx";
@@ -63,15 +62,15 @@ import UserProfile from "./Pages/UserProfile/UserProfile.jsx";
 import EventsCMS from "./Pages/EventsCMS.jsx";
 import AdminLogin from "./Pages/AdminLogin.jsx";
 import CreateAdmin from "./Pages/CreateAdmin.jsx";
-import CharDham from "./Pages/CharDham.jsx";
+
 import AnniversaryIskcon from "./Pages/AnniversaryIskcon.jsx";
-import GauruPurnima from "./Pages/GauruPurnima.jsx";
+import HighLightFestival from "./Pages/HighLightFestival.jsx";
 import NotFound from "./Pages/NotFound.jsx";
 
 // Blogs
 import SignificanceOfNarasimha from "./Pages/Blogs/SignificanceOfNarasimha/SignificanceOfNarasimha.jsx";
 import NityaSevaBlog from "./Pages/Blogs/NityaSevaBlog/NityaSevaBlog.jsx";
-import EkadashiImportance from "./Pages/Blogs/EkadashiImportance/EkadashiImportance.jsx";
+import EkadashiImportance from "./Pages/EkadashiImportance.jsx";
 import Blogs from "./Pages/Blogs/Blogs.jsx";
 import SriKrishnaJanmashtami from "./Pages/Blogs/Janmashtami/Janmashtami.jsx";
 import SriJagannathRathYatra from "./Pages/Blogs/SriJagannathRathYatra/SriJagannathRathYatra.jsx";
@@ -223,8 +222,11 @@ root.render(
 
                   <Route path="/StepsToBhakti" element={<StepsToBhakti />} />
                   <Route path="/HD-Photos-Videos" element={<Gallery />} />
-                  <Route path="/yatra" element={<CharDham />} />
-                  <Route path="/gaurapurnima" element={<GauruPurnima />} />
+
+                  <Route
+                    path="/flowerFestival"
+                    element={<HighLightFestival />}
+                  />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
                 <WhatsAppScroll />

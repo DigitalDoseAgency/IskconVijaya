@@ -121,11 +121,7 @@ function Fastival() {
               />
               <div className="w-[60%] md:w-[50%] md:px-8 py-2 md:py-3 bg-[#fff0de] rounded-lg border-2 border-[#c20000] justify-center items-center gap-2.5 flex absolute top-[25%] md:top-[33%] left-[20%] md:left-[25%]">
                 <Link
-                  to={
-                    box.heading === "Gaura Purnima"
-                      ? "/gurupurnima"
-                      : `/donation-form/${slugify(box.heading)}`
-                  }
+                  to={`/donation-form/${slugify(box.heading)}`}
                   onClick={() => window.scrollTo(0, 0)}
                   className="text-center text-[#c20000] text-sm md:text-2xl font-normal font-['Open Sans'] md:leading-[21px]"
                 >
