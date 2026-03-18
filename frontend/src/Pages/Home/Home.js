@@ -28,9 +28,9 @@ import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
 import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
 import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
-import GitaJayanti01 from "../../Pages/Gita-Daan/assets/gitajayantihome1.jpg";
-import GitaJayanti02 from "../../Pages/Gita-Daan/assets/gitajayantihome2.jpg";
+import RamNavamiBanner from "./../../assets/RamNavamiBanner.jpeg";
 import FlowerFestivalBanner from "./../../assets/FlowerFestivalBanner.jpeg";
+import foodForLifeBanner from "./../../assets/foodForLifeBanner.jpg";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -217,14 +217,13 @@ function Home() {
               alt: "Gaura Purnima",
             },
             {
-              img: GitaJayanti01,
-              link: "/gita-daan",
-              alt: "Gita Jayanti Celebration",
+              img: RamNavamiBanner,
+              link: "/RamNavami",
+              alt: "Ram Navami",
             },
             {
-              img: GitaJayanti02,
-              link: "/gita-daan",
-              alt: "Gita Jayanti Celebration",
+              img: foodForLifeBanner,
+              link: "/food-for-life",
             },
           ]}
         />

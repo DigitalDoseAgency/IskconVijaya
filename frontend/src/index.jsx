@@ -42,7 +42,7 @@ import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri.jsx";
 import Gita4YouRegistration from "./Pages/Gita4You/Gita4YouRegistration.jsx";
 import JointheFamily from "./Pages/JoinTheFamily/JointheFamily.jsx";
 import CorporateProgram2 from "./Pages/CorporateProgram2/CorporateProgram2.jsx";
-import RamNavami from "./Pages/RamNavami/Ramnavami.jsx";
+import RamNavami from "./Pages/Ramnavami.jsx";
 import Gallery from "./Pages/Gallery/Gallery.jsx";
 import StepsToBhakti from "./Pages/StepsToBhakti/stepstoBhakti.jsx";
 import ChandanYatra from "./Pages/Chandan Yatra/ChandanYatra.jsx";
@@ -186,7 +186,6 @@ root.render(
                     element={<VaikuntaEkadashi />}
                   />
                   <Route path="/JointheFamily" element={<JointheFamily />} />
-                  <Route path="/RamNavami" element={<RamNavami />} />
                   <Route path="/ChandanYatra" element={<ChandanYatra />} />
                   <Route path="/NarasimhaChaturdashi" element={<Narasimha />} />
                   <Route path="/rathyatra" element={<RathYatra />} />
@@ -227,6 +226,7 @@ root.render(
                     path="/flowerFestival"
                     element={<HighLightFestival />}
                   />
+                  <Route path="/RamNavami" element={<RamNavami />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
                 <WhatsAppScroll />
