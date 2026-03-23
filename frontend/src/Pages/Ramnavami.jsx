@@ -366,11 +366,13 @@ function RamNavami() {
               </div>
             </div>
           </div>
-
           {/* Section 3 – Auto Image Slider */}
-          <h2 className="text-3xl lg:text-5xl  font-bold text-center text-[#C61D21] mb-6">
-            Event Highlights
-          </h2>
+          <button
+            onClick={() => window.open("https://rzp.io/l/Yj1tnj2Uww", "_blank")}
+            className=" bg-[#C61D21] text-white font-bold py-4 px-8 rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mx-auto block mb-6 text-lg"
+          >
+            REGISTER FOR KALYANAM SEVA
+          </button>{" "}
           <AutoImageSlider
             images={[
               { id: 1, src: AnnadanImg },
@@ -615,7 +617,7 @@ function RamNavami() {
               </form>
             </div>
           </div>
-          <AccountDetails />
+          <AccountDetails donateLink={"https://rzp.io/rzp/H3NMKYC"} />
         </div>
       </div>
 

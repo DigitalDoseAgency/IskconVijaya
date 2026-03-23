@@ -3,7 +3,7 @@ import React from "react";
 import barcode1 from "./../assets/barcode1.webp";
 import barcode2 from "./../assets/barcode2.webp";
 
-const AccountDetails = () => {
+const AccountDetails = ({ donateLink }) => {
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text).then(() => {
       alert("Copied to clipboard!");
@@ -127,7 +127,10 @@ const AccountDetails = () => {
               <p className="text-lg text-amber-700 font-semibold m-0">
                 ISKCON Vijayawada
               </p>
-              <button className="bg-amber-700 text-white border-none py-3 px-8 rounded-full text-base font-semibold cursor-pointer transition-all hover:bg-amber-800 w-full max-w-[200px] mx-auto">
+              <button
+                className="bg-amber-700 text-white border-none py-3 px-8 rounded-full text-base font-semibold cursor-pointer transition-all hover:bg-amber-800 w-full max-w-[200px] mx-auto"
+                onClick={() => window.open(donateLink || undefined, "_blank")}
+              >
                 Donate now
               </button>
             </div>
