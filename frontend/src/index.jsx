@@ -46,7 +46,7 @@ import RamNavami from "./Pages/Ramnavami.jsx";
 import Gallery from "./Pages/Gallery/Gallery.jsx";
 import StepsToBhakti from "./Pages/StepsToBhakti/stepstoBhakti.jsx";
 import ChandanYatra from "./Pages/Chandan Yatra/ChandanYatra.jsx";
-import Narasimha from "./Pages/NarasimhaChaturdashi/Narasimha.jsx";
+import Narasimha from "./Pages/Narasimha.jsx";
 import RathYatra from "./Pages/Rath Yatra/RathYatra.jsx";
 import RathYatraPage from "./Pages/Rath Yatra Page/RathYatraPage.jsx";
 import RathYatraWalkathon from "./Pages/RathYatraWalkathon/RathYatraWalkathon.jsx";

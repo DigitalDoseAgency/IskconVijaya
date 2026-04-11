@@ -1,25 +1,27 @@
 import React, { useState, useEffect } from "react";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
-import thirdbg from "./../assets/bg.webp";
-import RamnavamiBanner from "./../assets/RamNavamiBanner.jpeg";
+import BannerImgDesk from "../assets/RamNavamiBanner.jpeg";
+import thirdbg from "../assets/bg.webp";
 import axios from "axios";
-import { Helmet } from "react-helmet-async";
-import AccountDetails from "../Components/AccountDetails";
-import AutoImageSlider from "../Components/AutoImageSlider";
-import AnnadanImg from "./../assets/AnnadanSeva/Annadan.jpeg";
-import AnnadanImg1 from "./../assets/AnnadanSeva/Annadan1.jpeg";
-import AnnadanImg2 from "./../assets/AnnadanSeva/Annadan2.jpeg";
-import AnnadanImg3 from "./../assets/AnnadanSeva/Annadan3.jpeg";
-import AnnadanImg4 from "./../assets/AnnadanSeva/Annadan4.jpeg";
-import AnnadanImg5 from "./../assets/AnnadanSeva/Annadan5.jpeg";
+import img1 from "../assets/MahaPushpaAbhieksham.jpeg";
+import img2 from "../assets/Kirtan.jpeg";
+import img3 from "../assets/GauraPurnimaBanner1.jpeg";
+import img4 from "../assets/AnnadanSeva/Annadan.jpeg";
+import img5 from "../assets/MahaShankhaAbhiskem.jpeg";
+import barcode1 from "../assets/barcode1.webp";
+import barcode2 from "../assets/barcode2.webp";
+
 function RamNavami() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   const [formData, setFormData] = useState({
-    annaDaanSeva: false,
+    vastraAlankaranaSeva: false,
+    vadapapuPanakamSeva: false,
+    annadaanSeva: false,
+    alankaranaSeva: false,
     sevaDate: "",
     honoureeName: "",
     relationship: "",
@@ -30,8 +32,14 @@ function RamNavami() {
     receive80G: false,
     panNumber: "",
     receiveMahaPrasadam: false,
-    selectedAnnaDaanAmount: null,
-    customAnnaDaanAmount: null,
+    selectedVastraAlankaranaAmount: null,
+    selectedVadapapuPanakamAmount: null,
+    selectedAnnadaanAmount: null,
+    selectedAlankaranaAmount: null,
+    customVastraAlankaranaAmount: "",
+    customVadapapuPanakamAmount: "",
+    customAnnadaanAmount: "",
+    customAlankaranaAmount: "",
     mahaPrasadamDetails: {
       doorNumber: "",
       houseName: "",
@@ -56,6 +64,20 @@ function RamNavami() {
     }));
   };
 
+  const handleCustomAmountChange = (section, value) => {
+    const clearKey = {
+      customVastraAlankaranaAmount: "selectedVastraAlankaranaAmount",
+      customVadapapuPanakamAmount: "selectedVadapapuPanakamAmount",
+      customAnnadaanAmount: "selectedAnnadaanAmount",
+      customAlankaranaAmount: "selectedAlankaranaAmount",
+    };
+    setFormData((prev) => ({
+      ...prev,
+      [section]: value,
+      [clearKey[section]]: null,
+    }));
+  };
+
   const handle80GCheckboxChange = (e) => {
     setShow80GDetails(e.target.checked);
     handleInputChange(e);
@@ -68,16 +90,40 @@ function RamNavami() {
 
   const handleAmountSelect = (section, amount) => {
     setFormData((prevData) => {
-      if (section === "annaDaan") {
-        const newAmount =
-          prevData.selectedAnnaDaanAmount === amount ? null : amount;
-        return {
-          ...prevData,
-          selectedAnnaDaanAmount: newAmount,
-          customAnnaDaanAmount: "",
-        };
+      switch (section) {
+        case "vastraAlankarana":
+          return {
+            ...prevData,
+            selectedVastraAlankaranaAmount:
+              prevData.selectedVastraAlankaranaAmount === amount
+                ? null
+                : amount,
+            customVastraAlankaranaAmount: "",
+          };
+        case "vadapapuPanakam":
+          return {
+            ...prevData,
+            selectedVadapapuPanakamAmount:
+              prevData.selectedVadapapuPanakamAmount === amount ? null : amount,
+            customVadapapuPanakamAmount: "",
+          };
+        case "annadaan":
+          return {
+            ...prevData,
+            selectedAnnadaanAmount:
+              prevData.selectedAnnadaanAmount === amount ? null : amount,
+            customAnnadaanAmount: "",
+          };
+        case "alankarana":
+          return {
+            ...prevData,
+            selectedAlankaranaAmount:
+              prevData.selectedAlankaranaAmount === amount ? null : amount,
+            customAlankaranaAmount: "",
+          };
+        default:
+          return prevData;
       }
-      return prevData;
     });
   };
 
@@ -96,12 +142,25 @@ function RamNavami() {
   };
 
   const getTotalAmount = () => {
-    const annaAmount =
-      formData.selectedAnnaDaanAmount ||
-      parseFloat(formData.customAnnaDaanAmount) ||
+    const vastraAmount =
+      formData.selectedVastraAlankaranaAmount ||
+      parseFloat(formData.customVastraAlankaranaAmount) ||
       0;
-
-    return annaAmount;
+    const vadapapuPanakamAmount =
+      formData.selectedVadapapuPanakamAmount ||
+      parseFloat(formData.customVadapapuPanakamAmount) ||
+      0;
+    const annadaanAmount =
+      formData.selectedAnnadaanAmount ||
+      parseFloat(formData.customAnnadaanAmount) ||
+      0;
+    const alankaranaAmount =
+      formData.selectedAlankaranaAmount ||
+      parseFloat(formData.customAlankaranaAmount) ||
+      0;
+    return (
+      vastraAmount + vadapapuPanakamAmount + annadaanAmount + alankaranaAmount
+    );
   };
 
   const handleSubmit = async (e) => {
@@ -124,26 +183,17 @@ function RamNavami() {
       const order = response.data;
       let sevaDescription = "Donation Payment";
 
-      // Determine the seva description
-      if (formData.annaDaanSeva) {
-        sevaDescription = "Anna Daan Seva";
-      }
-
       const options = {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
         amount: totalAmount * 100,
         currency: "INR",
-        name: "ISKCON RamNavami",
+        name: "ISKCON Guru Purnima Donation",
         description: sevaDescription,
         order_id: order.id,
         notes: {
           donorName: formData.donorName,
           donorPhoneNumber: formData.mobile,
           donorEmail: formData.email,
-          sevaDate: formData.sevaDate,
-          honoureeName: formData.honoureeName,
-          relationship: formData.relationship,
-          ...(formData.receive80G && { panNumber: formData.panNumber }),
         },
         handler: async function (response) {
           try {
@@ -156,11 +206,13 @@ function RamNavami() {
                 donationDetails: { ...formData, amount: totalAmount },
               },
             );
+
             if (verificationResponse.data.success) {
               alert("Payment Successful!");
-
-              await storeFormData("Payment Successful");
-              isFormDataStored = true;
+              if (!isFormDataStored) {
+                await storeFormData("Payment Successful");
+                isFormDataStored = true;
+              }
             }
           } catch (err) {
             console.error(err);
@@ -200,50 +252,156 @@ function RamNavami() {
   };
 
   const storeFormData = async (paymentStatus) => {
-    // const sheetDbURL = "https://sheetdb.io/api/v1/8y5xejo71udvy";
-    const totalDonationAmount = formData.selectedAnnaDaanAmount || 0;
+    const totalDonationAmount = getTotalAmount();
 
-    const dataToStore = {
-      paymentStatus, // New column
-      annaDaanSeva: formData.annaDaanSeva ? "Yes" : "",
-      selectedAnnaDaanAmount: formData.selectedAnnaDaanAmount || 0,
-      totalDonationAmount,
-      sevaDate: formData.sevaDate,
-      honoureeName: formData.honoureeName,
-      relationship: formData.relationship,
-      donorName: formData.donorName,
-      email: formData.email,
-      mobile: formData.mobile,
-      dob: formData.dob,
-      receive80G: formData.receive80G,
-      panNumber: formData.panNumber,
-      receiveMahaPrasadam: formData.receiveMahaPrasadam,
-      ...(formData.receiveMahaPrasadam && {
-        mahaPrasadamDetails: formData.mahaPrasadamDetails,
-      }),
-    };
-    const formBody = new URLSearchParams(dataToStore).toString();
+    // Prepare data in the format expected by your Apps Script
+    const formDataToSend = new URLSearchParams();
+
+    // Add all fields to the form data
+    formDataToSend.append("paymentStatus", paymentStatus);
+    formDataToSend.append(
+      "vastraAlankaranaSeva",
+      formData.vastraAlankaranaSeva ? "Yes" : "No",
+    );
+    formDataToSend.append(
+      "vastraAlankaranaAmount",
+      formData.selectedVastraAlankaranaAmount ||
+        formData.customVastraAlankaranaAmount ||
+        0,
+    );
+    formDataToSend.append(
+      "vadapapuPanakamSeva",
+      formData.vadapapuPanakamSeva ? "Yes" : "No",
+    );
+    formDataToSend.append(
+      "vadapapuPanakamAmount",
+      formData.selectedVadapapuPanakamAmount ||
+        formData.customVadapapuPanakamAmount ||
+        0,
+    );
+    formDataToSend.append("annadaanSeva", formData.annadaanSeva ? "Yes" : "No");
+    formDataToSend.append(
+      "annadaanAmount",
+      formData.selectedAnnadaanAmount || formData.customAnnadaanAmount || 0,
+    );
+    formDataToSend.append(
+      "alankaranaSeva",
+      formData.alankaranaSeva ? "Yes" : "No",
+    );
+    formDataToSend.append(
+      "alankaranaAmount",
+      formData.selectedAlankaranaAmount || formData.customAlankaranaAmount || 0,
+    );
+    formDataToSend.append("totalDonationAmount", totalDonationAmount);
+    formDataToSend.append("sevaDate", formData.sevaDate || "");
+    formDataToSend.append("honoureeName", formData.honoureeName || "");
+    formDataToSend.append("relationship", formData.relationship || "");
+    formDataToSend.append("donorName", formData.donorName);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("mobile", formData.mobile);
+    formDataToSend.append("dob", formData.dob);
+    formDataToSend.append("receive80G", formData.receive80G ? "Yes" : "No");
+    formDataToSend.append(
+      "panNumber",
+      formData.receive80G ? formData.panNumber : "",
+    );
+    formDataToSend.append(
+      "receiveMahaPrasadam",
+      formData.receiveMahaPrasadam ? "Yes" : "No",
+    );
+    formDataToSend.append(
+      "doorNumber",
+      formData.mahaPrasadamDetails.doorNumber || "",
+    );
+    formDataToSend.append(
+      "houseName",
+      formData.mahaPrasadamDetails.houseName || "",
+    );
+    formDataToSend.append(
+      "streetName",
+      formData.mahaPrasadamDetails.streetName || "",
+    );
+    formDataToSend.append("area", formData.mahaPrasadamDetails.area || "");
+    formDataToSend.append(
+      "country",
+      formData.mahaPrasadamDetails.country || "",
+    );
+    formDataToSend.append("state", formData.mahaPrasadamDetails.state || "");
+    formDataToSend.append("city", formData.mahaPrasadamDetails.city || "");
+    formDataToSend.append(
+      "pincode",
+      formData.mahaPrasadamDetails.pincode || "",
+    );
 
     try {
       const response = await fetch(
-        "https://script.google.com/macros/s/AKfycbwRgAxd_rpVQ69fkHy0YTHPFN9-zaXvsm7_gPat7YY3jWNYnFDAuSOYPvK-SrGyRJgZ/exec",
+        "https://script.google.com/macros/s/AKfycbwTo_IRtHRLnhe_PwDLzzSFwJAAtoldXv0S5HbdA4TmtjE3BlCLyC9GvKS1j-1g3ock/exec",
         {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: formBody,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: formDataToSend.toString(),
         },
       );
 
-      if (response.ok) {
-        console.log("Data stored successfully.");
-      } else {
-        alert("Error storing donor data.");
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
       }
+
+      console.log("Data stored successfully in Google Sheets");
+      return true;
     } catch (error) {
-      console.error("Error storing data: ", error);
-      alert("An error occurred while storing details. Please try again.");
+      console.error("Error storing data:", error);
+      alert(
+        "An error occurred while storing your donation details. Please try again.",
+      );
+      return false;
     }
   };
+  const EventCard = ({ Image, title, fullWidth = false }) => (
+    <div
+      className={`bg-white rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 ${fullWidth ? "md:col-span-2" : ""}`}
+    >
+      {/* Image container - full width with increased height */}
+      <div className="w-full h-64 overflow-hidden">
+        {" "}
+        {/* Changed from h-48 to h-64 */}
+        <img src={Image} alt="" className="w-full h-full object-cover" />
+      </div>
+
+      {/* Title with red background - reduced padding */}
+      <div className="p-2 bg-[#C61D21]">
+        {" "}
+        {/* Changed from p-4 to p-2 */}
+        <h3 className="text-xl font-bold text-center text-white">{title}</h3>
+      </div>
+    </div>
+  );
+
+  const eventHighlights = [
+    {
+      Image: img1,
+      title: "Sri Sita Rama Kalyana Mahotsavam",
+    },
+    {
+      Image: img2,
+      title: "Devotional Kirtans & Bhajans",
+    },
+    {
+      Image: img3,
+      title: "Sri Rama Katha Pravachan",
+    },
+    {
+      Image: img4,
+      title: "Maha Annadaan (Grand Feast)",
+    },
+    {
+      Image: img5,
+      title: "Special Pujas & Aartis",
+      fullWidth: true,
+    },
+  ];
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -254,373 +412,803 @@ function RamNavami() {
       document.body.removeChild(script);
     };
   }, []);
+  const [copiedText, setCopiedText] = useState(null);
+  const copyToClipboard = async (text, id) => {
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        setCopiedText(id);
+        setTimeout(() => setCopiedText(null), 2000);
+      } else {
+        alert("Copy functionality is not supported in this browser.");
+      }
+    } catch (error) {
+      console.error("Failed to copy text: ", error);
+      alert("Failed to copy. Please try again.");
+    }
+  };
 
   return (
     <>
-      <Helmet>
-        <title>
-          Ram Navami Celebrations at iskcon vijayawada – Honor the Birth of Lord
-          Rama
-        </title>
-        <meta
-          name="description"
-          content="Celebrate the divine appearance of Lord Rama during Ram Navami at ISKCON Vijayawada with bhajans, abhishekam, drama, and spiritual celebrations."
-        />
-        <meta
-          name="keywords"
-          content="Ram Navami ISKCON vijayawada, Lord Rama festival in iskcon vijayawada, Rama Jayanti, Rama abhishekam Vijayawada"
-        />
-        <meta name="robots" content="index, follow" />
-        <meta name="author" content="ISKCON Vijayawada" />
-        <meta
-          property="og:title"
-          content="Ram Navami Celebrations at iskcon vijayawada – Honor the Birth of Lord Rama"
-        />
-        <meta
-          property="og:description"
-          content="Celebrate the divine appearance of Lord Rama during Ram Navami at ISKCON Vijayawada with bhajans, abhishekam, drama, and spiritual celebrations."
-        />
-        <meta property="og:type" content="website" />
-        <meta
-          property="og:url"
-          content="https://www.iskconvijayawada.org/RamNavami"
-        />
-        <meta
-          property="og:image"
-          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Ram Navami Celebrations at iskcon vijayawada – Honor the Birth of Lord Rama"
-        />
-        <meta
-          name="twitter:description"
-          content="Celebrate the divine appearance of Lord Rama during Ram Navami at ISKCON Vijayawada with bhajans, abhishekam, drama, and spiritual celebrations."
-        />
-        <meta
-          name="twitter:image"
-          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
-        />
-
-        {/* Canonical URL */}
-        <link
-          rel="canonical"
-          href="https://www.iskconvijayawada.org/RamNavami"
-        />
-      </Helmet>
-
       <Header />
-      <div className="font-['Open_Sans',_sans-serif]">
-        {/* Section 1 – Hero Image */}
-        <div className="w-full">
+      <div className="ramnavami-container">
+        <div className="ramnavami-banner">
           <img
             loading="lazy"
-            src={RamnavamiBanner}
-            alt="ISKCON Vijayawada RamNavami"
-            className="w-full mt-12"
+            src={BannerImgDesk}
+            alt="main Img"
+            className="ramnavami-banner-img"
           />
         </div>
         <div
-          className="bg-cover bg-center sm:-mt-4 sm:pt-8 md:-mt-12 md:pt-8 -mt-12 pt-8"
+          className="ramnavami-content-bg"
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
-          {/* Section 2 – Intro Text */}
-          <div className="w-full px-4 sm:px-8 md:px-12 py-8 bg-gradient-to-br from-orange-50 via-yellow-50 to-red-50">
-            <div className="max-w-6xl mx-auto">
-              <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 sm:p-8 md:p-10 border-2 border-[#C61D21]/20">
-                <div className="text-center space-y-6">
-                  <p className="text-[#C61D21] font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl">
-                    Ram Navami – The Appearance Day of Lord Rama
-                  </p>
-                  <p className="text-[#C61D21] font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl">
-                    Sri Rama Navami Mahotsavam 2026
-                  </p>
-                  <div className="w-16 h-1 bg-gradient-to-r from-transparent via-[#C61D21] to-transparent mx-auto"></div>
+          <div className="ramnavami-content">
+            <h2 className="ramnavami-headline">
+              Sri Rama Navami Mahotsavam 2025
+            </h2>
+            <h2 className="ramnavami-subheadline">
+              A Grand Celebration at ISKCON Vijayawada
+            </h2>
+            <div className="ramnavami-text-container">
+              <div className="ramnavami-text-content">
+                <p>
+                  Rama Navami is the most glorious day of Lord Sri Ramachandra,
+                  the embodiment of righteousness (dharma) and the ideal king
+                  (maryada-purushottama). Lord Rama's flawless character,
+                  unwavering devotion, and supreme compassion serve as a guiding
+                  light for humanity. His pastimes in the Ramayana provide
+                  timeless lessons of truth, duty, and love, especially in
+                  today's world, where the values of Vedic culture are gradually
+                  fading.
+                </p>
 
-                  <p className="text-gray-700 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed">
-                    Lord Sri Rama, the embodiment of dharma, compassion, and
-                    righteousness, taught by His life that true devotion lies in
-                    serving others with humility and love. One of the most
-                    cherished forms of service in Vedic culture is Annadaan, the
-                    offering of food which is considered the highest charity as
-                    it sustains life itself. During the sacred occasion of Sri
-                    Rama Navami, engaging in Annadaan becomes even more
-                    auspicious, as it reflects Lord Rama's values of caring for
-                    all beings without discrimination. By feeding the needy, we
-                    not only relieve hunger but also express gratitude and
-                    devotion to the Lord, receiving His divine blessings while
-                    contributing to a more compassionate and harmonious
-                    society.{" "}
+                <p>
+                  To honor this divine occasion,{" "}
+                  <strong>ISKCON Vijayawada</strong> invites you to the{" "}
+                  <strong>Sri Sita Ramachandra Kalyanam Mahotsavam</strong>, a{" "}
+                  <strong>
+                    grand and sacred wedding ceremony of Lord Rama and Sita
+                    Devi.
+                  </strong>
+                </p>
+
+                <div className="ramnavami-event-details">
+                  <p>
+                    <strong>📅 Date:</strong> 6th April 2025
                   </p>
-                  <p className="text-gray-700 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed">
-                    Along with this sacred service, you also have a divine
-                    opportunity to be part of the Sita Rama Kalyanam Seva, the
-                    celestial wedding celebration of Lord Rama and Mother Sita.
-                    Participate in this auspicious ceremony and receive their
-                    blessings for harmony, prosperity, and spiritual upliftment.
-                    Register here to be a part of the Kalyanam Seva and
-                    experience this divine occasion.
+                  <p>
+                    <strong>⏰ Time:</strong> From 9:00 AM onwards
+                  </p>
+                  <p>
+                    <strong>📍 Venue:</strong> ISKCON SRI RADHA SHYAMSUNDAR
+                    MANDIR
                   </p>
                 </div>
               </div>
             </div>
           </div>
-          {/* Section 3 – Auto Image Slider */}
-          <button
-            onClick={() => window.open("https://rzp.io/l/Yj1tnj2Uww", "_blank")}
-            className=" bg-[#C61D21] text-white font-bold py-4 px-8 rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mx-auto block mb-6 text-lg"
-          >
-            REGISTER FOR KALYANAM SEVA
-          </button>{" "}
-          <AutoImageSlider
-            images={[
-              { id: 1, src: AnnadanImg },
-              { id: 2, src: AnnadanImg1 },
-              { id: 3, src: AnnadanImg2 },
-              { id: 4, src: AnnadanImg3 },
-              { id: 5, src: AnnadanImg4 },
-              { id: 6, src: AnnadanImg5 },
-            ]}
-            speed={30}
-          />
-          <div className="pb-4 px-4 flex justify-center">
-            <div className="bg-[#C61D21] py-10 px-6 rounded-3xl w-full max-w-[900px]">
-              <form onSubmit={handleSubmit} className="text-white">
-                <h2 className="text-center text-2xl xl:text-4xl font-bold">
-                  Donation Details
-                </h2>
 
-                {/* Anna Daan Seva */}
-                <div className="mt-6 flex flex-col gap-4">
-                  <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
-                    <input
-                      type="checkbox"
-                      name="annaDaanSeva"
-                      checked={formData.annaDaanSeva}
-                      onChange={handleInputChange}
-                      style={{ accentColor: "blue" }}
-                    />
-                    Anna Daan Seva
-                  </label>
-                  {formData.annaDaanSeva && (
-                    <div className="grid grid-cols-2 gap-2">
-                      {[
-                        { amount: 30000, text: "Feed 1000 members" },
-                        { amount: 15000, text: "Feed 500 members" },
-                        { amount: 7500, text: "Feed 250 members" },
-                        { amount: 3000, text: "Feed 100 members" },
-                        { amount: 1500, text: "Feed 50 members" },
-                      ].map((item) => (
-                        <button
-                          className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black text-sm"
-                          type="button"
-                          key={item.amount}
-                          onClick={() =>
-                            handleAmountSelect("annaDaan", item.amount)
-                          }
-                          style={{
-                            backgroundColor:
-                              formData.selectedAnnaDaanAmount === item.amount
-                                ? "#fac785"
-                                : "",
-                          }}
-                        >
-                          {item.text} – ₹{item.amount.toLocaleString("en-IN")}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-                <input
-                  type="number"
-                  name="customAnnaDaanAmount"
-                  placeholder="₹ Enter Amount"
-                  value={formData.customAnnaDaanAmount}
-                  onChange={(e) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      customAnnaDaanAmount: e.target.value,
-                      selectedAnnaDaanAmount: null,
-                    }));
-                  }}
-                  className="col-span-2 p-3 w-full border rounded-xl text-black mt-3"
-                />
+          <div className="xl:flex justify-between pb-4 px-4">
+            {/* Event Highlights Cards - Left Side */}
+            <div className="xl:w-[55%] mb-8 xl:mb-0">
+              <h2 className="text-3xl font-bold text-center text-[#C61D21] mb-6">
+                Event Highlights
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {eventHighlights.map((event, index) => (
+                  <EventCard
+                    key={index}
+                    Image={event.Image}
+                    title={event.title}
+                    fullWidth={event.fullWidth}
+                  />
+                ))}
+              </div>
+            </div>
 
-                {/* Personal Details */}
-                <div className="mt-6 flex flex-col gap-4">
-                  <h3 className="text-center text-lg font-semibold">
-                    Personal Details
-                  </h3>
-                  <input
-                    type="text"
-                    name="donorName"
-                    value={formData.donorName}
-                    onChange={handleInputChange}
-                    placeholder="Donor Name"
-                    className="w-full p-3 rounded-xl text-black font-sans"
-                  />
-                  {errors.donorName && (
-                    <span className="text-yellow-300 text-xs -mt-2">
-                      {errors.donorName}
-                    </span>
-                  )}
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    placeholder="Email ID"
-                    className="w-full p-3 rounded-xl text-black font-sans"
-                  />
-                  {errors.email && (
-                    <span className="text-yellow-300 text-xs -mt-2">
-                      {errors.email}
-                    </span>
-                  )}
-                  <div className="flex gap-2">
-                    <div className="flex-1">
+            {/* Donation Form - Right Side */}
+            <div className="xl:w-[42%] xl:flex xl:justify-center xl:pt-[3.5rem] ">
+              <div className="donationDetail bg-[#C61D21] py-10 px-2 rounded-3xl xl:h-full xl:p-8 xl:max-w-[1400px] w-full">
+                <form onSubmit={handleSubmit} className="text-white">
+                  <h2 className="text-center text-2xl xl:text-4xl">
+                    Donation Details
+                  </h2>
+
+                  <div className="innerForm sevaContainer">
+                    {/* Vastra Alankarana Seva */}
+                    <label>
                       <input
-                        type="tel"
-                        name="mobile"
-                        value={formData.mobile}
+                        type="checkbox"
+                        name="vastraAlankaranaSeva"
+                        checked={formData.vastraAlankaranaSeva}
                         onChange={handleInputChange}
-                        placeholder="Mobile Number"
-                        className="w-full px-3 py-2.5 rounded-md text-black font-sans"
+                        style={{ accentColor: "blue" }}
                       />
-                      {errors.mobile && (
-                        <span className="text-yellow-300 text-xs">
-                          {errors.mobile}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex-1">
+                      Vastra Alankarana Seva
+                    </label>
+                    {formData.vastraAlankaranaSeva && (
+                      <div className="grid grid-cols-2 -mt-4">
+                        {[25000, 10000, 5000].map((amount) => (
+                          <button
+                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                            type="button"
+                            key={amount}
+                            onClick={() =>
+                              handleAmountSelect("vastraAlankarana", amount)
+                            }
+                            style={{
+                              backgroundColor:
+                                formData.selectedVastraAlankaranaAmount ===
+                                amount
+                                  ? "#fac785"
+                                  : "",
+                              margin: "5px",
+                            }}
+                          >
+                            ₹ {amount.toLocaleString("en-IN")}
+                          </button>
+                        ))}
+                        <input
+                          type="number"
+                          name="customVastraAlankaranaAmount"
+                          placeholder="₹ Enter Amount"
+                          value={formData.customVastraAlankaranaAmount || ""}
+                          onChange={(e) => handleCustomAmountChange("customVastraAlankaranaAmount", e.target.value)}
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                        />
+                      </div>
+                    )}
+
+                    {/* Vadapapu Panakam Seva */}
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="vadapapuPanakamSeva"
+                        checked={formData.vadapapuPanakamSeva}
+                        onChange={handleInputChange}
+                        style={{ accentColor: "blue" }}
+                      />
+                      Vadapapu Panakam Seva
+                    </label>
+                    {formData.vadapapuPanakamSeva && (
+                      <div className="grid grid-cols-2 -mt-4">
+                        {[25000, 10000, 5000].map((amount) => (
+                          <button
+                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                            type="button"
+                            key={amount}
+                            onClick={() =>
+                              handleAmountSelect("vadapapuPanakam", amount)
+                            }
+                            style={{
+                              backgroundColor:
+                                formData.selectedVadapapuPanakamAmount ===
+                                amount
+                                  ? "#fac785"
+                                  : "",
+                              margin: "5px",
+                            }}
+                          >
+                            ₹ {amount.toLocaleString("en-IN")}
+                          </button>
+                        ))}
+                        <input
+                          type="number"
+                          name="customVadapapuPanakamAmount"
+                          placeholder="₹ Enter Amount"
+                          value={formData.customVadapapuPanakamAmount || ""}
+                          onChange={(e) => handleCustomAmountChange("customVadapapuPanakamAmount", e.target.value)}
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                        />
+                      </div>
+                    )}
+
+                    {/* Annadaan Seva */}
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="annadaanSeva"
+                        checked={formData.annadaanSeva}
+                        onChange={handleInputChange}
+                        style={{ accentColor: "blue" }}
+                      />
+                      Annadaan Seva
+                    </label>
+                    {formData.annadaanSeva && (
+                      <div className="grid grid-cols-2 -mt-4">
+                        {[25000, 10000, 5000].map((amount) => (
+                          <button
+                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                            type="button"
+                            key={amount}
+                            onClick={() =>
+                              handleAmountSelect("annadaan", amount)
+                            }
+                            style={{
+                              backgroundColor:
+                                formData.selectedAnnadaanAmount === amount
+                                  ? "#fac785"
+                                  : "",
+                              margin: "5px",
+                            }}
+                          >
+                            ₹ {amount.toLocaleString("en-IN")}
+                          </button>
+                        ))}
+                        <input
+                          type="number"
+                          name="customAnnadaanAmount"
+                          placeholder="₹ Enter Amount"
+                          value={formData.customAnnadaanAmount || ""}
+                          onChange={(e) => handleCustomAmountChange("customAnnadaanAmount", e.target.value)}
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                        />
+                      </div>
+                    )}
+
+                    {/* Alankarana Seva */}
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="alankaranaSeva"
+                        checked={formData.alankaranaSeva}
+                        onChange={handleInputChange}
+                        style={{ accentColor: "blue" }}
+                      />
+                      Alankarana Seva
+                    </label>
+                    {formData.alankaranaSeva && (
+                      <div className="grid grid-cols-2 -mt-4">
+                        {[15000, 10000, 5000].map((amount) => (
+                          <button
+                            className="col-span-1 font-semibold p-3 bg-[#F9E7D0] rounded-xl text-black"
+                            type="button"
+                            key={amount}
+                            onClick={() =>
+                              handleAmountSelect("alankarana", amount)
+                            }
+                            style={{
+                              backgroundColor:
+                                formData.selectedAlankaranaAmount === amount
+                                  ? "#fac785"
+                                  : "",
+                              margin: "5px",
+                            }}
+                          >
+                            ₹ {amount.toLocaleString("en-IN")}
+                          </button>
+                        ))}
+                        <input
+                          type="number"
+                          name="customAlankaranaAmount"
+                          placeholder="₹ Enter Amount"
+                          value={formData.customAlankaranaAmount || ""}
+                          onChange={(e) => handleCustomAmountChange("customAlankaranaAmount", e.target.value)}
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="innerForm">
+                    <h3 className="text-center">Personal Details</h3>
+                    <label className="xl:w-full">
                       <input
                         type="text"
-                        name="dob"
-                        value={formData.dob}
+                        name="donorName"
+                        value={formData.donorName}
                         onChange={handleInputChange}
-                        placeholder="Date Of Birth"
-                        className="w-full p-3 rounded-xl text-black font-sans"
-                        onFocus={(e) => (e.target.type = "date")}
-                        onBlur={(e) => (e.target.type = "text")}
+                        placeholder="Donor Name"
+                        className="mt-2"
                       />
-                      {errors.dob && (
-                        <span className="text-yellow-300 text-xs">
-                          {errors.dob}
+                      {errors.donorName && (
+                        <span className="block -mt-2 ml-2">
+                          {errors.donorName}
                         </span>
                       )}
+                    </label>
+                    <label className="xl:w-full">
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="Email ID"
+                      />
+                      {errors.email && (
+                        <span className="block -mt-2 ml-2">{errors.email}</span>
+                      )}
+                    </label>
+                    <div className="flex gap-2">
+                      <label className="flex-1">
+                        <input
+                          type="tel"
+                          name="mobile"
+                          value={formData.mobile}
+                          onChange={(e) => {
+                            const val = e.target.value.replace(/\D/g, "").slice(0, 10);
+                            setFormData((prev) => ({ ...prev, mobile: val }));
+                          }}
+                          placeholder="Mobile Number"
+                          inputMode="numeric"
+                          maxLength={10}
+                          className="p-[10px] md:w-full"
+                        />
+                        {errors.mobile && (
+                          <span className="block mt-1 ml-2">
+                            {errors.mobile}
+                          </span>
+                        )}
+                      </label>
+                      <label className="flex-1">
+                        <input
+                          type="text"
+                          name="dob"
+                          value={formData.dob}
+                          onChange={handleInputChange}
+                          className="text-[#909192] p-2 border rounded-md"
+                          placeholder="Date Of Birth"
+                          onFocus={(e) => (e.target.type = "date")}
+                          onBlur={(e) => (e.target.type = "text")}
+                        />
+                        {errors.dob && (
+                          <span className="block -mt-2 ml-2">{errors.dob}</span>
+                        )}
+                      </label>
                     </div>
                   </div>
-                </div>
-                <p className="text-white text-xs mt-2">
-                  (Sankalpa and Archana will be performed for you on your
-                  birthday)
-                </p>
-                <p className="text-white text-xs mt-1">
-                  By continuing, you are agreeing to{" "}
-                  <a
-                    href="/terms-and-privacy"
-                    className="underline text-[#EEF9A3]"
-                  >
-                    Terms of Use and Privacy Policy
-                  </a>
-                </p>
+                  <p className="text-white mt-2 text-[10px]">
+                    (Sankalpa and Archana will be performed for you on your
+                    birthday)
+                  </p>
 
-                <div className="mt-6 flex flex-col gap-3">
-                  <label className="text-white text-sm flex items-center gap-2 font-sans">
-                    <input
-                      type="checkbox"
-                      name="receive80G"
-                      checked={formData.receive80G}
-                      onChange={handle80GCheckboxChange}
-                      style={{ accentColor: "blue" }}
-                    />
-                    I would like to receive 80(G) Certificate
-                  </label>
-                  {show80GDetails && (
-                    <div className="mb-3">
-                      <p className="text-white text-[10px] text-left ml-2">
-                        Finance Act 2021 mandates uploading donation details for
-                        80(G) deductions. Ensure PAN and address details are
-                        provided.
-                      </p>
+                  <p className="text-white -mt-2 text-xs">
+                    By continuing, you are agreeing to{" "}
+                    <a href="/terms-and-privacy" className="underline text-[#EEF9A3]">
+                      Terms of Use and Privacy Policy
+                    </a>
+                  </p>
+
+                  <div className="px-3 tandd mt-8">
+                    <label>
                       <input
-                        type="text"
-                        name="panNumber"
-                        value={formData.panNumber}
-                        onChange={handleInputChange}
-                        placeholder="Pan Number *"
-                        className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400"
-                        required
+                        type="checkbox"
+                        name="receive80G"
+                        checked={formData.receive80G}
+                        onChange={handle80GCheckboxChange}
+                        style={{ accentColor: "blue" }}
                       />
-                    </div>
-                  )}
-
-                  <label className="text-white text-sm flex items-center gap-2 font-sans">
-                    <input
-                      type="checkbox"
-                      name="receiveMahaPrasadam"
-                      checked={formData.receiveMahaPrasadam}
-                      onChange={handleMahaPrasadamCheckboxChange}
-                      style={{ accentColor: "blue" }}
-                    />
-                    I would like to receive Maha Prasadam (Only within India)
-                  </label>
-                  {showMahaPrasadamDetails && (
-                    <div className="grid grid-cols-2 gap-2 mt-2">
-                      {[
-                        "doorNumber",
-                        "houseName",
-                        "streetName",
-                        "area",
-                        "country",
-                        "state",
-                        "city",
-                        "pincode",
-                      ].map((field) => (
+                      I would like to receive 80(G) Certificate
+                    </label>
+                    {show80GDetails && (
+                      <div className="mb-3">
+                        <p className="text-white text-[10px] text-left ml-2">
+                          Finance Act 2021 mandates uploading donation details
+                          for 80(G) deductions. Ensure PAN and address details
+                          are provided.
+                        </p>
                         <input
-                          key={field}
                           type="text"
-                          placeholder={field
-                            .replace(/([A-Z])/g, " $1")
-                            .replace(/^./, (s) => s.toUpperCase())}
-                          className="p-3 rounded-xl text-black font-sans"
-                          value={formData.mahaPrasadamDetails[field]}
+                          name="panNumber"
+                          value={formData.panNumber}
+                          onChange={handleInputChange}
+                          placeholder="Pan Number *"
+                          className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400"
+                          required
+                        />
+                        <input
+                          type="text"
+                          name="doorNumber"
+                          placeholder="Door Number"
+                          className="text-black"
+                          value={formData.mahaPrasadamDetails.doorNumber}
                           onChange={(e) =>
                             setFormData((prev) => ({
                               ...prev,
                               mahaPrasadamDetails: {
                                 ...prev.mahaPrasadamDetails,
-                                [field]: e.target.value,
+                                doorNumber: e.target.value,
                               },
                             }))
                           }
                         />
-                      ))}
-                    </div>
-                  )}
-                </div>
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="houseName"
+                          placeholder="House / Apartment / Building Name"
+                          value={formData.mahaPrasadamDetails.houseName}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                houseName: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="streetName"
+                          placeholder="Street Name"
+                          value={formData.mahaPrasadamDetails.streetName}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                streetName: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="area"
+                          placeholder="Location / Area"
+                          value={formData.mahaPrasadamDetails.area}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                area: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="country"
+                          placeholder="Country"
+                          value={formData.mahaPrasadamDetails.country}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                country: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="state"
+                          placeholder="State"
+                          value={formData.mahaPrasadamDetails.state}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                state: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="city"
+                          placeholder="City"
+                          value={formData.mahaPrasadamDetails.city}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                city: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="pincode"
+                          placeholder="Pincode"
+                          value={formData.mahaPrasadamDetails.pincode}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                pincode: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                      </div>
+                    )}
 
-                <div className="flex justify-center mt-8">
-                  <button
-                    type="submit"
-                    disabled={getTotalAmount() === 0}
-                    className="bg-[#FAE29C] text-black px-12 py-3 rounded-2xl font-bold disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    Donate{" "}
-                    {getTotalAmount() > 0
-                      ? "₹ " + getTotalAmount().toLocaleString("en-IN")
-                      : ""}
-                  </button>
-                </div>
-              </form>
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="receiveMahaPrasadam"
+                        checked={formData.receiveMahaPrasadam}
+                        onChange={handleMahaPrasadamCheckboxChange}
+                        style={{ accentColor: "blue" }}
+                      />
+                      I would like to receive Maha prasadam (Only within India)
+                    </label>
+                    {showMahaPrasadamDetails && (
+                      <div className="mt-3">
+                        <input
+                          type="text"
+                          name="doorNumber"
+                          placeholder="Door Number"
+                          className="text-black"
+                          value={formData.mahaPrasadamDetails.doorNumber}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                doorNumber: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="houseName"
+                          placeholder="House / Apartment / Building Name"
+                          value={formData.mahaPrasadamDetails.houseName}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                houseName: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="streetName"
+                          placeholder="Street Name"
+                          value={formData.mahaPrasadamDetails.streetName}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                streetName: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="area"
+                          placeholder="Location / Area"
+                          value={formData.mahaPrasadamDetails.area}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                area: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="country"
+                          placeholder="Country"
+                          value={formData.mahaPrasadamDetails.country}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                country: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="state"
+                          placeholder="State"
+                          value={formData.mahaPrasadamDetails.state}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                state: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="city"
+                          placeholder="City"
+                          value={formData.mahaPrasadamDetails.city}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                city: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                        <input
+                          type="text"
+                          className="text-black"
+                          name="pincode"
+                          placeholder="Pincode"
+                          value={formData.mahaPrasadamDetails.pincode}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mahaPrasadamDetails: {
+                                ...prev.mahaPrasadamDetails,
+                                pincode: e.target.value,
+                              },
+                            }))
+                          }
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex justify-center mt-8">
+                    <button
+                      type="submit"
+                      disabled={getTotalAmount() === 0}
+                      className="bg-[#FAE29C] text-black px-12 py-3 rounded-2xl font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      Donate{" "}
+                      {getTotalAmount() > 0
+                        ? "₹ " + getTotalAmount().toLocaleString("en-IN")
+                        : ""}
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
-          <AccountDetails donateLink={"https://rzp.io/rzp/H3NMKYC"} />
+        </div>
+        {/* donation Through Bank */}
+        <div className="mx-4 ">
+          <div className="md:mx-44 md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-5 justify-center items-center  overflow-hidden">
+            <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+              Donation Through Bank (NEFT/RTGS){" "}
+            </h2>
+            <ul className=" flex flex-col justify-center xl:pl-80 md:pl-40 pl-0 md:items-start md:space-y-5 space-y-2 leading-4 my-4 items-center ">
+              <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                <span className="md:text-2xl text-base text-[#C61D21] ">
+                  Bank Name:<span className="text-black"> HDFC Bank</span>
+                </span>{" "}
+                <button
+                  className="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                  onClick={() => copyToClipboard("HDFC Bank", "bankName")}
+                >
+                  {copiedText === "bankName" ? "Copied!" : "Copy"}
+                </button>
+              </li>
+              <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                <span className="md:text-2xl text-base text-[#C61D21]">
+                  Account Name:<span className="text-black"> ISKCON</span>
+                </span>{" "}
+                <button
+                  className="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
+                  onClick={() => copyToClipboard("ISKCON", "accountName")}
+                >
+                  {copiedText === "accountName" ? "Copied!" : "Copy"}
+                </button>
+              </li>
+              <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                <span className=" text-[#C61D21]">
+                  Account Number:{" "}
+                  <span className="text-black">50100436709020</span>
+                </span>{" "}
+                <button
+                  className="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                  onClick={() =>
+                    copyToClipboard("50100436709020", "accountNumber")
+                  }
+                >
+                  {copiedText === "accountNumber" ? "Copied!" : "Copy"}
+                </button>
+              </li>
+              <li className="w-full md:text-2xl text-base  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
+                <span className=" text-[#C61D21]">
+                  IFSC Code: <span className="text-black">HDFC000568</span>
+                </span>
+                <button
+                  className="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                  onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
+                >
+                  {copiedText === "ifscCode" ? "Copied!" : "Copy"}
+                </button>
+              </li>
+              <li className="w-full md:text-2xl text-base leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
+                <span className=" text-[#C61D21]">
+                  Branch:{" "}
+                  <span className="text-black">ONE TOWN VIJAYAWADA </span>
+                </span>{" "}
+                <button
+                  className="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
+                  onClick={() =>
+                    copyToClipboard("ONE TOWN VIJAYAWADA", "branch")
+                  }
+                >
+                  {copiedText === "branch" ? "Copied!" : "Copy"}
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* UPI Payment */}
+        <div className="mx-4 ">
+          <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
+            <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
+              Donate Through UPI
+            </h2>
+
+            <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
+              <div className="md:block flex gap-2 px-1">
+                <h2 className="md:text-2xl text-sm text-[#C61D21]">UPI ID:</h2>
+                <p className="md:text-xl text-sm  text-black">
+                  {" "}
+                  ISCKONVIJAYAWADA@IDFCBANK
+                </p>
+              </div>
+              <img
+                loading="lazy"
+                src={barcode1}
+                alt=""
+                width="200px"
+                height="200px"
+              />
+              <span className="font-bold">OR</span>
+              <img
+                loading="lazy"
+                src={barcode2}
+                alt=""
+                width="200px"
+                height="200px"
+              />
+            </div>
+          </div>
+
+          <div className="text-left md:mx-44 mt-5 pb-10">
+            <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
+              After Donation:
+            </h2>
+            <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
+              Once you have donated, please share the transaction details or
+              receipt via WhatsApp at{" "}
+              <span className="text-red">+91 9955685568</span>. This helps us
+              acknowledge your contribution and issue a receipt for tax
+              exemption under Section 80G of the Income Tax Act.
+            </p>
+          </div>
         </div>
       </div>
-
       <Footer />
     </>
   );

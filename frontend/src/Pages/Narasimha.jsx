@@ -1,18 +1,18 @@
-import React, { useState, useEffect } from "react";
-import Header from "../../Components/Header/Header";
-import Footer from "../../Components/Footer/Footer";
-import BannerImgDesk from "./assets/NARASHIMA.jpg";
-import thirdbg from "./assets/bg3.webp";
-import "./Narasimha.css";
+import { useState, useEffect } from "react";
+import Header from "../Components/Header/Header";
+import Footer from "../Components/Footer/Footer";
+import BannerImgDesk from "./../assets/NARASHIMABanner.jpg";
+import thirdbg from "./../assets/bg.webp";
+
 import axios from "axios";
-import img1 from "./assets/img1.jpg";
-import img2 from "./assets/img2.jpg";
-import img3 from "./assets/MahaKirtan.jpg";
-import img4 from "./assets/kathaimg3.jpg";
-import img5 from "./assets/img4.jpg";
+import img1 from "./../assets/narasimha/Narasimhaimg1.jpg";
+import img2 from "./../assets/narasimha/Narasimhaimg3.jpg";
+import img3 from "./../assets/narasimha/MahaKirtan.jpg";
+import img4 from "./../assets/narasimha/kathaimg3.jpg";
+import img5 from "./../assets/narasimha/Narasimhaimg.jpg";
 import { Helmet } from "react-helmet-async";
-import barcode1 from "./assets/barcode1.webp";
-import barcode2 from "./assets/barcode2.webp";
+
+import AccountDetails from "../Components/AccountDetails";
 
 function Narasimha() {
   useEffect(() => {
@@ -223,7 +223,7 @@ function Narasimha() {
         {
           amount: totalAmount,
           currency: "INR",
-        }
+        },
       );
 
       const order = response.data;
@@ -250,7 +250,7 @@ function Narasimha() {
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
                 donationDetails: { ...formData, amount: totalAmount },
-              }
+              },
             );
 
             if (verificationResponse.data.success) {
@@ -309,55 +309,55 @@ function Narasimha() {
     formDataToSend.append("annadaanSeva", formData.annadaanSeva ? "Yes" : "No");
     formDataToSend.append(
       "annadaanAmount",
-      formData.selectedAnnadaanAmount || formData.customAnnadaanAmount || 0
+      formData.selectedAnnadaanAmount || formData.customAnnadaanAmount || 0,
     );
     formDataToSend.append(
       "mahaYaganSeva",
-      formData.mahaYaganSeva ? "Yes" : "No"
+      formData.mahaYaganSeva ? "Yes" : "No",
     );
     formDataToSend.append(
       "mahaYaganAmount",
-      formData.selectedMahaYaganAmount || formData.customMahaYaganAmount || 0
+      formData.selectedMahaYaganAmount || formData.customMahaYaganAmount || 0,
     );
     formDataToSend.append(
       "mahaNivedanaSeva",
-      formData.mahaNivedanaSeva ? "Yes" : "No"
+      formData.mahaNivedanaSeva ? "Yes" : "No",
     );
     formDataToSend.append(
       "mahaNivedanaAmount",
       formData.selectedMahaNivedanaAmount ||
         formData.customMahaNivedanaAmount ||
-        0
+        0,
     );
     formDataToSend.append(
       "garlandSingharaSeva",
-      formData.garlandSingharaSeva ? "Yes" : "No"
+      formData.garlandSingharaSeva ? "Yes" : "No",
     );
     formDataToSend.append(
       "garlandSingharaAmount",
       formData.selectedGarlandSingharaAmount ||
         formData.customGarlandSingharaAmount ||
-        0
+        0,
     );
     formDataToSend.append(
       "mahaSankhabhisekhamSeva",
-      formData.mahaSankhabhisekhamSeva ? "Yes" : "No"
+      formData.mahaSankhabhisekhamSeva ? "Yes" : "No",
     );
     formDataToSend.append(
       "mahaSankhabhisekhamAmount",
       formData.selectedMahaSankhabhisekhamAmount ||
         formData.customMahaSankhabhisekhamAmount ||
-        0
+        0,
     );
     formDataToSend.append(
       "mandirAlnkarnaSeva",
-      formData.mandirAlnkarnaSeva ? "Yes" : "No"
+      formData.mandirAlnkarnaSeva ? "Yes" : "No",
     );
     formDataToSend.append(
       "mandirAlnkarnaAmount",
       formData.selectedMandirAlnkarnaAmount ||
         formData.customMandirAlnkarnaAmount ||
-        0
+        0,
     );
 
     formDataToSend.append("totalDonationAmount", totalDonationAmount);
@@ -371,34 +371,34 @@ function Narasimha() {
     formDataToSend.append("receive80G", formData.receive80G ? "Yes" : "No");
     formDataToSend.append(
       "panNumber",
-      formData.receive80G ? formData.panNumber : ""
+      formData.receive80G ? formData.panNumber : "",
     );
     formDataToSend.append(
       "receiveMahaPrasadam",
-      formData.receiveMahaPrasadam ? "Yes" : "No"
+      formData.receiveMahaPrasadam ? "Yes" : "No",
     );
     formDataToSend.append(
       "doorNumber",
-      formData.mahaPrasadamDetails.doorNumber || ""
+      formData.mahaPrasadamDetails.doorNumber || "",
     );
     formDataToSend.append(
       "houseName",
-      formData.mahaPrasadamDetails.houseName || ""
+      formData.mahaPrasadamDetails.houseName || "",
     );
     formDataToSend.append(
       "streetName",
-      formData.mahaPrasadamDetails.streetName || ""
+      formData.mahaPrasadamDetails.streetName || "",
     );
     formDataToSend.append("area", formData.mahaPrasadamDetails.area || "");
     formDataToSend.append(
       "country",
-      formData.mahaPrasadamDetails.country || ""
+      formData.mahaPrasadamDetails.country || "",
     );
     formDataToSend.append("state", formData.mahaPrasadamDetails.state || "");
     formDataToSend.append("city", formData.mahaPrasadamDetails.city || "");
     formDataToSend.append(
       "pincode",
-      formData.mahaPrasadamDetails.pincode || ""
+      formData.mahaPrasadamDetails.pincode || "",
     );
 
     try {
@@ -410,7 +410,7 @@ function Narasimha() {
             "Content-Type": "application/x-www-form-urlencoded",
           },
           body: formDataToSend.toString(),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -422,7 +422,7 @@ function Narasimha() {
     } catch (error) {
       console.error("Error storing data:", error);
       alert(
-        "An error occurred while storing your donation details. Please try again."
+        "An error occurred while storing your donation details. Please try again.",
       );
       return false;
     }
@@ -502,26 +502,26 @@ function Narasimha() {
     <>
       <Helmet>
         <title>
-          Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations |
+          Narasimha Chaturdashi 2026 – Significance, Puja, and Celebrations |
           ISKCON Vijayawada
         </title>
         <meta
           name="description"
-          content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
+          content="Celebrate Narasimha Chaturdashi 2026 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
         />
         <meta
           name="keywords"
-          content="ISKCON Vijayawada Narasimha Chaturdashi, Narasimha Chaturdashi ISKCON Vijayawada, Narasimha Jayanti ISKCON, Narasimha Chaturdashi celebrations at ISKCON Vijayawada, Narasimha Chaturdashi pooja ISKCON Vijayawada, ISKCON Vijayawada festivals, Lord Narasimha festival ISKCON, Narasimha Chaturdashi 2025 ISKCON, Narasimha Jayanti 2025 Vijayawada, Narasimha Chaturdashi puja ISKCON Vijayawada, Lord Narasimha appearance day ISKCON, Narasimha Chaturdashi ritual Vijayawada, ISKCON spiritual events Vijayawada, Narasimha Chaturdashi significance ISKCON, Narasimha avatar celebration ISKCON"
+          content="ISKCON Vijayawada Narasimha Chaturdashi, Narasimha Chaturdashi ISKCON Vijayawada, Narasimha Jayanti ISKCON, Narasimha Chaturdashi celebrations at ISKCON Vijayawada, Narasimha Chaturdashi pooja ISKCON Vijayawada, ISKCON Vijayawada festivals, Lord Narasimha festival ISKCON, Narasimha Chaturdashi 2026 ISKCON, Narasimha Jayanti 2026 Vijayawada, Narasimha Chaturdashi puja ISKCON Vijayawada, Lord Narasimha appearance day ISKCON, Narasimha Chaturdashi ritual Vijayawada, ISKCON spiritual events Vijayawada, Narasimha Chaturdashi significance ISKCON, Narasimha avatar celebration ISKCON"
         />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="ISKCON Vijayawada" />
         <meta
           property="og:title"
-          content="Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
+          content="Narasimha Chaturdashi 2026 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
         />
         <meta
           property="og:description"
-          content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
+          content="Celebrate Narasimha Chaturdashi 2026 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
         />
         <meta property="og:type" content="website" />
         <meta
@@ -535,11 +535,11 @@ function Narasimha() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Narasimha Chaturdashi 2025 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
+          content="Narasimha Chaturdashi 2026 – Significance, Puja, and Celebrations | ISKCON Vijayawada"
         />
         <meta
           name="twitter:description"
-          content="Celebrate Narasimha Chaturdashi 2025 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
+          content="Celebrate Narasimha Chaturdashi 2026 with ISKCON Vijayawada! Discover the significance of Lord Narasimhadeva’s appearance, puja rituals, and how to participate in the festival."
         />
         <meta
           name="twitter:image"
@@ -554,172 +554,48 @@ function Narasimha() {
       </Helmet>
 
       <Header />
-      <div className="ramnavami-container">
-        <div className="ramnavami-banner">
+      <div className="font-[Open_Sans,sans-serif]">
+        <div>
           <img
             loading="lazy"
             src={BannerImgDesk}
             alt="main Img"
-            className="ramnavami-banner-img md:mt-[45px]"
+            className="w-screen md:mt-[45px]"
           />
         </div>
         <div
-          className="ramnavami-content-bg"
+          className="bg-cover bg-center -mt-12 pt-8"
           style={{ backgroundImage: `url(${thirdbg})` }}
         >
-          <div className="ramnavami-content">
-            <h2 className="ramnavami-headline">
-              Sri Narasimha Chaturdashi, 2025
+          <div className="relative z-[2] text-center w-full px-[5%] box-border">
+            <h2 className="text-[#c61d21] font-['Source_Serif_Pro'] font-bold text-[3.4rem] tracking-[2px] my-5 pt-4 xl:text-[3.4rem] lg:text-[2.8rem] md:text-[2.2rem] sm:text-[1.8rem] xs:text-[1.6rem]">
+              Sri Narasimha Chaturdashi, 2026
             </h2>
 
-            <h2 className="ramnavami-subheadline text-center">
-              Celebrate Narasimha Chaturdashi 2025 at ISKCON Vijayawada
+            <h2 className="text-[1.8rem] font-['Source_Sans_Pro'] font-bold text-white py-[5px] px-[40px] bg-[#c61d21] border-[3px] border-white border-t-0 mx-auto my-10 rounded-b-[15px] max-w-[90%] text-center lg:text-[1.5rem] md:text-[1.2rem] md:px-5 sm:text-[1rem] sm:px-[15px] sm:my-6 xs:text-[0.9rem]">
+              Celebrate Narasimha Chaturdashi 2026 at ISKCON Vijayawada
             </h2>
-            <div className="ramnavami-text-container mb-[60px]">
-              <div className="ramnavami-text-content">
+            <div className="flex justify-center w-full px-[2%] mb-[60px]">
+              <div className="w-full max-w-[1400px] text-justify text-[#333] leading-[1.6] px-4 [&>p]:mb-6 [&>p]:text-[1.3rem] md:[&>p]:text-[1.1rem] sm:[&>p]:text-[1rem]">
                 <p>
-                  Experience the divine blessings of Lord Narasimha during
-                  Narasimha Chaturdashi 2025, a spiritually significant festival
-                  celebrated with devotion, vibrant rituals, and cultural
-                  richness at ISKCON Vijayawada <br />
-                  <br />
-                  <h3 className="text-[#c61d21]">
-                    <b>What is Narasimha Chaturdashi?</b>
-                  </h3>
-                  Narasimha Chaturdashi, also known as Narasimha Jayanti,
-                  commemorates the appearance of Lord Narasimha, the fierce
-                  half-man, half-lion incarnation of Lord Vishnu. On this sacred
-                  day, Lord Narasimha protected the young devotee Prahlada and
-                  vanquished the demon Hiranyakashipu, symbolizing the victory
-                  of faith and righteousness over arrogance and evil. <br />
-                  <br />
-                  <h3 className="text-[#c61d21]">
-                    <b>Spiritual Significance of Narasimha Chaturdashi</b>
-                  </h3>
-                  This day is highly revered by Vaishnavas worldwide. Devotees
-                  fast, chant Lord Narasimha’s holy names, engage in special
-                  pujas, and seek His divine protection and blessings. It is a
-                  powerful occasion for spiritual rejuvenation and devotion.{" "}
-                  <br />
-                  <br />
-                  <h3 className="text-[#c61d21]">
-                    <b>At ISKCON Vijayawada, the celebration is filled with:</b>{" "}
-                  </h3>
-                  Inspiring kirtans and bhajans <br />
-                  Special discourses on the pastimes of Lord Narasimha <br />
-                  A devotional environment that uplifts the heart and soul{" "}
-                  <br />
-                  <br />
-                  <h3 className="text-[#c61d21]">
-                    <b>
-                      Event Highlights – Narasimha Chaturdashi 2025 at ISKCON
-                      Vijayawada
-                    </b>
-                  </h3>
-                  <b>
-                    {" "}
-                    Be part of a spiritually uplifting day filled with
-                    devotional activities: <br />
-                    ✅ Abhishekam – Divine bathing of Lord Narasimha <br />
-                    ✅ Special Narasimha Puja & Homa <br />
-                    ✅ Kirtans and Bhajans by expert devotees <br />
-                    ✅ Dramas & Storytelling of Lord Narasimha’s pastimes <br />
-                    ✅ Free Prasadam Feast for all attendees <br />
-                    ✅ Spiritual Talks on Prahlada Maharaj and divine protection{" "}
-                    <br />
-                    <br />
-                    🕉️ Date: Join Us on 11th May 2025 <br />
-                    <br />
-                  </b>
-                  <h3 className="text-[#c61d21]">
-                    <b>How to Participate in Narasimha Chaturdashi 2025</b>
-                  </h3>
-                  Everyone is welcome! You can: <br />
-                  Attend in person at ISKCON Vijayawada, Sri Jagganath Mandir{" "}
-                  <br />
-                  Volunteer and be part of the divine service <br />
-                  Sponsor pujas, homas, or prasadam in honor of Lord Narasimha{" "}
-                  <br />
-                  <br />
-                  <b>
-                    {" "}
-                    📞 Contact us at: 80068 80038 <br />
-                    🔗 Register or Sponsor Now <br />
-                    <br />
-                  </b>
-                  <h3 className="text-[#c61d21]">
-                    {" "}
-                    <b>About ISKCON Vijayawada</b>
-                  </h3>
-                  ISKCON Vijayawada is a thriving spiritual hub committed to
-                  spreading the message of Bhagavad-gita and Lord Krishna’s
-                  teachings. We host year-round festivals, educational programs,
-                  kirtans, and community outreach to help individuals grow in
-                  devotional life. <br />
-                  <br />
-                  <h3 className="text-[#c61d21]">
-                    <b>Frequently Asked Questions (FAQs)</b>
-                  </h3>
-                  <b>
-                    Q1: What is the spiritual significance of donating for Sri
-                    Sudarshana Narasimha Maha Yajna?
-                  </b>
-                  <br />
-                  A: Donating for the Maha Yajna invites divine blessings for
-                  protection, purification, and spiritual elevation. It's
-                  believed to remove obstacles and bestow peace, prosperity, and
-                  well-being to the donor and their family. <br />
-                  <b>
-                    Q2: How can I contribute to the Maha Annadaan (mass prasadam
-                    distribution)?
-                  </b>
-                  <br />
-                  A: You can sponsor meals for devotees and visitors by choosing
-                  an Annadaan sponsorship package. Each contribution helps us
-                  serve sanctified food (prasadam) to thousands on this
-                  auspicious day. <br />
-                  <b>
-                    Q3: Will I receive any spiritual benefits or acknowledgment
-                    for my donation?
-                  </b>
-                  <br />
-                  A: Yes, all donors will receive blessings in the yajna
-                  sankalpa (offering), along with a personalized seva
-                  certificate. Special pujas and prayers will be offered on
-                  behalf of major sponsors. <br />
-                  <b>
-                    Q4: Can I sponsor the events on behalf of someone else or
-                    for a special intention?
-                  </b>
-                  <br />
-                  A: Absolutely. You may dedicate your donation in memory of a
-                  loved one, for a special wish (like health, success, or
-                  marriage), or on behalf of your family. Just mention the
-                  intention while making your donation. <br />
-                  <b>
-                    Q5: What are the different donation options and how do I
-                    make the payment?
-                  </b>
-                  <br />
-                  A: We offer various seva options such as Yajna Sponsorship,
-                  Shankha Abhishekam Seva, Kirtan Seva, and Annadaan Seva.
-                  Payments can be made online via UPI, bank transfer, or
-                  credit/debit card through our secure donation portal. <br />
-                  <br />
-                  <h3 className="text-[#c61d21]">
-                    <br />
-                  </h3>
-                  Celebrate Narasimha Jayanti 2025 with love, devotion, and
-                  community at ISKCON Vijayawada. Immerse yourself in the divine
-                  atmosphere and receive the powerful blessings of Lord
-                  Narasimha. <br />
-                  <br />
-                  📍 Temple Address: ISKCON SRI JAGANNATH MANDIR SKEW BRIDGE,
-                  Ramalingeswara Nagar, Vijayawada, Andhra Pradesh - 520013
-                  [insert link to text : https://g.co/kgs/9UBEf4U] <br />
-                  📞 Phone: 80068 80038
-                  <br />
-                  <br />
+                  Celebrate the auspicious appearance day of Lord Narasimha on
+                  Narasimha Chaturdashi with ISKCON Vijayawada by becoming an
+                  active part of the sacred Maha Yagna. This powerful festival
+                  represents the victory of devotion over adversity, where the
+                  Lord appeared to protect His devotee Prahlada and destroy all
+                  negativity. Participating in this divine yagna helps purify
+                  the mind, remove obstacles, and invite spiritual strength,
+                  peace, and protection into one’s life.
+                </p>
+                <p>
+                  By contributing ₹2116/- in any seva, you get a blessed
+                  opportunity to be part of this sacred offering and receive the
+                  special mercy of Lord Narasimha. You can participate both
+                  online and offline, making it easy for everyone to be involved
+                  in this divine celebration. Your seva supports a greater
+                  spiritual cause while bringing blessings to you and your
+                  family. Don’t miss this rare chance, step forward with faith
+                  and experience divine grace.
                 </p>
               </div>
             </div>
@@ -745,13 +621,13 @@ function Narasimha() {
 
             {/* Donation Form - Right Side */}
             <div className="xl:w-[42%] xl:flex xl:justify-center xl:pt-[3.5rem] ">
-              <div className="donationDetail bg-[#C61D21] py-10 px-2 rounded-3xl xl:h-full xl:p-8 xl:max-w-[1400px] w-full">
+              <div className="bg-[#C61D21] py-10 px-2 rounded-3xl xl:h-full xl:p-8 xl:max-w-[1400px] w-full">
                 <form onSubmit={handleSubmit} className="text-white">
                   <h2 className="text-center text-2xl xl:text-4xl">
                     Donation Details
                   </h2>
 
-                  <div className="innerForm sevaContainer">
+                  <div className="flex flex-col gap-3 my-4 px-3">
                     <label>
                       <input
                         type="checkbox"
@@ -789,7 +665,7 @@ function Narasimha() {
                           placeholder="₹ Enter Amount"
                           value={formData.customAnnadaanAmount || ""}
                           onChange={handleInputChange}
-                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 bg-white text-black"
                         />
                       </div>
                     )}
@@ -831,7 +707,7 @@ function Narasimha() {
                           placeholder="₹ Enter Amount"
                           value={formData.customMahaYaganAmount || ""}
                           onChange={handleInputChange}
-                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 bg-white text-black"
                         />
                       </div>
                     )}
@@ -873,7 +749,7 @@ function Narasimha() {
                           placeholder="₹ Enter Amount"
                           value={formData.customMahaNivedanaAmount || ""}
                           onChange={handleInputChange}
-                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 bg-white text-black"
                         />
                       </div>
                     )}
@@ -916,7 +792,7 @@ function Narasimha() {
                           placeholder="₹ Enter Amount"
                           value={formData.customGarlandSingharaAmount || ""}
                           onChange={handleInputChange}
-                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 bg-white text-black"
                         />
                       </div>
                     )}
@@ -959,7 +835,7 @@ function Narasimha() {
                           placeholder="₹ Enter Amount"
                           value={formData.customMahaSankhabhisekhamAmount || ""}
                           onChange={handleInputChange}
-                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 bg-white text-black"
                         />
                       </div>
                     )}
@@ -1002,13 +878,13 @@ function Narasimha() {
                           placeholder="₹ Enter Amount"
                           value={formData.customMandirAlnkarnaAmount || ""}
                           onChange={handleInputChange}
-                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 customAmount text-black"
+                          className="col-span-2 p-3 border rounded-xl my-1 mx-1 bg-white text-black"
                         />
                       </div>
                     )}
                   </div>
 
-                  <div className="innerForm">
+                  <div className="flex flex-col gap-3 my-4 px-3">
                     <h3 className="text-center">Personal Details</h3>
                     <label className="xl:w-full">
                       <input
@@ -1082,7 +958,7 @@ function Narasimha() {
                     </a>
                   </p>
 
-                  <div className="px-3 tandd mt-8">
+                  <div className="px-3 mt-8 flex flex-col gap-3">
                     <label>
                       <input
                         type="checkbox"
@@ -1413,130 +1289,7 @@ function Narasimha() {
               </p>
             </div>
           </div>
-
-          {/* donation Through Bank */}
-          <div className="mx-2">
-            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-1 justify-center items-center  overflow-hidden">
-              <h2 className="md:py-4 py-3 bg-[#C61D21] text-white text-center md:text-3xl text-base">
-                Donation Through Bank (NEFT/RTGS){" "}
-              </h2>
-              <div className="flex justify-center items-center">
-                <ul className="flex flex-col justify-center items-center leading-4 space-y-4 list-none px-0 mx-0  my-2">
-                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className="md:text-2xl text-[15px] text-[#C61D21] ">
-                      Bank Name:<span className="text-black"> HDFC Bank</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("HDFC Bank", "bankName")}
-                    >
-                      {copiedText === "bankName" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-
-                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className="md:text-2xl text-[15px] text-[#C61D21]">
-                      Account Name:<span className="text-black"> ISKCON</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5  border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("ISKCON", "accountName")}
-                    >
-                      {copiedText === "accountName" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className=" text-[#C61D21]">
-                      Account Number:{" "}
-                      <span className="text-black">50100436709020</span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() =>
-                        copyToClipboard("50100436709020", "accountNumber")
-                      }
-                    >
-                      {copiedText === "accountNumber" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[15px]  leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal ">
-                    <span className=" text-[#C61D21]">
-                      IFSC Code: <span className="text-black">HDFC000568</span>
-                    </span>
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() => copyToClipboard("HDFC000568", "ifscCode")}
-                    >
-                      {copiedText === "ifscCode" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                  <li className="w-full md:text-2xl text-[15px] leading-2 tracking-none font-bold text-black px-2 md:px-0 flex justify-between md:justify-normal">
-                    <span className=" text-[#C61D21]">
-                      Branch:{" "}
-                      <span className="text-black">ONE TOWN VIJAYAWADA </span>
-                    </span>{" "}
-                    <button
-                      class="bg-gray-200 md:text-xs text-[10px] px-2 md:py-0.5 border-1 border-[#C61D21] ml-2 rounded-full"
-                      onClick={() =>
-                        copyToClipboard("ONE TOWN VIJAYAWADA", "branch")
-                      }
-                    >
-                      {copiedText === "branch" ? "Copied!" : "Copy"}
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* UPI Payment */}
-          <div className="mx-2 ">
-            <div className="md:mx-44  md:border-5 border-2 md:rounded-2xl rounded-lg border-[#C61D21] mt-10 overflow-hidden">
-              <h2 className="md:py-4 py-2 bg-[#C61D21] text-white text-center md:text-3xl text-base">
-                Donate Through UPI
-              </h2>
-
-              <div className="flex md:flex-row flex-col justify-around items-center pt-3 md:pb-3 pb-4 gap-4">
-                <div className="md:block flex gap-2 px-1">
-                  <h2 className="md:text-2xl text-sm text-[#C61D21]">
-                    UPI ID:
-                  </h2>
-                  <p className="md:text-xl text-sm  text-black">
-                    {" "}
-                    ISCKONVIJAYAWADA@IDFCBANK
-                  </p>
-                </div>
-                <img
-                  loading="lazy"
-                  src={barcode1}
-                  alt=""
-                  width="200px"
-                  height="200px"
-                />
-                <span className="font-bold">OR</span>
-                <img
-                  loading="lazy"
-                  src={barcode2}
-                  alt=""
-                  width="200px"
-                  height="200px"
-                />
-              </div>
-            </div>
-
-            <div className="text-left md:mx-44 mt-5 pb-10">
-              <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
-                After Donation:
-              </h2>
-              <p className="md:text-2xl mt-4 text-base text-black w-full text-justify font-semibold">
-                Once you have donated, please share the transaction details or
-                receipt via WhatsApp at{" "}
-                <span className="text-red">+91 9955685568</span>. This helps us
-                acknowledge your contribution and issue a receipt for tax
-                exemption under Section 80G of the Income Tax Act.
-              </p>
-            </div>
-          </div>
+          <AccountDetails />
         </div>
       </div>
 
