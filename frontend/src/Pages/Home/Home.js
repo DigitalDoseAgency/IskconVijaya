@@ -28,8 +28,7 @@ import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
 import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
 import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
-import RamNavamiBanner from "./../../assets/RamNavamiBanner.jpeg";
-import FlowerFestivalBanner from "./../../assets/FlowerFestivalBanner.jpeg";
+import NarasimhaBanner from "./../../assets/NARASHIMABanner.jpg";
 import foodForLifeBanner from "./../../assets/foodForLifeBanner.jpg";
 
 function Home() {
@@ -212,14 +211,8 @@ function Home() {
         <HeroSectionImageSlider
           slides={[
             {
-              img: FlowerFestivalBanner,
-              link: "/flowerFestival",
-              alt: "Gaura Purnima",
-            },
-            {
-              img: RamNavamiBanner,
-              link: "/RamNavami",
-              alt: "Ram Navami",
+              img: NarasimhaBanner,
+              link: "/NarasimhaChaturdashi",
             },
             {
               img: foodForLifeBanner,

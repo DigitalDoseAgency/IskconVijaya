@@ -12,7 +12,7 @@ const AccountDetails = ({ donateLink }) => {
 
   return (
     <div className="w-full py-8 px-5 bg-transparent">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-7xl mx-auto">
         {/* Box 1: Bank Transfer */}
         <div className="bg-white rounded-lg p-6 shadow-md border border-gray-200">
           <div className="text-center mb-5 pb-3 border-b border-gray-100">
@@ -21,90 +21,26 @@ const AccountDetails = ({ donateLink }) => {
             </h3>
           </div>
           <div className="flex flex-col gap-3">
-            <div className="flex justify-between items-center py-2.5 border-b border-gray-50 relative pr-20 md:pr-0">
-              <div className="flex flex-col gap-1 flex-1 min-w-0">
-                <span className="text-base text-gray-600 font-medium">
-                  Bank Name:
-                </span>
-                <span className="text-base text-amber-700 font-semibold font-mono">
-                  HDFC Bank
-                </span>
+            {[
+              { label: "Bank Name", value: "HDFC Bank" },
+              { label: "Account Name", value: "ISKCON" },
+              { label: "Account Number", value: "50100436709020" },
+              { label: "IFSC Code", value: "HDFC000568" },
+              { label: "Branch", value: "ONE TOWN VIJAYAWADA" },
+            ].map(({ label, value }, i, arr) => (
+              <div key={label} className={`flex justify-between items-center py-2.5 ${i < arr.length - 1 ? "border-b border-gray-100" : ""}` }>
+                <div className="flex flex-col gap-0.5 flex-1 min-w-0 pr-2">
+                  <span className="text-sm text-gray-500 font-medium">{label}:</span>
+                  <span className="text-sm sm:text-base text-amber-700 font-semibold font-mono break-all">{value}</span>
+                </div>
+                <button
+                  className="bg-amber-700 text-white border-none px-3 py-1.5 rounded text-xs sm:text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 whitespace-nowrap shrink-0"
+                  onClick={() => copyToClipboard(value)}
+                >
+                  Copy
+                </button>
               </div>
-              <button
-                className="bg-amber-700 text-white border-none px-4 py-2 rounded text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 whitespace-nowrap ml-2 absolute md:relative right-0 top-1/2 -translate-y-1/2 md:translate-y-0 min-w-[70px]"
-                onClick={() => copyToClipboard("HDFC Bank")}
-              >
-                Copy
-              </button>
-            </div>
-
-            <div className="flex justify-between items-center py-2.5 border-b border-gray-50 relative pr-20 md:pr-0">
-              <div className="flex flex-col gap-1 flex-1 min-w-0">
-                <span className="text-base text-gray-600 font-medium">
-                  Account Name:
-                </span>
-                <span className="text-base text-amber-700 font-semibold font-mono">
-                  ISKCON
-                </span>
-              </div>
-              <button
-                className="bg-amber-700 text-white border-none px-4 py-2 rounded text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 whitespace-nowrap ml-2 absolute md:relative right-0 top-1/2 -translate-y-1/2 md:translate-y-0 min-w-[70px]"
-                onClick={() => copyToClipboard("ISKCON")}
-              >
-                Copy
-              </button>
-            </div>
-
-            <div className="flex justify-between items-center py-2.5 border-b border-gray-50 relative pr-20 md:pr-0">
-              <div className="flex flex-col gap-1 flex-1 min-w-0">
-                <span className="text-base text-gray-600 font-medium">
-                  Account Number:
-                </span>
-                <span className="text-base text-amber-700 font-semibold font-mono break-all">
-                  50100436709020
-                </span>
-              </div>
-              <button
-                className="bg-amber-700 text-white border-none px-4 py-2 rounded text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 whitespace-nowrap ml-2 absolute md:relative right-0 top-1/2 -translate-y-1/2 md:translate-y-0 min-w-[70px]"
-                onClick={() => copyToClipboard("50100436709020")}
-              >
-                Copy
-              </button>
-            </div>
-
-            <div className="flex justify-between items-center py-2.5 border-b border-gray-50 relative pr-20 md:pr-0">
-              <div className="flex flex-col gap-1 flex-1 min-w-0">
-                <span className="text-base text-gray-600 font-medium">
-                  IFSC Code:
-                </span>
-                <span className="text-base text-amber-700 font-semibold font-mono">
-                  HDFC000568
-                </span>
-              </div>
-              <button
-                className="bg-amber-700 text-white border-none px-4 py-2 rounded text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 whitespace-nowrap ml-2 absolute md:relative right-0 top-1/2 -translate-y-1/2 md:translate-y-0 min-w-[70px]"
-                onClick={() => copyToClipboard("HDFC000568")}
-              >
-                Copy
-              </button>
-            </div>
-
-            <div className="flex justify-between items-center py-2.5 relative pr-20 md:pr-0">
-              <div className="flex flex-col gap-1 flex-1 min-w-0">
-                <span className="text-base text-gray-600 font-medium">
-                  Branch:
-                </span>
-                <span className="text-base text-amber-700 font-semibold font-mono">
-                  ONE TOWN VIJAYAWADA
-                </span>
-              </div>
-              <button
-                className="bg-amber-700 text-white border-none px-4 py-2 rounded text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 whitespace-nowrap ml-2 absolute md:relative right-0 top-1/2 -translate-y-1/2 md:translate-y-0 min-w-[70px]"
-                onClick={() => copyToClipboard("ONE TOWN VIJAYAWADA")}
-              >
-                Copy
-              </button>
-            </div>
+            ))}
           </div>
         </div>
 
@@ -115,7 +51,7 @@ const AccountDetails = ({ donateLink }) => {
               Donate using QR Code
             </h3>
           </div>
-          <div className="flex flex-col items-center gap-4 mt-12 sm:mt-16 md:mt-20">
+          <div className="flex flex-col items-center gap-4 mt-4 sm:mt-6">
             <div className="w-44 h-44 bg-gray-50 rounded-lg flex items-center justify-center overflow-hidden border border-gray-200">
               <img
                 src={barcode1}
@@ -138,7 +74,7 @@ const AccountDetails = ({ donateLink }) => {
         </div>
 
         {/* Box 3: QR Code 2 with UPI */}
-        <div className="bg-white rounded-lg p-6 shadow-md border border-gray-200">
+        <div className="bg-white rounded-lg p-6 shadow-md border border-gray-200 sm:col-span-2 lg:col-span-1">
           <div className="text-center mb-5 pb-3 border-b border-gray-100">
             <h3 className="text-xl font-semibold text-amber-700 m-0">
               Donate Through UPI
@@ -169,7 +105,7 @@ const AccountDetails = ({ donateLink }) => {
                 UPI ID:
               </span>
               <div className="flex items-center justify-between bg-gray-50 py-2.5 px-3 rounded-md border border-gray-200">
-                <p className="text-base text-amber-700  font-semibold font-mono break-all m-0">
+                <p className="text-xs sm:text-sm text-amber-700 font-semibold font-mono break-all m-0">
                   ISCKONVIJAYAWADA@IDFCBANK
                 </p>
                 <button

@@ -2,8 +2,6 @@ import { useState, useEffect } from "react";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
 import BannerImgDesk from "./../assets/NARASHIMABanner.jpg";
-import thirdbg from "./../assets/bg.webp";
-
 import axios from "axios";
 import img1 from "./../assets/narasimha/Narasimhaimg1.jpg";
 import img2 from "./../assets/narasimha/Narasimhaimg3.jpg";
@@ -560,23 +558,20 @@ function Narasimha() {
             loading="lazy"
             src={BannerImgDesk}
             alt="main Img"
-            className="w-screen md:mt-[45px]"
+            className="w-full block md:mt-[45px]"
           />
         </div>
-        <div
-          className="bg-cover bg-center -mt-12 pt-8"
-          style={{ backgroundImage: `url(${thirdbg})` }}
-        >
+        <div className="bg-cover bg-center pt-6">
           <div className="relative z-[2] text-center w-full px-[5%] box-border">
-            <h2 className="text-[#c61d21] font-['Source_Serif_Pro'] font-bold text-[3.4rem] tracking-[2px] my-5 pt-4 xl:text-[3.4rem] lg:text-[2.8rem] md:text-[2.2rem] sm:text-[1.8rem] xs:text-[1.6rem]">
+            <h2 className="text-[#c61d21] font-bold tracking-wide my-4 pt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
               Sri Narasimha Chaturdashi, 2026
             </h2>
 
-            <h2 className="text-[1.8rem] font-['Source_Sans_Pro'] font-bold text-white py-[5px] px-[40px] bg-[#c61d21] border-[3px] border-white border-t-0 mx-auto my-10 rounded-b-[15px] max-w-[90%] text-center lg:text-[1.5rem] md:text-[1.2rem] md:px-5 sm:text-[1rem] sm:px-[15px] sm:my-6 xs:text-[0.9rem]">
+            <h2 className="font-bold text-white py-1 px-4 bg-[#c61d21] border-2 border-white border-t-0 mx-auto my-6 rounded-b-xl max-w-[95%] text-center text-sm sm:text-base md:text-xl lg:text-2xl sm:px-6 md:px-10">
               Celebrate Narasimha Chaturdashi 2026 at ISKCON Vijayawada
             </h2>
-            <div className="flex justify-center w-full px-[2%] mb-[60px]">
-              <div className="w-full max-w-[1400px] text-justify text-[#333] leading-[1.6] px-4 [&>p]:mb-6 [&>p]:text-[1.3rem] md:[&>p]:text-[1.1rem] sm:[&>p]:text-[1rem]">
+            <div className="flex justify-center w-full px-2 sm:px-4 mb-10">
+              <div className="w-full max-w-5xl text-justify text-[#333] leading-relaxed px-2 sm:px-4 [&>p]:mb-4 [&>p]:text-sm sm:[&>p]:text-base md:[&>p]:text-lg">
                 <p>
                   Celebrate the auspicious appearance day of Lord Narasimha on
                   Narasimha Chaturdashi with ISKCON Vijayawada by becoming an
@@ -601,10 +596,10 @@ function Narasimha() {
             </div>
           </div>
 
-          <div className="xl:flex justify-between pb-4 px-4">
+          <div className="flex flex-col xl:flex-row justify-between pb-4 px-3 sm:px-4 gap-6">
             {/* Event Highlights Cards - Left Side */}
-            <div className="xl:w-[55%] mb-8 xl:mb-0">
-              <h2 className="text-3xl font-bold text-center text-[#C61D21] mb-6">
+            <div className="w-full xl:w-[55%] mb-8 xl:mb-0">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-center text-[#C61D21] mb-4 sm:mb-6">
                 Festival Highlights
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -620,15 +615,15 @@ function Narasimha() {
             </div>
 
             {/* Donation Form - Right Side */}
-            <div className="xl:w-[42%] xl:flex xl:justify-center xl:pt-[3.5rem] ">
-              <div className="bg-[#C61D21] py-10 px-2 rounded-3xl xl:h-full xl:p-8 xl:max-w-[1400px] w-full">
+            <div className="w-full xl:w-[42%] xl:flex xl:justify-center xl:pt-14">
+              <div className="bg-[#C61D21] py-6 px-3 sm:py-10 sm:px-4 rounded-2xl xl:rounded-3xl xl:h-full xl:p-8 w-full">
                 <form onSubmit={handleSubmit} className="text-white">
-                  <h2 className="text-center text-2xl xl:text-4xl">
+                  <h2 className="text-center text-xl sm:text-2xl xl:text-4xl font-bold mb-2">
                     Donation Details
                   </h2>
 
                   <div className="flex flex-col gap-3 my-4 px-3">
-                    <label>
+                    <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
                       <input
                         type="checkbox"
                         name="annadaanSeva"
@@ -670,7 +665,7 @@ function Narasimha() {
                       </div>
                     )}
 
-                    <label>
+                    <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
                       <input
                         type="checkbox"
                         name="mahaYaganSeva"
@@ -712,7 +707,7 @@ function Narasimha() {
                       </div>
                     )}
 
-                    <label>
+                    <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
                       <input
                         type="checkbox"
                         name="mahaNivedanaSeva"
@@ -754,7 +749,7 @@ function Narasimha() {
                       </div>
                     )}
 
-                    <label>
+                    <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
                       <input
                         type="checkbox"
                         name="garlandSingharaSeva"
@@ -797,7 +792,7 @@ function Narasimha() {
                       </div>
                     )}
 
-                    <label>
+                    <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
                       <input
                         type="checkbox"
                         name="mahaSankhabhisekhamSeva"
@@ -840,7 +835,7 @@ function Narasimha() {
                       </div>
                     )}
 
-                    <label>
+                    <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
                       <input
                         type="checkbox"
                         name="mandirAlnkarnaSeva"
@@ -884,16 +879,16 @@ function Narasimha() {
                     )}
                   </div>
 
-                  <div className="flex flex-col gap-3 my-4 px-3">
-                    <h3 className="text-center">Personal Details</h3>
-                    <label className="xl:w-full">
+                  <div className="flex flex-col gap-3 my-4 px-1 sm:px-3">
+                    <h3 className="text-center text-base sm:text-lg font-semibold">Personal Details</h3>
+                    <label className="w-full">
                       <input
                         type="text"
                         name="donorName"
                         value={formData.donorName}
                         onChange={handleInputChange}
                         placeholder="Donor Name"
-                        className="mt-2"
+                        className="w-full mt-1 p-2 sm:p-3 rounded-lg text-black outline-none"
                       />
                       {errors.donorName && (
                         <span className="block -mt-2 ml-2">
@@ -901,13 +896,14 @@ function Narasimha() {
                         </span>
                       )}
                     </label>
-                    <label className="xl:w-full">
+                    <label className="w-full">
                       <input
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="Email ID"
+                        className="w-full p-2 sm:p-3 rounded-lg text-black outline-none"
                       />
                       {errors.email && (
                         <span className="block -mt-2 ml-2">{errors.email}</span>
@@ -921,7 +917,7 @@ function Narasimha() {
                           value={formData.mobile}
                           onChange={handleInputChange}
                           placeholder="Mobile Number"
-                          className="p-[10px] md:w-full"
+                          className="w-full p-2 sm:p-3 rounded-lg text-black outline-none"
                         />
                         {errors.mobile && (
                           <span className="block mt-1 ml-2">
@@ -935,7 +931,7 @@ function Narasimha() {
                           name="dob"
                           value={formData.dob}
                           onChange={handleInputChange}
-                          className="text-[#909192] p-2 border rounded-md"
+                          className="w-full p-2 sm:p-3 rounded-lg text-[#909192] border outline-none"
                           placeholder="Date Of Birth"
                           onFocus={(e) => (e.target.type = "date")}
                           onBlur={(e) => (e.target.type = "text")}
@@ -958,8 +954,8 @@ function Narasimha() {
                     </a>
                   </p>
 
-                  <div className="px-3 mt-8 flex flex-col gap-3">
-                    <label>
+                  <div className="px-1 sm:px-3 mt-6 flex flex-col gap-3">
+                    <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
                       <input
                         type="checkbox"
                         name="receive80G"
@@ -970,7 +966,7 @@ function Narasimha() {
                       I would like to receive 80(G) Certificate
                     </label>
                     {show80GDetails && (
-                      <div className="mb-3">
+                      <div className="mb-3 flex flex-col gap-2">
                         <p className="text-white text-[10px] text-left ml-2">
                           Finance Act 2021 mandates uploading donation details
                           for 80(G) deductions. Ensure PAN and address details
@@ -982,14 +978,14 @@ function Narasimha() {
                           value={formData.panNumber}
                           onChange={handleInputChange}
                           placeholder="Pan Number *"
-                          className="w-full bg-white text-black px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400"
+                          className="w-full bg-white text-black px-3 py-2 sm:px-4 rounded-lg outline-none focus:ring-2 focus:ring-yellow-400 mt-1"
                           required
                         />
                         <input
                           type="text"
                           name="doorNumber"
                           placeholder="Door Number"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           value={formData.mahaPrasadamDetails.doorNumber}
                           onChange={(e) =>
                             setFormData((prev) => ({
@@ -1003,7 +999,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="houseName"
                           placeholder="House / Apartment / Building Name"
                           value={formData.mahaPrasadamDetails.houseName}
@@ -1019,7 +1015,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="streetName"
                           placeholder="Street Name"
                           value={formData.mahaPrasadamDetails.streetName}
@@ -1035,7 +1031,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="area"
                           placeholder="Location / Area"
                           value={formData.mahaPrasadamDetails.area}
@@ -1051,7 +1047,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="country"
                           placeholder="Country"
                           value={formData.mahaPrasadamDetails.country}
@@ -1067,7 +1063,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="state"
                           placeholder="State"
                           value={formData.mahaPrasadamDetails.state}
@@ -1083,7 +1079,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="city"
                           placeholder="City"
                           value={formData.mahaPrasadamDetails.city}
@@ -1099,7 +1095,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="pincode"
                           placeholder="Pincode"
                           value={formData.mahaPrasadamDetails.pincode}
@@ -1116,7 +1112,7 @@ function Narasimha() {
                       </div>
                     )}
 
-                    <label>
+                    <label className="bg-[#F9E7D0] text-black p-3 rounded-xl flex items-center gap-3 font-bold font-sans">
                       <input
                         type="checkbox"
                         name="receiveMahaPrasadam"
@@ -1127,12 +1123,12 @@ function Narasimha() {
                       I would like to receive Maha prasadam (Only within India)
                     </label>
                     {showMahaPrasadamDetails && (
-                      <div className="mt-3">
+                      <div className="mt-3 flex flex-col gap-2">
                         <input
                           type="text"
                           name="doorNumber"
                           placeholder="Door Number"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           value={formData.mahaPrasadamDetails.doorNumber}
                           onChange={(e) =>
                             setFormData((prev) => ({
@@ -1146,7 +1142,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="houseName"
                           placeholder="House / Apartment / Building Name"
                           value={formData.mahaPrasadamDetails.houseName}
@@ -1162,7 +1158,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="streetName"
                           placeholder="Street Name"
                           value={formData.mahaPrasadamDetails.streetName}
@@ -1178,7 +1174,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="area"
                           placeholder="Location / Area"
                           value={formData.mahaPrasadamDetails.area}
@@ -1194,7 +1190,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="country"
                           placeholder="Country"
                           value={formData.mahaPrasadamDetails.country}
@@ -1210,7 +1206,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="state"
                           placeholder="State"
                           value={formData.mahaPrasadamDetails.state}
@@ -1226,7 +1222,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="city"
                           placeholder="City"
                           value={formData.mahaPrasadamDetails.city}
@@ -1242,7 +1238,7 @@ function Narasimha() {
                         />
                         <input
                           type="text"
-                          className="text-black"
+                          className="w-full bg-white text-black px-3 py-2 rounded-lg outline-none"
                           name="pincode"
                           placeholder="Pincode"
                           value={formData.mahaPrasadamDetails.pincode}
@@ -1276,12 +1272,12 @@ function Narasimha() {
             </div>
           </div>
 
-          <div className="mx-2 mt-4 md:mt-0">
+          <div className="mx-3 sm:mx-6 mt-4 md:mt-0">
             <div className="text-left md:mx-44 pb-10">
-              <h2 className="text-3xl  text-[#C61D21] text-left font-bold">
+              <h2 className="text-xl sm:text-2xl md:text-3xl text-[#C61D21] text-left font-bold">
                 Note:
               </h2>
-              <p className="md:text-2xl  text-base text-black w-full text-justify font-semibold">
+              <p className="text-sm sm:text-base md:text-xl lg:text-2xl text-black w-full text-justify font-semibold mt-2">
                 Donors contributing <span className="text-red"> ₹2,116 </span>
                 or more will be specially invited to sit in the sacred Sri
                 Sudarshana Narasimha Maha Yajna — with options to participate
