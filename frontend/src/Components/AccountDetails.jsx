@@ -25,13 +25,20 @@ const AccountDetails = ({ donateLink }) => {
               { label: "Bank Name", value: "HDFC Bank" },
               { label: "Account Name", value: "ISKCON" },
               { label: "Account Number", value: "50100436709020" },
-              { label: "IFSC Code", value: "HDFC000568" },
+              { label: "IFSC Code", value: "HDFC0000568" },
               { label: "Branch", value: "ONE TOWN VIJAYAWADA" },
             ].map(({ label, value }, i, arr) => (
-              <div key={label} className={`flex justify-between items-center py-2.5 ${i < arr.length - 1 ? "border-b border-gray-100" : ""}` }>
+              <div
+                key={label}
+                className={`flex justify-between items-center py-2.5 ${i < arr.length - 1 ? "border-b border-gray-100" : ""}`}
+              >
                 <div className="flex flex-col gap-0.5 flex-1 min-w-0 pr-2">
-                  <span className="text-sm text-gray-500 font-medium">{label}:</span>
-                  <span className="text-sm sm:text-base text-amber-700 font-semibold font-mono break-all">{value}</span>
+                  <span className="text-sm text-gray-500 font-medium">
+                    {label}:
+                  </span>
+                  <span className="text-sm sm:text-base text-amber-700 font-semibold font-mono break-all">
+                    {value}
+                  </span>
                 </div>
                 <button
                   className="bg-amber-700 text-white border-none px-3 py-1.5 rounded text-xs sm:text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 whitespace-nowrap shrink-0"

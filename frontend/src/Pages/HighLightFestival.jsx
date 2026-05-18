@@ -214,12 +214,12 @@ const HighLightFestival = () => {
         `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
         { amount: formData.totalAmount, currency: "INR" },
       );
-      console.log(
-        formData.donorName,
-        description,
-        formData.email,
-        formData.mobileNumber,
-      );
+      // console.log(
+      //   formData.donorName,
+      //   description,
+      //   formData.email,
+      //   formData.mobileNumber,
+      // );
       const order = response.data;
       const options = {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,

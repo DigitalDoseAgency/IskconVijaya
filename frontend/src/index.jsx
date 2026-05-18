@@ -65,6 +65,7 @@ import CreateAdmin from "./Pages/CreateAdmin.jsx";
 
 import AnniversaryIskcon from "./Pages/AnniversaryIskcon.jsx";
 import HighLightFestival from "./Pages/HighLightFestival.jsx";
+import Adhikmass from "./Pages/Adhikmass.jsx";
 import NotFound from "./Pages/NotFound.jsx";
 
 // Blogs
@@ -227,6 +228,8 @@ root.render(
                     element={<HighLightFestival />}
                   />
                   <Route path="/RamNavami" element={<RamNavami />} />
+                  <Route path="/Adhikmaas" element={<Adhikmass />} />
+
                   <Route path="*" element={<NotFound />} />
                 </Routes>
                 <WhatsAppScroll />
