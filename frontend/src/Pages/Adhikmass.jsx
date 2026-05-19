@@ -200,7 +200,6 @@ const Adhikmass = () => {
           { img: AdhikmassBanner3 },
         ]}
       />
-
       {/* Anna Daan */}
       <div className="md:px-12 px-6 lg:px-8 py-6 sm:py-8">
         <h2 className="text-red text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 inline-block pb-1">
@@ -255,7 +254,6 @@ const Adhikmass = () => {
           })}
         </div>
       </div>
-
       {/* Adopt a Cow */}
       <div className="md:px-12 px-6 lg:px-8 py-6 sm:py-8">
         <h2 className="text-red text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 inline-block pb-1">
@@ -305,7 +303,6 @@ const Adhikmass = () => {
           })}
         </div>
       </div>
-
       {/* Donation As You Wish */}
       <div className="md:px-12 px-6 lg:px-8 py-4 sm:py-6">
         <div className="relative rounded-2xl overflow-hidden border border-rose-700 bg-gradient-to-r from-rose-50 to-orange-50">
@@ -352,10 +349,36 @@ const Adhikmass = () => {
           </div>
         </div>
       </div>
-
-      <AccountDetails />
+      <AccountDetails donateLink="https://rzp.io/rzp/H3NMKYC" />
+      <div className="mx-4 md:mx-12 my-6 p-6  border border-red rounded-lg shadow-sm">
+        <div className="flex items-start">
+          <div className="flex-1">
+            <h3 className="text-lg font-semibold text-gray-800 mb-2">
+              Gentle Request!
+            </h3>
+            <p className="text-gray-700 leading-relaxed  text-sm m-0">
+              While doing Paytm/UPI App Payments or Bank (NEFT/RTGS) please send
+              us a screenshot along with complete address and PAN details on our
+              contact details: WhatsApp{" "}
+              <span
+                href="https://wa.me/919955685568"
+                className="text-blue-600 hover:text-blue-800 font-medium"
+              >
+                +91-9955685568{" "}
+              </span>
+              Email:{" "}
+              <span
+                href="mailto:seva@iskconvijayawada.org"
+                className="text-blue-600 hover:text-blue-800 font-medium"
+              >
+                seva@iskconvijayawada.org{" "}
+              </span>
+              You may also call on the above number for other queries.
+            </p>
+          </div>
+        </div>
+      </div>
       <Footer />
-
       {/* Sticky Donation Bar */}
       {donations.length > 0 && (
         <div className="fixed bottom-12 md:bottom-0  left-0 right-0 z-50 bg-gray-300 text-black px-4 sm:px-8 py-3 flex items-center justify-between gap-4 shadow-2xl">

@@ -228,7 +228,7 @@ root.render(
                     element={<HighLightFestival />}
                   />
                   <Route path="/RamNavami" element={<RamNavami />} />
-                  <Route path="/Adhikmaas" element={<Adhikmass />} />
+                  <Route path="/Adhikamaas" element={<Adhikmass />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
