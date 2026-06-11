@@ -19,7 +19,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 
 import "./walkathon.css";
-import RathNavbar from "../Rath Yatra Page/RathNavbar";
+// import RathNavbar from "../Rath Yatra Page/RathNavbar";
 
 const RathYatraWalkathon = () => {
   useEffect(() => {
@@ -189,7 +189,7 @@ const RathYatraWalkathon = () => {
       </Helmet>
 
       {/* <Header /> */}
-      <RathNavbar />
+      {/* <RathNavbar /> */}
       <div className="ramnavami-container  ">
         <div className="ramnavami-banner  ">
           <img

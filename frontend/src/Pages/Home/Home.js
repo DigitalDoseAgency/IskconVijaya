@@ -31,7 +31,9 @@ import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
 import AdhikmassBanner1 from "./../../assets/AdhikmassBanner1.jpeg";
 import AdhikmassBanner2 from "./../../assets/AdhikmassBanner2.jpeg";
 import AdhikmassBanner3 from "./../../assets/AdhikmassBanner3.jpeg";
-import foodForLifeBanner from "./../../assets/foodForLifeBanner.jpg";
+
+import RathyatraBanner1 from "./../../assets/RathyatraBanner1.png";
+import RathyatraBanner2 from "./../../assets/RathyatraBanner2.png";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -213,6 +215,14 @@ function Home() {
         <HeroSectionImageSlider
           slides={[
             {
+              img: RathyatraBanner1,
+              link: "/rathyatra",
+            },
+            {
+              img: RathyatraBanner2,
+              link: "/rathyatra",
+            },
+            {
               img: AdhikmassBanner1,
               link: "/Adhikamaas",
             },
@@ -223,10 +233,6 @@ function Home() {
             {
               img: AdhikmassBanner3,
               link: "/Adhikamaas",
-            },
-            {
-              img: foodForLifeBanner,
-              link: "/food-for-life",
             },
           ]}
         />
