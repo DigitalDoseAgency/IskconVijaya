@@ -4,7 +4,7 @@ import defaultThaliImg from "../assets/AnadaanThali.png";
 const AnnaDaan = ({
   donations = [],
   toggleDonation,
-  title = "Anna Daan",
+  title = "AnnaDaan Seva",
   mealsOptions = [
     { meals: 10, price: 501 },
     { meals: 20, price: 1000 },

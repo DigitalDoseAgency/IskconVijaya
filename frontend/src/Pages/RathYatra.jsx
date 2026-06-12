@@ -25,7 +25,6 @@ const RathYatra = () => {
     phone: "",
     email: "",
     address: "",
-    purpose: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -142,7 +141,7 @@ const RathYatra = () => {
       Address: form.address,
       Festival: "Rath Yatra 2026",
       Seva: donations.map((d) => `${d.label} (₹${d.price})`).join(", "),
-      Details: form.purpose || "None",
+      Details: "None",
       Amount: totalAmount,
       Date: new Date().toLocaleDateString("en-GB", {
         day: "2-digit",
@@ -161,7 +160,7 @@ const RathYatra = () => {
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
         }
       );
-      setForm({ name: "", phone: "", email: "", address: "", purpose: "" });
+      setForm({ name: "", phone: "", email: "", address: "" });
       setDonations([]);
       setCustomAmount("");
     } catch (error) {
@@ -552,13 +551,7 @@ const RathYatra = () => {
                     <p className="text-red text-xs px-1">{errors.address}</p>
                   )}
                 </div>
-                <input
-                  name="purpose"
-                  value={form.purpose}
-                  onChange={handleFormChange}
-                  placeholder="Purpose of Donation"
-                  className="bg-transparent border border-gray-600 rounded-lg px-4 py-2.5 text-sm placeholder-gray-500 focus:outline-none focus:border-gray-400"
-                />
+
               </div>
 
               {/* Donation Details */}
