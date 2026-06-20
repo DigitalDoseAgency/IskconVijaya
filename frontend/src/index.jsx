@@ -49,6 +49,7 @@ import ChandanYatra from "./Pages/Chandan Yatra/ChandanYatra.jsx";
 import Narasimha from "./Pages/Narasimha.jsx";
 import RathYatra from "./Pages/RathYatra.jsx";
 import RathYatraWalkathon from "./Pages/RathYatraWalkathon/RathYatraWalkathon.jsx";
+import RathyatraRegister from "./Pages/RathyatraRegister.jsx";
 import Janmashtami2025 from "./Pages/Janmashtami2025/Janmashtami2025.jsx";
 import Kartik2025 from "./Pages/Kartik2025/Kartik2025.jsx";
 import Radhastami2025 from "./Pages/Radhastami2025/Radhastami2025.jsx";
@@ -188,7 +189,8 @@ root.render(
                   <Route path="/JointheFamily" element={<JointheFamily />} />
                   <Route path="/ChandanYatra" element={<ChandanYatra />} />
                   <Route path="/NarasimhaChaturdashi" element={<Narasimha />} />
-                  <Route path="/rathyatra" element={<RathYatra />} />
+                   <Route path="/rathyatra" element={<RathYatra />} />
+                   <Route path="/rathyatrapuja" element={<RathyatraRegister />} />
                  
                   <Route
                     path="/Walkathon2025"

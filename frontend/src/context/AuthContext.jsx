@@ -1,7 +1,7 @@
 // AuthContext.jsx
 import React, { createContext, useState, useEffect } from "react";
 import client from "../api/client"
-import { useNavigate } from "react-router-dom";
+
 /**
  * AuthContext
  *

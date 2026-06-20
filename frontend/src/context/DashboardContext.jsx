@@ -39,14 +39,14 @@ async function callProvider(params) {
 
 
 // INDDATACORR helper (update individual data like address/pan)
-async function callIndDataCorr(apikey, icsid, updates = {}) {
-  if (!apikey) throw new Error("apikey required for INDDATACORR");
-  if (!icsid) throw new Error("icsid required for INDDATACORR");
-  const params = { oper: "INDDATACORR", apikey, icsid, ...updates };
-  const json = await callProvider(params);
-  if (json.status !== "OK") throw new Error(json.message || "INDDATACORR failed");
-  return json.data;
-}
+// async function callIndDataCorr(apikey, icsid, updates = {}) {
+//   if (!apikey) throw new Error("apikey required for INDDATACORR");
+//   if (!icsid) throw new Error("icsid required for INDDATACORR");
+//   const params = { oper: "INDDATACORR", apikey, icsid, ...updates };
+//   const json = await callProvider(params);
+//   if (json.status !== "OK") throw new Error(json.message || "INDDATACORR failed");
+//   return json.data;
+// }
 
 export const DashboardProvider = ({ children }) => {
   const [profile, setProfile] = useState({});

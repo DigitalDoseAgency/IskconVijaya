@@ -5,8 +5,8 @@ import axios from "axios";
 // Import diya image
 import diyaImage from "./assets/DiwaliCandle.png"; // Add your diya image
 // Import marigold garland images
-import marigoldLeft from "./assets/marigold-garland-left.png";
-import marigoldRight from "./assets/marigold-garland-right.png";
+// import marigoldLeft from "./assets/marigold-garland-left.png";
+// import marigoldRight from "./assets/marigold-garland-right.png";
 
 const DonationForm = () => {
   const [selectedMainOption, setSelectedMainOption] = useState(null);
@@ -55,34 +55,34 @@ const DonationForm = () => {
     }));
   };
 
-  const handleChange = (e) => {
-    if (e.target.name === "amount") {
-      setSelectedMainOption(null);
-    }
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  // const handleChange = (e) => {
+  //   if (e.target.name === "amount") {
+  //     setSelectedMainOption(null);
+  //   }
+  //   setFormData({
+  //     ...formData,
+  //     [e.target.name]: e.target.value,
+  //   });
+  // };
 
-  const handleCheckboxChange = (e) => {
-    const { name, type, checked, value } = e.target;
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      [name]: type === "checkbox" ? checked : value,
-    }));
-  };
+  // const handleCheckboxChange = (e) => {
+  //   const { name, type, checked, value } = e.target;
+  //   setFormData((prevFormData) => ({
+  //     ...prevFormData,
+  //     [name]: type === "checkbox" ? checked : value,
+  //   }));
+  // };
 
-  const handlePrasadAddressChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      prasadAddress: {
-        ...prev.prasadAddress,
-        [name]: value,
-      },
-    }));
-  };
+  // const handlePrasadAddressChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     prasadAddress: {
+  //       ...prev.prasadAddress,
+  //       [name]: value,
+  //     },
+  //   }));
+  // };
 
   // New function to handle donation button clicks
   const handleDonateNowClick = async (amount, meals) => {
@@ -238,35 +238,35 @@ const DonationForm = () => {
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
 
-    if (
-      formData.amount === "" ||
-      formData.name === "" ||
-      formData.email === "" ||
-      formData.mobile === "" ||
-      formData.dob === "" ||
-      (formData.want80G && formData.panNumber === "")
-    ) {
-      alert("Please enter all required fields");
-      return;
-    }
+  //   if (
+  //     formData.amount === "" ||
+  //     formData.name === "" ||
+  //     formData.email === "" ||
+  //     formData.mobile === "" ||
+  //     formData.dob === "" ||
+  //     (formData.want80G && formData.panNumber === "")
+  //   ) {
+  //     alert("Please enter all required fields");
+  //     return;
+  //   }
 
-    if (formData.receivePrasad) {
-      const addressFields = formData.prasadAddress;
-      const areFieldsEmpty = Object.values(addressFields).some(
-        (value) => value.trim() === ""
-      );
-      if (areFieldsEmpty) {
-        alert("Please fill in all address fields to receive Prasadam.");
-        return;
-      }
-    }
+  //   if (formData.receivePrasad) {
+  //     const addressFields = formData.prasadAddress;
+  //     const areFieldsEmpty = Object.values(addressFields).some(
+  //       (value) => value.trim() === ""
+  //     );
+  //     if (areFieldsEmpty) {
+  //       alert("Please fill in all address fields to receive Prasadam.");
+  //       return;
+  //     }
+  //   }
 
-    const totalAmount = getTotalAmount();
-    await initiatePayment(totalAmount);
-  };
+  //   const totalAmount = getTotalAmount();
+  //   await initiatePayment(totalAmount);
+  // };
 
   const getTotalAmount = () => {
     return parseFloat(formData.amount || 0);
