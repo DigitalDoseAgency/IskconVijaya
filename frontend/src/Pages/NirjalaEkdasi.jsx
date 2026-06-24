@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import HeroSectionImageSlider from "../Components/HeroSectionImageSlider";
-import AdhikmassBanner1 from "../assets/AdhikmassBanner1.jpeg";
-import AdhikmassBanner2 from "../assets/AdhikmassBanner2.jpeg";
-import AdhikmassBanner3 from "../assets/AdhikmassBanner3.jpeg";
+import NirjalaEkdasiBanner from "../assets/NirjalaEkadasi2026.jpeg";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
 import AccountDetails from "../Components/AccountDetails";
@@ -10,8 +8,8 @@ import thaliImg from "../assets/AnadaanThali.png";
 import AdoptCow from "../assets/AdoptCow.png";
 import axios from "axios";
 import AnnaDaan from "../Components/AnnaDaan";
-
-const Adhikmass = () => {
+import { Helmet } from "react-helmet-async";
+const NirjalaEkdasi = () => {
   const [donations, setDonations] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState({
@@ -20,11 +18,9 @@ const Adhikmass = () => {
     email: "",
     purpose: "",
   });
-
   const [loading, setLoading] = useState(false);
   const [customAmount, setCustomAmount] = useState("");
   const [errors, setErrors] = useState({});
-
   const handleFormChange = (e) => {
     const { name, value } = e.target;
     if (name === "phone" && !/^\d*$/.test(value)) return;
@@ -32,7 +28,6 @@ const Adhikmass = () => {
     setForm({ ...form, [name]: value });
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
-
   const handleContinueToPay = async () => {
     const newErrors = {};
     if (!form.name.trim()) newErrors.name = "Name is required.";
@@ -46,34 +41,22 @@ const Adhikmass = () => {
       setErrors(newErrors);
       return;
     }
-
     try {
       setLoading(true);
-      // const res = await fetch(
-      //   `${process.env.REACT_APP_API_URL}/payment/create-order`,
-      //   {
-      //     method: "POST",
-      //     headers: { "Content-Type": "application/json" },
-      //     body: JSON.stringify({ amount: totalAmount }),
-      //   },
-      // );
       const res = await axios.post(
         `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
         { amount: totalAmount, currency: "INR" },
       );
-
       const order = res.data;
       //if (!order.id) throw new Error("Order creation failed");
-
       const options = {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
         // amount: order.amount,
         amount: totalAmount * 100,
         currency: "INR",
-        name: "ISKCON Vijayawada Adhikmaas",
+        name: "ISKCON Vijayawada Nirjala Ekadashi",
         description: donations.map((d) => d.label).join(", "),
         order_id: order.id,
-
         handler: async function (response) {
           try {
             const verifyRes = await axios.post(
@@ -92,7 +75,6 @@ const Adhikmass = () => {
                 },
               },
             );
-
             if (verifyRes.data.success) {
               await storeFormData("Success");
               alert("Payment successful! Thank you for your donation.");
@@ -111,7 +93,6 @@ const Adhikmass = () => {
         },
         theme: { color: "#C61D21" },
       };
-
       const rzp = new window.Razorpay(options);
       rzp.open();
       rzp.on("payment.failed", async function (response) {
@@ -124,14 +105,13 @@ const Adhikmass = () => {
       setLoading(false);
     }
   };
-
   const storeFormData = async (paymentStatus) => {
     const storingFormData = {
       PaymentStatus: paymentStatus,
       Name: form.name,
       Email: form.email,
       Number: form.phone,
-      Festival: "Adhikmaas",
+      Festival: "Nirjala Ekadashi",
       Seva: donations.map((d) => `${d.label} (₹${d.price})`).join(", "),
       Details: form.purpose || "None",
       Amount: totalAmount,
@@ -142,7 +122,6 @@ const Adhikmass = () => {
       }),
     };
     const formBody = new URLSearchParams(storingFormData).toString();
-
     try {
       await fetch(
         "https://script.google.com/macros/s/AKfycbzrkFAKB06oncKz_K-NuGI9IfEfftYdr0s9VDSn_tnilCq-r3Lni2WcSQy4SzidUdhW/exec",
@@ -160,7 +139,6 @@ const Adhikmass = () => {
       alert("Some error occured");
     }
   };
-
   const toggleDonation = (label, price, img) => {
     setDonations((prev) =>
       prev.find((d) => d.label === label)
@@ -168,7 +146,6 @@ const Adhikmass = () => {
         : [...prev, { label, price, img }],
     );
   };
-
   const handleCustomDonation = () => {
     const amount = parseInt(customAmount);
     if (!amount || amount < 1) return;
@@ -179,9 +156,7 @@ const Adhikmass = () => {
     ]);
     setCustomAmount("");
   };
-
   const totalAmount = donations.reduce((sum, d) => sum + d.price, 0);
-
   const firstLabel = donations[0]?.label || "";
   const extraCount = donations.length - 1;
   const displayLabel =
@@ -190,15 +165,59 @@ const Adhikmass = () => {
       : extraCount > 0
         ? `${firstLabel} + ${extraCount} more`
         : firstLabel;
-
   return (
     <>
+      <Helmet>
+        <title>Nirjala Ekadashi Seva 2026 – ISKCON Vijayawada | Donate & Earn Divine Blessings</title>
+        <meta
+          name="description"
+          content="Celebrate Nirjala Ekadashi 2026 with ISKCON Vijayawada. Sponsor Anna Daan, Gau Seva, and more sevas on this most powerful fasting day. Earn divine blessings of Lord Vishnu."
+        />
+        <meta
+          name="keywords"
+          content="Nirjala Ekadashi 2026, Nirjala Ekadashi ISKCON Vijayawada, Ekadashi fasting donation, Anna Daan Nirjala Ekadashi, Gau Seva Ekadashi, ISKCON Vijayawada Ekadashi seva, Nirjala Ekadashi significance"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="ISKCON Vijayawada" />
+        <meta
+          property="og:title"
+          content="Nirjala Ekadashi Seva 2026 – ISKCON Vijayawada | Donate & Earn Divine Blessings"
+        />
+        <meta
+          property="og:description"
+          content="Celebrate Nirjala Ekadashi 2026 with ISKCON Vijayawada. Sponsor Anna Daan, Gau Seva, and more sevas on this most powerful fasting day. Earn divine blessings of Lord Vishnu."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.iskconvijayawada.org/ekadasi"
+        />
+        <meta
+          property="og:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Nirjala Ekadashi Seva 2026 – ISKCON Vijayawada | Donate & Earn Divine Blessings"
+        />
+        <meta
+          name="twitter:description"
+          content="Celebrate Nirjala Ekadashi 2026 with ISKCON Vijayawada. Sponsor Anna Daan, Gau Seva, and more sevas on this most powerful fasting day. Earn divine blessings of Lord Vishnu."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
+        />
+        <link
+          rel="canonical"
+          href="https://www.iskconvijayawada.org/ekadasi"
+        />
+      </Helmet>
       <Header />
       <HeroSectionImageSlider
         slides={[
-          { img: AdhikmassBanner1 },
-          { img: AdhikmassBanner2 },
-          { img: AdhikmassBanner3 },
+          { img: NirjalaEkdasiBanner },
         ]}
       />
       {/* Anna Daan */}
@@ -309,19 +328,21 @@ const Adhikmass = () => {
               While doing Paytm/UPI App Payments or Bank (NEFT/RTGS) please send
               us a screenshot along with complete address and PAN details on our
               contact details: WhatsApp{" "}
-              <span
+              <a
                 href="https://wa.me/919955685568"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-blue-600 hover:text-blue-800 font-medium"
               >
                 +91-9955685568{" "}
-              </span>
+              </a>
               Email:{" "}
-              <span
+              <a
                 href="mailto:seva@iskconvijayawada.org"
                 className="text-blue-600 hover:text-blue-800 font-medium"
               >
                 seva@iskconvijayawada.org{" "}
-              </span>
+              </a>
               You may also call on the above number for other queries.
             </p>
           </div>
@@ -367,13 +388,11 @@ const Adhikmass = () => {
             >
               ✕
             </button>
-
             {/* Title */}
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
               <span className="w-1 h-7 bg-red inline-block rounded"></span>
               Donate with love
             </h2>
-
             <div className="flex flex-col md:flex-row gap-2">
               {/* Form */}
               <div className="flex-1 border bg-white rounded-xl py-5 px-4 flex flex-col gap-4">
@@ -431,7 +450,6 @@ const Adhikmass = () => {
                   className="bg-transparent border border-gray-600 rounded-lg px-4 py-3 text-sm  placeholder-gray-500 focus:outline-none focus:border-gray-400"
                 />
               </div>
-
               {/* Donation Details */}
               <div className="w-full md:w-1/2 border bg-white rounded-xl py-5 px-4 flex flex-col gap-3">
                 <h3 className="font-bold text-base">Donation Details</h3>
@@ -464,7 +482,6 @@ const Adhikmass = () => {
                 </div>
               </div>
             </div>
-
             {/* Continue to Pay */}
             <div className="mt-6 flex justify-end">
               <button
@@ -481,5 +498,4 @@ const Adhikmass = () => {
     </>
   );
 };
-
-export default Adhikmass;
+export default NirjalaEkdasi;

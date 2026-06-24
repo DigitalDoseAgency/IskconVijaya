@@ -28,9 +28,7 @@ import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
 import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
 import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
-import AdhikmassBanner1 from "./../../assets/AdhikmassBanner1.jpeg";
-import AdhikmassBanner2 from "./../../assets/AdhikmassBanner2.jpeg";
-import AdhikmassBanner3 from "./../../assets/AdhikmassBanner3.jpeg";
+import NirjalaEkdasi from "../../assets/NirjalaEkadasi2026.jpeg"
 
 import RathyatraBanner1 from "./../../assets/RathyatraBanner1.png";
 import RathyatraBanner2 from "./../../assets/RathyatraBanner2.png";
@@ -223,16 +221,8 @@ function Home() {
               link: "/rathyatra",
             },
             {
-              img: AdhikmassBanner1,
-              link: "/Adhikamaas",
-            },
-            {
-              img: AdhikmassBanner2,
-              link: "/Adhikamaas",
-            },
-            {
-              img: AdhikmassBanner3,
-              link: "/Adhikamaas",
+              img: NirjalaEkdasi,
+              link: "/ekadasi"
             },
           ]}
         />
