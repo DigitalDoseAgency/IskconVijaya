@@ -8,7 +8,7 @@ import ImagesSlider from "./ImagesSlider/ImagesSlider";
 
 import { Helmet } from "react-helmet-async";
 import AccountDetails from "../../Components/AccountDetails";
-import VaikuntaEkadashibanner from "../../assets/vaikuntaEkadashibanner.jpeg";
+import VaikuntaEkadashibanner from "../../assets/vaikuntaEkadashibanner.webp";
 import DonationForm from "./Form/DonationForm";
 import Hero from "../../Components/Hero";
 const VaikuntaEkadashi = () => {

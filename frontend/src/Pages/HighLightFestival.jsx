@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
-import Annadan from "./../assets/AnnadanSeva/Annadan.jpeg";
-import MahaPushpaAbhieksham from "./../assets/MahaPushpaAbhieksham.jpeg";
-import Kirtan from "./../assets/Kirtan.jpeg";
-import MahaShankhaAbhiskem from "./../assets/MahaShankhaAbhiskem.jpeg";
-import FlowerFestivalBanner from "./../assets/FlowerFestivalBanner.jpeg";
+import Annadan from "./../assets/AnnadanSeva/Annadan.webp";
+import MahaPushpaAbhieksham from "./../assets/MahaPushpaAbhieksham.webp";
+import Kirtan from "./../assets/Kirtan.webp";
+import MahaShankhaAbhiskem from "./../assets/MahaShankhaAbhiskem.webp";
+import FlowerFestivalBanner from "./../assets/FlowerFestivalBanner.webp";
 import gulabiImg from "./../assets/gulabi.webp";
 import lotusImg from "./../assets/lotus.webp";
 import jasmineImg from "./../assets/jasmine.webp";

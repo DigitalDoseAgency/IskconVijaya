@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
-import BannerImgDesk from "./../assets/NARASHIMABanner.jpg";
+import BannerImgDesk from "./../assets/NARASHIMABanner.webp";
 import axios from "axios";
-import img1 from "./../assets/narasimha/Narasimhaimg1.jpg";
-import img2 from "./../assets/narasimha/Narasimhaimg3.jpg";
-import img3 from "./../assets/narasimha/MahaKirtan.jpg";
-import img4 from "./../assets/narasimha/kathaimg3.jpg";
-import img5 from "./../assets/narasimha/Narasimhaimg.jpg";
+import img1 from "./../assets/narasimha/Narasimhaimg1.webp";
+import img2 from "./../assets/narasimha/Narasimhaimg3.webp";
+import img3 from "./../assets/narasimha/MahaKirtan.webp";
+import img4 from "./../assets/narasimha/kathaimg3.webp";
+import img5 from "./../assets/narasimha/Narasimhaimg.webp";
 import { Helmet } from "react-helmet-async";
 
 import AccountDetails from "../Components/AccountDetails";

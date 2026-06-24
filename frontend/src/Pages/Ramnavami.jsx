@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
-import BannerImgDesk from "../assets/RamNavamiBanner.jpeg";
+import BannerImgDesk from "../assets/RamNavamiBanner.webp";
 import thirdbg from "../assets/bg.webp";
 import axios from "axios";
-import img1 from "../assets/MahaPushpaAbhieksham.jpeg";
-import img2 from "../assets/Kirtan.jpeg";
-import img3 from "../assets/GauraPurnimaBanner1.jpeg";
-import img4 from "../assets/AnnadanSeva/Annadan.jpeg";
-import img5 from "../assets/MahaShankhaAbhiskem.jpeg";
+import img1 from "../assets/MahaPushpaAbhieksham.webp";
+import img2 from "../assets/Kirtan.webp";
+import img3 from "../assets/GauraPurnimaBanner1.webp";
+import img4 from "../assets/AnnadanSeva/Annadan.webp";
+import img5 from "../assets/MahaShankhaAbhiskem.webp";
 import barcode1 from "../assets/barcode1.webp";
 import barcode2 from "../assets/barcode2.webp";
 

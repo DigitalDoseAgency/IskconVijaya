@@ -28,10 +28,10 @@ import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
 import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
 import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
-import NirjalaEkdasi from "../../assets/NirjalaEkadasi2026.jpeg"
+import NirjalaEkdasi from "../../assets/NirjalaEkadasi2026.webp"
 
-import RathyatraBanner1 from "./../../assets/RathyatraBanner1.png";
-import RathyatraBanner2 from "./../../assets/RathyatraBanner2.png";
+import RathyatraBanner1 from "./../../assets/RathyatraBanner1.webp";
+import RathyatraBanner2 from "./../../assets/RathyatraBanner2.webp";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);

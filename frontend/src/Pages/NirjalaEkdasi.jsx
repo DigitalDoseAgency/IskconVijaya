@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import HeroSectionImageSlider from "../Components/HeroSectionImageSlider";
-import NirjalaEkdasiBanner from "../assets/NirjalaEkadasi2026.jpeg";
+import NirjalaEkdasiBanner from "../assets/NirjalaEkadasi2026.webp";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
 import AccountDetails from "../Components/AccountDetails";
-import thaliImg from "../assets/AnadaanThali.png";
-import AdoptCow from "../assets/AdoptCow.png";
+import thaliImg from "../assets/AnadaanThali.webp";
+import AdoptCow from "../assets/AdoptCow.webp";
 import axios from "axios";
 import AnnaDaan from "../Components/AnnaDaan";
 import { Helmet } from "react-helmet-async";

@@ -3,7 +3,7 @@ import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
 import BannerImage from "./../assets/ContactBanner.webp";
 import { useNavigate } from "react-router-dom";
-import dummyLogo from "./../assets/logo.png";
+import dummyLogo from "./../assets/logo.webp";
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,

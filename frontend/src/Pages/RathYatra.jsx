@@ -8,10 +8,10 @@ import { Helmet } from "react-helmet-async";
 import HeroSectionImageSlider from "../Components/HeroSectionImageSlider";
 import AnnaDaan from "../Components/AnnaDaan";
 import AccountDetails from "../Components/AccountDetails";
-import thaliImg from "../assets/AnadaanThali.png";
+import thaliImg from "../assets/AnadaanThali.webp";
 
-import RathyatraBanner1 from "../assets/RathyatraBanner1.png";
-import RathyatraBanner2 from "../assets/RathyatraBanner2.png";
+import RathyatraBanner1 from "../assets/RathyatraBanner1.webp";
+import RathyatraBanner2 from "../assets/RathyatraBanner2.webp";
 
 const RathYatra = () => {
   useEffect(() => {

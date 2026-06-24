@@ -1,5 +1,6 @@
 import React from "react";
-import defaultThaliImg from "../assets/AnadaanThali.png";
+import defaultThaliImg from "../assets/AnadaanThali.webp";
+
 
 const AnnaDaan = ({
   donations = [],
