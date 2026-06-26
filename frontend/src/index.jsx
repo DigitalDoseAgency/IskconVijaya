@@ -192,7 +192,7 @@ root.render(
                   <Route path="/NarasimhaChaturdashi" element={<Narasimha />} />
                    <Route path="/rathyatra" element={<RathYatra />} />
                    <Route path="/rathyatrapuja" element={<RathyatraRegister />} />
-                   <Route path="/rathfest-registration" element={<RathFestRegistration />} />
+                   <Route path="/rathfest" element={<RathFestRegistration />} />
                  
                   <Route
                     path="/Walkathon2025"

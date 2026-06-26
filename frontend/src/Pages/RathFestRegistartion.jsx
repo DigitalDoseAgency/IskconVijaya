@@ -44,6 +44,7 @@ const RathFestRegistration = () => {
     declaration1: false,
     declaration2: false,
     declaration3: false,
+    paymentMode: "Online",
   });
 
   const handleInputChange = (e) => {
@@ -75,6 +76,7 @@ const RathFestRegistration = () => {
     const storingFormData = {
       paymentStatus: paymentStatus,
       paymentId: paymentId || "",
+      paymentMode: formData.paymentMode,
       fullName: formData.fullName,
       dob: formData.dob,
       age: formData.age,
@@ -131,8 +133,26 @@ const RathFestRegistration = () => {
     setLoading(true);
 
     const finalAmount = formData.isGroup === "Yes"
-      ? (parseInt(formData.participantsCount, 10) || 1) * 150
-      : 150;
+      ? (parseInt(formData.participantsCount, 10) || 1) * 108
+      : 108;
+
+    if (formData.paymentMode === "Cash") {
+      (async () => {
+        try {
+          const success = await storeFormData("Cash", "Cash Payment");
+          if (success) {
+            setPaymentId("Cash Payment");
+            setShowSuccessModal(true);
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Some error occurred while saving your registration details.");
+        } finally {
+          setLoading(false);
+        }
+      })();
+      return;
+    }
 
     try {
       const options = {
@@ -212,6 +232,7 @@ const RathFestRegistration = () => {
       declaration1: false,
       declaration2: false,
       declaration3: false,
+      paymentMode: "Online",
     });
     setIsGroupEvent(false);
   };
@@ -300,7 +321,7 @@ const RathFestRegistration = () => {
                   <div className="md:text-2xl text-xl">💰</div>
                   <div>
                     <p className="font-bold text-gray-900 m-0">Registration Fee</p>
-                    <p className="text-gray-600 font-medium max-sm:text-sm">₹150/- per participant</p>
+                    <p className="text-gray-600 font-medium max-sm:text-sm">₹108/- per participant</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2 md:gap-4">
@@ -725,6 +746,60 @@ const RathFestRegistration = () => {
               </div>
             
 
+              {/* Payment Mode Selection */}
+              <div className="flex items-center gap-3 py-6 border-t border-gray-100 mt-6">
+                <div className="p-3 bg-orange/10 rounded-xl text-orange">
+                  <CreditCard className="w-6 h-6" />
+                </div>
+                <h2 className="text-2xl font-bold text-darkred">Payment Mode</h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                <label className={`flex items-center justify-between py-2 px-4 border-2 rounded-2xl cursor-pointer transition-all duration-250 group ${
+                  formData.paymentMode === "Online" 
+                    ? "border-orange bg-orange/5 shadow-md ring-2 ring-orange/10" 
+                    : "border-gray-200 hover:border-orange/40 hover:bg-orange/[0.01]"
+                }`}>
+                  <div className="flex items-center gap-4">
+                    <input
+                      type="radio"
+                      name="paymentMode"
+                      value="Online"
+                      checked={formData.paymentMode === "Online"}
+                      onChange={handleInputChange}
+                      className="w-5 h-5 text-orange focus:ring-orange accent-orange cursor-pointer"
+                    />
+                    <div>
+                      <p className="font-bold text-gray-900 group-hover:text-orange transition-colors">Online Payment</p>
+                      <p className="text-xs text-gray-500 mt-0.5">Pay via UPI, Cards, NetBanking</p>
+                    </div>
+                  </div>
+                  <CreditCard className="w-6 h-6 text-gray-400 group-hover:text-orange transition-colors" />
+                </label>
+
+                <label className={`flex items-center justify-between py-2 px-4 border-2 rounded-2xl cursor-pointer transition-all duration-250 group ${
+                  formData.paymentMode === "Cash" 
+                    ? "border-orange bg-orange/5 shadow-md ring-2 ring-orange/10" 
+                    : "border-gray-200 hover:border-orange/40 hover:bg-orange/[0.01]"
+                }`}>
+                  <div className="flex items-center gap-4">
+                    <input
+                      type="radio"
+                      name="paymentMode"
+                      value="Cash"
+                      checked={formData.paymentMode === "Cash"}
+                      onChange={handleInputChange}
+                      className="w-5 h-5 text-orange focus:ring-orange accent-orange cursor-pointer"
+                    />
+                    <div>
+                      <p className="font-bold text-gray-900 group-hover:text-orange transition-colors">Cash Payment</p>
+                      <p className="text-xs text-gray-500 mt-0.5">Pay cash directly at the center</p>
+                    </div>
+                  </div>
+                  <span className="text-2xl filter group-hover:scale-110 transition-transform">💵</span>
+                </label>
+              </div>
+
             
               <div className="flex items-center gap-3 py-6">
                 <div className="p-2.5 bg-orange text-white rounded-xl shadow-md">
@@ -775,7 +850,7 @@ const RathFestRegistration = () => {
                   disabled={loading}
                   className="bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-red text-white font-bold text-lg px-12 py-4 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  {loading ? "Processing..." : "Pay for Registration"}
+                  {loading ? "Processing..." : formData.paymentMode === "Cash" ? "Submit Registration" : "Pay for Registration"}
                 </button>
               </div>
             </div>
@@ -856,7 +931,7 @@ const RathFestRegistration = () => {
 
                   <div className="border-t border-orange/10 pt-3 flex justify-between items-center text-xs text-gray-500">
                     <span>Payment ID: <code className="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-gray-700">{paymentId || "N/A"}</code></span>
-                    <span className="font-bold text-orange text-sm">Status: Paid</span>
+                    <span className="font-bold text-orange text-sm">Status: {formData.paymentMode === "Cash" ? "Cash" : "Paid"}</span>
                   </div>
                 </div>
 
