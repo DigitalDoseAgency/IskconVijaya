@@ -28,7 +28,7 @@ import BookAYagnaForm from "./Components/formsection/BookAYagnaForm";
 import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
 import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
-import NirjalaEkdasi from "../../assets/NirjalaEkadasi2026.webp"
+
 
 import RathyatraBanner1 from "./../../assets/RathyatraBanner1.webp";
 import RathyatraBanner2 from "./../../assets/RathyatraBanner2.webp";
@@ -220,10 +220,7 @@ function Home() {
               img: RathyatraBanner2,
               link: "/rathyatra",
             },
-            {
-              img: NirjalaEkdasi,
-              link: "/ekadasi"
-            },
+
           ]}
         />
         {/* <Indicator /> */}
@@ -447,9 +444,8 @@ function Home() {
                         src={CircleImage}
                         decoding="async"
                         alt="Circle Border"
-                        className={`circle ${
-                          rotatedIndex === index ? "rotate" : ""
-                        }`}
+                        className={`circle ${rotatedIndex === index ? "rotate" : ""
+                          }`}
                       />
                       <img
                         loading="lazy"
