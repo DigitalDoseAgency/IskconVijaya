@@ -10,6 +10,7 @@ import {
   FaWhatsapp,
   FaEnvelope,
 } from "react-icons/fa";
+import {Helmet} from "react-helmet-async";
 
 const ContactUs = () => {
   useEffect(() => {
@@ -46,7 +47,7 @@ const ContactUs = () => {
 
     try {
       const res = await fetch(
-        "https://script.google.com/macros/s/AKfycbzoY2yoyMJYIuB1r6hvRJc0u-Xl6_mZwaqkhNzFoSp61tL2PEL5os_gCImcYz_Fok42/exec",
+        "https://script.google.com/macros/s/AKfycbxN_3PpNDT48fcZ_Wd6ebWe7u75vulFJpb0FOa2x_YMGvNz7lGvNuNxwgdzfC6_hyk8Gw/exec",
         {
           method: "POST",
           body: JSON.stringify(formData),
@@ -55,6 +56,19 @@ const ContactUs = () => {
 
       if (res.ok) {
         setSuccess(true);
+          // Google Analytics Lead Event
+if (window.gtag) {
+  window.gtag("event", "generate_lead", {
+    event_category: "Contact Form",
+    event_label: "Contact Us Submission",
+  });
+}
+// Google Ads Conversion Event (Optional)
+if (window.gtag) {
+  window.gtag("event", "conversion", {
+    send_to: "AW-11199508418/PY6lCLTgmOIaEMLfq9wp", // Replace with your exact conversion ID and label
+  });
+}
         setFormData({
           firstName: "",
           lastName: "",
@@ -63,6 +77,7 @@ const ContactUs = () => {
           message: "",
         });
       }
+    
     } catch (error) {
       console.error("Error!", error.message);
     } finally {
@@ -72,6 +87,11 @@ const ContactUs = () => {
 
   return (
     <>
+    <Helmet>
+      <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11199508418"></script>
+      <script>{`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-11199508418');`}</script>
+
+    </Helmet>
       <Header />
       <main className="w-full flex justify-center items-center flex-col">
         <header
