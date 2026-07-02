@@ -59,20 +59,7 @@ const ContactUs = () => {
 
       setSuccess(true);
 
-      // Google Analytics Lead Event
-      if (window.gtag) {
-        window.gtag("event", "generate_lead", {
-          event_category: "Contact Form",
-          event_label: "Contact Us Submission",
-        });
-      }
-
-      // Google Ads Conversion Event
-      if (window.gtag) {
-        window.gtag("event", "conversion", {
-          send_to: "AW-11199508418/PY6lCLTgmOIaEMLfq9wp",
-        });
-      }
+      
 
       setFormData({
         firstName: "",
@@ -92,8 +79,6 @@ const ContactUs = () => {
   return (
     <>
     <Helmet>
-      <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11199508418"></script>
-      <script>{`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-11199508418');`}</script>
       <style>{`
         @keyframes fadeInDown {
           0% {
