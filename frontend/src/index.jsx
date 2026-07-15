@@ -67,6 +67,7 @@ import AnniversaryIskcon from "./Pages/AnniversaryIskcon.jsx";
 import HighLightFestival from "./Pages/HighLightFestival.jsx";
 import NirjalaEkdasi from "./Pages/NirjalaEkdasi.jsx";
 import NotFound from "./Pages/NotFound.jsx";
+import CongregationPreaching from "./Pages/CongregationPreaching.jsx";
 
 // Blogs
 import SignificanceOfNarasimha from "./Pages/Blogs/SignificanceOfNarasimha/SignificanceOfNarasimha.jsx";
@@ -193,6 +194,7 @@ root.render(
                    <Route path="/rathyatra" element={<RathYatra />} />
                    <Route path="/rathyatrapuja" element={<RathyatraRegister />} />
                    <Route path="/rathfest" element={<RathFestRegistration />} />
+                   <Route path="/congregation-preaching" element={<CongregationPreaching />} />
                  
                   <Route
                     path="/Walkathon2025"
