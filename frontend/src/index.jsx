@@ -50,7 +50,8 @@ import Narasimha from "./Pages/Narasimha.jsx";
 import RathYatra from "./Pages/RathYatra.jsx";
 import RathYatraWalkathon from "./Pages/RathYatraWalkathon/RathYatraWalkathon.jsx";
 import RathyatraRegister from "./Pages/RathyatraRegister.jsx";
-import Janmashtami2025 from "./Pages/Janmashtami2025/Janmashtami2025.jsx";
+
+import Janmashatmi from "./Pages/Janmashatmi.jsx";
 import Kartik2025 from "./Pages/Kartik2025/Kartik2025.jsx";
 import Radhastami2025 from "./Pages/Radhastami2025/Radhastami2025.jsx";
 import ContactUs from "./Pages/ContactUs.jsx";
@@ -191,19 +192,23 @@ root.render(
                   <Route path="/JointheFamily" element={<JointheFamily />} />
                   <Route path="/ChandanYatra" element={<ChandanYatra />} />
                   <Route path="/NarasimhaChaturdashi" element={<Narasimha />} />
-                   <Route path="/rathyatra" element={<RathYatra />} />
-                   <Route path="/rathyatrapuja" element={<RathyatraRegister />} />
-                   <Route path="/rathfest" element={<RathFestRegistration />} />
-                   <Route path="/congregation-preaching" element={<CongregationPreaching />} />
-                 
+                  <Route path="/rathyatra" element={<RathYatra />} />
+                  <Route
+                    path="/rathyatrapuja"
+                    element={<RathyatraRegister />}
+                  />
+                  <Route path="/rathfest" element={<RathFestRegistration />} />
+                  <Route
+                    path="/congregation-preaching"
+                    element={<CongregationPreaching />}
+                  />
+
                   <Route
                     path="/Walkathon2025"
                     element={<RathYatraWalkathon />}
                   />
-                  <Route
-                    path="/janmashtami2025"
-                    element={<Janmashtami2025 />}
-                  />
+
+                  <Route path="/janmashtami" element={<Janmashatmi />} />
                   <Route path="/Kartik" element={<Kartik2025 />} />
                   <Route path="/radhastami2025" element={<Radhastami2025 />} />
                   <Route

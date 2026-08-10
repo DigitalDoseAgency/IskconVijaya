@@ -68,7 +68,7 @@ const RathYatra = () => {
       setLoading(true);
       const res = await axios.post(
         `${process.env.REACT_APP_API_URL}/api/payment/create-order`,
-        { amount: totalAmount, currency: "INR" }
+        { amount: totalAmount, currency: "INR" },
       );
 
       const order = res.data;
@@ -97,7 +97,7 @@ const RathYatra = () => {
                     price: d.price,
                   })),
                 },
-              }
+              },
             );
 
             if (verifyRes.data.success) {
@@ -158,7 +158,7 @@ const RathYatra = () => {
           method: "POST",
           body: formBody,
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        }
+        },
       );
       setForm({ name: "", phone: "", email: "", address: "" });
       setDonations([]);
@@ -173,7 +173,7 @@ const RathYatra = () => {
     setDonations((prev) =>
       prev.find((d) => d.label === label)
         ? prev.filter((d) => d.label !== label)
-        : [...prev, { label, price, img }]
+        : [...prev, { label, price, img }],
     );
   };
 
@@ -301,10 +301,7 @@ const RathYatra = () => {
 
       <Header />
       <HeroSectionImageSlider
-        slides={[
-          { img: RathyatraBanner1 },
-          { img: RathyatraBanner2 },
-        ]}
+        slides={[{ img: RathyatraBanner1 }, { img: RathyatraBanner2 }]}
       />
 
       {/* Annadanam Donation Section */}
@@ -322,7 +319,8 @@ const RathYatra = () => {
 
           {/* Heading */}
           <h2 className="text-red text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3 relative">
-            Annadanam Donation for <span className="text-amber-600">Amaravati Rath Yatra 2026</span>
+            Annadanam Donation for{" "}
+            <span className="text-amber-600">Amaravati Rath Yatra 2026</span>
           </h2>
 
           {/* Subheading */}
@@ -334,16 +332,24 @@ const RathYatra = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-8 items-start">
             <div className="lg:col-span-8 space-y-2 sm:space-y-5 text-gray-700">
               <p className=" text-gray-900 max-sm:text-sm">
-                Support the largest Annadanam Seva during Amaravati Rath Yatra 2026 and help provide free prasadam meals to thousands of devotees, pilgrims, families, children, and visitors attending South India’s Largest Jagannath Rath Yatra.
+                Support the largest Annadanam Seva during Amaravati Rath Yatra
+                2026 and help provide free prasadam meals to thousands of
+                devotees, pilgrims, families, children, and visitors attending
+                South India’s Largest Jagannath Rath Yatra.
               </p>
               <p className="max-sm:text-sm">
-                Your Annadanam donation directly supports the preparation and distribution of sanctified meals during the grand Rath Yatra celebrations organized by ISKCON Vijayawada.
+                Your Annadanam donation directly supports the preparation and
+                distribution of sanctified meals during the grand Rath Yatra
+                celebrations organized by ISKCON Vijayawada.
               </p>
               <p className="max-sm:text-sm">
-                Whether you wish to sponsor a meal, support prasadam distribution, or make a food donation online, your contribution can help ensure that no devotee leaves the festival hungry.
+                Whether you wish to sponsor a meal, support prasadam
+                distribution, or make a food donation online, your contribution
+                can help ensure that no devotee leaves the festival hungry.
               </p>
               <p className="italic max-sm:text-base  text-gray-600 bg-amber-50/50 border-l-2 border-amber-400 p-4 rounded-r-xl">
-                Your donation helps us expand the reach of our food distribution efforts and serve more devotees during Rath Yatra.
+                Your donation helps us expand the reach of our food distribution
+                efforts and serve more devotees during Rath Yatra.
               </p>
             </div>
 
@@ -351,12 +357,20 @@ const RathYatra = () => {
             <div className="lg:col-span-4 bg-gradient-to-br from-rose-500 to-amber-600 text-white rounded-2xl p-3 sm:p-6 shadow-lg relative overflow-hidden transform hover:-translate-y-1 transition-all duration-300">
               <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full blur-xl" />
               <div className="relative z-10">
-                <svg className="w-8 h-8 text-amber-300 mb-3 opacity-80" fill="currentColor" viewBox="0 0 24 24">
+                <svg
+                  className="w-8 h-8 text-amber-300 mb-3 opacity-80"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                 </svg>
-                <p className="font-semibold text-lg mb-2 text-amber-100">"Annam Brahma"</p>
+                <p className="font-semibold text-lg mb-2 text-amber-100">
+                  "Annam Brahma"
+                </p>
                 <p className="text-sm text-rose-50 leading-relaxed font-light">
-                  Food is a manifestation of the supreme. Feeding others is a service that reaches the soul. Participate in the divine service of Prasadam distribution this Rath Yatra.
+                  Food is a manifestation of the supreme. Feeding others is a
+                  service that reaches the soul. Participate in the divine
+                  service of Prasadam distribution this Rath Yatra.
                 </p>
               </div>
             </div>
@@ -551,7 +565,6 @@ const RathYatra = () => {
                     <p className="text-red text-xs px-1">{errors.address}</p>
                   )}
                 </div>
-
               </div>
 
               {/* Donation Details */}

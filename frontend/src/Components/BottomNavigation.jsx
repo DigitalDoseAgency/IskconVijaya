@@ -100,7 +100,7 @@ const BottomNavigation = () => {
           className="submenu-container fixed-bottom shadow-lg pb-3 animate-submenu-mobile" 
           style={{ 
             bottom: "56px",
-            zIndex: 1029,
+            zIndex: 1045,
             maxHeight: "calc(100vh - 112px)", 
             overflowY: "auto",
             backgroundColor: "#c61d21", 
@@ -170,7 +170,7 @@ const BottomNavigation = () => {
         className="fixed-bottom shadow-lg d-md-none d-block" 
         style={{ 
           backgroundColor: "#c61d21", 
-          zIndex: 1030 
+          zIndex: 1050 
         }}
       >
         <div 

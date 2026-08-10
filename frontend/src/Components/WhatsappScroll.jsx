@@ -49,11 +49,11 @@ const WhatsAppScroll = () => {
   };
 
   return (
-    <div className="fixed bottom-6 pb-[75px] md:pb-0 right-6 flex flex-col gap-4 z-50">
+    <div className="fixed bottom-4 md:bottom-6 right-4 md:right-6 pb-[120px] md:pb-0 flex flex-col gap-2 md:gap-4 z-[1040]">
       <button
         onClick={scrollToTop}
         className={`
-          group relative w-12 h-12 flex items-center justify-center
+          group relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center
           ${
             showScrollTop
               ? "opacity-100 visible translate-y-0"
@@ -63,7 +63,7 @@ const WhatsAppScroll = () => {
         `}
         aria-label="Scroll to top"
       >
-        <svg className="absolute w-full h-full -rotate-90">
+        <svg className="absolute w-full h-full -rotate-90" viewBox="0 0 48 48">
           <circle
             className="text-gray-200"
             strokeWidth="2"
@@ -87,16 +87,16 @@ const WhatsAppScroll = () => {
         </svg>
 
         <div className="absolute inset-0 bg-red rounded-full shadow-lg transform transition-transform group-hover:scale-110" />
-        <ArrowUp className="w-6 h-6 text-white relative z-10 transform transition-transform group-hover:-translate-y-1" />
+        <ArrowUp className="w-5 h-5 md:w-6 md:h-6 text-white relative z-10 transform transition-transform group-hover:-translate-y-1" />
       </button>
 
       <button
         onClick={openWhatsApp}
-        className="relative w-12 h-12 group grid"
+        className="relative w-10 h-10 md:w-12 md:h-12 group grid"
         aria-label="Contact on WhatsApp"
       >
         <div className="absolute inset-0 bg-[#25D366] rounded-full shadow-lg transform transition-transform group-hover:scale-110" />
-        <FaWhatsapp className="relative z-10 w-6 h-6 text-white place-self-center" />
+        <FaWhatsapp className="relative z-10 w-5 h-5 md:w-6 md:h-6 text-white place-self-center" />
       </button>
     </div>
   );

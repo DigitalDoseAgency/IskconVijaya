@@ -11,16 +11,16 @@ const AccountDetails = ({ donateLink }) => {
   };
 
   return (
-    <div className="w-full py-8 px-5 bg-transparent">
+    <div className="w-full py-4 md:py-8 px-2.5 md:px-5 bg-transparent">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-7xl mx-auto">
         {/* Box 1: Bank Transfer */}
         <div className="bg-white rounded-lg p-6 shadow-md border border-gray-200">
-          <div className="text-center mb-5 pb-3 border-b border-gray-100">
-            <h3 className="text-xl font-semibold text-amber-700 m-0">
+          <div className="text-center mb-3 pb-3 border-b border-gray-100">
+            <h3 className="text-xl font-semibold text-red m-0">
               Donation Through Bank (NEFT/RTGS)
             </h3>
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2">
             {[
               { label: "Bank Name", value: "HDFC Bank" },
               { label: "Account Name", value: "ISKCON" },
@@ -36,12 +36,12 @@ const AccountDetails = ({ donateLink }) => {
                   <span className="text-sm text-gray-500 font-medium">
                     {label}:
                   </span>
-                  <span className="text-sm sm:text-base text-amber-700 font-semibold font-mono break-all">
+                  <span className="text-sm sm:text-base text-red font-semibold font-mono break-all">
                     {value}
                   </span>
                 </div>
                 <button
-                  className="bg-amber-700 text-white border-none px-3 py-1.5 rounded text-xs sm:text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 whitespace-nowrap shrink-0"
+                  className="bg-red text-white border-none px-3 py-1.5 rounded text-xs sm:text-sm font-medium cursor-pointer transition-all hover:bg-darkred whitespace-nowrap shrink-0"
                   onClick={() => copyToClipboard(value)}
                 >
                   Copy
@@ -53,8 +53,8 @@ const AccountDetails = ({ donateLink }) => {
 
         {/* Box 2: QR Code 1 */}
         <div className="bg-white rounded-lg p-6 shadow-md border border-gray-200">
-          <div className="text-center mb-5 pb-3 border-b border-gray-100">
-            <h3 className="text-xl font-semibold text-amber-700 m-0">
+          <div className="text-center mb-3 pb-3 border-b border-gray-100">
+            <h3 className="text-xl font-semibold text-red m-0">
               Donate using QR Code
             </h3>
           </div>
@@ -67,11 +67,11 @@ const AccountDetails = ({ donateLink }) => {
               />
             </div>
             <div className="text-center flex flex-col gap-3 w-full">
-              <p className="text-lg text-amber-700 font-semibold m-0">
+              <p className="text-lg text-red font-semibold m-0">
                 ISKCON Vijayawada
               </p>
               <button
-                className="bg-amber-700 text-white border-none py-3 px-8 rounded-full text-base font-semibold cursor-pointer transition-all hover:bg-amber-800 w-full max-w-[200px] mx-auto"
+                className="bg-red text-white border-none py-3 px-8 rounded-full text-base font-semibold cursor-pointer transition-all hover:bg-darkred w-full max-w-[200px] mx-auto"
                 onClick={() => window.open(donateLink || undefined, "_blank")}
               >
                 Donate now
@@ -82,8 +82,8 @@ const AccountDetails = ({ donateLink }) => {
 
         {/* Box 3: QR Code 2 with UPI */}
         <div className="bg-white rounded-lg p-6 shadow-md border border-gray-200 sm:col-span-2 lg:col-span-1">
-          <div className="text-center mb-5 pb-3 border-b border-gray-100">
-            <h3 className="text-xl font-semibold text-amber-700 m-0">
+          <div className="text-center mb-3 pb-3 border-b border-gray-100">
+            <h3 className="text-xl font-semibold text-red m-0">
               Donate Through UPI
             </h3>
           </div>
@@ -112,11 +112,11 @@ const AccountDetails = ({ donateLink }) => {
                 UPI ID:
               </span>
               <div className="flex items-center justify-between bg-gray-50 py-2.5 px-3 rounded-md border border-gray-200">
-                <p className="text-xs sm:text-sm text-amber-700 font-semibold font-mono break-all m-0">
+                <p className="text-xs sm:text-sm text-red font-semibold font-mono break-all m-0">
                   ISCKONVIJAYAWADA@IDFCBANK
                 </p>
                 <button
-                  className="bg-amber-700 text-white border-none px-4 py-2 rounded text-sm font-medium cursor-pointer transition-all hover:bg-amber-800 ml-2 whitespace-nowrap"
+                  className="bg-red text-white border-none px-4 py-2 rounded text-sm font-medium cursor-pointer transition-all hover:bg-darkred ml-2 whitespace-nowrap"
                   onClick={() => copyToClipboard("ISCKONVIJAYAWADA@IDFCBANK")}
                 >
                   Copy
