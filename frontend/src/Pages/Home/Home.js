@@ -30,8 +30,10 @@ import Blogs from "./Components/Blogs/Blogs";
 import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
 
 
-import RathyatraBanner1 from "./../../assets/RathyatraBanner1.webp";
-import RathyatraBanner2 from "./../../assets/RathyatraBanner2.webp";
+import JanmasthmiBanner from "./../../assets/JanmasthmiBanner.jpeg";
+import foodForLifeBanner from "./../../assets/foodForLifeBanner.jpg";
+import GausevaBanner from "./../GauSeva/assets/GauSevaNew.png";
+
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -213,14 +215,17 @@ function Home() {
         <HeroSectionImageSlider
           slides={[
             {
-              img: RathyatraBanner1,
-              link: "/rathyatra",
+              img: JanmasthmiBanner,
+              link: "/janmashtami",
             },
             {
-              img: RathyatraBanner2,
-              link: "/rathyatra",
+              img: foodForLifeBanner,
+              link: "/food-for-life",
             },
-
+            {
+              img: GausevaBanner,
+              link: "/GauSeva",
+            },
           ]}
         />
         {/* <Indicator /> */}

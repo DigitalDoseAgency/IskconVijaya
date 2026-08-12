@@ -4,7 +4,6 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import "./Header.css";
-import LoginModal from "../login/login"; // Import the modal
 import { AuthContext } from "../../context/AuthContext";
 import { DashboardContext } from "../../context/DashboardContext";
 
@@ -18,25 +17,6 @@ const Header = () => {
     menu3: false,
     menu4: false,
   });
-  const [showLogin, setShowLogin] = useState(false);
-
-  // inside Header component (add these functions near your state hooks)
-
-  const closeMobileMenu = () => {
-    const collapseEl = document.getElementById("navbarSupportedContent");
-    const toggler = document.querySelector(".navbar-toggler");
-    if (collapseEl && collapseEl.classList.contains("show")) {
-      collapseEl.classList.remove("show");
-    }
-    if (toggler) {
-      toggler.setAttribute("aria-expanded", "false");
-    }
-  };
-
-  const openLoginAndCloseMenu = () => {
-    setShowLogin(true);
-    closeMobileMenu();
-  };
 
   const toggleMenu = (e, menu) => {
     e.stopPropagation();
@@ -81,41 +61,24 @@ const Header = () => {
           </button>
 
           {/* Desktop buttons: keep visible on desktop, hidden on mobile */}
-          {!isLoggedIn ? (
-            <>
-              <div className="hidden md:block">
-                <button
-                  onClick={() => setShowLogin(true)}
-                  className="btn loginBtn ml-auto"
-                >
-                  LOGIN
-                </button>
-              </div>
-              <LoginModal
-                show={showLogin}
-                onClose={() => setShowLogin(false)}
-              />
-            </>
-          ) : (
-            <>
-              <div className="hidden md:block ">
-                <button
-                  onClick={() => navigate("/dashboard")}
-                  className="btn dashboardBtn ml-auto  mr-2 "
-                >
-                  DASHBOARD
-                </button>
-                <button
-                  onClick={() => {
-                    logout();
-                    window.location.href = "/";
-                  }}
-                  className="btn logoutBtn ml-auto  mr-2 "
-                >
-                  LOGOUT
-                </button>
-              </div>
-            </>
+          {isLoggedIn && (
+            <div className="hidden md:block ">
+              <button
+                onClick={() => navigate("/dashboard")}
+                className="btn dashboardBtn ml-auto mr-2"
+              >
+                DASHBOARD
+              </button>
+              <button
+                onClick={() => {
+                  logout();
+                  window.location.href = "/";
+                }}
+                className="btn logoutBtn ml-auto mr-2"
+              >
+                LOGOUT
+              </button>
+            </div>
           )}
 
           <button
@@ -529,35 +492,26 @@ const Header = () => {
               CONTACT US
             </NavLink>
 
-            {/* Mobile Login / Dashboard / Logout (inside hamburger only) */}
-            <div className="mt-2 md:hidden">
-              {!isLoggedIn ? (
+            {/* Mobile Dashboard / Logout (inside hamburger only) */}
+            {isLoggedIn && (
+              <div className="mt-2 md:hidden">
                 <button
-                  onClick={openLoginAndCloseMenu}
-                  className="btn loginBtn w-full"
+                  onClick={() => navigate("/dashboard")}
+                  className="btn dashboardBtn w-full mt-2"
                 >
-                  LOGIN
+                  DASHBOARD
                 </button>
-              ) : (
-                <>
-                  <button
-                    onClick={() => navigate("/dashboard")}
-                    className="btn dashboardBtn w-full mt-2"
-                  >
-                    DASHBOARD
-                  </button>
-                  <button
-                    onClick={() => {
-                      logout();
-                      window.location.href = "/";
-                    }}
-                    className="btn logoutBtn w-full mt-2"
-                  >
-                    LOGOUT
-                  </button>
-                </>
-              )}
-            </div>
+                <button
+                  onClick={() => {
+                    logout();
+                    window.location.href = "/";
+                  }}
+                  className="btn logoutBtn w-full mt-2"
+                >
+                  LOGOUT
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
