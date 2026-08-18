@@ -72,7 +72,9 @@ const AccountDetails = ({ donateLink }) => {
               </p>
               <button
                 className="bg-red text-white border-none py-3 px-8 rounded-full text-base font-semibold cursor-pointer transition-all hover:bg-darkred w-full max-w-[200px] mx-auto"
-                onClick={() => window.open(donateLink || undefined, "_blank")}
+                onClick={() =>
+                  window.open(donateLink || "https://rzp.io/rzp/H3NMKYC")
+                }
               >
                 Donate now
               </button>
