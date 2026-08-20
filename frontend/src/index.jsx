@@ -94,6 +94,7 @@ import ThankYou from "./Components/ThankYou.jsx";
 // Utils
 import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
 import RathFestRegistration from "./Pages/RathFestRegistartion.jsx";
+import JanmashtmiSeva from "./Pages/JanmashtmiSeva.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -236,6 +237,7 @@ root.render(
                   />
                   <Route path="/RamNavami" element={<RamNavami />} />
                   <Route path="/ekadasi" element={<NirjalaEkdasi />} />
+                  <Route path="/janmastmi-seva" element={<JanmashtmiSeva />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>

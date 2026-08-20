@@ -1,7 +1,6 @@
 import React from "react";
 import defaultThaliImg from "../assets/AnadaanThali.webp";
 
-
 const AnnaDaan = ({
   donations = [],
   toggleDonation,
@@ -21,7 +20,7 @@ const AnnaDaan = ({
 }) => {
   return (
     <div className="md:px-12 px-6 lg:px-8 py-6 sm:py-8">
-      <h2 className="text-red text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 inline-block pb-1">
+      <h2 className="text-center text-red text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 pb-1">
         {title}
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">

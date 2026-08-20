@@ -443,8 +443,7 @@ const Janmashatmi = () => {
         throw new Error("Failed to create order ID from payment server.");
       }
 
-      const keyId =
-        process.env.REACT_APP_RAZORPAY_KEY_ID || "rzp_test_SdxXWmfXeLJ2y2";
+      const keyId = process.env.REACT_APP_RAZORPAY_KEY_ID;
 
       const options = {
         key: keyId,
