@@ -29,11 +29,8 @@ import { Helmet } from "react-helmet-async";
 import Blogs from "./Components/Blogs/Blogs";
 import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
 
-
-import JanmasthmiBanner from "./../../assets/JanmasthmiBanner.jpeg";
 import foodForLifeBanner from "./../../assets/foodForLifeBanner.jpg";
 import GausevaBanner from "./../GauSeva/assets/GauSevaNew.png";
-
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -214,10 +211,6 @@ function Home() {
 
         <HeroSectionImageSlider
           slides={[
-            {
-              img: JanmasthmiBanner,
-              link: "/janmashtami",
-            },
             {
               img: foodForLifeBanner,
               link: "/food-for-life",
@@ -449,8 +442,9 @@ function Home() {
                         src={CircleImage}
                         decoding="async"
                         alt="Circle Border"
-                        className={`circle ${rotatedIndex === index ? "rotate" : ""
-                          }`}
+                        className={`circle ${
+                          rotatedIndex === index ? "rotate" : ""
+                        }`}
                       />
                       <img
                         loading="lazy"

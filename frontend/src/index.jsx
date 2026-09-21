@@ -56,7 +56,7 @@ import Kartik2025 from "./Pages/Kartik2025/Kartik2025.jsx";
 import Radhastami2025 from "./Pages/Radhastami2025/Radhastami2025.jsx";
 import ContactUs from "./Pages/ContactUs.jsx";
 import SUPPORTUs from "./Pages/SUPPORT/Support.jsx";
-import PitruPakshaSeva2025 from "./Pages/Pitru Paksha Seva 2025/PitruPakshaSeva2025.jsx";
+
 import DasaraMahotsav2025 from "./Pages/DasaraMahotsav2025/DasaraMahotsav2025.jsx";
 import Dashboard from "./Pages/Dashboard/Dashboard.jsx";
 import UserProfile from "./Pages/UserProfile/UserProfile.jsx";
@@ -95,6 +95,7 @@ import ThankYou from "./Components/ThankYou.jsx";
 import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
 import RathFestRegistration from "./Pages/RathFestRegistartion.jsx";
 import JanmashtmiSeva from "./Pages/JanmashtmiSeva.jsx";
+import Pitrupaksha2026 from "./Pages/pitrupaksha2026.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -212,10 +213,7 @@ root.render(
                   <Route path="/janmashtami" element={<Janmashatmi />} />
                   <Route path="/Kartik" element={<Kartik2025 />} />
                   <Route path="/radhastami2025" element={<Radhastami2025 />} />
-                  <Route
-                    path="/pitruPakshaSeva2025"
-                    element={<PitruPakshaSeva2025 />}
-                  />
+
                   <Route
                     path="/dasaraAnnadan"
                     element={<DasaraMahotsav2025 />}
@@ -238,6 +236,10 @@ root.render(
                   <Route path="/RamNavami" element={<RamNavami />} />
                   <Route path="/ekadasi" element={<NirjalaEkdasi />} />
                   <Route path="/janmastmi-seva" element={<JanmashtmiSeva />} />
+                  <Route
+                    path="/pitruPakshaSeva2026"
+                    element={<Pitrupaksha2026 />}
+                  />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
