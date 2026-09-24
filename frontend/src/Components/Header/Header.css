@@ -349,9 +349,12 @@
 /* LOGIN BUTTON STYLES */
 .loginBtn {
   background-color: #f3b01b !important;
+  color: white !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   padding: 0.2rem 2rem !important;
   font-size: 18px !important;
-  line-height: 0 !important;
   height: 45px !important;
   border: 3px solid white !important;
   transition: transform 0.3s ease-in-out !important;
@@ -366,9 +369,12 @@
 }
 .dashboardBtn {
   background-color: #f3b01b !important;
+  color: white !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   padding: 0.2rem 2rem !important;
   font-size: 18px !important;
-  line-height: 0 !important;
   height: 45px !important;
   border: 3px solid white !important;
   transition: transform 0.3s ease-in-out !important;
@@ -383,9 +389,12 @@
 }
 .logoutBtn {
   background-color: #f3b01b !important;
+  color: white !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   padding: 0.2rem 2rem !important;
   font-size: 18px !important;
-  line-height: 0 !important;
   height: 45px !important;
   border: 3px solid white !important;
   transition: transform 0.3s ease-in-out !important;

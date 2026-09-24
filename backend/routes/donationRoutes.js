@@ -9,11 +9,11 @@ const {
   addRelative,
   editRelative,
   addRelativeWithUser,
-  deleteRelative
+  deleteRelative,
 } = require("../controllers/donationController.js");
 
 const router = express.Router();
-
+console.log("req");
 // OTP
 router.get("/gen-otp/:phone", generateOtp);
 router.get("/ver-otp/:phone/:otp", verifyOtp);

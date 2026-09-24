@@ -4,6 +4,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import "./Header.css";
+import LoginModal from "../login/login";
 import { AuthContext } from "../../context/AuthContext";
 import { DashboardContext } from "../../context/DashboardContext";
 
@@ -11,12 +12,29 @@ const Header = () => {
   const navigate = useNavigate();
   const { isLoggedIn, logout } = useContext(AuthContext);
   const { profile } = useContext(DashboardContext);
+  const [showLogin, setShowLogin] = useState(false);
   const [submenu, setsubmenu] = useState({
     menu1: false,
     menu2: false,
     menu3: false,
     menu4: false,
   });
+
+  const closeMobileMenu = () => {
+    const collapseEl = document.getElementById("navbarSupportedContent");
+    const toggler = document.querySelector(".navbar-toggler");
+    if (collapseEl && collapseEl.classList.contains("show")) {
+      collapseEl.classList.remove("show");
+    }
+    if (toggler) {
+      toggler.setAttribute("aria-expanded", "false");
+    }
+  };
+
+  const openLoginAndCloseMenu = () => {
+    setShowLogin(true);
+    closeMobileMenu();
+  };
 
   const toggleMenu = (e, menu) => {
     e.stopPropagation();
@@ -42,11 +60,11 @@ const Header = () => {
             />
           </NavLink>
 
-          {/* {isLoggedIn && profile && (
+          {isLoggedIn && profile && (
             <span style={{ color: "white", marginLeft: "10px", fontWeight: "bold" }}>
               Welcome
             </span>
-          )} */}
+          )}
         </div>
 
         <div className="d-flex gap-2 align-items-center">
@@ -61,8 +79,17 @@ const Header = () => {
           </button>
 
           {/* Desktop buttons: keep visible on desktop, hidden on mobile */}
-          {isLoggedIn && (
-            <div className="hidden md:block ">
+          {!isLoggedIn ? (
+            <div className="hidden md:block">
+              <button
+                onClick={() => setShowLogin(true)}
+                className="btn loginBtn ml-auto"
+              >
+                LOGIN
+              </button>
+            </div>
+          ) : (
+            <div className="hidden md:block">
               <button
                 onClick={() => navigate("/dashboard")}
                 className="btn dashboardBtn ml-auto mr-2"
@@ -492,26 +519,38 @@ const Header = () => {
               CONTACT US
             </NavLink>
 
-            {/* Mobile Dashboard / Logout (inside hamburger only) */}
-            {isLoggedIn && (
-              <div className="mt-2 md:hidden">
+            {/* Mobile Login / Dashboard / Logout (inside hamburger only) */}
+            <div className="mt-2 md:hidden">
+              {!isLoggedIn ? (
                 <button
-                  onClick={() => navigate("/dashboard")}
-                  className="btn dashboardBtn w-full mt-2"
+                  onClick={openLoginAndCloseMenu}
+                  className="btn loginBtn w-full"
                 >
-                  DASHBOARD
+                  LOGIN
                 </button>
-                <button
-                  onClick={() => {
-                    logout();
-                    window.location.href = "/";
-                  }}
-                  className="btn logoutBtn w-full mt-2"
-                >
-                  LOGOUT
-                </button>
-              </div>
-            )}
+              ) : (
+                <>
+                  <button
+                    onClick={() => {
+                      navigate("/dashboard");
+                      closeMobileMenu();
+                    }}
+                    className="btn dashboardBtn w-full mt-2"
+                  >
+                    DASHBOARD
+                  </button>
+                  <button
+                    onClick={() => {
+                      logout();
+                      window.location.href = "/";
+                    }}
+                    className="btn logoutBtn w-full mt-2"
+                  >
+                    LOGOUT
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -866,6 +905,11 @@ const Header = () => {
           </NavLink>
         </div>
       </div>
+
+      <LoginModal
+        show={showLogin}
+        onClose={() => setShowLogin(false)}
+      />
     </>
   );
 };
