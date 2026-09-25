@@ -96,6 +96,7 @@ import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
 import RathFestRegistration from "./Pages/RathFestRegistartion.jsx";
 import JanmashtmiSeva from "./Pages/JanmashtmiSeva.jsx";
 import Pitrupaksha2026 from "./Pages/pitrupaksha2026.jsx";
+import SrimadBhagavatam from "./Pages/srimadBhagavatm.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -239,6 +240,11 @@ root.render(
                   <Route
                     path="/pitruPakshaSeva2026"
                     element={<Pitrupaksha2026 />}
+                  />
+
+                  <Route
+                    path="/srimadBhagavatm"
+                    element={<SrimadBhagavatam />}
                   />
 
                   <Route path="*" element={<NotFound />} />
