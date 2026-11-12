@@ -52,7 +52,7 @@ import RathYatraWalkathon from "./Pages/RathYatraWalkathon/RathYatraWalkathon.js
 import RathyatraRegister from "./Pages/RathyatraRegister.jsx";
 
 import Janmashatmi from "./Pages/Janmashatmi.jsx";
-import Kartik2025 from "./Pages/Kartik2025/Kartik2025.jsx";
+
 import Radhastami2025 from "./Pages/Radhastami2025/Radhastami2025.jsx";
 import ContactUs from "./Pages/ContactUs.jsx";
 import SUPPORTUs from "./Pages/SUPPORT/Support.jsx";
@@ -97,6 +97,7 @@ import RathFestRegistration from "./Pages/RathFestRegistartion.jsx";
 import JanmashtmiSeva from "./Pages/JanmashtmiSeva.jsx";
 import Pitrupaksha2026 from "./Pages/pitrupaksha2026.jsx";
 import SrimadBhagavatam from "./Pages/srimadBhagavatm.jsx";
+import KartikMass from "./Pages/KartikMass.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -212,7 +213,7 @@ root.render(
                   />
 
                   <Route path="/janmashtami" element={<Janmashatmi />} />
-                  <Route path="/Kartik" element={<Kartik2025 />} />
+
                   <Route path="/radhastami2025" element={<Radhastami2025 />} />
 
                   <Route
@@ -237,6 +238,8 @@ root.render(
                   <Route path="/RamNavami" element={<RamNavami />} />
                   <Route path="/ekadasi" element={<NirjalaEkdasi />} />
                   <Route path="/janmastmi-seva" element={<JanmashtmiSeva />} />
+                  <Route path="/kartikMass" element={<KartikMass />} />
+
                   <Route
                     path="/pitruPakshaSeva2026"
                     element={<Pitrupaksha2026 />}

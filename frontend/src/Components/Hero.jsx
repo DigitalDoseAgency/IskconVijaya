@@ -5,7 +5,7 @@ const Hero = ({ image, children }) => {
     <div className="relative w-full">
       <img
         src={image}
-        alt="Vaikunta Ekadashi Banner"
+        alt="Festival Banner"
         className="w-full h-auto object-cover lg:mt-10"
       />
       {children}
