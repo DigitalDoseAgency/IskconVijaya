@@ -15,7 +15,7 @@ import imageslider2 from "../assets/gita-daan/imageslider2.jpg";
 import imageslider3 from "../assets/gita-daan/imageslider3.jpg";
 import imageslider4 from "../assets/gita-daan/imageslider4.jpg";
 import imageslider5 from "../assets/gita-daan/imageslider5.jpg";
-import gitaImg from "../assets/gita.webp";
+import gitaImg from "../assets/BhagavadGita.jpeg";
 import AccountDetails from "../Components/AccountDetails";
 import GentleRequest from "../Components/GentleRequest";
 
