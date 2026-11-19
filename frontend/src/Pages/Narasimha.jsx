@@ -11,6 +11,7 @@ import img5 from "./../assets/narasimha/Narasimhaimg.webp";
 import { Helmet } from "react-helmet-async";
 
 import AccountDetails from "../Components/AccountDetails";
+import GentleRequest from "../Components/GentleRequest";
 
 function Narasimha() {
   useEffect(() => {
@@ -880,7 +881,9 @@ function Narasimha() {
                   </div>
 
                   <div className="flex flex-col gap-3 my-4 px-1 sm:px-3">
-                    <h3 className="text-center text-base sm:text-lg font-semibold">Personal Details</h3>
+                    <h3 className="text-center text-base sm:text-lg font-semibold">
+                      Personal Details
+                    </h3>
                     <label className="w-full">
                       <input
                         type="text"
@@ -1286,6 +1289,7 @@ function Narasimha() {
             </div>
           </div>
           <AccountDetails />
+          <GentleRequest />
         </div>
       </div>
 

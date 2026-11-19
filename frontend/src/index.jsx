@@ -24,7 +24,7 @@ import SundayFeast from "./Pages/Temple/SundayFeast/SundayFeast.jsx";
 import LifeMembership from "./Pages/LifeTimeMembership/lifeMembershipPage.jsx";
 import GauSeva from "./Pages/GauSeva/GauSeva.jsx";
 import DiwaliDonation from "./Pages/DiwaliDonation/DiwaliDonation.jsx";
-import GitaDaan from "./Pages/Gita-Daan/GitaDaan.jsx";
+import GitaDaan from "./Pages/GitaDaan.jsx";
 import FoodForLife from "./Pages/FoodForLife/FoodForLife";
 import BhaktiVriksha from "./Pages/OurProgram/BhaktiVriskha/BhaktiVriksha.jsx";
 import YouthSeminar from "./Pages/OurProgram/YouthSeminar/YouthSeminar.jsx";

@@ -31,6 +31,8 @@ import HeroSectionImageSlider from "../../Components/HeroSectionImageSlider";
 
 import foodForLifeBanner from "./../../assets/foodForLifeBanner.jpg";
 import GausevaBanner from "./../GauSeva/assets/GauSevaNew.png";
+import gitadannbanner1 from "./../../assets/Gita-JayantiBanner1.png";
+import gitadannbanner2 from "./../../assets/Gita-JayantiBanner2.jpeg";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -218,6 +220,14 @@ function Home() {
             {
               img: GausevaBanner,
               link: "/GauSeva",
+            },
+            {
+              img: gitadannbanner1,
+              link: "/gita-daan",
+            },
+            {
+              img: gitadannbanner2,
+              link: "/gita-daan",
             },
           ]}
         />

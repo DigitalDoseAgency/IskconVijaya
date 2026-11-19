@@ -9,6 +9,7 @@ import AdoptCow from "../assets/AdoptCow.webp";
 import axios from "axios";
 import AnnaDaan from "../Components/AnnaDaan";
 import { Helmet } from "react-helmet-async";
+import GentleRequest from "../Components/GentleRequest";
 const NirjalaEkdasi = () => {
   const [donations, setDonations] = useState([]);
   const [showModal, setShowModal] = useState(false);
@@ -168,7 +169,10 @@ const NirjalaEkdasi = () => {
   return (
     <>
       <Helmet>
-        <title>Nirjala Ekadashi Seva 2026 – ISKCON Vijayawada | Donate & Earn Divine Blessings</title>
+        <title>
+          Nirjala Ekadashi Seva 2026 – ISKCON Vijayawada | Donate & Earn Divine
+          Blessings
+        </title>
         <meta
           name="description"
           content="Celebrate Nirjala Ekadashi 2026 with ISKCON Vijayawada. Sponsor Anna Daan, Gau Seva, and more sevas on this most powerful fasting day. Earn divine blessings of Lord Vishnu."
@@ -209,17 +213,10 @@ const NirjalaEkdasi = () => {
           name="twitter:image"
           content="https://www.iskconvijayawada.org/static/media/logo.467e4780dde7b11ae4cf.png"
         />
-        <link
-          rel="canonical"
-          href="https://www.iskconvijayawada.org/ekadasi"
-        />
+        <link rel="canonical" href="https://www.iskconvijayawada.org/ekadasi" />
       </Helmet>
       <Header />
-      <HeroSectionImageSlider
-        slides={[
-          { img: NirjalaEkdasiBanner },
-        ]}
-      />
+      <HeroSectionImageSlider slides={[{ img: NirjalaEkdasiBanner }]} />
       {/* Anna Daan */}
       <AnnaDaan donations={donations} toggleDonation={toggleDonation} />
       {/* Adopt a Cow */}
@@ -318,36 +315,7 @@ const NirjalaEkdasi = () => {
         </div>
       </div>
       <AccountDetails donateLink="https://rzp.io/rzp/H3NMKYC" />
-      <div className="mx-4 md:mx-12 my-6 p-6  border border-red rounded-lg shadow-sm">
-        <div className="flex items-start">
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-800 mb-2">
-              Gentle Request!
-            </h3>
-            <p className="text-gray-700 leading-relaxed  text-sm m-0">
-              While doing Paytm/UPI App Payments or Bank (NEFT/RTGS) please send
-              us a screenshot along with complete address and PAN details on our
-              contact details: WhatsApp{" "}
-              <a
-                href="https://wa.me/919955685568"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 hover:text-blue-800 font-medium"
-              >
-                +91-9955685568{" "}
-              </a>
-              Email:{" "}
-              <a
-                href="mailto:seva@iskconvijayawada.org"
-                className="text-blue-600 hover:text-blue-800 font-medium"
-              >
-                seva@iskconvijayawada.org{" "}
-              </a>
-              You may also call on the above number for other queries.
-            </p>
-          </div>
-        </div>
-      </div>
+      <GentleRequest />
       <Footer />
       {/* Sticky Donation Bar */}
       {donations.length > 0 && (
