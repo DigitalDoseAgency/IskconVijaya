@@ -514,26 +514,26 @@ const GitaDaan = () => {
 
         {/* Special Opportunity Highlight Banner */}
         <div className="mb-6 sm:mb-8 relative overflow-hidden rounded-2xl border-2 border-orange/80 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 p-4 sm:p-6 shadow-md shadow-orange-100/50">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-center sm:text-left">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-red to-orange text-white flex items-center justify-center flex-shrink-0 shadow-md">
+          <div className="flex flex-row items-start gap-3 sm:gap-4 text-left">
+            <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-red to-orange text-white flex items-center justify-center flex-shrink-0 shadow-md">
               <span
-                className="text-2xl sm:text-3xl"
+                className="text-xl sm:text-3xl"
                 role="img"
                 aria-label="flame"
               >
                 🔥
               </span>
             </div>
-            <div className="flex-1">
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
-                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-red font-dm-serif tracking-normal m-0">
+            <div className="flex-1 min-w-0 text-left">
+              <div className="flex flex-wrap items-center justify-start gap-2 mb-1">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-red font-dm-serif tracking-normal m-0 text-left">
                   Special Opportunity
                 </h3>
                 <span className="bg-red/10 text-red text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-red/20">
                   Gita Jayanti 2026
                 </span>
               </div>
-              <p className="text-sm sm:text-base md:text-lg text-gray-800 leading-relaxed font-medium m-0">
+              <p className="text-left text-sm sm:text-base md:text-lg text-gray-800 leading-relaxed font-medium m-0">
                 Contribute towards{" "}
                 <strong className="text-red font-bold">
                   21 or more Bhagavad Gitas
