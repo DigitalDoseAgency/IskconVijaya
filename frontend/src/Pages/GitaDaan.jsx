@@ -429,7 +429,7 @@ const GitaDaan = () => {
       {/*  Page Content */}
       <div
         ref={contentRef}
-        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
       >
         <div className="text-center mb-6 sm:mb-8">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-red font-dm-serif tracking-normal">
@@ -438,8 +438,8 @@ const GitaDaan = () => {
           <div className="w-20 sm:w-24 h-1 bg-orange mx-auto mt-3 rounded-full"></div>
         </div>
 
-        <div className="space-y-4 sm:space-y-5 text-gray-700 text-base sm:text-lg leading-relaxed">
-          <p className="text-justify sm:text-left">
+        <div className="space-y-4 sm:space-y-5 text-gray-700 ">
+          <p className="text-justify sm:text-left max-md:text-xs">
             Every year, ISKCON celebrates Gita Jayanti, the auspicious day when
             Lord Krishna imparted the timeless wisdom of the Bhagavad Gita to
             Arjuna on the battlefield of Kurukshetra. To commemorate this sacred
@@ -451,8 +451,8 @@ const GitaDaan = () => {
             this human form of life.
           </p>
 
-          <p className="text-justify sm:text-left">
-            This is the call to action—just as Lord Krishna imparted this
+          <p className="hidden sm:block text-justify sm:text-left ">
+            This is the call to action - just as Lord Krishna imparted this
             eternal wisdom to Arjuna, we now have the opportunity to pass it on
             to the world, helping people realize their true potential through
             the teachings of the Bhagavad Gita. The Bhagavad Gita is not just a
@@ -462,7 +462,16 @@ const GitaDaan = () => {
 
           {showMore && (
             <div className="read-more-content space-y-4 sm:space-y-5 pt-1">
-              <p className="p-4 sm:p-5 rounded-xl bg-amber-50/80 border-l-4 border-orange shadow-sm text-gray-800 text-base sm:text-lg leading-relaxed italic">
+              <p className="block sm:hidden text-justify max-md:text-xs">
+                This is the call to action-just as Lord Krishna imparted this
+                eternal wisdom to Arjuna, we now have the opportunity to pass it
+                on to the world, helping people realize their true potential
+                through the teachings of the Bhagavad Gita. The Bhagavad Gita is
+                not just a book; it is a spiritual guide that offers practical
+                solutions for living a righteous and fulfilling life.
+              </p>
+
+              <p className="p-4 sm:p-5 rounded-xl bg-amber-50/80 border-l-4 border-orange shadow-sm text-gray-800   italic max-md:text-xs">
                 Lord Krishna guaranteed in Bhagavad Gita 18.68-69: "For one who
                 explains this supreme secret to the devotees, pure devotional
                 service is guaranteed, and at the end, he will come back to Me,
@@ -470,7 +479,7 @@ const GitaDaan = () => {
                 (Lord Krishna) than he, nor will there ever be one more dear."
               </p>
 
-              <p className="p-4 sm:p-5 rounded-xl bg-red/5 border-l-4 border-red shadow-sm text-gray-800 text-base sm:text-lg leading-relaxed">
+              <p className="p-4 sm:p-5 rounded-xl bg-red/5 border-l-4 border-red shadow-sm text-gray-800 italic max-md:text-xs">
                 Achievement in 59 years of Service - ISKCON has distributed
                 60.25 Crores of Bhagavad Gita and Srimad Bhagavatam and other
                 Vedic Literature all over the World Goal of December 2025 - To
@@ -478,7 +487,7 @@ const GitaDaan = () => {
                 villages and jails.
               </p>
 
-              <p className="text-justify sm:text-left">
+              <p className="text-justify sm:text-left max-md:text-xs">
                 We invite everyone to join us in spreading the divine wisdom of
                 the Bhagavad Gita & be a part of an inspiring mission to place
                 the Bhagavad Gita in public libraries, schools, tribal areas,
@@ -504,50 +513,12 @@ const GitaDaan = () => {
       <AutoImageSlider images={slides} />
 
       {/* Gita Daan Seva */}
-      <div className="max-w-6xl mx-auto md:px-12 px-6 lg:px-8 py-6 sm:py-8">
+      <div className="max-w-7xl mx-auto md:px-12 px-6 lg:px-8 py-6 sm:py-8">
         <div className="text-center mb-6 sm:mb-8">
           <h2 className="text-center text-red text-2xl sm:text-3xl lg:text-4xl font-bold font-dm-serif mb-2 pb-1">
             Bhagavad Gita Daan
           </h2>
           <div className="w-20 sm:w-24 h-1 bg-orange mx-auto rounded-full"></div>
-        </div>
-
-        {/* Special Opportunity Highlight Banner */}
-        <div className="mb-6 sm:mb-8 relative overflow-hidden rounded-2xl border-2 border-orange/80 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 p-4 sm:p-6 shadow-md shadow-orange-100/50">
-          <div className="flex flex-row items-start gap-3 sm:gap-4 text-left">
-            <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-red to-orange text-white flex items-center justify-center flex-shrink-0 shadow-md">
-              <span
-                className="text-xl sm:text-3xl"
-                role="img"
-                aria-label="flame"
-              >
-                🔥
-              </span>
-            </div>
-            <div className="flex-1 min-w-0 text-left">
-              <div className="flex flex-wrap items-center justify-start gap-2 mb-1">
-                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-red font-dm-serif tracking-normal m-0 text-left">
-                  Special Opportunity
-                </h3>
-                <span className="bg-red/10 text-red text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-red/20">
-                  Gita Jayanti 2026
-                </span>
-              </div>
-              <p className="text-left text-sm sm:text-base md:text-lg text-gray-800 leading-relaxed font-medium m-0">
-                Contribute towards{" "}
-                <strong className="text-red font-bold">
-                  21 or more Bhagavad Gitas
-                </strong>{" "}
-                and become a part of the{" "}
-                <strong className="text-[#600E10] font-bold">Maha Yagna</strong>{" "}
-                being performed on{" "}
-                <strong className="text-gray-900 font-bold">
-                  20th December 2026
-                </strong>{" "}
-                on the occasion of Gita Jayanti.
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Gita Daan Goal Progress Bar */}
@@ -729,6 +700,43 @@ const GitaDaan = () => {
                   + Add Donation
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+        {/* Special Opportunity Highlight Banner */}
+        <div className="mb-6 sm:mb-8 relative overflow-hidden rounded-2xl border-2 border-orange/80 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 p-4 sm:p-6 shadow-md shadow-orange-100/50">
+          <div className="flex flex-row items-start gap-3 sm:gap-4 text-left">
+            <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-red to-orange text-white flex items-center justify-center flex-shrink-0 shadow-md">
+              <span
+                className="text-xl sm:text-3xl"
+                role="img"
+                aria-label="flame"
+              >
+                🔥
+              </span>
+            </div>
+            <div className="flex-1 min-w-0 text-left">
+              <div className="flex flex-wrap items-center justify-start gap-2 mb-1">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-red font-dm-serif tracking-normal m-0 text-left">
+                  Special Opportunity
+                </h3>
+                <span className="bg-red/10 text-red text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-red/20">
+                  Gita Jayanti 2026
+                </span>
+              </div>
+              <p className="text-left text-sm sm:text-base md:text-lg text-gray-800 leading-relaxed font-medium m-0">
+                Contribute towards{" "}
+                <strong className="text-red font-bold">
+                  21 or more Bhagavad Gitas
+                </strong>{" "}
+                and become a part of the{" "}
+                <strong className="text-[#600E10] font-bold">Maha Yagna</strong>{" "}
+                being performed on{" "}
+                <strong className="text-gray-900 font-bold">
+                  20th December 2026
+                </strong>{" "}
+                on the occasion of Gita Jayanti.
+              </p>
             </div>
           </div>
         </div>
