@@ -181,7 +181,7 @@ const GitaDaan = () => {
         amount: totalAmount * 100,
         currency: "INR",
         name: "ISKCON Vijayawada Gita Daan",
-        description: allDonations.map((d) => d.label).join(", "),
+        description: "Gita Daan",
         order_id: order.id,
 
         handler: async function (response) {
