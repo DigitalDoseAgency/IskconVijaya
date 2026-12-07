@@ -1,182 +1,370 @@
 import React, { useEffect, useState } from "react";
-import Header from "../Components/Header/Header";
 import axios from "axios";
+import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
-import { Calendar, Sparkles, User, MapPin, Trophy, CreditCard, CheckSquare, UploadCloud, Check, Loader2 } from "lucide-react";
+import {
+  Sparkles,
+  User,
+  Users,
+  Trophy,
+  CheckSquare,
+  Check,
+  Loader2,
+  Phone,
+  Info,
+  Calendar,
+  AlertCircle,
+  CreditCard,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { FaWhatsapp } from "react-icons/fa";
+
+const GOOGLE_SHEET_URL =
+  "https://script.google.com/macros/s/AKfycby2Mm7DZ9rurPpYjdDvwyNop_WkOH1UvDZHU00NmXq02B6WnYzjeHTL9y0YJZ4MeAWrqg/exec";
+
+const WHATSAPP_COMMUNITY_LINK =
+  "https://chat.whatsapp.com/BA20QUqEixG2GXP8L3Ttgb";
+
+const REGISTRATION_FEE = 150;
+
+const loadRazorpaySDK = () => {
+  if (window.Razorpay) return Promise.resolve(window.Razorpay);
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.onload = () => {
+      if (window.Razorpay) resolve(window.Razorpay);
+      else reject(new Error("Razorpay SDK loaded but window.Razorpay is unavailable."));
+    };
+    script.onerror = () => reject(new Error("Failed to load Razorpay payment SDK."));
+    document.body.appendChild(script);
+  });
+};
+
+const postPaymentApi = async (endpoint, payload) => {
+  const rawApi =
+    process.env.REACT_APP_API_URL || "https://www.iskconvijayawada.org/api";
+  const apiBase = rawApi.replace(/\/+$/, "");
+
+  try {
+    return await axios.post(`${apiBase}/api/payment/${endpoint}`, payload);
+  } catch (err) {
+    if (err?.response?.status === 404 && apiBase.endsWith("/api")) {
+      return await axios.post(`${apiBase}/payment/${endpoint}`, payload);
+    }
+    throw err;
+  }
+};
+
+const calculateAgeFromDob = (dobString) => {
+  if (!dobString) return "";
+  const parts = dobString.split("-");
+  if (parts.length !== 3) return "";
+  const birthYear = parseInt(parts[0], 10);
+  const birthMonth = parseInt(parts[1], 10);
+  const birthDay = parseInt(parts[2], 10);
+  if (isNaN(birthYear) || isNaN(birthMonth) || isNaN(birthDay)) return "";
+
+  const today = new Date();
+  let age = today.getFullYear() - birthYear;
+  const currentMonth = today.getMonth() + 1;
+  const currentDay = today.getDate();
+
+  if (
+    currentMonth < birthMonth ||
+    (currentMonth === birthMonth && currentDay < birthDay)
+  ) {
+    age--;
+  }
+
+  return age >= 0 ? String(age) : "";
+};
+
+const initialFormState = {
+  fullName: "",
+  dob: "",
+  age: "",
+  classGrade: "",
+  schoolCollege: "",
+  guardianName: "",
+  guardianMobile: "",
+  whatsApp: "",
+  email: "",
+  city: "",
+  declaration: false,
+};
 
 const RathFestRegistration = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.async = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
-    };
+    loadRazorpaySDK().catch((err) =>
+      console.warn("Razorpay SDK preload warning:", err),
+    );
   }, []);
 
   const [loading, setLoading] = useState(false);
-  const [isGroupEvent, setIsGroupEvent] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [paymentId, setPaymentId] = useState("");
-  const [formData, setFormData] = useState({
-    fullName: "",
-    dob: "",
-    age: "",
-    gender: "",
-    email: "",
-    mobile: "",
-    whatsApp: "",
-    guardianName: "",
-    guardianMobile: "",
-    city: "",
-    district: "",
-    schoolCollege: "",
-    classGrade: "",
-    category: "",
-    competitions: [],
-    isGroup: "No",
-    teamName: "",
-    participantsCount: "",
-    teamMembers: "",
-    declaration1: false,
-    declaration2: false,
-    declaration3: false,
-    paymentMode: "Online",
+  const [paymentDetails, setPaymentDetails] = useState({
+    paymentId: "",
+    orderId: "",
   });
+  const [formData, setFormData] = useState(initialFormState);
+  const [errors, setErrors] = useState({});
+
+  const todayStr = new Date().toISOString().split("T")[0];
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
+
+    if (name === "dob") {
+      const computedAge = calculateAgeFromDob(value);
+      setFormData((prev) => ({
+        ...prev,
+        dob: value,
+        age: computedAge,
+      }));
+      setErrors((prev) => {
+        const next = { ...prev, dob: "", age: "" };
+        if (computedAge !== "") {
+          const numericAge = Number(computedAge);
+          if (numericAge < 8 || numericAge > 16) {
+            next.age =
+              "Eligibility is open only to participants aged 8 to 16 years.";
+          }
+        }
+        return next;
+      });
+      return;
+    }
+
+    if (name === "guardianMobile" || name === "whatsApp") {
+      const digitsOnly = value.replace(/\D/g, "").slice(0, 10);
+      setFormData((prev) => ({
+        ...prev,
+        [name]: digitsOnly,
+      }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+      return;
+    }
+
+    setFormData((prev) => ({
+      ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
-  const handleCompetitionChange = (comp) => {
-    setFormData((prevData) => {
-      const exists = prevData.competitions.includes(comp);
-      if (exists) {
-        return {
-          ...prevData,
-          competitions: prevData.competitions.filter((c) => c !== comp),
-        };
-      } else {
-        return {
-          ...prevData,
-          competitions: [...prevData.competitions, comp],
-        };
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = "Student full name is required.";
+    }
+
+    if (!formData.dob) {
+      newErrors.dob = "Date of birth is required.";
+    }
+
+    if (formData.age === "") {
+      newErrors.age = "Age is auto-calculated from Date of Birth.";
+    } else {
+      const numericAge = Number(formData.age);
+      if (isNaN(numericAge) || numericAge < 8 || numericAge > 16) {
+        newErrors.age =
+          "Eligibility is open only to participants aged 8 to 16 years.";
       }
-    });
+    }
+
+    if (!formData.schoolCollege.trim()) {
+      newErrors.schoolCollege = "School name is required.";
+    }
+
+    if (!formData.guardianName.trim()) {
+      newErrors.guardianName = "Parent / Guardian name is required.";
+    }
+
+    if (!formData.guardianMobile) {
+      newErrors.guardianMobile = "Parent mobile number is required.";
+    } else if (!/^[0-9]{10}$/.test(formData.guardianMobile)) {
+      newErrors.guardianMobile = "Enter a valid 10-digit mobile number.";
+    }
+
+    if (!formData.whatsApp) {
+      newErrors.whatsApp = "WhatsApp number is required.";
+    } else if (!/^[0-9]{10}$/.test(formData.whatsApp)) {
+      newErrors.whatsApp = "Enter a valid 10-digit WhatsApp number.";
+    }
+
+    if (
+      formData.email.trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())
+    ) {
+      newErrors.email = "Enter a valid email address.";
+    }
+
+    if (!formData.city.trim()) {
+      newErrors.city = "City is required.";
+    }
+
+    if (!formData.declaration) {
+      newErrors.declaration =
+        "Please accept the declaration confirming your information is accurate.";
+    }
+
+    return newErrors;
   };
 
-  const storeFormData = async (paymentStatus, paymentId) => {
+  const storeFormData = async ({
+    paymentStatus = "Payment Successful",
+    paymentId = "N/A",
+    orderId = "N/A",
+  } = {}) => {
     const storingFormData = {
-      paymentStatus: paymentStatus,
-      paymentId: paymentId || "",
-      paymentMode: formData.paymentMode,
-      fullName: formData.fullName,
+      eventName: "Srestha Contest 2026",
+      organiser: "ISKCON Vijayawada",
+      registrationFee: String(REGISTRATION_FEE),
+      paymentStatus,
+      paymentMode: "Razorpay (Online)",
+      paymentId,
+      orderId,
+      fullName: formData.fullName.trim(),
       dob: formData.dob,
       age: formData.age,
-      gender: formData.gender,
-      email: formData.email,
-      mobile: formData.mobile,
-      whatsApp: formData.whatsApp,
-      guardianName: formData.guardianName,
+      classGrade: formData.classGrade.trim() || "N/A",
+      schoolCollege: formData.schoolCollege.trim(),
+      guardianName: formData.guardianName.trim(),
       guardianMobile: formData.guardianMobile,
-      city: formData.city,
-      district: formData.district,
-      schoolCollege: formData.schoolCollege,
-      classGrade: formData.classGrade,
-      category: formData.category,
-      competitions: formData.competitions.join(", "),
-      isGroup: formData.isGroup,
-      teamName: formData.isGroup === "Yes" ? formData.teamName : "",
-      participantsCount: formData.isGroup === "Yes" ? formData.participantsCount : "",
-      teamMembers: formData.isGroup === "Yes" ? formData.teamMembers : "",
+      whatsApp: formData.whatsApp,
+      email: formData.email.trim() || "N/A",
+      city: formData.city.trim(),
+      declaration: formData.declaration ? "Accepted" : "No",
+      submittedAt: new Date().toLocaleString("en-IN"),
     };
 
     const formBody = new URLSearchParams(storingFormData).toString();
 
     try {
-      await fetch(
-        "https://script.google.com/macros/s/AKfycbxTSi-QsnzuOi9SIq3p0gFU7KaH2uqYyzA8HRJJqlSjK_djTQZ2DwK6bNIxyiJj_Hx2zg/exec",
-        {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: formBody,
-        }
-      );
+      await fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: formBody,
+      });
 
-      console.log("Data stored successfully in Google Sheets");
       return true;
     } catch (error) {
-      console.error("Error storing data:", error);
-      alert("Some error occurred while saving your registration details.");
+      console.error("Error storing registration data:", error);
+      alert(
+        `Payment succeeded (Payment ID: ${paymentId}), but an error occurred while saving your registration details. Please contact registration support (8247593788 | 9346157601).`,
+      );
       return false;
     }
   };
 
-  const handlePayment = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const validationErrors = validateForm();
 
-    if (formData.competitions.length === 0) {
-      alert("Please select at least one competition.");
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      const firstErrorField = Object.keys(validationErrors)[0];
+      const element = document.getElementsByName(firstErrorField)[0];
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       return;
     }
 
     setLoading(true);
-
-    const finalAmount = formData.isGroup === "Yes"
-      ? (parseInt(formData.participantsCount, 10) || 1) * 108
-      : 108;
-
-    if (formData.paymentMode === "Cash") {
-      (async () => {
-        try {
-          const success = await storeFormData("Cash", "Cash Payment");
-          if (success) {
-            setPaymentId("Cash Payment");
-            setShowSuccessModal(true);
-          }
-        } catch (err) {
-          console.error(err);
-          alert("Some error occurred while saving your registration details.");
-        } finally {
-          setLoading(false);
-        }
-      })();
-      return;
-    }
-
     try {
-      const options = {
-        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
-        amount: finalAmount * 100,
+      await loadRazorpaySDK();
+
+      const razorpayKey = process.env.REACT_APP_RAZORPAY_KEY_ID;
+      if (!razorpayKey) {
+        throw new Error("Razorpay key is not configured.");
+      }
+
+      const orderRes = await postPaymentApi("create-order", {
+        amount: REGISTRATION_FEE,
         currency: "INR",
-        name: "Rath Fest 2026",
-        description: `Registration Fee - ${formData.isGroup === "Yes" ? "Group" : "Individual"}`,
+      });
+      const order = orderRes?.data;
+      if (!order?.id) {
+        throw new Error("Could not create Razorpay order.");
+      }
+
+      const options = {
+        key: razorpayKey,
+        amount: order.amount || REGISTRATION_FEE * 100,
+        currency: order.currency || "INR",
+        name: "ISKCON Vijayawada",
+        description: "Srestha Contest 2026 - Registration Fee",
+        order_id: order.id,
         prefill: {
-          name: formData.fullName,
-          email: formData.email,
-          contact: formData.mobile,
+          name: (formData.guardianName || formData.fullName).trim(),
+          email: formData.email.trim() || "",
+          contact: `+91${formData.guardianMobile || formData.whatsApp}`,
+        },
+        notes: {
+          eventName: "Srestha Contest 2026",
+          studentName: formData.fullName.trim().slice(0, 250),
+          dob: formData.dob,
+          age: formData.age,
+          school: formData.schoolCollege.trim().slice(0, 250),
+          guardianName: formData.guardianName.trim().slice(0, 250),
+          guardianMobile: formData.guardianMobile,
+          whatsApp: formData.whatsApp,
+          city: formData.city.trim().slice(0, 250),
         },
         handler: async function (response) {
           try {
             setLoading(true);
-            const success = await storeFormData("Payment Successful", response.razorpay_payment_id);
-            if (success) {
-              setPaymentId(response.razorpay_payment_id);
-              setShowSuccessModal(true);
+            const verifyRes = await postPaymentApi("verify-payment", {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              donationDetails: {
+                eventName: "Srestha Contest 2026",
+                amount: REGISTRATION_FEE,
+                studentName: formData.fullName.trim(),
+                dob: formData.dob,
+                age: formData.age,
+                classGrade: formData.classGrade.trim() || "N/A",
+                schoolCollege: formData.schoolCollege.trim(),
+                guardianName: formData.guardianName.trim(),
+                guardianMobile: formData.guardianMobile,
+                whatsApp: formData.whatsApp,
+                email: formData.email.trim() || "N/A",
+                city: formData.city.trim(),
+              },
+            });
+
+            if (verifyRes?.data?.success) {
+              const stored = await storeFormData({
+                paymentStatus: "Payment Successful",
+                paymentId: response.razorpay_payment_id,
+                orderId: response.razorpay_order_id,
+              });
+              if (stored) {
+                setPaymentDetails({
+                  paymentId: response.razorpay_payment_id || "",
+                  orderId: response.razorpay_order_id || "",
+                });
+                setShowSuccessModal(true);
+              }
+            } else {
+              alert(
+                `Payment verification failed. Please contact registration support (8247593788 | 9346157601) with Payment ID: ${response.razorpay_payment_id || "N/A"}.`,
+              );
             }
           } catch (err) {
-            console.error(err);
-            alert("Payment recorded, but data storage encountered an issue. Please contact support.");
+            console.error("Payment verification error:", err);
+            alert(
+              `Payment verification failed. Please contact registration support (8247593788 | 9346157601) with Payment ID: ${response.razorpay_payment_id || "N/A"}.`,
+            );
           } finally {
             setLoading(false);
           }
@@ -187,69 +375,52 @@ const RathFestRegistration = () => {
           },
         },
         theme: {
-          color: "#ea580c",
+          color: "#C61D21",
         },
       };
 
       const rzp = new window.Razorpay(options);
-      rzp.on("payment.failed", async function (response) {
-        alert("Payment Failed. Reason: " + response.error.description);
-        setLoading(true);
-        await storeFormData("Payment Failed", "");
+      rzp.on("payment.failed", function (response) {
         setLoading(false);
+        alert(
+          "Payment Failed: " +
+            (response?.error?.description ||
+              "Transaction could not be completed. Please try again."),
+        );
       });
       rzp.open();
     } catch (err) {
-      alert("Something went wrong: " + (err.message || err));
-      console.error(err);
+      console.error("Error initiating payment:", err);
+      alert(
+        err?.response?.data?.error ||
+          err?.message ||
+          "Unable to initiate Razorpay payment. Please try again.",
+      );
       setLoading(false);
     }
   };
 
   const handleModalClose = () => {
     setShowSuccessModal(false);
-    setPaymentId("");
-    setFormData({
-      fullName: "",
-      dob: "",
-      age: "",
-      gender: "",
-      email: "",
-      mobile: "",
-      whatsApp: "",
-      guardianName: "",
-      guardianMobile: "",
-      city: "",
-      district: "",
-      schoolCollege: "",
-      classGrade: "",
-      category: "",
-      competitions: [],
-      isGroup: "No",
-      teamName: "",
-      participantsCount: "",
-      teamMembers: "",
-      declaration1: false,
-      declaration2: false,
-      declaration3: false,
-      paymentMode: "Online",
-    });
-    setIsGroupEvent(false);
+    setPaymentDetails({ paymentId: "", orderId: "" });
+    setFormData(initialFormState);
+    setErrors({});
   };
 
   return (
     <>
       <Header />
       <div className="bg-[#FAF7F0] min-h-screen flex flex-col font-open-sans">
-        
         {/* Hero Banner Section */}
         <div className="relative overflow-hidden bg-gradient-to-br from-darkred via-red to-orange text-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 text-center shadow-2xl">
-          {/* Animated backgrounds */}
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08)_0%,transparent_60%)] pointer-events-none" />
-          
+
           {/* Rotating Traditional Mandala Graphic */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.06] select-none pointer-events-none w-[600px] h-[600px] animate-[spin_180s_linear_infinite]">
-            <svg viewBox="0 0 100 100" className="w-full h-full text-white fill-current">
+            <svg
+              viewBox="0 0 100 100"
+              className="w-full h-full text-white fill-current"
+            >
               <path d="M50 0 A50 50 0 1 0 50 100 A50 50 0 1 0 50 0 M50 10 A40 40 0 1 1 50 90 A40 40 0 1 1 50 10" />
               <circle cx="50" cy="50" r="5" />
               {[...Array(12)].map((_, i) => (
@@ -271,590 +442,541 @@ const RathFestRegistration = () => {
             </svg>
           </div>
 
-          {/* Decorative Lotus Bottom Pattern */}
           <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-r from-orange via-yellow-400 to-orange opacity-40 blur-xs" />
 
           <div className="max-w-4xl mx-auto relative z-10 space-y-6">
-            {/* Top Badge */}
+            {/* Top Organiser & Contest Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm tracking-wide uppercase shadow-inner">
-              <Sparkles className="w-4 h-4 text-orange animate-pulse" />
-              RATH FEST 2026
+              <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse" />
+              ISKCON VIJAYAWADA • SRESTHA CONTEST 2026
             </div>
 
             {/* Heading */}
             <h1 className="font-dm-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white drop-shadow-md">
-              Competition <br className="hidden md:block"/>
-              <span className="text-yellow-400">Registration Form</span>
+              Unleash Your Leadership Potential!{" "}
+              <br className="hidden md:block" />
+              <span className="text-yellow-300">Registration Form</span>
             </h1>
 
-            {/* Date Badge */}
-            <div className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-2xl bg-amber-500/25 border border-amber-400/40 text-yellow-300 text-sm md:text-base font-bold shadow-md">
-              <Calendar className="w-5 h-5" />
-              📅 14th & 15th July 2026
+            {/* Eligibility & Prizes Highlight Pill */}
+            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 px-6 py-2.5 rounded-2xl bg-amber-500/25 border border-amber-400/40 text-yellow-200 text-sm md:text-base font-bold shadow-md">
+              <Trophy className="w-5 h-5 text-yellow-300" />
+              <span>Ages 8 to 16 Years • Exciting Prizes!</span>
             </div>
+
+            <p className="text-white/95 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+              Study the character, vision, determination and leadership
+              qualities of a WORLD-CLASS LEADER – Srila Prabhupada.
+            </p>
           </div>
         </div>
 
         {/* Main Content Area */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
-          {/* Details Card */}
-          <div className="bg-white rounded-3xl shadow-xl shadow-amber-900/5 border border-amber-500/10 p-6 sm:p-10 relative overflow-hidden mb-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex-grow w-full">
+          {/* Contest Overview & Details Card */}
+          <div className="bg-white rounded-3xl shadow-xl shadow-amber-900/5 border border-amber-500/10 p-6 sm:p-10 relative overflow-hidden mb-10">
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red via-orange to-yellow-500" />
-            
+
             <div className="space-y-8">
-              <div className="text-center space-y-4">
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-darkred">Hare Krishna!</h2>
-                <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
-                  Welcome to Rath Fest 2026, a grand Cultural, Educational & Devotional Competition Festival conducted as part of the sacred Rath Yatra celebrations of Lord Jagannath.
+              <div className="text-center space-y-3">
+                <span className="inline-block text-xs font-bold uppercase tracking-widest text-orange bg-orange/10 px-3 py-1 rounded-full">
+                  Organised by ISKCON Vijayawada
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-darkred font-dm-serif">
+                  Hare Krishna! Welcome to Srestha Contest 2026
+                </h2>
+                <p className="text-gray-600 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
+                  Presented by{" "}
+                  <strong className="text-darkred">ISKCON Vijayawada</strong>,
+                  Srestha Contest 2026 invites young students to discover
+                  timeless values, leadership principles, and devotional wisdom.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 bg-orange/5 px-2 py-3 md:p-6 rounded-2xl border border-orange/10">
-                <div className="flex items-start gap-2 md:gap-4">
-                  <div className="md:text-2xl text-xl">📅</div>
+              {/* Who Can Participate & Exciting Prizes Highlight */}
+              <div className="bg-gradient-to-r from-amber-50 via-orange-50/70 to-rose-50/60 border-2 border-orange/30 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-red to-orange text-white flex items-center justify-center flex-shrink-0 shadow">
+                    <Trophy className="w-5 h-5" />
+                  </div>
                   <div>
-                    <p className="font-bold text-gray-900 m-0">Date</p>
-                    <p className="text-gray-600 font-medium max-sm:text-sm">14th & 15th July 2026</p>
+                    <h3 className="text-lg sm:text-xl font-bold text-darkred m-0">
+                      Who Can Participate?
+                    </h3>
+                    <p className="text-gray-800 font-medium text-sm sm:text-base mt-1 mb-0">
+                      Anyone aged{" "}
+                      <strong className="text-red font-bold">
+                        8 to 16 years
+                      </strong>{" "}
+                      can participate.
+                    </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2 md:gap-4">
-                  <div className="md:text-2xl text-xl">💰</div>
+                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-red to-orange text-white font-bold text-sm px-4 py-2 rounded-xl shadow-md flex-shrink-0">
+                  <Sparkles className="w-4 h-4 text-yellow-200" />
+                  <span>Exciting Prizes!</span>
+                </div>
+              </div>
+
+              {/* Key Info Grid: Fee, Payment Note, Contact */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 bg-orange/5 p-4 md:p-6 rounded-2xl border border-orange/15">
+                <div className="flex items-start gap-3">
+                  <div className="text-2xl leading-none mt-0.5">💰</div>
                   <div>
-                    <p className="font-bold text-gray-900 m-0">Registration Fee</p>
-                    <p className="text-gray-600 font-medium max-sm:text-sm">₹108/- per participant</p>
+                    <p className="font-bold text-gray-900 m-0">
+                      Registration Fee
+                    </p>
+                    <p className="text-red font-bold text-base mt-0.5 mb-0">
+                      ₹150 per participant
+                    </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2 md:gap-4">
-                  <div className="md:text-2xl text-xl">📞</div>
+
+                <div className="flex items-start gap-3">
+                  <div className="text-2xl leading-none mt-0.5">📞</div>
                   <div>
-                    <p className="font-bold text-gray-900 m-0">Contact</p>
-                    <p className="text-gray-600 font-medium max-sm:text-sm">+91 7013127778</p>
+                    <p className="font-bold text-gray-900 m-0">
+                      Registration Assistance
+                    </p>
+                    <p className="text-gray-700 font-semibold text-sm mt-0.5 mb-0">
+                      <a
+                        href="tel:8247593788"
+                        className="hover:text-red transition-colors no-underline text-gray-800"
+                      >
+                        8247593788
+                      </a>{" "}
+                      |{" "}
+                      <a
+                        href="tel:9346157601"
+                        className="hover:text-red transition-colors no-underline text-gray-800"
+                      >
+                        9346157601
+                      </a>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="text-2xl leading-none mt-0.5">🏛️</div>
+                  <div>
+                    <p className="font-bold text-gray-900 m-0">Organised By</p>
+                    <p className="text-gray-700 font-semibold text-sm mt-0.5 mb-0">
+                      ISKCON Vijayawada
+                    </p>
                   </div>
                 </div>
               </div>
 
-              <div>
-                <h3 className="flex items-center gap-2 text-xl font-bold text-darkred mb-4">
-                  <span className="text-2xl">🎁</span> Fee Includes:
-                </h3>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-sm:p-0">
-                  {[
-                    "Competition Registration",
-                    "Participant Kit",
-                    "Participation Certificate",
-                    "Evaluation by Qualified Judges",
-                    "Entry to Rath Fest Activities",
-                    "Awards & Recognition"
-                  ].map((item, index) => (
-                    <li key={index} className="flex items-center gap-3 text-gray-700 bg-[#FAF9F6] border border-orange/10 shadow-sm px-4 py-3 rounded-xl transition-transform hover:-translate-y-0.5">
-                      <div className="w-2 h-2 rounded-full bg-orange flex-shrink-0" />
-                      <span className="font-semibold text-sm">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+              {/* Payment Note Banner */}
+              <div className="flex items-start gap-3 bg-[#FAF9F6] border border-orange/25 rounded-2xl p-4 sm:p-5">
+                <Info className="w-5 h-5 text-orange flex-shrink-0 mt-0.5" />
+                <div className="text-sm sm:text-base text-gray-700">
+                  <strong className="text-darkred">Online Payment:</strong>{" "}
+                  Complete the ₹{REGISTRATION_FEE} registration fee securely via
+                  Razorpay after filling in the form to confirm your
+                  registration.
+                </div>
               </div>
             </div>
           </div>
 
           {/* Registration Form Header */}
-          <div className="text-center mb-8 mt-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-darkred">Registration Form</h2>
-            <div className="w-24 h-1.5 bg-gradient-to-r from-red to-orange mx-auto mt-4 rounded-full"></div>
+          <div className="text-center mb-8 mt-6">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-darkred font-dm-serif">
+              Online Registration Form
+            </h2>
+            <p className="text-gray-600 text-sm sm:text-base mt-2">
+              Open for students aged 8 to 16 years • ISKCON Vijayawada
+            </p>
+            <div className="w-24 h-1.5 bg-gradient-to-r from-red to-orange mx-auto mt-3 rounded-full" />
           </div>
 
           {/* Registration Form */}
-          <form className="space-y-10" onSubmit={handlePayment}>
+          <form className="space-y-8" onSubmit={handleSubmit} noValidate>
             <div className="bg-white rounded-3xl shadow-xl shadow-amber-900/5 border border-amber-500/10 p-6 sm:p-10 relative overflow-hidden">
-            {/* Section 1: Personal Information */}
               <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-red to-orange" />
+
+              {/* Section 1: Student Details */}
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 bg-orange/10 rounded-xl text-orange">
                   <User className="w-6 h-6" />
                 </div>
-                <h2 className="text-2xl font-bold text-darkred">Personal Information</h2>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-darkred m-0">
+                    Student Information
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-500 m-0">
+                    Eligibility: Participants aged 8 to 16 years
+                  </p>
+                </div>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">Full Name <span className="text-red">*</span></label>
+                {/* Student Full Name */}
+                <div className="space-y-1.5 md:col-span-2">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    Student Full Name <span className="text-red">*</span>
+                  </label>
                   <input
                     type="text"
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleInputChange}
-                    required
-                    className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                    placeholder="Enter full name"
+                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                      errors.fullName
+                        ? "border-red ring-2 ring-red/15"
+                        : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
+                    }`}
+                    placeholder="Enter student full name"
                   />
+                  {errors.fullName && (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.fullName}
+                    </p>
+                  )}
                 </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-bold text-gray-700">Date of Birth <span className="text-red">*</span></label>
+
+                {/* Date of Birth */}
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    Date of Birth <span className="text-red">*</span>
+                  </label>
+                  <div className="relative">
                     <input
                       type="date"
                       name="dob"
                       value={formData.dob}
+                      max={todayStr}
                       onChange={handleInputChange}
-                      required
-                      className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20 text-gray-700"
+                      className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none text-gray-700 transition-all ${
+                        errors.dob
+                          ? "border-red ring-2 ring-red/15"
+                          : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
+                      }`}
                     />
                   </div>
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-bold text-gray-700">Age <span className="text-red">*</span></label>
+                  {errors.dob && (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.dob}
+                    </p>
+                  )}
+                </div>
+
+                {/* Age (Auto-calculated 8-16 years) */}
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    Age (8–16 Years) <span className="text-red">*</span>
+                  </label>
+                  <div className="relative">
                     <input
-                      type="number"
+                      type="text"
                       name="age"
-                      value={formData.age}
-                      onChange={handleInputChange}
-                      required
-                      min="0"
-                      className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                      placeholder="Years"
+                      value={
+                        formData.age !== "" ? `${formData.age} Years` : ""
+                      }
+                      readOnly
+                      className={`w-full bg-gray-100 border rounded-xl px-4 py-3 outline-none text-gray-800 font-semibold cursor-not-allowed ${
+                        errors.age ? "border-red ring-2 ring-red/15" : "border-gray-200"
+                      }`}
+                      placeholder="Auto-calculated from Date of Birth"
                     />
+                    <Calendar className="w-4 h-4 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
+                  {errors.age ? (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.age}
+                    </p>
+                  ) : (
+                    <p className="text-xs text-gray-500 m-0">
+                      Auto-calculated from Date of Birth (must be 8–16 years).
+                    </p>
+                  )}
                 </div>
 
+                {/* Class (Optional) */}
                 <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">Gender <span className="text-red">*</span></label>
-                  <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-2">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="gender"
-                        value="Male"
-                        checked={formData.gender === "Male"}
-                        onChange={handleInputChange}
-                        required
-                        className="w-4 h-4 text-orange focus:ring-orange accent-orange"
-                      />
-                      <span className="text-gray-700">Male</span>
-                    </label>
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="gender"
-                        value="Female"
-                        checked={formData.gender === "Female"}
-                        onChange={handleInputChange}
-                        className="w-4 h-4 text-orange focus:ring-orange accent-orange"
-                      />
-                      <span className="text-gray-700">Female</span>
-                    </label>
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="gender"
-                        value="Other"
-                        checked={formData.gender === "Other"}
-                        onChange={handleInputChange}
-                        className="w-4 h-4 text-orange focus:ring-orange accent-orange"
-                      />
-                      <span className="text-gray-700">Other</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">Email Address <span className="text-red">*</span></label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                    placeholder="your.email@example.com"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">Mobile Number <span className="text-red">*</span></label>
-                  <div className="flex">
-                    <span className="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-500 font-medium">+91</span>
-                    <input
-                      type="tel"
-                      name="mobile"
-                      value={formData.mobile}
-                      onChange={(e) => {
-                        const val = e.target.value.replace(/\D/g, "").slice(0, 10);
-                        setFormData((prev) => ({ ...prev, mobile: val }));
-                      }}
-                      required
-                      pattern="[0-9]{10}"
-                      className="w-full bg-[#FAF9F6] border border-gray-200 rounded-r-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                      placeholder="10-digit number"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">WhatsApp Number <span className="text-red">*</span></label>
-                  <div className="flex">
-                    <span className="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-500 font-medium">+91</span>
-                    <input
-                      type="tel"
-                      name="whatsApp"
-                      value={formData.whatsApp}
-                      onChange={(e) => {
-                        const val = e.target.value.replace(/\D/g, "").slice(0, 10);
-                        setFormData((prev) => ({ ...prev, whatsApp: val }));
-                      }}
-                      required
-                      pattern="[0-9]{10}"
-                      className="w-full bg-[#FAF9F6] border border-gray-200 rounded-r-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                      placeholder="10-digit number"
-                    />
-                  </div>
-                </div>
-              </div>
-            
-
-            {/* Section 2: Guardian & Academic Details */}
-
-              
-              <div className="flex items-center gap-3 py-6">
-                <div className="p-3 bg-orange/10 rounded-xl text-orange">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <h2 className="text-2xl font-bold text-darkred">Guardian & Academic Details</h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">Parent/Guardian Name <span className="text-red">*</span></label>
-                  <input
-                    type="text"
-                    name="guardianName"
-                    value={formData.guardianName}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                    placeholder="Enter name"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">Parent/Guardian Mobile Number <span className="text-red">*</span></label>
-                  <div className="flex">
-                    <span className="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-500 font-medium">+91</span>
-                    <input
-                      type="tel"
-                      name="guardianMobile"
-                      value={formData.guardianMobile}
-                      onChange={(e) => {
-                        const val = e.target.value.replace(/\D/g, "").slice(0, 10);
-                        setFormData((prev) => ({ ...prev, guardianMobile: val }));
-                      }}
-                      required
-                      pattern="[0-9]{10}"
-                      className="w-full bg-[#FAF9F6] border border-gray-200 rounded-r-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                      placeholder="10-digit number"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">City/Town <span className="text-red">*</span></label>
-                  <input
-                    type="text"
-                    name="city"
-                    value={formData.city}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                    placeholder="E.g., Vijayawada"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">District <span className="text-red">*</span></label>
-                  <input
-                    type="text"
-                    name="district"
-                    value={formData.district}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                    placeholder="E.g., NTR District"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">School / College / Organization Name <span className="text-red">*</span></label>
-                  <input
-                    type="text"
-                    name="schoolCollege"
-                    value={formData.schoolCollege}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                    placeholder="Enter name"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-bold text-gray-700">Class / Grade / Course <span className="text-red">*</span></label>
+                  <label className="text-sm font-bold text-gray-700 block">
+                    Class{" "}
+                    <span className="text-xs font-normal text-gray-500">
+                      (Optional)
+                    </span>
+                  </label>
                   <input
                     type="text"
                     name="classGrade"
                     value={formData.classGrade}
                     onChange={handleInputChange}
-                    required
                     className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                    placeholder="E.g., 10th Standard, B.Tech 2nd Year"
+                    placeholder="E.g., 6th Standard, 9th Class"
                   />
                 </div>
-              </div>
-            
 
-            
-              <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-yellow-500 to-green-500" />
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 bg-orange/10 rounded-xl text-orange">
-                  <Trophy className="w-6 h-6" />
-                </div>
-                <h2 className="text-2xl font-bold text-darkred">Competition Details</h2>
-              </div>
-
-              <div className="space-y-8">
-                <div className="space-y-1.5 max-w-md">
-                  <label className="text-sm font-bold text-gray-700">Select Category <span className="text-red">*</span></label>
-                  <select
-                    name="category"
-                    value={formData.category}
+                {/* School Name */}
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    School Name <span className="text-red">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="schoolCollege"
+                    value={formData.schoolCollege}
                     onChange={handleInputChange}
-                    required
-                    className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20 appearance-none text-gray-700"
-                  >
-                    <option value="" hidden>Choose a category</option>
-                    <option value="Children">Children (5–10 Years)</option>
-                    <option value="Junior">Junior (11–15 Years)</option>
-                    <option value="Senior">Senior (16–25 Years)</option>
-                    <option value="Open">Open Category</option>
-                  </select>
-                </div>
-
-                <div className="space-y-3">
-                  <label className="text-sm font-bold text-gray-700">Select Competition(s) <span className="text-red">*</span></label>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {[
-                      "Drawing/Painting/Colouring/Pencil Sketching",
-                      "Fancy Dress",
-                      "Bhagavad Gita Sloka Recitation",
-                      "Storytelling",
-                      "Devotional Singing",
-                      "Bhajan Jamming",
-                      "Classical & Devotional Dance",
-                      "Spiritual Quiz",
-                      "Elocution",
-                      "Rangoli",
-                      "Satvik Cooking",
-                      "Short Video / Reel Making",
-                      "Rath Yatra Model Making/Craft Making",
-                      "Bommala Koluvu",
-                      "Vegetable & Fruit Carving",
-                      "Mono Act / Duologue / Skit / Drama"
-                    ].map((comp, idx) => (
-                      <label key={idx} className="flex items-start gap-3 p-3 border border-gray-100 rounded-xl hover:bg-orange/5 cursor-pointer transition-colors group">
-                        <input
-                          type="checkbox"
-                          checked={formData.competitions.includes(comp)}
-                          onChange={() => handleCompetitionChange(comp)}
-                          className="mt-1 w-4 h-4 text-orange rounded border-gray-300 focus:ring-orange accent-orange"
-                        />
-                        <span className="text-sm text-gray-700 group-hover:text-orange transition-colors">{comp}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="p-6 bg-[#FAF9F6] rounded-2xl border border-gray-200 space-y-6">
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-bold text-gray-700">Is this a Group Event? <span className="text-red">*</span></label>
-                    <div className="flex items-center gap-6 mt-2">
-                      <label className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="radio"
-                          name="isGroup"
-                          value="Yes"
-                          checked={formData.isGroup === "Yes"}
-                          onChange={() => {
-                            setIsGroupEvent(true);
-                            setFormData((prev) => ({ ...prev, isGroup: "Yes" }));
-                          }}
-                          className="w-4 h-4 text-orange focus:ring-orange accent-orange"
-                        />
-                        <span className="text-gray-700">Yes</span>
-                      </label>
-                      <label className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="radio"
-                          name="isGroup"
-                          value="No"
-                          checked={formData.isGroup === "No"}
-                          onChange={() => {
-                            setIsGroupEvent(false);
-                            setFormData((prev) => ({ ...prev, isGroup: "No" }));
-                          }}
-                          className="w-4 h-4 text-orange focus:ring-orange accent-orange"
-                        />
-                        <span className="text-gray-700">No</span>
-                      </label>
-                    </div>
-                  </div>
-
-                  {isGroupEvent && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-200 animate-in fade-in slide-in-from-top-2 duration-300">
-                      <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-gray-700">Team Name <span className="text-red">*</span></label>
-                        <input
-                          type="text"
-                          name="teamName"
-                          value={formData.teamName}
-                          onChange={handleInputChange}
-                          required={formData.isGroup === "Yes"}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                          placeholder="Enter team name"
-                        />
-                      </div>
-                      <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-gray-700">Number of Participants <span className="text-red">*</span></label>
-                        <input
-                          type="number"
-                          name="participantsCount"
-                          value={formData.participantsCount}
-                          onChange={handleInputChange}
-                          required={formData.isGroup === "Yes"}
-                          min="2"
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                          placeholder="Count"
-                        />
-                      </div>
-                      <div className="space-y-1.5 md:col-span-2">
-                        <label className="text-sm font-bold text-gray-700">Names of Team Members <span className="text-red">*</span></label>
-                        <textarea
-                          name="teamMembers"
-                          value={formData.teamMembers}
-                          onChange={handleInputChange}
-                          required={formData.isGroup === "Yes"}
-                          rows="3"
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20 resize-none"
-                          placeholder="List all team members separated by commas..."
-                        />
-                      </div>
-                    </div>
+                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                      errors.schoolCollege
+                        ? "border-red ring-2 ring-red/15"
+                        : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
+                    }`}
+                    placeholder="Enter school name"
+                  />
+                  {errors.schoolCollege && (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.schoolCollege}
+                    </p>
                   )}
                 </div>
               </div>
-            
 
-              {/* Payment Mode Selection */}
-              <div className="flex items-center gap-3 py-6 border-t border-gray-100 mt-6">
+              {/* Section 2: Parent / Guardian & Contact Details */}
+              <div className="flex items-center gap-3 py-6 border-t border-gray-100 mt-8">
                 <div className="p-3 bg-orange/10 rounded-xl text-orange">
-                  <CreditCard className="w-6 h-6" />
+                  <Users className="w-6 h-6" />
                 </div>
-                <h2 className="text-2xl font-bold text-darkred">Payment Mode</h2>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-darkred m-0">
+                    Parent / Guardian & Contact Details
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-500 m-0">
+                    Used for contest updates and coordination
+                  </p>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-                <label className={`flex items-center justify-between py-2 px-4 border-2 rounded-2xl cursor-pointer transition-all duration-250 group ${
-                  formData.paymentMode === "Online" 
-                    ? "border-orange bg-orange/5 shadow-md ring-2 ring-orange/10" 
-                    : "border-gray-200 hover:border-orange/40 hover:bg-orange/[0.01]"
-                }`}>
-                  <div className="flex items-center gap-4">
-                    <input
-                      type="radio"
-                      name="paymentMode"
-                      value="Online"
-                      checked={formData.paymentMode === "Online"}
-                      onChange={handleInputChange}
-                      className="w-5 h-5 text-orange focus:ring-orange accent-orange cursor-pointer"
-                    />
-                    <div>
-                      <p className="font-bold text-gray-900 group-hover:text-orange transition-colors">Online Payment</p>
-                      <p className="text-xs text-gray-500 mt-0.5">Pay via UPI, Cards, NetBanking</p>
-                    </div>
-                  </div>
-                  <CreditCard className="w-6 h-6 text-gray-400 group-hover:text-orange transition-colors" />
-                </label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Parent / Guardian Name */}
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    Parent / Guardian Name <span className="text-red">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="guardianName"
+                    value={formData.guardianName}
+                    onChange={handleInputChange}
+                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                      errors.guardianName
+                        ? "border-red ring-2 ring-red/15"
+                        : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
+                    }`}
+                    placeholder="Enter parent / guardian name"
+                  />
+                  {errors.guardianName && (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.guardianName}
+                    </p>
+                  )}
+                </div>
 
-                <label className={`flex items-center justify-between py-2 px-4 border-2 rounded-2xl cursor-pointer transition-all duration-250 group ${
-                  formData.paymentMode === "Cash" 
-                    ? "border-orange bg-orange/5 shadow-md ring-2 ring-orange/10" 
-                    : "border-gray-200 hover:border-orange/40 hover:bg-orange/[0.01]"
-                }`}>
-                  <div className="flex items-center gap-4">
+                {/* Parent Mobile Number */}
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    Parent Mobile Number <span className="text-red">*</span>
+                  </label>
+                  <div className="flex">
+                    <span className="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-600 font-medium">
+                      +91
+                    </span>
                     <input
-                      type="radio"
-                      name="paymentMode"
-                      value="Cash"
-                      checked={formData.paymentMode === "Cash"}
+                      type="tel"
+                      name="guardianMobile"
+                      inputMode="numeric"
+                      value={formData.guardianMobile}
                       onChange={handleInputChange}
-                      className="w-5 h-5 text-orange focus:ring-orange accent-orange cursor-pointer"
+                      className={`w-full bg-[#FAF9F6] border rounded-r-xl px-4 py-3 outline-none transition-all ${
+                        errors.guardianMobile
+                          ? "border-red ring-2 ring-red/15"
+                          : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
+                      }`}
+                      placeholder="10-digit mobile number"
                     />
-                    <div>
-                      <p className="font-bold text-gray-900 group-hover:text-orange transition-colors">Cash Payment</p>
-                      <p className="text-xs text-gray-500 mt-0.5">Pay cash directly at the center</p>
-                    </div>
                   </div>
-                  <span className="text-2xl filter group-hover:scale-110 transition-transform">💵</span>
-                </label>
+                  {errors.guardianMobile && (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.guardianMobile}
+                    </p>
+                  )}
+                </div>
+
+                {/* WhatsApp Number */}
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    WhatsApp Number <span className="text-red">*</span>
+                  </label>
+                  <div className="flex">
+                    <span className="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-600 font-medium">
+                      +91
+                    </span>
+                    <input
+                      type="tel"
+                      name="whatsApp"
+                      inputMode="numeric"
+                      value={formData.whatsApp}
+                      onChange={handleInputChange}
+                      className={`w-full bg-[#FAF9F6] border rounded-r-xl px-4 py-3 outline-none transition-all ${
+                        errors.whatsApp
+                          ? "border-red ring-2 ring-red/15"
+                          : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
+                      }`}
+                      placeholder="10-digit WhatsApp number"
+                    />
+                  </div>
+                  {errors.whatsApp && (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.whatsApp}
+                    </p>
+                  )}
+                </div>
+
+                {/* Email Address (Optional) */}
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    Email Address{" "}
+                    <span className="text-xs font-normal text-gray-500">
+                      (Optional)
+                    </span>
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                      errors.email
+                        ? "border-red ring-2 ring-red/15"
+                        : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
+                    }`}
+                    placeholder="your.email@example.com"
+                  />
+                  {errors.email && (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+
+                {/* City */}
+                <div className="space-y-1.5 md:col-span-2">
+                  <label className="text-sm font-bold text-gray-700 block">
+                    City <span className="text-red">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="city"
+                    value={formData.city}
+                    onChange={handleInputChange}
+                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                      errors.city
+                        ? "border-red ring-2 ring-red/15"
+                        : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
+                    }`}
+                    placeholder="E.g., Vijayawada"
+                  />
+                  {errors.city && (
+                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errors.city}
+                    </p>
+                  )}
+                </div>
               </div>
 
-            
-              <div className="flex items-center gap-3 py-6">
+              {/* Registration Fee & Payment Note Box */}
+              <div className="mt-8 bg-gradient-to-r from-amber-50 to-orange-50/70 border border-orange/30 rounded-2xl p-5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm sm:text-base font-bold text-darkred">
+                    Registration Fee
+                  </span>
+                  <span className="text-lg sm:text-xl font-extrabold text-red">
+                    ₹{REGISTRATION_FEE} per participant
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-gray-700 m-0 leading-relaxed">
+                  Clicking the button below will open the secure Razorpay
+                  payment pop-up for ₹{REGISTRATION_FEE}. Your registration will
+                  be saved automatically after successful payment.
+                </p>
+                <div className="pt-1 flex items-center gap-2 text-xs sm:text-sm text-gray-700 font-medium">
+                  <Phone className="w-4 h-4 text-orange flex-shrink-0" />
+                  <span>
+                    For registration assistance:{" "}
+                    <strong className="text-gray-900">
+                      8247593788 | 9346157601
+                    </strong>{" "}
+                    (ISKCON Vijayawada)
+                  </span>
+                </div>
+              </div>
+
+              {/* Section 3: Declaration / Consent */}
+              <div className="flex items-center gap-3 pt-8 pb-4">
                 <div className="p-2.5 bg-orange text-white rounded-xl shadow-md">
                   <CheckSquare className="w-5 h-5" />
                 </div>
-                <h2 className="text-xl font-bold text-darkred">Declaration <span className="text-red">*</span></h2>
+                <h3 className="text-xl font-bold text-darkred m-0">
+                  Declaration / Consent <span className="text-red">*</span>
+                </h3>
               </div>
-              
-              <div className="space-y-4 mb-8">
-                <label className="flex items-start gap-3 cursor-pointer group">
+
+              <div className="mb-8">
+                <label className="flex items-start gap-3 cursor-pointer group p-4 rounded-xl bg-[#FAF9F6] border border-gray-200 hover:border-orange/40 transition-colors">
                   <input
                     type="checkbox"
-                    name="declaration1"
-                    checked={formData.declaration1}
+                    name="declaration"
+                    checked={formData.declaration}
                     onChange={handleInputChange}
-                    required
-                    className="mt-1 w-5 h-5 text-orange rounded border-orange/30 focus:ring-orange accent-orange"
+                    className="mt-1 w-5 h-5 text-orange rounded border-orange/30 focus:ring-orange accent-orange cursor-pointer"
                   />
-                  <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 leading-relaxed">I hereby confirm that the information provided is true and correct.</span>
+                  <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 leading-relaxed">
+                    I hereby confirm that all information provided in this
+                    registration form is accurate and true, and the participant
+                    meets the age eligibility of 8 to 16 years.
+                  </span>
                 </label>
-                <label className="flex items-start gap-3 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    name="declaration2"
-                    checked={formData.declaration2}
-                    onChange={handleInputChange}
-                    required
-                    className="mt-1 w-5 h-5 text-orange rounded border-orange/30 focus:ring-orange accent-orange"
-                  />
-                  <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 leading-relaxed">I agree to abide by the rules and regulations of Rath Fest 2026.</span>
-                </label>
-                <label className="flex items-start gap-3 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    name="declaration3"
-                    checked={formData.declaration3}
-                    onChange={handleInputChange}
-                    required
-                    className="mt-1 w-5 h-5 text-orange rounded border-orange/30 focus:ring-orange accent-orange"
-                  />
-                  <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 leading-relaxed">I understand that the judges' decision will be final.</span>
-                </label>
+                {errors.declaration && (
+                  <p className="text-xs text-red font-medium flex items-center gap-1 mt-2">
+                    <AlertCircle className="w-3.5 h-3.5" />
+                    {errors.declaration}
+                  </p>
+                )}
               </div>
 
               <div className="flex justify-center pt-6 border-t border-orange/20">
                 <button
                   type="submit"
                   disabled={loading}
-                  className="bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-red text-white font-bold text-lg px-12 py-4 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-red text-white font-bold text-lg px-12 py-4 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {loading ? "Processing..." : formData.paymentMode === "Cash" ? "Submit Registration" : "Pay for Registration"}
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span>Processing Payment...</span>
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard className="w-5 h-5" />
+                      <span>Pay ₹{REGISTRATION_FEE} & Submit Registration</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>
-
           </form>
         </div>
       </div>
@@ -863,7 +985,7 @@ const RathFestRegistration = () => {
       {/* Success Modal Overlay */}
       <AnimatePresence>
         {showSuccessModal && (
-          <div className="fixed inset-0 z-[100] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[1100] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -871,80 +993,145 @@ const RathFestRegistration = () => {
               transition={{ type: "spring", damping: 25, stiffness: 350 }}
               className="bg-white rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto relative shadow-2xl border border-amber-500/20"
             >
-              {/* Premium Top Strip */}
               <div className="h-2 bg-gradient-to-r from-red via-orange to-yellow-500 w-full" />
-              
-              <div className="p-8 text-center space-y-6 text-gray-800">
-                
-                {/* Golden Animated Mandala Circle */}
+
+              <div className="p-6 sm:p-8 text-center space-y-5 text-gray-800">
                 <div className="w-12 h-12 bg-orange/10 text-orange rounded-full flex items-center justify-center mx-auto shadow-inner relative">
                   <Check className="w-6 h-6 text-orange" />
                   <motion.div
                     animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 8,
+                      ease: "linear",
+                    }}
                     className="absolute inset-0 border border-dashed border-orange rounded-full"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="font-dm-serif text-3xl font-black text-darkred">Registration Successful!</h2>
-                  <p className="text-sm text-gray-500">Hare Krishna! Your registration details for Rath Fest 2026 have been stored successfully.</p>
+                  <h2 className="font-dm-serif text-2xl sm:text-3xl font-black text-darkred">
+                    Registration Confirmed!
+                  </h2>
+                  <p className="text-sm text-gray-600">
+                    Hare Krishna! Your payment and registration for{" "}
+                    <strong>Srestha Contest 2026 (ISKCON Vijayawada)</strong>{" "}
+                    are confirmed.
+                  </p>
                 </div>
 
-                {/* Registration details container */}
-                <div className="bg-[#FAF9F6] border border-orange/10 rounded-2xl p-5 text-left space-y-4 shadow-inner">
+                <div className="bg-[#FAF9F6] border border-orange/15 rounded-2xl p-5 text-left space-y-3 shadow-inner">
                   <div className="border-b border-orange/10 pb-2.5 flex justify-between items-center text-sm font-bold text-darkred">
-                    <span>Participant Details</span>
-                    <span className="text-xs text-orange bg-orange/5 px-2 py-0.5 rounded-md font-semibold">Category: {formData.category || "N/A"}</span>
-                  </div>
-                  
-                  <div className="space-y-2 text-sm text-gray-700">
-                    <p><strong className="text-gray-900">Name:</strong> {formData.fullName}</p>
-                    <p><strong className="text-gray-900">Age / Gender:</strong> {formData.age} Years / {formData.gender}</p>
-                    <p><strong className="text-gray-900">Mobile:</strong> +91 {formData.mobile}</p>
-                    <p><strong className="text-gray-900">Email:</strong> {formData.email}</p>
-                    <p><strong className="text-gray-900">School / College:</strong> {formData.schoolCollege} ({formData.classGrade})</p>
-                    <p><strong className="text-gray-900">City / District:</strong> {formData.city}, {formData.district}</p>
+                    <span>Student Registration Summary</span>
+                    <span className="text-xs text-orange bg-orange/10 px-2.5 py-0.5 rounded-md font-semibold">
+                      Age: {formData.age} Years
+                    </span>
                   </div>
 
-                  <div className="border-t border-orange/10 pt-3 space-y-2">
-                    <p className="text-sm font-bold text-darkred">Selected Competition(s):</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {formData.competitions.map((comp, idx) => (
-                        <span key={idx} className="text-xs bg-orange/5 text-orange border border-orange/10 rounded-full px-3 py-1 font-medium">
-                          {comp}
-                        </span>
-                      ))}
+                  <div className="space-y-1.5 text-sm text-gray-700">
+                    <p className="m-0">
+                      <strong className="text-gray-900">Student Name:</strong>{" "}
+                      {formData.fullName}
+                    </p>
+                    <p className="m-0">
+                      <strong className="text-gray-900">Date of Birth:</strong>{" "}
+                      {formData.dob}
+                    </p>
+                    {formData.classGrade.trim() && (
+                      <p className="m-0">
+                        <strong className="text-gray-900">Class:</strong>{" "}
+                        {formData.classGrade}
+                      </p>
+                    )}
+                    <p className="m-0">
+                      <strong className="text-gray-900">School Name:</strong>{" "}
+                      {formData.schoolCollege}
+                    </p>
+                    <p className="m-0">
+                      <strong className="text-gray-900">
+                        Parent / Guardian:
+                      </strong>{" "}
+                      {formData.guardianName}
+                    </p>
+                    <p className="m-0">
+                      <strong className="text-gray-900">Parent Mobile:</strong>{" "}
+                      +91 {formData.guardianMobile}
+                    </p>
+                    <p className="m-0">
+                      <strong className="text-gray-900">WhatsApp:</strong> +91{" "}
+                      {formData.whatsApp}
+                    </p>
+                    {formData.email.trim() && (
+                      <p className="m-0">
+                        <strong className="text-gray-900">Email:</strong>{" "}
+                        {formData.email}
+                      </p>
+                    )}
+                    <p className="m-0">
+                      <strong className="text-gray-900">City:</strong>{" "}
+                      {formData.city}
+                    </p>
+                  </div>
+
+                  <div className="border-t border-orange/15 pt-3 space-y-1.5 text-xs sm:text-sm">
+                    <div className="flex justify-between items-center font-bold text-darkred">
+                      <span>Registration Fee Paid:</span>
+                      <span className="text-red">₹{REGISTRATION_FEE}</span>
                     </div>
-                  </div>
-
-                  {formData.isGroup === "Yes" && (
-                    <div className="border-t border-orange/10 pt-3 space-y-2">
-                      <p className="text-sm font-bold text-darkred">Group Registration Details:</p>
-                      <div className="space-y-1.5 text-xs text-gray-700 bg-white border border-gray-100 rounded-xl p-3">
-                        <p><strong className="text-gray-900">Team Name:</strong> {formData.teamName}</p>
-                        <p><strong className="text-gray-900">Members Count:</strong> {formData.participantsCount}</p>
-                        <p><strong className="text-gray-900 font-semibold">Members:</strong> {formData.teamMembers}</p>
+                    <div className="flex justify-between items-center text-gray-700">
+                      <span className="font-semibold">Payment Status:</span>
+                      <span className="font-bold text-emerald-700">
+                        Payment Successful
+                      </span>
+                    </div>
+                    {paymentDetails.paymentId && (
+                      <div className="flex justify-between items-center text-gray-600 gap-2">
+                        <span className="font-semibold">Payment ID:</span>
+                        <code className="bg-gray-100 px-2 py-0.5 rounded font-mono text-xs text-gray-800 break-all">
+                          {paymentDetails.paymentId}
+                        </code>
                       </div>
-                    </div>
-                  )}
-
-                  <div className="border-t border-orange/10 pt-3 flex justify-between items-center text-xs text-gray-500">
-                    <span>Payment ID: <code className="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-gray-700">{paymentId || "N/A"}</code></span>
-                    <span className="font-bold text-orange text-sm">Status: {formData.paymentMode === "Cash" ? "Cash" : "Paid"}</span>
+                    )}
                   </div>
                 </div>
 
-                <p className="text-xs text-gray-400 leading-relaxed max-w-sm mx-auto">
-                  A verification confirmation and event schedule updates will be sent to your mobile number. May Lord Jagannath bless you.
+                {/* Join WhatsApp Community Callout */}
+                <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3 text-center">
+                  <div className="space-y-1">
+                    <p className="text-sm font-bold text-emerald-900 m-0">
+                      Connect with Our WhatsApp Community
+                    </p>
+                    <p className="text-xs text-emerald-700 m-0">
+                      Join the official Srestha Contest 2026 WhatsApp community
+                      for updates, schedule, and instructions.
+                    </p>
+                  </div>
+                  <a
+                    href={WHATSAPP_COMMUNITY_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 px-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 text-sm no-underline cursor-pointer"
+                  >
+                    <FaWhatsapp className="w-5 h-5 flex-shrink-0" />
+                    <span>Join WhatsApp Community</span>
+                  </a>
+                </div>
+
+                <p className="text-xs text-gray-500 leading-relaxed max-w-md mx-auto">
+                  For registration assistance, contact{" "}
+                  <strong className="text-gray-700">
+                    8247593788 | 9346157601
+                  </strong>
+                  . <br />
+                  ISKCON Vijayawada
                 </p>
 
                 <button
                   type="button"
                   onClick={handleModalClose}
-                  className="w-full bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-orange text-white font-extrabold py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 text-sm uppercase tracking-wide border-0 outline-none"
+                  className="w-full bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-orange text-white font-extrabold py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 text-sm uppercase tracking-wide border-0 outline-none cursor-pointer"
                 >
-                  Jai Jagannath!
+                  Hare Krishna!
                 </button>
               </div>
             </motion.div>
