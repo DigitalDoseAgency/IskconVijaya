@@ -251,8 +251,8 @@ root.render(
                     path="/srimadBhagavatm"
                     element={<SrimadBhagavatam />}
                   />
-<Route path="/srestha-online" element={<SresthaOnline />} />
-<Route path="/srestha-offline" element={<SresthaOffline />} />
+<Route path="/online" element={<SresthaOnline />} />
+<Route path="/offline" element={<SresthaOffline />} />
                   <Route path="*" element={<NotFound />} />
                   
                 </Routes>
