@@ -93,11 +93,13 @@ import ThankYou from "./Components/ThankYou.jsx";
 
 // Utils
 import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
-import RathFestRegistration from "./Pages/RathFestRegistartion.jsx";
+import SresthaRegistartion from "./Pages/SresthaRegistartion.jsx";
 import JanmashtmiSeva from "./Pages/JanmashtmiSeva.jsx";
 import Pitrupaksha2026 from "./Pages/pitrupaksha2026.jsx";
 import SrimadBhagavatam from "./Pages/srimadBhagavatm.jsx";
 import KartikMass from "./Pages/KartikMass.jsx";
+import SresthaOnline from "./Pages/SresthaOnline.jsx";
+import SresthaOffline from "./Pages/SresthaOffline.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -201,7 +203,7 @@ root.render(
                     path="/rathyatrapuja"
                     element={<RathyatraRegister />}
                   />
-                  <Route path="/Srestha" element={<RathFestRegistration />} />
+                  <Route path="/Srestha" element={<SresthaRegistartion />} />
                   <Route
                     path="/congregation-preaching"
                     element={<CongregationPreaching />}
@@ -249,8 +251,10 @@ root.render(
                     path="/srimadBhagavatm"
                     element={<SrimadBhagavatam />}
                   />
-
+<Route path="/srestha-online" element={<SresthaOnline />} />
+<Route path="/srestha-offline" element={<SresthaOffline />} />
                   <Route path="*" element={<NotFound />} />
+                  
                 </Routes>
                 <WhatsAppScroll />
                 <BottomNavigation />

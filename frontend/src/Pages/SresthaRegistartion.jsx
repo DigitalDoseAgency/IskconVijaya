@@ -35,9 +35,13 @@ const loadRazorpaySDK = () => {
     script.async = true;
     script.onload = () => {
       if (window.Razorpay) resolve(window.Razorpay);
-      else reject(new Error("Razorpay SDK loaded but window.Razorpay is unavailable."));
+      else
+        reject(
+          new Error("Razorpay SDK loaded but window.Razorpay is unavailable."),
+        );
     };
-    script.onerror = () => reject(new Error("Failed to load Razorpay payment SDK."));
+    script.onerror = () =>
+      reject(new Error("Failed to load Razorpay payment SDK."));
     document.body.appendChild(script);
   });
 };
@@ -95,7 +99,7 @@ const initialFormState = {
   declaration: false,
 };
 
-const RathFestRegistration = () => {
+const SresthaRegistartion = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     loadRazorpaySDK().catch((err) =>
@@ -410,9 +414,9 @@ const RathFestRegistration = () => {
   return (
     <>
       <Header />
-      <div className="bg-[#FAF7F0] min-h-screen flex flex-col font-open-sans">
+      <div className="bg-[#FAF7F0] min-h-screen flex flex-col font-open-sans overflow-x-hidden pb-6 sm:pb-10">
         {/* Hero Banner Section */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-darkred via-red to-orange text-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 text-center shadow-2xl">
+        <div className="relative overflow-hidden bg-gradient-to-br from-darkred via-red to-orange text-white py-12 sm:py-16 md:py-24 !px-4 sm:!px-6 lg:!px-8 text-center shadow-2xl">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08)_0%,transparent_60%)] pointer-events-none" />
 
           {/* Rotating Traditional Mandala Graphic */}
@@ -444,27 +448,27 @@ const RathFestRegistration = () => {
 
           <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-r from-orange via-yellow-400 to-orange opacity-40 blur-xs" />
 
-          <div className="max-w-4xl mx-auto relative z-10 space-y-6">
+          <div className="max-w-4xl mx-auto relative z-10 space-y-5 sm:space-y-6">
             {/* Top Organiser & Contest Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm tracking-wide uppercase shadow-inner">
-              <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse" />
-              ISKCON VIJAYAWADA • SRESTHA CONTEST 2026
+            <div className="inline-flex items-center justify-center !gap-2 !px-3.5 sm:!px-4 !py-1.5 rounded-full bg-white/15 backdrop-blur-md !border border-white/20 text-[11px] sm:text-sm tracking-wide uppercase shadow-inner text-center">
+              <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse shrink-0" />
+              <span>ISKCON VIJAYAWADA • SRESTHA CONTEST 2026</span>
             </div>
 
             {/* Heading */}
-            <h1 className="font-dm-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white drop-shadow-md">
+            <h1 className="font-dm-serif text-[28px] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white drop-shadow-md m-0">
               Unleash Your Leadership Potential!{" "}
               <br className="hidden md:block" />
               <span className="text-yellow-300">Registration Form</span>
             </h1>
 
             {/* Eligibility & Prizes Highlight Pill */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 px-6 py-2.5 rounded-2xl bg-amber-500/25 border border-amber-400/40 text-yellow-200 text-sm md:text-base font-bold shadow-md">
-              <Trophy className="w-5 h-5 text-yellow-300" />
+            <div className="inline-flex flex-wrap items-center justify-center !gap-2 sm:!gap-2.5 !px-4 sm:!px-6 !py-2.5 rounded-2xl bg-amber-500/25 !border border-amber-400/40 text-yellow-200 text-xs sm:text-sm md:text-base font-bold shadow-md">
+              <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-300 shrink-0" />
               <span>Ages 8 to 16 Years • Exciting Prizes!</span>
             </div>
 
-            <p className="text-white/95 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-white/95 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed m-0">
               Study the character, vision, determination and leadership
               qualities of a WORLD-CLASS LEADER – Srila Prabhupada.
             </p>
@@ -472,20 +476,20 @@ const RathFestRegistration = () => {
         </div>
 
         {/* Main Content Area */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex-grow w-full">
+        <div className="max-w-5xl mx-auto !px-4 sm:!px-6 lg:!px-8 py-8 sm:py-12 flex-grow w-full">
           {/* Contest Overview & Details Card */}
-          <div className="bg-white rounded-3xl shadow-xl shadow-amber-900/5 border border-amber-500/10 p-6 sm:p-10 relative overflow-hidden mb-10">
+          <div className="bg-white rounded-3xl shadow-xl shadow-amber-900/5 !border border-amber-500/10 !p-5 sm:!p-10 relative overflow-hidden mb-8 sm:mb-10">
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red via-orange to-yellow-500" />
 
-            <div className="space-y-8">
+            <div className="space-y-6 sm:space-y-8">
               <div className="text-center space-y-3">
-                <span className="inline-block text-xs font-bold uppercase tracking-widest text-orange bg-orange/10 px-3 py-1 rounded-full">
+                <span className="inline-block text-xs font-bold uppercase tracking-widest text-orange bg-orange/10 !px-3 !py-1 rounded-full">
                   Organised by ISKCON Vijayawada
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-darkred font-dm-serif">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-darkred font-dm-serif m-0">
                   Hare Krishna! Welcome to Srestha Contest 2026
                 </h2>
-                <p className="text-gray-600 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
+                <p className="text-gray-600 text-sm sm:text-lg leading-relaxed max-w-3xl mx-auto m-0">
                   Presented by{" "}
                   <strong className="text-darkred">ISKCON Vijayawada</strong>,
                   Srestha Contest 2026 invites young students to discover
@@ -494,16 +498,16 @@ const RathFestRegistration = () => {
               </div>
 
               {/* Who Can Participate & Exciting Prizes Highlight */}
-              <div className="bg-gradient-to-r from-amber-50 via-orange-50/70 to-rose-50/60 border-2 border-orange/30 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-red to-orange text-white flex items-center justify-center flex-shrink-0 shadow">
+              <div className="bg-gradient-to-r from-amber-50 via-orange-50/70 to-rose-50/60 !border-2 border-orange/30 rounded-2xl !p-4 sm:!p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between !gap-4 shadow-sm">
+                <div className="flex items-start !gap-3 sm:!gap-3.5 min-w-0">
+                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-red to-orange text-white flex items-center justify-center flex-shrink-0 shadow">
                     <Trophy className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1 text-left">
                     <h3 className="text-lg sm:text-xl font-bold text-darkred m-0">
                       Who Can Participate?
                     </h3>
-                    <p className="text-gray-800 font-medium text-sm sm:text-base mt-1 mb-0">
+                    <p className="text-gray-800 font-medium text-sm sm:text-base !mt-1 !mb-0">
                       Anyone aged{" "}
                       <strong className="text-red font-bold">
                         8 to 16 years
@@ -512,17 +516,17 @@ const RathFestRegistration = () => {
                     </p>
                   </div>
                 </div>
-                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-red to-orange text-white font-bold text-sm px-4 py-2 rounded-xl shadow-md flex-shrink-0">
-                  <Sparkles className="w-4 h-4 text-yellow-200" />
+                <div className="inline-flex items-center !gap-2 bg-gradient-to-r from-red to-orange text-white font-bold text-sm !px-4 !py-2 rounded-xl shadow-md flex-shrink-0">
+                  <Sparkles className="w-4 h-4 text-yellow-200 shrink-0" />
                   <span>Exciting Prizes!</span>
                 </div>
               </div>
 
               {/* Key Info Grid: Fee, Payment Note, Contact */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 bg-orange/5 p-4 md:p-6 rounded-2xl border border-orange/15">
-                <div className="flex items-start gap-3">
-                  <div className="text-2xl leading-none mt-0.5">💰</div>
-                  <div>
+              <div className="grid grid-cols-1 md:grid-cols-3 !gap-4 md:!gap-6 bg-orange/5 !p-4 md:!p-6 rounded-2xl !border border-orange/15">
+                <div className="flex items-start !gap-3 min-w-0">
+                  <div className="text-2xl leading-none mt-0.5 shrink-0">💰</div>
+                  <div className="min-w-0 text-left">
                     <p className="font-bold text-gray-900 m-0">
                       Registration Fee
                     </p>
@@ -532,23 +536,23 @@ const RathFestRegistration = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="text-2xl leading-none mt-0.5">📞</div>
-                  <div>
+                <div className="flex items-start !gap-3 min-w-0">
+                  <div className="text-2xl leading-none mt-0.5 shrink-0">📞</div>
+                  <div className="min-w-0 text-left">
                     <p className="font-bold text-gray-900 m-0">
                       Registration Assistance
                     </p>
-                    <p className="text-gray-700 font-semibold text-sm mt-0.5 mb-0">
+                    <p className="text-gray-700 font-semibold text-sm mt-0.5 mb-0 flex flex-wrap items-center gap-x-1.5">
                       <a
                         href="tel:8247593788"
-                        className="hover:text-red transition-colors no-underline text-gray-800"
+                        className="hover:text-red transition-colors !no-underline text-gray-800 whitespace-nowrap"
                       >
                         8247593788
-                      </a>{" "}
-                      |{" "}
+                      </a>
+                      <span>|</span>
                       <a
                         href="tel:9346157601"
-                        className="hover:text-red transition-colors no-underline text-gray-800"
+                        className="hover:text-red transition-colors !no-underline text-gray-800 whitespace-nowrap"
                       >
                         9346157601
                       </a>
@@ -556,9 +560,9 @@ const RathFestRegistration = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="text-2xl leading-none mt-0.5">🏛️</div>
-                  <div>
+                <div className="flex items-start !gap-3 min-w-0">
+                  <div className="text-2xl leading-none mt-0.5 shrink-0">🏛️</div>
+                  <div className="min-w-0 text-left">
                     <p className="font-bold text-gray-900 m-0">Organised By</p>
                     <p className="text-gray-700 font-semibold text-sm mt-0.5 mb-0">
                       ISKCON Vijayawada
@@ -568,9 +572,9 @@ const RathFestRegistration = () => {
               </div>
 
               {/* Payment Note Banner */}
-              <div className="flex items-start gap-3 bg-[#FAF9F6] border border-orange/25 rounded-2xl p-4 sm:p-5">
+              <div className="flex items-start !gap-3 bg-[#FAF9F6] !border border-orange/25 rounded-2xl !p-4 sm:!p-5">
                 <Info className="w-5 h-5 text-orange flex-shrink-0 mt-0.5" />
-                <div className="text-sm sm:text-base text-gray-700">
+                <div className="text-sm sm:text-base text-gray-700 min-w-0 flex-1 text-left">
                   <strong className="text-darkred">Online Payment:</strong>{" "}
                   Complete the ₹{REGISTRATION_FEE} registration fee securely via
                   Razorpay after filling in the form to confirm your
@@ -581,28 +585,28 @@ const RathFestRegistration = () => {
           </div>
 
           {/* Registration Form Header */}
-          <div className="text-center mb-8 mt-6">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-darkred font-dm-serif">
+          <div className="text-center mb-6 sm:mb-8 mt-6">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-darkred font-dm-serif m-0">
               Online Registration Form
             </h2>
-            <p className="text-gray-600 text-sm sm:text-base mt-2">
+            <p className="text-gray-600 text-sm sm:text-base !mt-2 m-0">
               Open for students aged 8 to 16 years • ISKCON Vijayawada
             </p>
-            <div className="w-24 h-1.5 bg-gradient-to-r from-red to-orange mx-auto mt-3 rounded-full" />
+            <div className="w-24 h-1.5 bg-gradient-to-r from-red to-orange mx-auto !mt-3 rounded-full" />
           </div>
 
           {/* Registration Form */}
           <form className="space-y-8" onSubmit={handleSubmit} noValidate>
-            <div className="bg-white rounded-3xl shadow-xl shadow-amber-900/5 border border-amber-500/10 p-6 sm:p-10 relative overflow-hidden">
+            <div className="bg-white rounded-3xl shadow-xl shadow-amber-900/5 !border border-amber-500/10 !p-5 sm:!p-10 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-red to-orange" />
 
               {/* Section 1: Student Details */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 bg-orange/10 rounded-xl text-orange">
-                  <User className="w-6 h-6" />
+              <div className="flex items-center !gap-3 !mb-5 sm:!mb-6">
+                <div className="!p-2.5 sm:!p-3 bg-orange/10 rounded-xl text-orange shrink-0">
+                  <User className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-darkred m-0">
+                <div className="min-w-0 flex-1 text-left">
+                  <h3 className="text-lg sm:text-2xl font-bold text-darkred m-0">
                     Student Information
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-500 m-0">
@@ -611,9 +615,9 @@ const RathFestRegistration = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 !gap-4 sm:!gap-6">
                 {/* Student Full Name */}
-                <div className="space-y-1.5 md:col-span-2">
+                <div className="space-y-1.5 md:col-span-2 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     Student Full Name <span className="text-red">*</span>
                   </label>
@@ -622,7 +626,7 @@ const RathFestRegistration = () => {
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleInputChange}
-                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                    className={`block w-full min-w-0 max-w-full min-h-[46px] bg-[#FAF9F6] !border rounded-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none transition-all ${
                       errors.fullName
                         ? "border-red ring-2 ring-red/15"
                         : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
@@ -630,15 +634,15 @@ const RathFestRegistration = () => {
                     placeholder="Enter student full name"
                   />
                   {errors.fullName && (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.fullName}
                     </p>
                   )}
                 </div>
 
                 {/* Date of Birth */}
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     Date of Birth <span className="text-red">*</span>
                   </label>
@@ -649,7 +653,7 @@ const RathFestRegistration = () => {
                       value={formData.dob}
                       max={todayStr}
                       onChange={handleInputChange}
-                      className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none text-gray-700 transition-all ${
+                      className={`block w-full min-w-0 max-w-full min-h-[46px] bg-[#FAF9F6] !border rounded-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none text-gray-700 transition-all ${
                         errors.dob
                           ? "border-red ring-2 ring-red/15"
                           : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
@@ -657,15 +661,15 @@ const RathFestRegistration = () => {
                     />
                   </div>
                   {errors.dob && (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.dob}
                     </p>
                   )}
                 </div>
 
                 {/* Age (Auto-calculated 8-16 years) */}
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     Age (8–16 Years) <span className="text-red">*</span>
                   </label>
@@ -673,20 +677,20 @@ const RathFestRegistration = () => {
                     <input
                       type="text"
                       name="age"
-                      value={
-                        formData.age !== "" ? `${formData.age} Years` : ""
-                      }
+                      value={formData.age !== "" ? `${formData.age} Years` : ""}
                       readOnly
-                      className={`w-full bg-gray-100 border rounded-xl px-4 py-3 outline-none text-gray-800 font-semibold cursor-not-allowed ${
-                        errors.age ? "border-red ring-2 ring-red/15" : "border-gray-200"
+                      className={`block w-full min-w-0 max-w-full min-h-[46px] bg-gray-100 !border rounded-xl !pl-3.5 sm:!pl-4 !pr-10 !py-3 text-sm sm:text-base outline-none text-gray-800 font-semibold cursor-not-allowed ${
+                        errors.age
+                          ? "border-red ring-2 ring-red/15"
+                          : "border-gray-200"
                       }`}
                       placeholder="Auto-calculated from Date of Birth"
                     />
-                    <Calendar className="w-4 h-4 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Calendar className="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                   {errors.age ? (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.age}
                     </p>
                   ) : (
@@ -697,7 +701,7 @@ const RathFestRegistration = () => {
                 </div>
 
                 {/* Class (Optional) */}
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     Class{" "}
                     <span className="text-xs font-normal text-gray-500">
@@ -709,13 +713,13 @@ const RathFestRegistration = () => {
                     name="classGrade"
                     value={formData.classGrade}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
+                    className="block w-full min-w-0 max-w-full min-h-[46px] bg-[#FAF9F6] !border border-gray-200 rounded-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
                     placeholder="E.g., 6th Standard, 9th Class"
                   />
                 </div>
 
                 {/* School Name */}
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     School Name <span className="text-red">*</span>
                   </label>
@@ -724,7 +728,7 @@ const RathFestRegistration = () => {
                     name="schoolCollege"
                     value={formData.schoolCollege}
                     onChange={handleInputChange}
-                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                    className={`block w-full min-w-0 max-w-full min-h-[46px] bg-[#FAF9F6] !border rounded-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none transition-all ${
                       errors.schoolCollege
                         ? "border-red ring-2 ring-red/15"
                         : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
@@ -732,8 +736,8 @@ const RathFestRegistration = () => {
                     placeholder="Enter school name"
                   />
                   {errors.schoolCollege && (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.schoolCollege}
                     </p>
                   )}
@@ -741,12 +745,12 @@ const RathFestRegistration = () => {
               </div>
 
               {/* Section 2: Parent / Guardian & Contact Details */}
-              <div className="flex items-center gap-3 py-6 border-t border-gray-100 mt-8">
-                <div className="p-3 bg-orange/10 rounded-xl text-orange">
-                  <Users className="w-6 h-6" />
+              <div className="flex items-center !gap-3 !py-5 sm:!py-6 border-t border-gray-100 mt-7 sm:mt-8">
+                <div className="!p-2.5 sm:!p-3 bg-orange/10 rounded-xl text-orange shrink-0">
+                  <Users className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-darkred m-0">
+                <div className="min-w-0 flex-1 text-left">
+                  <h3 className="text-lg sm:text-2xl font-bold text-darkred m-0">
                     Parent / Guardian & Contact Details
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-500 m-0">
@@ -755,9 +759,9 @@ const RathFestRegistration = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 !gap-4 sm:!gap-6">
                 {/* Parent / Guardian Name */}
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     Parent / Guardian Name <span className="text-red">*</span>
                   </label>
@@ -766,7 +770,7 @@ const RathFestRegistration = () => {
                     name="guardianName"
                     value={formData.guardianName}
                     onChange={handleInputChange}
-                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                    className={`block w-full min-w-0 max-w-full min-h-[46px] bg-[#FAF9F6] !border rounded-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none transition-all ${
                       errors.guardianName
                         ? "border-red ring-2 ring-red/15"
                         : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
@@ -774,20 +778,20 @@ const RathFestRegistration = () => {
                     placeholder="Enter parent / guardian name"
                   />
                   {errors.guardianName && (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.guardianName}
                     </p>
                   )}
                 </div>
 
                 {/* Parent Mobile Number */}
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     Parent Mobile Number <span className="text-red">*</span>
                   </label>
-                  <div className="flex">
-                    <span className="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-600 font-medium">
+                  <div className="flex w-full">
+                    <span className="inline-flex items-center !px-3 sm:!px-4 rounded-l-xl !border !border-r-0 border-gray-200 bg-gray-50 text-gray-600 font-medium text-sm shrink-0">
                       +91
                     </span>
                     <input
@@ -796,7 +800,7 @@ const RathFestRegistration = () => {
                       inputMode="numeric"
                       value={formData.guardianMobile}
                       onChange={handleInputChange}
-                      className={`w-full bg-[#FAF9F6] border rounded-r-xl px-4 py-3 outline-none transition-all ${
+                      className={`block w-full min-w-0 flex-1 max-w-full min-h-[46px] bg-[#FAF9F6] !border rounded-r-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none transition-all ${
                         errors.guardianMobile
                           ? "border-red ring-2 ring-red/15"
                           : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
@@ -805,20 +809,20 @@ const RathFestRegistration = () => {
                     />
                   </div>
                   {errors.guardianMobile && (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.guardianMobile}
                     </p>
                   )}
                 </div>
 
                 {/* WhatsApp Number */}
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     WhatsApp Number <span className="text-red">*</span>
                   </label>
-                  <div className="flex">
-                    <span className="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-600 font-medium">
+                  <div className="flex w-full">
+                    <span className="inline-flex items-center !px-3 sm:!px-4 rounded-l-xl !border !border-r-0 border-gray-200 bg-gray-50 text-gray-600 font-medium text-sm shrink-0">
                       +91
                     </span>
                     <input
@@ -827,7 +831,7 @@ const RathFestRegistration = () => {
                       inputMode="numeric"
                       value={formData.whatsApp}
                       onChange={handleInputChange}
-                      className={`w-full bg-[#FAF9F6] border rounded-r-xl px-4 py-3 outline-none transition-all ${
+                      className={`block w-full min-w-0 flex-1 max-w-full min-h-[46px] bg-[#FAF9F6] !border rounded-r-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none transition-all ${
                         errors.whatsApp
                           ? "border-red ring-2 ring-red/15"
                           : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
@@ -836,15 +840,15 @@ const RathFestRegistration = () => {
                     />
                   </div>
                   {errors.whatsApp && (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.whatsApp}
                     </p>
                   )}
                 </div>
 
                 {/* Email Address (Optional) */}
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     Email Address{" "}
                     <span className="text-xs font-normal text-gray-500">
@@ -856,7 +860,7 @@ const RathFestRegistration = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                    className={`block w-full min-w-0 max-w-full min-h-[46px] bg-[#FAF9F6] !border rounded-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none transition-all ${
                       errors.email
                         ? "border-red ring-2 ring-red/15"
                         : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
@@ -864,15 +868,15 @@ const RathFestRegistration = () => {
                     placeholder="your.email@example.com"
                   />
                   {errors.email && (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.email}
                     </p>
                   )}
                 </div>
 
                 {/* City */}
-                <div className="space-y-1.5 md:col-span-2">
+                <div className="space-y-1.5 md:col-span-2 min-w-0 text-left">
                   <label className="text-sm font-bold text-gray-700 block">
                     City <span className="text-red">*</span>
                   </label>
@@ -881,7 +885,7 @@ const RathFestRegistration = () => {
                     name="city"
                     value={formData.city}
                     onChange={handleInputChange}
-                    className={`w-full bg-[#FAF9F6] border rounded-xl px-4 py-3 outline-none transition-all ${
+                    className={`block w-full min-w-0 max-w-full min-h-[46px] bg-[#FAF9F6] !border rounded-xl !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base outline-none transition-all ${
                       errors.city
                         ? "border-red ring-2 ring-red/15"
                         : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20"
@@ -889,8 +893,8 @@ const RathFestRegistration = () => {
                     placeholder="E.g., Vijayawada"
                   />
                   {errors.city && (
-                    <p className="text-xs text-red font-medium flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 m-0">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       {errors.city}
                     </p>
                   )}
@@ -898,12 +902,12 @@ const RathFestRegistration = () => {
               </div>
 
               {/* Registration Fee & Payment Note Box */}
-              <div className="mt-8 bg-gradient-to-r from-amber-50 to-orange-50/70 border border-orange/30 rounded-2xl p-5 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="mt-7 sm:mt-8 bg-gradient-to-r from-amber-50 to-orange-50/70 !border border-orange/30 rounded-2xl !p-4 sm:!p-5 space-y-2 text-left">
+                <div className="flex flex-wrap items-center justify-between !gap-2">
                   <span className="text-sm sm:text-base font-bold text-darkred">
                     Registration Fee
                   </span>
-                  <span className="text-lg sm:text-xl font-extrabold text-red">
+                  <span className="text-base sm:text-xl font-extrabold text-red">
                     ₹{REGISTRATION_FEE} per participant
                   </span>
                 </div>
@@ -912,9 +916,9 @@ const RathFestRegistration = () => {
                   payment pop-up for ₹{REGISTRATION_FEE}. Your registration will
                   be saved automatically after successful payment.
                 </p>
-                <div className="pt-1 flex items-center gap-2 text-xs sm:text-sm text-gray-700 font-medium">
-                  <Phone className="w-4 h-4 text-orange flex-shrink-0" />
-                  <span>
+                <div className="!pt-1 flex items-start sm:items-center !gap-2 text-xs sm:text-sm text-gray-700 font-medium">
+                  <Phone className="w-4 h-4 text-orange flex-shrink-0 mt-0.5 sm:mt-0" />
+                  <span className="min-w-0">
                     For registration assistance:{" "}
                     <strong className="text-gray-900">
                       8247593788 | 9346157601
@@ -925,52 +929,52 @@ const RathFestRegistration = () => {
               </div>
 
               {/* Section 3: Declaration / Consent */}
-              <div className="flex items-center gap-3 pt-8 pb-4">
-                <div className="p-2.5 bg-orange text-white rounded-xl shadow-md">
+              <div className="flex items-center !gap-3 pt-7 sm:pt-8 !pb-4">
+                <div className="!p-2.5 bg-orange text-white rounded-xl shadow-md shrink-0">
                   <CheckSquare className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-darkred m-0">
+                <h3 className="text-lg sm:text-xl font-bold text-darkred m-0">
                   Declaration / Consent <span className="text-red">*</span>
                 </h3>
               </div>
 
-              <div className="mb-8">
-                <label className="flex items-start gap-3 cursor-pointer group p-4 rounded-xl bg-[#FAF9F6] border border-gray-200 hover:border-orange/40 transition-colors">
+              <div className="mb-6 sm:mb-8">
+                <label className="flex items-start !gap-3 cursor-pointer group !p-3.5 sm:!p-4 rounded-xl bg-[#FAF9F6] !border border-gray-200 hover:border-orange/40 transition-colors m-0">
                   <input
                     type="checkbox"
                     name="declaration"
                     checked={formData.declaration}
                     onChange={handleInputChange}
-                    className="mt-1 w-5 h-5 text-orange rounded border-orange/30 focus:ring-orange accent-orange cursor-pointer"
+                    className="!mt-1 w-5 h-5 text-orange rounded border-orange/30 focus:ring-orange accent-orange cursor-pointer shrink-0"
                   />
-                  <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 leading-relaxed">
+                  <span className="text-xs sm:text-sm font-medium text-gray-700 group-hover:text-gray-900 leading-relaxed text-left">
                     I hereby confirm that all information provided in this
                     registration form is accurate and true, and the participant
                     meets the age eligibility of 8 to 16 years.
                   </span>
                 </label>
                 {errors.declaration && (
-                  <p className="text-xs text-red font-medium flex items-center gap-1 mt-2">
-                    <AlertCircle className="w-3.5 h-3.5" />
+                  <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-2 m-0">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     {errors.declaration}
                   </p>
                 )}
               </div>
 
-              <div className="flex justify-center pt-6 border-t border-orange/20">
+              <div className="flex justify-center !pt-5 sm:!pt-6 border-t border-orange/20">
                 <button
                   type="submit"
                   disabled={loading}
-                  className="bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-red text-white font-bold text-lg px-12 py-4 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                  className="bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-red text-white font-bold text-sm sm:text-lg !px-5 sm:!px-12 !py-3.5 sm:!py-4 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center !gap-2 !border-0 cursor-pointer"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <Loader2 className="w-5 h-5 animate-spin shrink-0" />
                       <span>Processing Payment...</span>
                     </>
                   ) : (
                     <>
-                      <CreditCard className="w-5 h-5" />
+                      <CreditCard className="w-5 h-5 shrink-0" />
                       <span>Pay ₹{REGISTRATION_FEE} & Submit Registration</span>
                     </>
                   )}
@@ -985,17 +989,17 @@ const RathFestRegistration = () => {
       {/* Success Modal Overlay */}
       <AnimatePresence>
         {showSuccessModal && (
-          <div className="fixed inset-0 z-[1100] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[1100] bg-black/65 backdrop-blur-sm flex items-center justify-center !p-3 sm:!p-4">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 350 }}
-              className="bg-white rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto relative shadow-2xl border border-amber-500/20"
+              className="bg-white rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto overscroll-contain relative shadow-2xl !border border-amber-500/20"
             >
               <div className="h-2 bg-gradient-to-r from-red via-orange to-yellow-500 w-full" />
 
-              <div className="p-6 sm:p-8 text-center space-y-5 text-gray-800">
+              <div className="!p-5 sm:!p-8 text-center space-y-5 text-gray-800">
                 <div className="w-12 h-12 bg-orange/10 text-orange rounded-full flex items-center justify-center mx-auto shadow-inner relative">
                   <Check className="w-6 h-6 text-orange" />
                   <motion.div
@@ -1005,30 +1009,30 @@ const RathFestRegistration = () => {
                       duration: 8,
                       ease: "linear",
                     }}
-                    className="absolute inset-0 border border-dashed border-orange rounded-full"
+                    className="absolute inset-0 !border border-dashed border-orange rounded-full"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="font-dm-serif text-2xl sm:text-3xl font-black text-darkred">
+                  <h2 className="font-dm-serif text-2xl sm:text-3xl font-black text-darkred m-0">
                     Registration Confirmed!
                   </h2>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-gray-600 m-0">
                     Hare Krishna! Your payment and registration for{" "}
                     <strong>Srestha Contest 2026 (ISKCON Vijayawada)</strong>{" "}
                     are confirmed.
                   </p>
                 </div>
 
-                <div className="bg-[#FAF9F6] border border-orange/15 rounded-2xl p-5 text-left space-y-3 shadow-inner">
-                  <div className="border-b border-orange/10 pb-2.5 flex justify-between items-center text-sm font-bold text-darkred">
+                <div className="bg-[#FAF9F6] !border border-orange/15 rounded-2xl !p-4 sm:!p-5 text-left space-y-3 shadow-inner">
+                  <div className="border-b border-orange/10 pb-2.5 flex flex-wrap justify-between items-center !gap-2 text-sm font-bold text-darkred">
                     <span>Student Registration Summary</span>
                     <span className="text-xs text-orange bg-orange/10 px-2.5 py-0.5 rounded-md font-semibold">
                       Age: {formData.age} Years
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 text-sm text-gray-700">
+                  <div className="space-y-1.5 text-sm text-gray-700 break-words">
                     <p className="m-0">
                       <strong className="text-gray-900">Student Name:</strong>{" "}
                       {formData.fullName}
@@ -1073,21 +1077,21 @@ const RathFestRegistration = () => {
                     </p>
                   </div>
 
-                  <div className="border-t border-orange/15 pt-3 space-y-1.5 text-xs sm:text-sm">
-                    <div className="flex justify-between items-center font-bold text-darkred">
+                  <div className="border-t border-orange/15 !pt-3 space-y-1.5 text-xs sm:text-sm">
+                    <div className="flex flex-wrap justify-between items-center !gap-1.5 font-bold text-darkred">
                       <span>Registration Fee Paid:</span>
                       <span className="text-red">₹{REGISTRATION_FEE}</span>
                     </div>
-                    <div className="flex justify-between items-center text-gray-700">
+                    <div className="flex flex-wrap justify-between items-center !gap-1.5 text-gray-700">
                       <span className="font-semibold">Payment Status:</span>
                       <span className="font-bold text-emerald-700">
                         Payment Successful
                       </span>
                     </div>
                     {paymentDetails.paymentId && (
-                      <div className="flex justify-between items-center text-gray-600 gap-2">
+                      <div className="flex flex-wrap justify-between items-center text-gray-600 !gap-1.5 sm:!gap-2">
                         <span className="font-semibold">Payment ID:</span>
-                        <code className="bg-gray-100 px-2 py-0.5 rounded font-mono text-xs text-gray-800 break-all">
+                        <code className="bg-gray-100 !px-2 py-0.5 rounded font-mono text-xs text-gray-800 break-all">
                           {paymentDetails.paymentId}
                         </code>
                       </div>
@@ -1096,7 +1100,7 @@ const RathFestRegistration = () => {
                 </div>
 
                 {/* Join WhatsApp Community Callout */}
-                <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3 text-center">
+                <div className="bg-emerald-50 !border border-emerald-200 rounded-2xl !p-4 space-y-3 text-center">
                   <div className="space-y-1">
                     <p className="text-sm font-bold text-emerald-900 m-0">
                       Connect with Our WhatsApp Community
@@ -1110,14 +1114,14 @@ const RathFestRegistration = () => {
                     href={WHATSAPP_COMMUNITY_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 px-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 text-sm no-underline cursor-pointer"
+                    className="w-full inline-flex items-center justify-center !gap-2 bg-[#25D366] hover:bg-[#1ebe5d] !text-white font-bold !py-3 !px-4 sm:!px-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 text-sm !no-underline cursor-pointer"
                   >
                     <FaWhatsapp className="w-5 h-5 flex-shrink-0" />
                     <span>Join WhatsApp Community</span>
                   </a>
                 </div>
 
-                <p className="text-xs text-gray-500 leading-relaxed max-w-md mx-auto">
+                <p className="text-xs text-gray-500 leading-relaxed max-w-md mx-auto m-0">
                   For registration assistance, contact{" "}
                   <strong className="text-gray-700">
                     8247593788 | 9346157601
@@ -1129,7 +1133,7 @@ const RathFestRegistration = () => {
                 <button
                   type="button"
                   onClick={handleModalClose}
-                  className="w-full bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-orange text-white font-extrabold py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 text-sm uppercase tracking-wide border-0 outline-none cursor-pointer"
+                  className="w-full bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-orange text-white font-extrabold py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 text-sm uppercase tracking-wide !border-0 outline-none cursor-pointer"
                 >
                   Hare Krishna!
                 </button>
@@ -1142,4 +1146,4 @@ const RathFestRegistration = () => {
   );
 };
 
-export default RathFestRegistration;
+export default SresthaRegistartion;
