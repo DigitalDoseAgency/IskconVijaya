@@ -525,7 +525,9 @@ const SresthaRegistartion = () => {
               {/* Key Info Grid: Fee, Payment Note, Contact */}
               <div className="grid grid-cols-1 md:grid-cols-3 !gap-4 md:!gap-6 bg-orange/5 !p-4 md:!p-6 rounded-2xl !border border-orange/15">
                 <div className="flex items-start !gap-3 min-w-0">
-                  <div className="text-2xl leading-none mt-0.5 shrink-0">💰</div>
+                  <div className="text-2xl leading-none mt-0.5 shrink-0">
+                    💰
+                  </div>
                   <div className="min-w-0 text-left">
                     <p className="font-bold text-gray-900 m-0">
                       Registration Fee
@@ -537,7 +539,9 @@ const SresthaRegistartion = () => {
                 </div>
 
                 <div className="flex items-start !gap-3 min-w-0">
-                  <div className="text-2xl leading-none mt-0.5 shrink-0">📞</div>
+                  <div className="text-2xl leading-none mt-0.5 shrink-0">
+                    📞
+                  </div>
                   <div className="min-w-0 text-left">
                     <p className="font-bold text-gray-900 m-0">
                       Registration Assistance
@@ -561,7 +565,9 @@ const SresthaRegistartion = () => {
                 </div>
 
                 <div className="flex items-start !gap-3 min-w-0">
-                  <div className="text-2xl leading-none mt-0.5 shrink-0">🏛️</div>
+                  <div className="text-2xl leading-none mt-0.5 shrink-0">
+                    🏛️
+                  </div>
                   <div className="min-w-0 text-left">
                     <p className="font-bold text-gray-900 m-0">Organised By</p>
                     <p className="text-gray-700 font-semibold text-sm mt-0.5 mb-0">

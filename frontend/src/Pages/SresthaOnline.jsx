@@ -21,7 +21,6 @@ import {
   ShieldCheck,
   Copy,
   ArrowDown,
-  MessageCircle,
   IndianRupee,
   ClipboardCheck,
 } from "lucide-react";
@@ -128,7 +127,7 @@ const registrationSteps = [
   },
   {
     step: "02",
-    title: `Pay ₹${REGISTRATION_FEE} via Razorpay`,
+    title: `Pay ₹${REGISTRATION_FEE}`,
     description:
       "Complete the ₹200 registration fee securely via UPI, Cards, or NetBanking.",
   },
@@ -348,8 +347,7 @@ const SresthaOnline = () => {
         amount: order.amount || REGISTRATION_FEE * 100,
         currency: order.currency || "INR",
         name: "ISKCON Vijayawada",
-        description:
-          "SRESTHA Contest 2026 (General Public) - Registration Fee",
+        description: "SRESTHA Contest 2026 (General Public) - Registration Fee",
         order_id: order.id,
         prefill: {
           name: registrationSnapshot.fullName,
@@ -363,14 +361,16 @@ const SresthaOnline = () => {
           dob: registrationSnapshot.dob,
           whatsApp: registrationSnapshot.whatsApp,
           contactNumber: registrationSnapshot.contactNumber,
-          guardianName: (
-            registrationSnapshot.guardianName || "N/A"
-          ).slice(0, 250),
-          email: (registrationSnapshot.email || "N/A").slice(0, 250),
-          address: `${registrationSnapshot.doorNumber}, ${registrationSnapshot.streetName}, ${registrationSnapshot.areaLocality}`.slice(
+          guardianName: (registrationSnapshot.guardianName || "N/A").slice(
             0,
             250,
           ),
+          email: (registrationSnapshot.email || "N/A").slice(0, 250),
+          address:
+            `${registrationSnapshot.doorNumber}, ${registrationSnapshot.streetName}, ${registrationSnapshot.areaLocality}`.slice(
+              0,
+              250,
+            ),
           cityStatePin:
             `${registrationSnapshot.city}, ${registrationSnapshot.state} - ${registrationSnapshot.pinCode}`.slice(
               0,
@@ -457,7 +457,7 @@ const SresthaOnline = () => {
       setPaymentError(
         err?.response?.data?.error ||
           err?.message ||
-          "Unable to initiate Razorpay payment. Please try again.",
+          "Unable to initiate payment. Please try again.",
       );
       setLoading(false);
     }
@@ -492,8 +492,8 @@ const SresthaOnline = () => {
     const radiusClass = isRoundedRight ? "rounded-r-xl flex-1" : "rounded-xl";
     const borderClass = hasError
       ? "border-red ring-2 ring-red/15"
-      : "border-gray-200 focus:border-orange focus:ring-2 focus:ring-orange/20";
-    return `block w-full min-w-0 max-w-full min-h-[46px] bg-[#FAF9F6] !border ${radiusClass} !px-3.5 sm:!px-4 !py-3 text-sm sm:text-base text-gray-800 placeholder:text-gray-400 outline-none transition-all ${borderClass}`;
+      : "border-stone-300 focus:border-darkred focus:ring-2 focus:ring-darkred/15";
+    return `block min-h-12 w-full min-w-0 max-w-full border-[1px] border-solid bg-white ${radiusClass} !px-3.5 !py-3 text-base text-stone-900 placeholder:text-stone-500 outline-none transition-[border-color,box-shadow] ${borderClass}`;
   };
 
   return (
@@ -510,16 +510,16 @@ const SresthaOnline = () => {
 
       <Header />
 
-      <div className="bg-[#FAF7F0] min-h-screen flex flex-col font-open-sans overflow-x-hidden pb-10 sm:pb-12">
+      <main className="flex min-h-screen flex-col overflow-x-clip bg-[#FAF7F0] !pb-12 sm:!pb-16">
         {/* Hero Banner (uses div to avoid global Footer.css section rules) */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#4D0A0C] via-[#9E161A] to-[#DE7D0D] text-white pt-12 pb-20 sm:pt-16 md:pt-24 sm:pb-28 !px-4 sm:!px-6 lg:!px-8 text-center shadow-2xl">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.12)_0%,transparent_65%)] pointer-events-none" />
+        <div className="relative isolate overflow-hidden bg-gradient-to-br from-[#450B0E] via-darkred to-[#8A2725] !px-4 !pb-16 !pt-12 text-center text-white sm:!px-6 sm:!pb-24 sm:!pt-20">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.16),transparent_60%)]" />
 
-          {/* Rotating Traditional Mandala Backdrop */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.07] select-none pointer-events-none w-[620px] h-[620px] animate-[spin_180s_linear_infinite]">
+          {/* Traditional Mandala Backdrop */}
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-[440px] w-[440px] select-none text-amber-100/10 md:h-[620px] md:w-[620px]">
             <svg
               viewBox="0 0 100 100"
-              className="w-full h-full text-white fill-current"
+              className="h-full w-full fill-current"
             >
               <path d="M50 0 A50 50 0 1 0 50 100 A50 50 0 1 0 50 0 M50 10 A40 40 0 1 1 50 90 A40 40 0 1 1 50 10" />
               <circle cx="50" cy="50" r="5" />
@@ -542,55 +542,49 @@ const SresthaOnline = () => {
             </svg>
           </div>
 
-          <div className="max-w-5xl mx-auto relative z-10 space-y-5 sm:space-y-6">
+          <div className="relative mx-auto flex max-w-4xl flex-col items-center !gap-5 sm:!gap-6">
             {/* Organiser & Category Badges */}
             <div className="flex flex-wrap items-center justify-center !gap-2 sm:!gap-2.5">
-              <span className="inline-flex items-center justify-center !gap-2 !px-3.5 sm:!px-4 !py-1.5 rounded-full bg-white/15 backdrop-blur-md !border border-white/25 text-[11px] sm:text-sm font-semibold tracking-wider uppercase shadow-inner text-white text-center">
-                <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse shrink-0" />
+              <span className="inline-flex items-center justify-center !gap-2 rounded-full border-[1px] border-solid border-white/25 bg-white/10 !px-3.5 !py-1.5 text-center text-xs font-semibold leading-relaxed text-amber-50 sm:!px-4">
+                <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-200" />
                 <span>ISKCON Vijayawada • SRESTHA Contest 2026</span>
-              </span>
-              <span className="inline-flex items-center !gap-1.5 px-3.5 !py-1.5 rounded-full bg-amber-300/20 !border border-amber-300/40 text-yellow-200 text-[11px] sm:text-sm font-bold tracking-wide uppercase">
-                General Public
               </span>
             </div>
 
             {/* Hero Headline */}
-            <div className="space-y-3">
-              <p className="text-[11px] sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.22em] text-yellow-200 font-bold text-center m-0">
-                Registration Landing Page – General Public
-              </p>
-              <h1 className="font-dm-serif text-[28px] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white drop-shadow-md m-0">
+            <div>
+              <h1 className="m-0 font-dm-serif text-4xl font-normal leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 SRESTHA Contest 2026{" "}
-                <span className="block text-yellow-300 mt-1">
+                <span className="block !mt-2 text-2xl leading-tight text-amber-200 sm:text-3xl lg:text-4xl">
                   Unleash Your Leadership Potential
                 </span>
               </h1>
             </div>
 
-            <p className="text-white/95 text-sm sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed font-normal text-center m-0">
+            <p className="m-0 max-w-2xl text-center text-base font-normal leading-relaxed text-white/90 sm:text-lg">
               An opportunity for everyone to explore the character, vision,
               determination and leadership qualities of{" "}
-              <strong className="text-yellow-200 font-semibold">
+              <strong className="font-semibold text-amber-100">
                 His Divine Grace A. C. Bhaktivedanta Swami Srila Prabhupada
               </strong>
               .
             </p>
 
             {/* Hero Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <div className="flex w-full max-w-xs flex-col items-center justify-center !gap-3 !pt-1 sm:w-auto sm:max-w-none sm:flex-row">
               <button
                 type="button"
                 onClick={() => scrollToSection("registration-form")}
-                className="w-full sm:w-auto inline-flex items-center justify-center !gap-2 bg-gradient-to-r from-amber-300 to-yellow-400 hover:from-yellow-300 hover:to-amber-300 text-darkred font-extrabold text-base sm:text-lg px-6 sm:px-8 py-3.5 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 !border-0 cursor-pointer"
+                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center !gap-2 rounded-xl !border-0 bg-amber-200 !px-6 !py-3 text-sm font-bold text-darkred transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto sm:text-base"
               >
-                <CreditCard className="w-5 h-5 shrink-0" />
+                <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                 <span>Register Now • ₹{REGISTRATION_FEE}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => scrollToSection("about-srestha")}
-                className="w-full sm:w-auto inline-flex items-center justify-center !gap-2 bg-white/15 hover:bg-white/25 text-white !border border-white/30 font-semibold text-sm sm:text-base px-6 py-3.5 rounded-2xl transition-all cursor-pointer backdrop-blur-sm"
+                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center !gap-2 rounded-xl border-[1px] border-solid border-white/40 bg-white/5 !px-6 !py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto sm:text-base"
               >
                 <span>Explore Contest Details</span>
                 <ArrowDown className="w-4 h-4 shrink-0" />
@@ -599,46 +593,46 @@ const SresthaOnline = () => {
           </div>
         </div>
 
-        {/* Overlapping 3-Card Key Highlights Strip */}
-        <div className="max-w-4xl mx-auto w-full !px-4 sm:!px-6 -mt-10 sm:-mt-14 relative z-20">
-          <div className="grid grid-cols-1 sm:grid-cols-3 !gap-3 sm:!gap-4">
-            <div className="bg-white rounded-2xl !p-4 sm:!p-5 shadow-xl shadow-amber-900/10 !border border-amber-200/80 flex items-center !gap-3.5 sm:!gap-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-red/10 text-red flex items-center justify-center flex-shrink-0">
-                <Users className="w-6 h-6" />
+        {/* Key Highlights */}
+        <div className="relative mx-auto -mt-7 w-full max-w-5xl !px-4 sm:-mt-10 sm:!px-6">
+          <div className="grid grid-cols-1 divide-y divide-amber-100 rounded-2xl border-[1px] border-solid border-amber-200/80 bg-white shadow-sm shadow-amber-950/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="flex min-w-0 items-center !gap-3 !p-4 lg:!px-6 lg:!py-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-darkred">
+                <Users className="w-5 h-5" />
               </div>
               <div className="text-left min-w-0">
-                <div className="text-base sm:text-xl font-extrabold text-darkred tracking-wide leading-tight">
+                <div className="text-base sm:text-lg font-bold text-darkred tracking-tight leading-tight">
                   OPEN TO ALL
                 </div>
-                <div className="text-xs sm:text-sm text-gray-600 font-medium mt-0.5">
+                <div className="text-xs sm:text-[13px] text-gray-600 font-medium mt-0.5">
                   No school-only restriction
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl !p-4 sm:!p-5 shadow-xl shadow-amber-900/10 !border border-amber-200/80 flex items-center !gap-3.5 sm:!gap-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-500/15 text-orange flex items-center justify-center flex-shrink-0">
-                <Trophy className="w-6 h-6" />
+            <div className="flex min-w-0 items-center !gap-3 !p-4 lg:!px-6 lg:!py-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-darkred">
+                <Trophy className="w-5 h-5" />
               </div>
               <div className="text-left min-w-0">
-                <div className="text-base sm:text-xl font-extrabold text-darkred tracking-wide leading-tight">
+                <div className="text-base sm:text-lg font-bold text-darkred tracking-tight leading-tight">
                   ₹2 LAKH
                 </div>
-                <div className="text-xs sm:text-sm text-gray-600 font-medium mt-0.5">
+                <div className="text-xs sm:text-[13px] text-gray-600 font-medium mt-0.5">
                   Worth of prizes
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl !p-4 sm:!p-5 shadow-xl shadow-amber-900/10 !border border-amber-200/80 flex items-center !gap-3.5 sm:!gap-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center flex-shrink-0">
-                <IndianRupee className="w-6 h-6" />
+            <div className="flex min-w-0 items-center !gap-3 !p-4 lg:!px-6 lg:!py-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-darkred">
+                <IndianRupee className="w-5 h-5" />
               </div>
               <div className="text-left min-w-0">
-                <div className="text-base sm:text-xl font-extrabold text-darkred tracking-wide leading-tight">
+                <div className="text-base sm:text-lg font-bold text-darkred tracking-tight leading-tight">
                   ₹{REGISTRATION_FEE}
                 </div>
-                <div className="text-xs sm:text-sm text-gray-600 font-medium mt-0.5">
+                <div className="text-xs sm:text-[13px] text-gray-600 font-medium mt-0.5">
                   Registration fee
                 </div>
               </div>
@@ -647,201 +641,74 @@ const SresthaOnline = () => {
         </div>
 
         {/* Main Content Container */}
-        <div className="max-w-6xl mx-auto !px-4 sm:!px-6 lg:!px-8 py-8 sm:py-14 flex-grow w-full space-y-10 sm:space-y-16">
-          {/* About Srestha & Who Can Participate */}
+        <div className="mx-auto flex w-full max-w-5xl flex-grow flex-col !gap-10 !px-4 !pt-8 sm:!gap-14 sm:!px-6 sm:!pt-12">
+          {/* About Srestha */}
           <div
             id="about-srestha"
-            className="scroll-mt-24 bg-white rounded-3xl shadow-xl shadow-amber-900/5 !border border-amber-200/70 !p-5 sm:!p-10 relative overflow-hidden"
+            className="scroll-mt-28 rounded-3xl border-[1px] border-solid border-amber-200/80 bg-white !p-5 text-left shadow-sm shadow-amber-950/10 sm:scroll-mt-36 sm:!p-8"
           >
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red via-orange to-yellow-500" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-              {/* Portrait Card */}
-              <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-xl !border-2 border-amber-200 bg-darkred">
-                  <img
-                    src={srilaPrabhupadaImg}
-                    alt="His Divine Grace A. C. Bhaktivedanta Swami Srila Prabhupada"
-                    className="w-full h-64 sm:h-80 object-cover object-top block"
-                  />
-                  <div className="bg-gradient-to-t from-darkred via-darkred/95 to-darkred/85 !px-4 py-3.5 text-center text-white">
-                    <p className="text-[11px] uppercase tracking-widest text-yellow-300 font-semibold text-center m-0">
-                      His Divine Grace
-                    </p>
-                    <p className="font-dm-serif text-sm sm:text-base font-bold text-center mb-0 mt-0.5 text-white">
-                      A. C. Bhaktivedanta Swami Srila Prabhupada
-                    </p>
-                  </div>
-                </div>
+            <div className="grid !gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-start md:!gap-8">
+              <div className="flex flex-col items-start !gap-2.5">
+                <span className="rounded-full bg-amber-50 !px-3 !py-1 text-xs font-semibold text-darkred">
+                  Organiser: ISKCON Vijayawada
+                </span>
+                <h2 className="m-0 font-dm-serif text-2xl font-normal text-darkred sm:text-3xl">
+                  About SRESTHA
+                </h2>
               </div>
-
-              {/* About + Eligibility Text */}
-              <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left min-w-0">
-                <div className="space-y-3">
-                  <span className="inline-block text-xs font-bold uppercase tracking-widest text-orange bg-orange/10 px-3.5 !py-1 rounded-full">
-                    Organiser: ISKCON Vijayawada
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-darkred font-dm-serif text-left m-0">
-                    About SRESTHA
-                  </h2>
-                  <p className="text-gray-700 text-sm sm:text-lg leading-relaxed text-left m-0">
-                    SRESTHA is an opportunity for the general public to learn
-                    about and reflect on the life, character, vision,
-                    determination and leadership qualities of Srila Prabhupada.
-                    Participants can take part in the contest, learn through
-                    guided sessions and discover practical lessons in values,
-                    confidence and leadership.
-                  </p>
-                </div>
-
-                {/* Who Can Participate */}
-                <div className="bg-gradient-to-r from-amber-50 via-orange-50/70 to-rose-50/60 !border border-orange/30 rounded-2xl !p-4 sm:!p-6 shadow-sm">
-                  <div className="flex items-start !gap-3 sm:!gap-3.5">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-red to-orange text-white flex items-center justify-center flex-shrink-0 shadow">
-                      <Users className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-1.5 text-left min-w-0 flex-1">
-                      <h3 className="text-lg sm:text-xl font-bold text-darkred text-left m-0 font-dm-serif">
-                        Who Can Participate?
-                      </h3>
-                      <p className="text-gray-800 text-sm sm:text-base leading-relaxed text-left m-0">
-                        The contest is open to the{" "}
-                        <strong className="text-red font-bold">
-                          general public
-                        </strong>
-                        . It is{" "}
-                        <strong className="text-darkred">
-                          not restricted to school students
-                        </strong>
-                        . Anyone interested in participating and learning is
-                        welcome to register.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* What Participants Receive */}
-          <div className="space-y-6 sm:space-y-8">
-            <div className="text-center space-y-2 max-w-2xl mx-auto">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-red bg-red/10 px-3.5 !py-1 rounded-full">
-                Contest Benefits
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-darkred font-dm-serif text-center m-0">
-                What Participants Receive
-              </h2>
-              <p className="text-gray-600 text-sm sm:text-base text-center m-0">
-                Every participant enjoys complimentary study resources, guided
-                sessions, and a chance to win grand prizes.
+              <p className="m-0 text-left text-[15px] leading-relaxed text-stone-700 sm:text-base">
+                SRESTHA is an opportunity for the general public to learn about
+                and reflect on the life, character, vision, determination and
+                leadership qualities of Srila Prabhupada. Participants can take
+                part in the contest, learn through guided sessions and discover
+                practical lessons in values, confidence and leadership.
               </p>
-              <div className="w-20 h-1.5 bg-gradient-to-r from-red to-orange mx-auto rounded-full !mt-2" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 !gap-4 sm:!gap-5">
-              {participantBenefits.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="group bg-white rounded-2xl !p-5 sm:!p-6 shadow-md hover:shadow-xl !border border-amber-200/70 hover:border-orange/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 relative overflow-hidden text-left"
-                  >
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red to-orange opacity-85" />
-                    <div className="space-y-3.5 sm:space-y-4">
-                      <div className="flex items-center justify-between !gap-2">
-                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-red/10 to-orange/15 text-red flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                          <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
-                        </div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-orange bg-orange/10 px-2.5 !py-1 rounded-full text-right leading-tight">
-                          {item.badge}
-                        </span>
-                      </div>
-                      <h3 className="text-lg font-bold text-darkred font-dm-serif leading-snug text-left m-0">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed text-left m-0">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* How Registration Works Strip */}
-          <div className="bg-white rounded-3xl shadow-md !border border-amber-200/70 !p-5 sm:!p-8">
-            <div className="flex items-center justify-center !gap-2 !mb-5 sm:!mb-6 text-center">
-              <ClipboardCheck className="w-5 h-5 text-orange shrink-0" />
-              <h3 className="text-lg sm:text-xl font-bold text-darkred font-dm-serif m-0">
-                Simple 3-Step Registration Process
-              </h3>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 !gap-3.5 sm:!gap-5">
-              {registrationSteps.map((s) => (
-                <div
-                  key={s.step}
-                  className="bg-[#FAF9F6] rounded-2xl !p-4 sm:!p-5 !border border-amber-200/60 flex items-start gap-3.5 text-left"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red to-orange text-white font-extrabold text-sm flex items-center justify-center flex-shrink-0 shadow-sm">
-                    {s.step}
-                  </div>
-                  <div className="space-y-1 text-left min-w-0 flex-1">
-                    <h4 className="text-base font-bold text-darkred text-left m-0">
-                      {s.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed text-left m-0">
-                      {s.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
 
           {/* Registration Form Container */}
-          <div id="registration-form" className="scroll-mt-24 max-w-4xl mx-auto">
-            <div className="text-center mb-6 sm:mb-8">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-orange bg-orange/10 px-3.5 !py-1 rounded-full !mb-2">
+          <div
+            id="registration-form"
+            className="w-full scroll-mt-28 sm:scroll-mt-36"
+          >
+            <div className="flex flex-col items-center !gap-2.5 !pb-5 text-center sm:!pb-7">
+              <span className="rounded-full bg-amber-100/70 !px-3 !py-1 text-xs font-semibold text-darkred">
                 Online Registration • ₹{REGISTRATION_FEE} Fee
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-darkred font-dm-serif text-center m-0">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-normal text-darkred font-dm-serif tracking-tight text-center m-0">
                 General Public Registration Form
               </h2>
-              <p className="text-gray-600 text-sm sm:text-base !mt-2 max-w-xl mx-auto text-center m-0">
+              <p className="m-0 max-w-xl text-center text-[15px] leading-relaxed text-stone-700 sm:text-base">
                 Fill in your participant and delivery address details below and
-                complete your ₹{REGISTRATION_FEE} registration securely via
-                Razorpay.
+                complete your ₹{REGISTRATION_FEE} registration securely.
               </p>
-              <div className="w-24 h-1.5 bg-gradient-to-r from-red to-orange mx-auto !mt-3 rounded-full" />
             </div>
 
             <form onSubmit={handleSubmit} noValidate>
-              <div className="bg-white rounded-3xl shadow-xl shadow-amber-900/10 !border border-amber-200/70 overflow-hidden">
+              <div className="overflow-hidden rounded-3xl border-[1px] border-solid border-amber-200/80 bg-white shadow-sm shadow-amber-950/10">
                 {/* Form Header Bar */}
-                <div className="bg-gradient-to-r from-darkred via-red to-orange !px-5 sm:!px-10 !py-4 text-white flex flex-wrap items-center justify-between !gap-3">
+                <div className="flex flex-wrap items-center justify-between !gap-3 border-b border-amber-200/80 bg-amber-50/70 !px-5 !py-4 sm:!px-8 sm:!py-5">
                   <div className="text-left min-w-0">
-                    <p className="text-[11px] uppercase tracking-widest text-yellow-200 font-bold text-left m-0">
+                    <p className="m-0 text-left text-xs font-semibold text-darkred">
                       ISKCON Vijayawada
                     </p>
-                    <p className="text-base sm:text-lg font-bold text-white font-dm-serif text-left m-0">
+                    <p className="!mb-0 !mt-0.5 text-left font-dm-serif text-lg font-normal leading-tight text-darkred sm:text-xl">
                       SRESTHA Contest 2026 – Registration Details
                     </p>
                   </div>
-                  <span className="inline-flex items-center !gap-1.5 bg-white/15 !border border-white/25 px-3.5 !py-1.5 rounded-full text-xs sm:text-sm font-bold text-yellow-200 shrink-0">
+                  <span className="shrink-0 rounded-full border-[1px] border-solid border-amber-200 bg-white !px-3 !py-1.5 text-xs font-bold text-darkred sm:text-sm">
                     Fee: ₹{REGISTRATION_FEE}
                   </span>
                 </div>
 
-                <div className="!p-5 sm:!p-10 text-left">
+                <div className="!p-5 text-left sm:!p-8">
                   {/* Part 1: Participant Information */}
                   <div className="flex items-center !gap-3 !mb-5 sm:!mb-6">
-                    <div className="!p-2.5 sm:!p-3 bg-orange/10 rounded-xl text-orange shrink-0">
-                      <User className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-darkred">
+                      <User className="w-5 h-5" />
                     </div>
                     <div className="text-left min-w-0 flex-1">
-                      <h3 className="text-lg sm:text-2xl font-bold text-darkred text-left m-0 font-dm-serif">
+                      <h3 className="text-xl sm:text-2xl font-normal text-darkred text-left m-0 font-dm-serif tracking-tight">
                         Participant Information
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-500 text-left m-0">
@@ -850,10 +717,10 @@ const SresthaOnline = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 !gap-4 sm:!gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 !gap-4 sm:!gap-5">
                     {/* Participant Full Name */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         Participant Full Name{" "}
                         <span className="text-red">*</span>
                       </label>
@@ -875,7 +742,7 @@ const SresthaOnline = () => {
 
                     {/* Date of Birth */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         Date of Birth <span className="text-red">*</span>
                       </label>
                       <input
@@ -896,11 +763,11 @@ const SresthaOnline = () => {
 
                     {/* WhatsApp Number */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         WhatsApp Number <span className="text-red">*</span>
                       </label>
                       <div className="flex w-full">
-                        <span className="inline-flex items-center !px-3 sm:!px-4 rounded-l-xl !border !border-r-0 border-gray-200 bg-gray-100 text-gray-700 font-semibold text-sm shrink-0">
+                        <span className="inline-flex min-h-12 shrink-0 items-center rounded-l-xl border-[1px] border-r-0 border-solid border-stone-300 bg-stone-100 !px-3 text-sm font-semibold text-stone-700 sm:!px-3.5">
                           +91
                         </span>
                         <input
@@ -924,7 +791,7 @@ const SresthaOnline = () => {
                     {/* Contact Number */}
                     <div className="space-y-1.5 text-left min-w-0">
                       <div className="flex flex-wrap items-center justify-between !gap-2 !mb-1">
-                        <label className="text-sm font-bold text-gray-700 block text-left m-0">
+                        <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left m-0">
                           Contact Number <span className="text-red">*</span>
                         </label>
                         {formData.whatsApp &&
@@ -932,14 +799,14 @@ const SresthaOnline = () => {
                             <button
                               type="button"
                               onClick={handleSameAsWhatsApp}
-                              className="text-xs font-semibold text-orange hover:text-red underline bg-transparent !border-0 !p-0 cursor-pointer"
+                              className="cursor-pointer !border-0 bg-transparent !p-0 text-xs font-semibold text-darkred underline underline-offset-2 hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-darkred"
                             >
                               Same as WhatsApp
                             </button>
                           )}
                       </div>
                       <div className="flex w-full">
-                        <span className="inline-flex items-center !px-3 sm:!px-4 rounded-l-xl !border !border-r-0 border-gray-200 bg-gray-100 text-gray-700 font-semibold text-sm shrink-0">
+                        <span className="inline-flex min-h-12 shrink-0 items-center rounded-l-xl border-[1px] border-r-0 border-solid border-stone-300 bg-stone-100 !px-3 text-sm font-semibold text-stone-700 sm:!px-3.5">
                           +91
                         </span>
                         <input
@@ -962,7 +829,7 @@ const SresthaOnline = () => {
 
                     {/* Parent / Guardian Name (if applicable) */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         Parent / Guardian Name (if applicable){" "}
                         <span className="text-xs font-normal text-gray-500">
                           (Optional)
@@ -980,7 +847,7 @@ const SresthaOnline = () => {
 
                     {/* Email Address */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         Email Address{" "}
                         <span className="text-xs font-normal text-gray-500">
                           (Optional)
@@ -1004,12 +871,12 @@ const SresthaOnline = () => {
                   </div>
 
                   {/* Part 2: Delivery Address */}
-                  <div className="flex items-center !gap-3 !py-5 sm:!py-6 border-t border-gray-100 mt-7 sm:mt-8">
-                    <div className="!p-2.5 sm:!p-3 bg-orange/10 rounded-xl text-orange shrink-0">
-                      <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <div className="!mt-7 flex items-center !gap-3 border-t border-amber-100 !py-5 sm:!mt-8 sm:!py-6">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-darkred">
+                      <MapPin className="w-5 h-5" />
                     </div>
                     <div className="text-left min-w-0 flex-1">
-                      <h3 className="text-lg sm:text-2xl font-bold text-darkred text-left m-0 font-dm-serif">
+                      <h3 className="text-xl sm:text-2xl font-normal text-darkred text-left m-0 font-dm-serif tracking-tight">
                         Address for Biography Delivery
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-500 text-left m-0">
@@ -1019,10 +886,10 @@ const SresthaOnline = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 !gap-4 sm:!gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 !gap-4 sm:!gap-5">
                     {/* Door / House Number */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         Door / House Number <span className="text-red">*</span>
                       </label>
                       <input
@@ -1043,7 +910,7 @@ const SresthaOnline = () => {
 
                     {/* Street Name */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         Street Name <span className="text-red">*</span>
                       </label>
                       <input
@@ -1064,7 +931,7 @@ const SresthaOnline = () => {
 
                     {/* Area / Locality */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         Area / Locality <span className="text-red">*</span>
                       </label>
                       <input
@@ -1085,7 +952,7 @@ const SresthaOnline = () => {
 
                     {/* City */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         City <span className="text-red">*</span>
                       </label>
                       <input
@@ -1106,7 +973,7 @@ const SresthaOnline = () => {
 
                     {/* State */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         State <span className="text-red">*</span>
                       </label>
                       <input
@@ -1127,7 +994,7 @@ const SresthaOnline = () => {
 
                     {/* PIN Code */}
                     <div className="space-y-1.5 text-left min-w-0">
-                      <label className="text-sm font-bold text-gray-700 block text-left !mb-1">
+                      <label className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1">
                         PIN Code <span className="text-red">*</span>
                       </label>
                       <input
@@ -1149,52 +1016,26 @@ const SresthaOnline = () => {
                     </div>
                   </div>
 
-                  {/* Registration Fee & Payment Summary Box */}
-                  <div className="mt-7 sm:mt-8 bg-gradient-to-r from-amber-50 to-orange-50/75 !border border-orange/30 rounded-2xl !p-4 sm:!p-6 space-y-2.5 text-left">
-                    <div className="flex flex-wrap items-center justify-between !gap-2">
-                      <div className="flex items-center !gap-2 min-w-0">
-                        <ShieldCheck className="w-5 h-5 text-orange shrink-0" />
-                        <span className="text-base sm:text-lg font-bold text-darkred">
-                          Registration Fee &amp; Razorpay Checkout
-                        </span>
-                      </div>
-                      <span className="text-base sm:text-xl font-extrabold text-red">
-                        ₹{REGISTRATION_FEE} per participant
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed text-left m-0">
-                      Clicking the button below opens the secure{" "}
-                      <strong className="text-gray-900">Razorpay</strong>{" "}
-                      payment gateway for ₹{REGISTRATION_FEE} (UPI, Cards,
-                      NetBanking &amp; Wallets). After payment verification, you
-                      can immediately share your confirmation on WhatsApp (
-                      <strong className="text-gray-900">
-                        {WHATSAPP_NUMBER}
-                      </strong>
-                      ).
-                    </p>
-                  </div>
-
                   {/* Part 3: Declaration / Consent */}
-                  <div className="flex items-center !gap-3 pt-7 sm:pt-8 !pb-4">
-                    <div className="!p-2.5 bg-orange text-white rounded-xl shadow-md shrink-0">
+                  <div className="!mt-7 flex items-center !gap-3 border-t border-amber-100 !pb-4 !pt-5 sm:!mt-8 sm:!pt-6">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-darkred">
                       <CheckSquare className="w-5 h-5" />
                     </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-darkred text-left m-0 font-dm-serif">
+                    <h3 className="text-xl sm:text-2xl font-normal text-darkred text-left m-0 font-dm-serif tracking-tight">
                       Declaration / Consent <span className="text-red">*</span>
                     </h3>
                   </div>
 
-                  <div className="mb-6 sm:mb-8 text-left">
-                    <label className="flex items-start !gap-3 cursor-pointer group !p-3.5 sm:!p-4 rounded-xl bg-[#FAF9F6] !border border-gray-200 hover:border-orange/40 transition-colors text-left m-0">
+                  <div className="!mb-6 text-left sm:!mb-8">
+                    <label className="group m-0 flex cursor-pointer items-start !gap-3 rounded-xl border-[1px] border-solid border-amber-200/80 bg-amber-50/60 !p-3.5 text-left transition-colors hover:bg-amber-50 focus-within:border-darkred sm:!p-4">
                       <input
                         type="checkbox"
                         name="declaration"
                         checked={formData.declaration}
                         onChange={handleInputChange}
-                        className="!mt-1 w-5 h-5 text-orange rounded border-orange/30 focus:ring-orange accent-orange cursor-pointer flex-shrink-0"
+                        className="!mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-darkred"
                       />
-                      <span className="text-xs sm:text-sm font-medium text-gray-700 group-hover:text-gray-900 leading-relaxed text-left">
+                      <span className="text-left text-sm font-normal leading-relaxed text-stone-700 group-hover:text-stone-900">
                         I confirm that all the details provided above are
                         accurate and consent to be contacted by the ISKCON
                         Vijayawada registration team regarding SRESTHA Contest
@@ -1210,7 +1051,7 @@ const SresthaOnline = () => {
                   </div>
 
                   {paymentError && (
-                    <div className="mb-6 bg-rose-50 !border border-red/30 text-darkred rounded-2xl !p-4 flex items-start !gap-3 text-left">
+                    <div className="!mb-6 flex items-start !gap-3 rounded-2xl border-[1px] border-solid border-red/30 bg-rose-50 !p-4 text-left text-darkred">
                       <AlertCircle className="w-5 h-5 text-red flex-shrink-0 mt-0.5" />
                       <div className="text-sm leading-relaxed flex-1 text-left min-w-0 break-words">
                         <p className="font-bold text-red text-left m-0">
@@ -1221,11 +1062,11 @@ const SresthaOnline = () => {
                     </div>
                   )}
 
-                  <div className="flex justify-center !pt-5 sm:!pt-6 border-t border-orange/20">
+                  <div className="flex justify-end border-t border-amber-100 !pt-5 sm:!pt-6">
                     <button
                       type="submit"
                       disabled={loading}
-                      className="bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-red text-white font-bold text-sm sm:text-lg !px-5 sm:!px-14 !py-3.5 sm:!py-4 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center !gap-2 sm:!gap-2.5 !border-0 cursor-pointer"
+                      className="flex min-h-12 w-full cursor-pointer items-center justify-center !gap-2 rounded-xl !border-0 bg-darkred !px-6 !py-3.5 text-center text-sm font-bold text-white transition-colors enabled:hover:bg-[#85191B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-darkred disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:text-base"
                     >
                       {loading ? (
                         <>
@@ -1248,84 +1089,82 @@ const SresthaOnline = () => {
           </div>
 
           {/* Fee, Payment & WhatsApp Assistance Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 !gap-5 sm:!gap-6">
+          <div className="grid grid-cols-1 items-stretch !gap-5 md:grid-cols-2 lg:!gap-6">
             {/* Registration Fee and Payment */}
-            <div className="bg-white rounded-3xl shadow-lg !border border-amber-200/70 !p-5 sm:!p-8 flex flex-col justify-between space-y-5 relative overflow-hidden text-left">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red to-orange" />
-              <div className="space-y-4">
-                <div className="flex items-center !gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-red/10 text-red flex items-center justify-center flex-shrink-0">
-                    <IndianRupee className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg sm:text-2xl font-bold text-darkred font-dm-serif text-left m-0">
-                    Registration Fee &amp; Payment
-                  </h3>
+            <div className="flex min-w-0 flex-col !gap-5 rounded-3xl border-[1px] border-solid border-amber-200/80 bg-white !p-5 text-left shadow-sm shadow-amber-950/10 sm:!p-7">
+              <div className="flex items-start !gap-3 sm:!gap-4 md:min-h-16">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-darkred">
+                  <IndianRupee aria-hidden="true" className="h-5 w-5" />
                 </div>
+                <h3 className="m-0 !pt-1.5 font-dm-serif text-xl font-normal leading-tight text-darkred sm:text-2xl">
+                  Registration Fee &amp; Payment
+                </h3>
+              </div>
 
-                <div className="bg-[#FAF9F6] !border border-orange/20 rounded-2xl !p-4 flex flex-wrap items-center justify-between !gap-2 sm:!gap-3">
-                  <span className="text-sm font-semibold text-gray-700">
+              <div className="flex flex-col !gap-4">
+                <div className="flex flex-col !gap-1 rounded-2xl border-[1px] border-solid border-amber-100 bg-amber-50/70 !px-4 !py-3 sm:!px-5">
+                  <span className="text-sm font-semibold text-amber-950">
                     Registration Fee
                   </span>
-                  <span className="text-lg sm:text-xl font-extrabold text-red">
-                    ₹{REGISTRATION_FEE} per participant
+                  <span className="text-sm font-medium text-gray-700 sm:text-base">
+                    <strong className="text-2xl font-bold leading-none text-darkred sm:text-3xl">
+                      ₹{REGISTRATION_FEE}
+                    </strong>{" "}
+                    per participant
                   </span>
                 </div>
 
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed text-left m-0">
-                  Complete your ₹{REGISTRATION_FEE} registration online via
-                  Razorpay in the form above. Payment instructions can also be
-                  provided by the registration team if you need any assistance.
+                <p className="m-0 text-left text-[15px] leading-relaxed text-gray-700">
+                  Complete your ₹{REGISTRATION_FEE} registration online in the
+                  form above. Payment instructions can also be provided by the
+                  registration team if you need any assistance.
                 </p>
               </div>
 
-              <div className="!pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between !gap-2 text-xs sm:text-sm text-gray-600">
-                <span className="font-semibold text-darkred">Organiser:</span>
-                <span className="font-bold text-gray-900">
-                  ISKCON Vijayawada
-                </span>
-              </div>
+              <p className="!mb-0 !mt-auto border-t !border-amber-100 !pt-4 text-left text-sm leading-relaxed text-gray-600 md:min-h-16">
+                Organiser: <strong className="font-semibold text-gray-900">ISKCON Vijayawada</strong>
+              </p>
             </div>
 
             {/* WhatsApp Registration and Assistance */}
-            <div className="bg-gradient-to-br from-emerald-50 via-white to-emerald-50/70 rounded-3xl shadow-lg !border border-emerald-200 !p-5 sm:!p-8 flex flex-col justify-between space-y-5 relative overflow-hidden text-left">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#25D366]" />
-              <div className="space-y-3">
-                <div className="flex items-center !gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#25D366]/15 text-[#128C7E] flex items-center justify-center flex-shrink-0">
-                    <MessageCircle className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg sm:text-2xl font-bold text-emerald-950 font-dm-serif text-left m-0">
-                    WhatsApp Registration &amp; Assistance
-                  </h3>
+            <div className="flex min-w-0 flex-col !gap-5 rounded-3xl border-[1px] border-solid border-emerald-200/80 bg-white !p-5 text-left shadow-sm shadow-emerald-950/10 sm:!p-7">
+              <div className="flex items-start !gap-3 sm:!gap-4 md:min-h-16">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+                  <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
                 </div>
+                <h3 className="m-0 !pt-1.5 font-dm-serif text-xl font-normal leading-tight text-emerald-950 sm:text-2xl">
+                  WhatsApp Registration &amp; Assistance
+                </h3>
+              </div>
 
-                <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-left m-0">
+              <div className="flex flex-col !gap-3">
+                <p className="m-0 text-left text-[15px] leading-relaxed text-gray-700">
                   After completing the registration and payment, participants
                   can share their registration details and payment confirmation
                   through WhatsApp.
                 </p>
 
-                <p className="text-sm text-gray-600 leading-relaxed text-left m-0">
+                <p className="m-0 text-left text-[15px] leading-relaxed text-gray-700">
                   The registration team can assist with registration-related
                   queries and next steps.
                 </p>
               </div>
 
-              <div className="space-y-3 !pt-1">
+              <div className="mt-auto flex flex-col !gap-4">
                 <a
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center !gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] !text-white font-bold py-3.5 !px-4 sm:!px-6 rounded-2xl shadow-md hover:shadow-lg transition-all text-sm sm:text-base text-center !no-underline"
+                  className="inline-flex min-h-12 w-full items-center justify-center !gap-2 rounded-xl bg-emerald-800 !px-4 !py-3 text-center text-sm font-semibold !text-white !no-underline transition-colors hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 sm:text-base"
                 >
-                  <FaWhatsapp className="w-5 h-5 flex-shrink-0" />
-                  <span>WhatsApp Support: {WHATSAPP_NUMBER}</span>
+                  <FaWhatsapp aria-hidden="true" className="h-5 w-5 shrink-0" />
+                  <span>Join Our Community</span>
                 </a>
-                <p className="text-xs text-center text-gray-600 m-0">
+                <p className="m-0 border-t !border-emerald-100 !pt-4 text-left text-sm leading-relaxed text-gray-600 md:min-h-16">
                   Or call / message{" "}
                   <a
                     href={`tel:${WHATSAPP_NUMBER}`}
-                    className="font-bold !text-emerald-800 hover:underline"
+                    className="whitespace-nowrap rounded-sm font-semibold !text-emerald-800 !underline underline-offset-2 hover:!text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                   >
                     {WHATSAPP_NUMBER}
                   </a>{" "}
@@ -1335,39 +1174,28 @@ const SresthaOnline = () => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       <Footer />
 
       {/* Success Confirmation Modal */}
       <AnimatePresence>
         {showSuccessModal && confirmedDetails && (
-          <div className="fixed inset-0 z-[1100] bg-black/65 backdrop-blur-sm flex items-center justify-center !p-3 sm:!p-4">
+          <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-stone-950/65 !p-3 sm:!p-5">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 350 }}
-              className="bg-white rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto overscroll-contain relative shadow-2xl !border border-amber-500/20"
+              className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-3xl border-[1px] border-solid border-amber-200/80 bg-white shadow-2xl"
             >
-              <div className="h-2 bg-gradient-to-r from-red via-orange to-yellow-500 w-full" />
-
               <div className="!p-5 sm:!p-8 text-center space-y-5 text-gray-800">
-                <div className="w-12 h-12 bg-orange/10 text-orange rounded-full flex items-center justify-center mx-auto shadow-inner relative">
-                  <Check className="w-6 h-6 text-orange" />
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      repeat: Infinity,
-                      duration: 8,
-                      ease: "linear",
-                    }}
-                    className="absolute inset-0 !border border-dashed border-orange rounded-full"
-                  />
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
+                  <Check aria-hidden="true" className="h-6 w-6" />
                 </div>
 
                 <div className="space-y-1.5">
-                  <h2 className="font-dm-serif text-2xl sm:text-3xl font-black text-darkred text-center m-0">
+                  <h2 className="font-dm-serif text-2xl sm:text-3xl font-normal tracking-tight text-darkred text-center m-0">
                     Registration Confirmed!
                   </h2>
                   <p className="text-sm text-gray-600 text-center m-0">
@@ -1379,15 +1207,15 @@ const SresthaOnline = () => {
                   </p>
                 </div>
 
-                <div className="bg-[#FAF9F6] !border border-orange/15 rounded-2xl !p-4 sm:!p-5 text-left space-y-3 shadow-inner">
+                <div className="space-y-3 rounded-2xl border-[1px] border-solid border-amber-200/80 bg-amber-50/50 !p-4 text-left sm:!p-5">
                   <div className="border-b border-orange/10 pb-2.5 flex flex-wrap justify-between items-center !gap-2 text-sm font-bold text-darkred">
                     <span>Participant Summary</span>
-                    <span className="text-xs text-orange bg-orange/10 px-2.5 py-0.5 rounded-md font-semibold">
+                    <span className="rounded-md bg-amber-100 !px-2.5 !py-0.5 text-xs font-semibold text-darkred">
                       General Public
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 text-sm text-gray-700 text-left break-words">
+                  <div className="space-y-1.5 break-words text-left text-gray-700 [&_p]:!text-sm [&_p]:!leading-relaxed">
                     <p className="text-left m-0">
                       <strong className="text-gray-900">Full Name:</strong>{" "}
                       {confirmedDetails.fullName}
@@ -1460,7 +1288,7 @@ const SresthaOnline = () => {
                 </div>
 
                 {/* Share on WhatsApp CTA */}
-                <div className="bg-emerald-50 !border border-emerald-200 rounded-2xl !p-4 space-y-3 text-center">
+                <div className="space-y-3 rounded-2xl border-[1px] border-solid border-emerald-200 bg-emerald-50 !p-4 text-center">
                   <div className="space-y-1">
                     <p className="text-sm font-bold text-emerald-900 text-center m-0">
                       Share Confirmation on WhatsApp
@@ -1478,7 +1306,7 @@ const SresthaOnline = () => {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center !gap-2 bg-[#25D366] hover:bg-[#1ebe5d] !text-white font-bold !py-3 !px-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 text-sm !no-underline cursor-pointer"
+                      className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center !gap-2 rounded-xl bg-emerald-800 !px-4 !py-3 text-sm font-semibold !text-white !no-underline transition-colors hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                     >
                       <FaWhatsapp className="w-5 h-5 flex-shrink-0" />
                       <span>Send via WhatsApp</span>
@@ -1486,7 +1314,7 @@ const SresthaOnline = () => {
                     <button
                       type="button"
                       onClick={handleCopySummary}
-                      className="inline-flex items-center justify-center !gap-1.5 bg-white hover:bg-emerald-100 text-emerald-900 !border border-emerald-300 font-semibold !py-3 !px-4 rounded-xl transition-all text-sm cursor-pointer"
+                      className="inline-flex min-h-12 cursor-pointer items-center justify-center !gap-1.5 rounded-xl border-[1px] border-solid border-emerald-300 bg-white !px-4 !py-3 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                     >
                       <Copy className="w-4 h-4 shrink-0" />
                       <span>{copiedSummary ? "Copied!" : "Copy"}</span>
@@ -1497,7 +1325,7 @@ const SresthaOnline = () => {
                 <button
                   type="button"
                   onClick={handleModalClose}
-                  className="w-full bg-gradient-to-r from-red to-orange hover:from-darkred hover:to-orange text-white font-extrabold py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 text-sm uppercase tracking-wide !border-0 outline-none cursor-pointer"
+                  className="min-h-12 w-full cursor-pointer rounded-xl !border-0 bg-darkred !px-4 !py-3 text-sm font-semibold text-white transition-colors hover:bg-[#85191B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-darkred"
                 >
                   Hare Krishna! Done
                 </button>

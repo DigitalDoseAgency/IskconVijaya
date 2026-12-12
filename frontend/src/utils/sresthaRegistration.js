@@ -2,8 +2,8 @@ export const SRESTHA_GOOGLE_SHEET_URL =
   "https://script.google.com/macros/s/AKfycby2Mm7DZ9rurPpYjdDvwyNop_WkOH1UvDZHU00NmXq02B6WnYzjeHTL9y0YJZ4MeAWrqg/exec";
 
 export const SRESTHA_GENERAL_FEE = 200;
-export const SRESTHA_WHATSAPP_NUMBER = "6300499194";
-export const SRESTHA_WHATSAPP_LINK = `https://wa.me/91${SRESTHA_WHATSAPP_NUMBER}`;
+export const SRESTHA_WHATSAPP_NUMBER = "9281109457";
+export const SRESTHA_WHATSAPP_LINK = `https://chat.whatsapp.com/FfTD8tyVOIICt9D3uLxoJG?s=sh&p=a&iam=2`;
 
 export const calculateAgeFromDob = (dobString) => {
   if (!dobString) return "";
