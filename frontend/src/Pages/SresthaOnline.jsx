@@ -516,11 +516,11 @@ const SresthaOnline = () => {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.16),transparent_60%)]" />
 
           {/* Traditional Mandala Backdrop */}
-          <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-[440px] w-[440px] select-none text-amber-100/10 md:h-[620px] md:w-[620px]">
-            <svg
-              viewBox="0 0 100 100"
-              className="h-full w-full fill-current"
-            >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-32 -top-40 h-[440px] w-[440px] select-none text-amber-100/10 md:h-[620px] md:w-[620px]"
+          >
+            <svg viewBox="0 0 100 100" className="h-full w-full fill-current">
               <path d="M50 0 A50 50 0 1 0 50 100 A50 50 0 1 0 50 0 M50 10 A40 40 0 1 1 50 90 A40 40 0 1 1 50 10" />
               <circle cx="50" cy="50" r="5" />
               {[...Array(12)].map((_, i) => (
@@ -546,7 +546,10 @@ const SresthaOnline = () => {
             {/* Organiser & Category Badges */}
             <div className="flex flex-wrap items-center justify-center !gap-2 sm:!gap-2.5">
               <span className="inline-flex items-center justify-center !gap-2 rounded-full border-[1px] border-solid border-white/25 bg-white/10 !px-3.5 !py-1.5 text-center text-xs font-semibold leading-relaxed text-amber-50 sm:!px-4">
-                <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-200" />
+                <Sparkles
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 text-amber-200"
+                />
                 <span>ISKCON Vijayawada • SRESTHA Contest 2026</span>
               </span>
             </div>
@@ -1122,7 +1125,10 @@ const SresthaOnline = () => {
               </div>
 
               <p className="!mb-0 !mt-auto border-t !border-amber-100 !pt-4 text-left text-sm leading-relaxed text-gray-600 md:min-h-16">
-                Organiser: <strong className="font-semibold text-gray-900">ISKCON Vijayawada</strong>
+                Organiser:{" "}
+                <strong className="font-semibold text-gray-900">
+                  ISKCON Vijayawada
+                </strong>
               </p>
             </div>
 
@@ -1151,17 +1157,8 @@ const SresthaOnline = () => {
               </div>
 
               <div className="mt-auto flex flex-col !gap-4">
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 w-full items-center justify-center !gap-2 rounded-xl bg-emerald-800 !px-4 !py-3 text-center text-sm font-semibold !text-white !no-underline transition-colors hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 sm:text-base"
-                >
-                  <FaWhatsapp aria-hidden="true" className="h-5 w-5 shrink-0" />
-                  <span>Join Our Community</span>
-                </a>
                 <p className="m-0 border-t !border-emerald-100 !pt-4 text-left text-sm leading-relaxed text-gray-600 md:min-h-16">
-                  Or call / message{" "}
+                  Any Inquiry call / message{" "}
                   <a
                     href={`tel:${WHATSAPP_NUMBER}`}
                     className="whitespace-nowrap rounded-sm font-semibold !text-emerald-800 !underline underline-offset-2 hover:!text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
@@ -1287,40 +1284,60 @@ const SresthaOnline = () => {
                   </div>
                 </div>
 
-                {/* Share on WhatsApp CTA */}
+                {/* Join WhatsApp Community CTA */}
                 <div className="space-y-3 rounded-2xl border-[1px] border-solid border-emerald-200 bg-emerald-50 !p-4 text-center">
                   <div className="space-y-1">
                     <p className="text-sm font-bold text-emerald-900 text-center m-0">
-                      Share Confirmation on WhatsApp
+                      Join Our WhatsApp Community
                     </p>
                     <p className="text-xs text-emerald-700 text-center m-0">
-                      Send your registration details and payment confirmation to
-                      our registration team ({WHATSAPP_NUMBER}) for next steps
-                      and biography delivery updates.
+                      Join the official SRESTHA Contest 2026 WhatsApp community
+                      for next steps, special learning classes, and biography
+                      delivery updates.
                     </p>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <a
-                      href={`${WHATSAPP_LINK}?text=${encodeURIComponent(
-                        buildWhatsAppConfirmationMessage(confirmedDetails),
-                      )}`}
+                      href={WHATSAPP_LINK}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center !gap-2 rounded-xl bg-emerald-800 !px-4 !py-3 text-sm font-semibold !text-white !no-underline transition-colors hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                     >
-                      <FaWhatsapp className="w-5 h-5 flex-shrink-0" />
-                      <span>Send via WhatsApp</span>
+                      <FaWhatsapp aria-hidden="true" className="w-5 h-5 flex-shrink-0" />
+                      <span>Join Our WhatsApp Community</span>
                     </a>
                     <button
                       type="button"
                       onClick={handleCopySummary}
                       className="inline-flex min-h-12 cursor-pointer items-center justify-center !gap-1.5 rounded-xl border-[1px] border-solid border-emerald-300 bg-white !px-4 !py-3 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                     >
-                      <Copy className="w-4 h-4 shrink-0" />
-                      <span>{copiedSummary ? "Copied!" : "Copy"}</span>
+                      <Copy aria-hidden="true" className="w-4 h-4 shrink-0" />
+                      <span>{copiedSummary ? "Copied!" : "Copy Summary"}</span>
                     </button>
                   </div>
+                  <p className="text-xs text-emerald-800 text-center break-all m-0">
+                    WhatsApp Community Link:{" "}
+                    <a
+                      href={WHATSAPP_LINK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-sm font-semibold !text-emerald-900 !underline underline-offset-2 hover:!text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                    >
+                      {WHATSAPP_LINK}
+                    </a>
+                  </p>
                 </div>
+
+                <p className="text-xs text-gray-500 leading-relaxed max-w-md mx-auto m-0">
+                  For registration assistance, contact{" "}
+                  <a
+                    href={`tel:${WHATSAPP_NUMBER}`}
+                    className="whitespace-nowrap rounded-sm font-semibold !text-gray-700 !underline underline-offset-2 hover:!text-darkred focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-darkred"
+                  >
+                    {WHATSAPP_NUMBER}
+                  </a>{" "}
+                  • ISKCON Vijayawada
+                </p>
 
                 <button
                   type="button"
