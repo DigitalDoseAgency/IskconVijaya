@@ -3,7 +3,7 @@ export const SRESTHA_GOOGLE_SHEET_URL =
 
 export const SRESTHA_GENERAL_FEE = 200;
 export const SRESTHA_WHATSAPP_NUMBER = "9281109457";
-export const SRESTHA_WHATSAPP_LINK = `https://chat.whatsapp.com/FfTD8tyVOIICt9D3uLxoJG?s=sh&p=a&iam=2`;
+export const SRESTHA_WHATSAPP_LINK = `https://chat.whatsapp.com/DsLC06YVmI65Y18h4VRQ0Y?s=cl&p=a&iam=2`;
 
 export const calculateAgeFromDob = (dobString) => {
   if (!dobString) return "";

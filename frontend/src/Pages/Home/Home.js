@@ -33,6 +33,7 @@ import foodForLifeBanner from "./../../assets/foodForLifeBanner.jpg";
 import GausevaBanner from "./../GauSeva/assets/GauSevaNew.png";
 import gitadannbanner1 from "./../../assets/Gita-JayantiBanner1.png";
 import gitadannbanner2 from "./../../assets/Gita-JayantiBanner2.jpeg";
+import VaikunthaEkadashi from "./../../assets/VaikunthaEkadashi.jpeg";
 
 function Home() {
   const [rotatedIndex, setRotatedIndex] = useState(null);
@@ -214,6 +215,10 @@ function Home() {
         <HeroSectionImageSlider
           slides={[
             {
+              img:VaikunthaEkadashi,
+              link:"/VaikuntaEkadashi"
+            },
+            {
               img: foodForLifeBanner,
               link: "/food-for-life",
             },
@@ -229,6 +234,7 @@ function Home() {
               img: gitadannbanner2,
               link: "/gita-daan",
             },
+
           ]}
         />
         {/* <Indicator /> */}

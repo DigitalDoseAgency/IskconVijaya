@@ -9,20 +9,15 @@ import {
   User,
   MapPin,
   Trophy,
-  BookOpen,
-  GraduationCap,
-  Compass,
   CheckSquare,
   Check,
   Loader2,
   AlertCircle,
   CreditCard,
   Users,
-  ShieldCheck,
   Copy,
   ArrowDown,
   IndianRupee,
-  ClipboardCheck,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
@@ -87,56 +82,6 @@ const initialFormState = {
   pinCode: "",
   declaration: false,
 };
-
-const participantBenefits = [
-  {
-    icon: Trophy,
-    title: "Prizes worth ₹2,00,000",
-    description: "Exciting prizes with a total stated value of ₹2 lakh.",
-    badge: "₹2 Lakh Pool",
-  },
-  {
-    icon: BookOpen,
-    title: "Free home delivery of Srila Prabhupada’s biography",
-    description:
-      "A complimentary copy of the biography delivered to the participant’s doorstep.",
-    badge: "Complimentary Copy",
-  },
-  {
-    icon: GraduationCap,
-    title: "Special learning classes",
-    description:
-      "Special classes to help participants understand the subject and prepare for the contest.",
-    badge: "Guided Sessions",
-  },
-  {
-    icon: Compass,
-    title: "Opportunity to learn and grow",
-    description:
-      "Explore leadership, determination, character and values through the life and teachings of Srila Prabhupada.",
-    badge: "Values & Leadership",
-  },
-];
-
-const registrationSteps = [
-  {
-    step: "01",
-    title: "Fill Registration Form",
-    description:
-      "Enter participant details and your full postal address for free biography delivery.",
-  },
-  {
-    step: "02",
-    title: `Pay ₹${REGISTRATION_FEE}`,
-    description:
-      "Complete the ₹200 registration fee securely via UPI, Cards, or NetBanking.",
-  },
-  {
-    step: "03",
-    title: "Share on WhatsApp",
-    description: `Send your registration and payment confirmation to ${WHATSAPP_NUMBER} for next steps.`,
-  },
-];
 
 const SresthaOnline = () => {
   useEffect(() => {
@@ -1303,7 +1248,10 @@ const SresthaOnline = () => {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center !gap-2 rounded-xl bg-emerald-800 !px-4 !py-3 text-sm font-semibold !text-white !no-underline transition-colors hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                     >
-                      <FaWhatsapp aria-hidden="true" className="w-5 h-5 flex-shrink-0" />
+                      <FaWhatsapp
+                        aria-hidden="true"
+                        className="w-5 h-5 flex-shrink-0"
+                      />
                       <span>Join Our WhatsApp Community</span>
                     </a>
                     <button

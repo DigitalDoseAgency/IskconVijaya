@@ -35,7 +35,7 @@ import SocialWork from "./Pages/OurProgram/Social Work/SocialWork.jsx";
 import KirtanBookingPage from "./Pages/samskara/bookAKirtan/KirtanBookingPage.jsx";
 import BookYagna from "./Pages/samskara/BookYagna/BookYagna.jsx";
 import HowToReach from "./Pages/How to Reach/HowToReach.js";
-import VaikuntaEkadashi from "./Pages/Vaikunta Ekadashi/VaikuntaEkadashi.jsx";
+
 import MahaKumbhMela from "./Pages/MahaKumbhMela/MahaKumbhMela.js";
 import DonationTemp from "./Pages/Donation-temp/DonationTemp.jsx";
 import BhaktiShashtri from "./Pages/BhaktiShashtri/BhaktiShashtri.jsx";
@@ -100,6 +100,7 @@ import SrimadBhagavatam from "./Pages/srimadBhagavatm.jsx";
 import KartikMass from "./Pages/KartikMass.jsx";
 import SresthaOnline from "./Pages/SresthaOnline.jsx";
 import SresthaOffline from "./Pages/SresthaOffline.jsx";
+import VaikunthaEkadashi from "./Pages/VaikunthaEkadashi.jsx";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -193,7 +194,7 @@ root.render(
                   <Route path="/anniversary" element={<AnniversaryIskcon />} />
                   <Route
                     path="/VaikuntaEkadashi"
-                    element={<VaikuntaEkadashi />}
+                    element={<VaikunthaEkadashi />}
                   />
                   <Route path="/JointheFamily" element={<JointheFamily />} />
                   <Route path="/ChandanYatra" element={<ChandanYatra />} />
@@ -253,6 +254,10 @@ root.render(
                   />
 <Route path="/online" element={<SresthaOnline />} />
 <Route path="/offline" element={<SresthaOffline />} />
+
+
+
+
                   <Route path="*" element={<NotFound />} />
                   
                 </Routes>

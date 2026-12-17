@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
-import style from "./JForm.module.css";
 
 const DonationForm = () => {
   const [formData, setFormData] = useState({
@@ -201,7 +200,7 @@ const DonationForm = () => {
         {
           amount: totalAmount,
           currency: "INR",
-        }
+        },
       );
 
       const order = response.data;
@@ -232,7 +231,7 @@ const DonationForm = () => {
                   paymentStatus: "Successful",
                   submissionDate: new Date().toISOString(),
                 },
-              }
+              },
             );
 
             if (verificationResponse.data.success) {
@@ -291,54 +290,54 @@ const DonationForm = () => {
     formDataToSend.append("annadaanSeva", formData.annadaanSeva ? "Yes" : "No");
     formDataToSend.append(
       "annadaanAmount",
-      formData.selectedAnnadaanAmount || formData.customAnnadaanAmount || 0
+      formData.selectedAnnadaanAmount || formData.customAnnadaanAmount || 0,
     );
     formDataToSend.append(
       "tulsiarchanaSeva",
-      formData.tulsiarchanaSeva ? "Yes" : "No"
+      formData.tulsiarchanaSeva ? "Yes" : "No",
     );
 
     formDataToSend.append(
       "tulsiarchanaAmount",
       formData.selectedtulsiarchanaAmount ||
         formData.customtulsiarchanaAmount ||
-        0
+        0,
     );
     formDataToSend.append(
       "vastraAlankarSeva",
-      formData.vastraAlankarSeva ? "Yes" : "No"
+      formData.vastraAlankarSeva ? "Yes" : "No",
     );
     formDataToSend.append(
       "vastraAlankarAmount",
       formData.selectedvastraAlankarAmount ||
         formData.customvastraAlankarAmount ||
-        0
+        0,
     );
     formDataToSend.append(
       "vaikunthaDwaraPujaSeva",
-      formData.vaikunthaDwaraPujaSeva ? "Yes" : "No"
+      formData.vaikunthaDwaraPujaSeva ? "Yes" : "No",
     );
     formDataToSend.append(
       "vaikunthaDwaraPujaAmount",
       formData.selectedvaikunthaDwaraPujaAmount ||
         formData.customvaikunthaDwaraPujaAmount ||
-        0
+        0,
     );
     formDataToSend.append(
       "ladduprasadaSeva",
-      formData.ladduprasadaSeva ? "Yes" : "No"
+      formData.ladduprasadaSeva ? "Yes" : "No",
     );
     formDataToSend.append(
       "ladduprasadaAmount",
       formData.selectedladduprasadaAmount ||
         formData.customladduprasadaAmount ||
-        0
+        0,
     );
 
     formDataToSend.append("donateByWish", formData.donateByWish ? "Yes" : "No");
     formDataToSend.append(
       "donationByWishAmount",
-      formData.selectedDonationAmount || formData.customDonationAmount || 0
+      formData.selectedDonationAmount || formData.customDonationAmount || 0,
     );
 
     formDataToSend.append("totalDonationAmount", totalDonationAmount);
@@ -356,30 +355,30 @@ const DonationForm = () => {
     // );
     formDataToSend.append(
       "receiveMahaPrasadam",
-      formData.receiveMahaPrasadam ? "Yes" : "No"
+      formData.receiveMahaPrasadam ? "Yes" : "No",
     );
     formDataToSend.append(
       "doorNumber",
-      formData.mahaPrasadamDetails.doorNumber || ""
+      formData.mahaPrasadamDetails.doorNumber || "",
     );
     formDataToSend.append(
       "houseName",
-      formData.mahaPrasadamDetails.houseName || ""
+      formData.mahaPrasadamDetails.houseName || "",
     );
     formDataToSend.append(
       "streetName",
-      formData.mahaPrasadamDetails.streetName || ""
+      formData.mahaPrasadamDetails.streetName || "",
     );
     formDataToSend.append("area", formData.mahaPrasadamDetails.area || "");
     formDataToSend.append(
       "country",
-      formData.mahaPrasadamDetails.country || ""
+      formData.mahaPrasadamDetails.country || "",
     );
     formDataToSend.append("state", formData.mahaPrasadamDetails.state || "");
     formDataToSend.append("city", formData.mahaPrasadamDetails.city || "");
     formDataToSend.append(
       "pincode",
-      formData.mahaPrasadamDetails.pincode || ""
+      formData.mahaPrasadamDetails.pincode || "",
     );
 
     //try {
@@ -758,7 +757,7 @@ const DonationForm = () => {
 
             <p className="text-white -mt-2 text-xs">
               By continuing, you are agreeing to{" "}
-              <a className="underline text-[#EEF9A3]">
+              <a href="/policies-usage" className="underline text-[#EEF9A3]">
                 Terms of Use and Privacy Policy
               </a>
             </p>
