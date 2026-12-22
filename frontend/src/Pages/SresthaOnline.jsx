@@ -18,6 +18,7 @@ import {
   Copy,
   ArrowDown,
   IndianRupee,
+  ChevronDown,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
@@ -32,6 +33,33 @@ import {
 const REGISTRATION_FEE = SRESTHA_GENERAL_FEE;
 const WHATSAPP_NUMBER = SRESTHA_WHATSAPP_NUMBER;
 const WHATSAPP_LINK = SRESTHA_WHATSAPP_LINK;
+
+const HOW_DID_YOU_KNOW_OPTIONS = [
+  "WhatsApp Status",
+  "Instagram",
+  "Facebook",
+  "YouTube",
+  "Nataraja Gouranga Pr (Arjuna Yoga)",
+  "Srikanth Narasimha Pr (Sankhya Yoga)",
+  "Kesava Vraja Kishore Pr (Karma Yoga)",
+  "Purna Sakti Pr (Jnana Yoga)",
+  "Kalindhi Vallabhi Ma (Sannayasa Yoga)",
+  "Sanatan Partha Sakha Pr (Dhyana Yoga)",
+  "Krishna Radha Mohan Pr (Vijnana Yoga)",
+  "Murali Vilas Krishna Pr (Akshara Yoga)",
+  "Shyam Chaitanya Pr (Raja Vidya Yoga)",
+  "Vani Ma Mandapeta (Vibhuti Yoga)",
+  "Navina Tulasi Ma (Vishvarupa Yoga)",
+  "Prasanna Rukmini Ma (Vishvarupa Yoga)",
+  "Venkat Pr (Bhakti Yoga)",
+  "Krishna Vraja Kanth Pr (Khetrajna Yoga)",
+  "Dina Saran Gaur Pr (Gunatraya Yoga)",
+  "Vinaya Nitai Dasa (Purushottama Yoga)",
+  "Vrajdham Pr (Daivi Sampat Yoga)",
+  "Charan Pr (Shraddha Yoga)",
+  "Madhav Govinda Pr (Moksha Yoga)",
+  "Others",
+];
 
 const loadRazorpaySDK = () => {
   if (window.Razorpay) return Promise.resolve(window.Razorpay);
@@ -74,6 +102,7 @@ const initialFormState = {
   guardianName: "",
   contactNumber: "",
   email: "",
+  howDidYouKnow: "",
   doorNumber: "",
   streetName: "",
   areaLocality: "",
@@ -172,6 +201,11 @@ const SresthaOnline = () => {
       newErrors.email = "Enter a valid email address.";
     }
 
+    if (!formData.howDidYouKnow) {
+      newErrors.howDidYouKnow =
+        "Please select how you got to know about this event.";
+    }
+
     if (!formData.doorNumber.trim()) {
       newErrors.doorNumber = "Door / House number is required.";
     }
@@ -223,6 +257,9 @@ const SresthaOnline = () => {
     if (details.email) {
       lines.push(`*Email:* ${details.email}`);
     }
+    if (details.howDidYouKnow) {
+      lines.push(`*Known Through:* ${details.howDidYouKnow}`);
+    }
 
     lines.push(
       `*Address:* ${details.doorNumber}, ${details.streetName}, ${details.areaLocality}, ${details.city}, ${details.state} - ${details.pinCode}`,
@@ -259,6 +296,7 @@ const SresthaOnline = () => {
       guardianName: formData.guardianName.trim(),
       contactNumber: formData.contactNumber,
       email: formData.email.trim(),
+      howDidYouKnow: formData.howDidYouKnow,
       doorNumber: formData.doorNumber.trim(),
       streetName: formData.streetName.trim(),
       areaLocality: formData.areaLocality.trim(),
@@ -311,6 +349,7 @@ const SresthaOnline = () => {
             250,
           ),
           email: (registrationSnapshot.email || "N/A").slice(0, 250),
+          howDidYouKnow: registrationSnapshot.howDidYouKnow.slice(0, 250),
           address:
             `${registrationSnapshot.doorNumber}, ${registrationSnapshot.streetName}, ${registrationSnapshot.areaLocality}`.slice(
               0,
@@ -816,6 +855,51 @@ const SresthaOnline = () => {
                         </p>
                       )}
                     </div>
+
+                    {/* How, or through whom, did you get to know about this event? */}
+                    <div className="space-y-1.5 text-left min-w-0 md:col-span-2">
+                      <label
+                        htmlFor="howDidYouKnow"
+                        className="text-[13px] sm:text-sm font-semibold text-gray-800 block text-left !mb-1"
+                      >
+                        How, or through whom, did you get to know about this
+                        event? <span className="text-red">*</span>
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="howDidYouKnow"
+                          name="howDidYouKnow"
+                          value={formData.howDidYouKnow}
+                          onChange={handleInputChange}
+                          className={`${getInputClass(errors.howDidYouKnow)} cursor-pointer appearance-none !pr-10 ${
+                            !formData.howDidYouKnow ? "!text-stone-500" : ""
+                          }`}
+                        >
+                          <option value="" disabled>
+                            Select an option
+                          </option>
+                          {HOW_DID_YOU_KNOW_OPTIONS.map((option) => (
+                            <option
+                              key={option}
+                              value={option}
+                              className="text-stone-900"
+                            >
+                              {option}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500"
+                        />
+                      </div>
+                      {errors.howDidYouKnow && (
+                        <p className="text-xs text-red font-medium flex items-center !gap-1 !mt-1 text-left m-0">
+                          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                          {errors.howDidYouKnow}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   {/* Part 2: Delivery Address */}
@@ -1037,20 +1121,20 @@ const SresthaOnline = () => {
           </div>
 
           {/* Fee, Payment & WhatsApp Assistance Cards */}
-          <div className="grid grid-cols-1 items-stretch !gap-5 md:grid-cols-2 lg:!gap-6">
+          <div className="w-full">
             {/* Registration Fee and Payment */}
-            <div className="flex min-w-0 flex-col !gap-5 rounded-3xl border-[1px] border-solid border-amber-200/80 bg-white !p-5 text-left shadow-sm shadow-amber-950/10 sm:!p-7">
-              <div className="flex items-start !gap-3 sm:!gap-4 md:min-h-16">
+            <div className="flex min-w-0 flex-col !gap-5 rounded-3xl border-[1px] border-solid border-amber-200/80 bg-white !p-5 text-left shadow-sm shadow-amber-950/10 sm:!p-8">
+              <div className="flex items-center !gap-3 sm:!gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-darkred">
                   <IndianRupee aria-hidden="true" className="h-5 w-5" />
                 </div>
-                <h3 className="m-0 !pt-1.5 font-dm-serif text-xl font-normal leading-tight text-darkred sm:text-2xl">
+                <h3 className="m-0 font-dm-serif text-xl font-normal leading-tight text-darkred sm:text-2xl">
                   Registration Fee &amp; Payment
                 </h3>
               </div>
 
-              <div className="flex flex-col !gap-4">
-                <div className="flex flex-col !gap-1 rounded-2xl border-[1px] border-solid border-amber-100 bg-amber-50/70 !px-4 !py-3 sm:!px-5">
+              <div className="flex flex-col !gap-4 md:flex-row md:items-center md:!gap-6">
+                <div className="flex shrink-0 flex-col !gap-1 rounded-2xl border-[1px] border-solid border-amber-100 bg-amber-50/70 !px-4 !py-3 sm:!px-5 md:min-w-[240px]">
                   <span className="text-sm font-semibold text-amber-950">
                     Registration Fee
                   </span>
@@ -1062,57 +1146,23 @@ const SresthaOnline = () => {
                   </span>
                 </div>
 
-                <p className="m-0 text-left text-[15px] leading-relaxed text-gray-700">
+                <p className="m-0 flex-1 text-left text-[15px] leading-relaxed text-stone-700 sm:text-base">
                   Complete your ₹{REGISTRATION_FEE} registration online in the
                   form above. Payment instructions can also be provided by the
                   registration team if you need any assistance.
                 </p>
               </div>
 
-              <p className="!mb-0 !mt-auto border-t !border-amber-100 !pt-4 text-left text-sm leading-relaxed text-gray-600 md:min-h-16">
-                Organiser:{" "}
-                <strong className="font-semibold text-gray-900">
-                  ISKCON Vijayawada
-                </strong>
+              <p className="m-0 border-t !border-amber-100 !pt-4 text-left text-sm leading-relaxed text-stone-600">
+                Any Inquiry call / message{" "}
+                <a
+                  href={`tel:${WHATSAPP_NUMBER}`}
+                  className="whitespace-nowrap rounded-sm font-semibold !text-darkred !underline underline-offset-2 hover:!text-[#85191B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-darkred"
+                >
+                  {WHATSAPP_NUMBER}
+                </a>{" "}
+                • ISKCON Vijayawada Registration Team
               </p>
-            </div>
-
-            {/* WhatsApp Registration and Assistance */}
-            <div className="flex min-w-0 flex-col !gap-5 rounded-3xl border-[1px] border-solid border-emerald-200/80 bg-white !p-5 text-left shadow-sm shadow-emerald-950/10 sm:!p-7">
-              <div className="flex items-start !gap-3 sm:!gap-4 md:min-h-16">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
-                  <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
-                </div>
-                <h3 className="m-0 !pt-1.5 font-dm-serif text-xl font-normal leading-tight text-emerald-950 sm:text-2xl">
-                  WhatsApp Registration &amp; Assistance
-                </h3>
-              </div>
-
-              <div className="flex flex-col !gap-3">
-                <p className="m-0 text-left text-[15px] leading-relaxed text-gray-700">
-                  After completing the registration and payment, participants
-                  can share their registration details and payment confirmation
-                  through WhatsApp.
-                </p>
-
-                <p className="m-0 text-left text-[15px] leading-relaxed text-gray-700">
-                  The registration team can assist with registration-related
-                  queries and next steps.
-                </p>
-              </div>
-
-              <div className="mt-auto flex flex-col !gap-4">
-                <p className="m-0 border-t !border-emerald-100 !pt-4 text-left text-sm leading-relaxed text-gray-600 md:min-h-16">
-                  Any Inquiry call / message{" "}
-                  <a
-                    href={`tel:${WHATSAPP_NUMBER}`}
-                    className="whitespace-nowrap rounded-sm font-semibold !text-emerald-800 !underline underline-offset-2 hover:!text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-                  >
-                    {WHATSAPP_NUMBER}
-                  </a>{" "}
-                  • ISKCON Vijayawada Registration Team
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -1186,6 +1236,14 @@ const SresthaOnline = () => {
                       <p className="text-left m-0">
                         <strong className="text-gray-900">Email:</strong>{" "}
                         {confirmedDetails.email}
+                      </p>
+                    )}
+                    {confirmedDetails.howDidYouKnow && (
+                      <p className="text-left m-0">
+                        <strong className="text-gray-900">
+                          Known Through:
+                        </strong>{" "}
+                        {confirmedDetails.howDidYouKnow}
                       </p>
                     )}
                     <p className="text-left m-0">

@@ -1,5 +1,5 @@
 export const SRESTHA_GOOGLE_SHEET_URL =
-  "https://script.google.com/macros/s/AKfycby2Mm7DZ9rurPpYjdDvwyNop_WkOH1UvDZHU00NmXq02B6WnYzjeHTL9y0YJZ4MeAWrqg/exec";
+  "https://script.google.com/macros/s/AKfycbyuIACsRQxawy0MUw2ACpOiGf00Q5AzDEvazDmeeEC5EJ7wlQ-JwS12o56fzGdsy9_8Mw/exec";
 
 export const SRESTHA_GENERAL_FEE = 200;
 export const SRESTHA_WHATSAPP_NUMBER = "9281109457";
@@ -69,6 +69,7 @@ export const buildSresthaSheetPayload = ({
     contactNumber: details.contactNumber,
     whatsApp: details.whatsApp,
     email: details.email || "N/A",
+    howDidYouKnow: details.howDidYouKnow || "N/A",
     doorNumber: details.doorNumber,
     streetName: details.streetName,
     areaLocality: details.areaLocality,

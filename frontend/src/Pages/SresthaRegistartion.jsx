@@ -20,7 +20,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 
 const GOOGLE_SHEET_URL =
-  "https://script.google.com/macros/s/AKfycby2Mm7DZ9rurPpYjdDvwyNop_WkOH1UvDZHU00NmXq02B6WnYzjeHTL9y0YJZ4MeAWrqg/exec";
+  "https://script.google.com/macros/s/AKfycbyuIACsRQxawy0MUw2ACpOiGf00Q5AzDEvazDmeeEC5EJ7wlQ-JwS12o56fzGdsy9_8Mw/exec";
 
 const WHATSAPP_COMMUNITY_LINK =
   "https://chat.whatsapp.com/BA20QUqEixG2GXP8L3Ttgb";
